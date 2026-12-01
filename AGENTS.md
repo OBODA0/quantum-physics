@@ -21,8 +21,8 @@ main article, plus a supporting-information document with no page limit.
 | 2 | Synthesis and characterisation with TA Müzeyyen Savaş, at most two sessions | 7/20 | week of Dec 7 |
 | 3 | Paper: title, abstract (max 50 words), introduction, experimental methods, results and discussion, conclusions, references | 10/20 | end of week of Dec 21 |
 
-Team: Mohamed Oboda (2111011090), Mert Solmaz (2311011039), ⟨FILL: third member, if the group has
-one⟩. One member attends each meeting.
+Team: Mohamed Oboda (2111011090), Mert Solmaz (2311011039). Two members, no third. One member
+attends each meeting.
 
 **Where things live.**
 
@@ -54,12 +54,13 @@ System Design/`. The brief is `unfiled/EE 4005 Project I.pdf`. The quantum half 
 
 ## State on 2026-12-02
 
-- The only team commit is the scaffold (Mert, 2026-11-30): a README, an experiment plan full of
-  suggestions, empty literature notes, empty `data/`, `paper/`, `figures/`.
-- Nothing is decided and nothing is measured. No precursor, no method, no varied parameter, no
-  sample, no reference.
-- The instructor meeting slot was 2026-12-01 09:50, five minutes, one member. Whether it happened
-  and what was agreed: ⟨FILL⟩.
+- **The instructor meeting was missed.** The slot was 2026-12-01 09:50, five minutes, one member.
+  A make-up has to be requested; `docs/instructor-meeting.md` holds the email draft and the
+  five-minute brief. Nothing is agreed with the instructor yet.
+- The plan in `experiment-plan.md` is drafted and ready to be checked with him: lemon juice, domestic
+  microwave, heating time varied at 0/2/4/6/8 min, UV-Vis and PL as the core measurements.
+- Eleven sources are audited in `literature/AUDIT.md`, with entries in `paper/references.bib`.
+- Nothing is measured. No sample exists, `data/` is empty, and no figure or paper section does.
 - No LaTeX toolchain on Alfred. `main.tex` is built on Overleaf; the compiled PDF is downloaded into
   `paper/`. A page count is only true when it comes from that compiled PDF.
 

@@ -20,8 +20,10 @@ paper/tables/*.tex        generated tables, each with a "% source:" line
 tools/check_paper.py      the gate
 ```
 
-Nothing has been decided or measured yet. The next step is the literature survey that chooses the
-precursor, the route and the parameter to vary, followed by the TA session in the week of Dec 7.
+The plan is drafted and waiting for the instructor's make-up meeting: lemon juice, domestic
+microwave, heating time varied at 0/2/4/6/8 min. Nothing is measured yet. The next step is the
+make-up meeting (`docs/instructor-meeting.md`), then the synthesis and the TA session in the week of
+Dec 7.
 
 Gate:
 
