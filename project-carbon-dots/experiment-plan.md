@@ -9,18 +9,19 @@ Nothing here is measured. Citations are the audited sources in `literature/AUDIT
 The screening ticket decides this. Until it closes, every protocol below is written for **the chosen
 precursor**, and the numbers in the "why" section are evidence for the candidates, not a decision.
 
-| Candidate | Verified route and number | The catch |
-|---|---|---|
-| Lemon juice, no additive | domestic microwave, one step: quantum yield **0.74 %** (Mozioğlu 2022, 10.47495/okufbed.1024008) | honest household, but dim |
-| Lemon + onion juice + ammonium hydroxide | domestic microwave 1450 W, 6 min: quantum yield **23.6 %**, 6.15 nm (Monte-Filho 2019, 10.1016/j.jpha.2019.02.003) | needs 10 mL of 25 % ammonia |
-| Lemon peel | furnace 200 °C for 2 h, then microwave 300 W / 150 °C / 5 min: **49.5 %**, 4.46 nm (Kundu 2023, 10.1021/acsomega.3c05424) | needs a muffle furnace |
-| Tea waste + urea | domestic microwave 380 W, optimum **10 min + 0.5 g urea** (Putri 2025, 10.14421/chemsuka.6140); yield not stated | needs urea, and the yield is unverified |
-| Tea waste, hydrothermal | 180 °C for 9 h: quantum yield **40.9 %** (Sharma 2024, 10.1016/j.fochx.2024.102043) | needs an autoclave, not a kitchen |
-| Green tea leaves, microwave | ~45 %, ~2 nm (10.1002/cnma.202500140) | **abstract only; the paper is unreachable, so there is no protocol** |
+| Rank | Route | Verified number | The catch |
+|---|---|---|---|
+| **1** | Lemon + onion juice + ammonia, domestic microwave | 1450 W, 6 min, **23.6 %**, 6.15 nm (Monte-Filho 2019) | needs 10 mL of 25 % ammonia |
+| **2** | Tea leaves, microwave, nothing added | 700 W, five 1-min bursts (Rathee 2025) | yield not stated; may be dim |
+| **3** | Lemon juice, microwave, nothing added | 0.74 % (Mozioğlu 2022) | known to work, known to be dim |
+| **4** | Tea waste + urea, microwave | optimum 10 min + 0.5 g urea (Putri 2025) | yield unstated; two variables at once |
+| **5** | Lemon peel, furnace then microwave | **49.5 %**, 4.46 nm (Kundu 2023) | needs a 200 C muffle furnace for 2 h |
+| **6** | Tea waste, autoclave | **40.9 %** (Sharma 2024) | 9 h in an autoclave |
+| — | Green tea leaves, microwave | ~45 % claimed (Kaur 2025) | paper unreachable: no protocol |
 
-The pattern is uncomfortable and it decides the meeting: every high-yield route needs either lab
-equipment or one added reagent. The only strictly-household, one-step microwave recipe found yields
-about 1 %.
+Ranking rule: 1 is the best combination of signal, complete protocol and one session, and it costs one
+reagent. If the instructor forbids reagents, the order becomes 2, 3. Ranks 5 and 6 are better
+chemistry but the synthesis stops being a household one.
 
 Each row was checked against the full text in the pack. None of the five is in `paper/references.bib`
 or `literature/AUDIT.md` yet; the survey ticket adds them before they are cited in the paper.
