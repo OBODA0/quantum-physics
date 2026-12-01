@@ -71,9 +71,13 @@ for n in $(gh issue list --state open --limit 200 --json number,labels \
   open_blocks=$(gh api repos/OBODA0/quantum-physics/issues/$n/dependencies/blocked_by \
     --jq '[.[] | select(.state=="open")] | length')
   assignee=$(gh issue view "$n" --json assignees --jq '.assignees | length')
-  [ "$open_blocks" = "0" ] && [ "$assignee" = "0" ] && gh issue view "$n" --json number,title --jq '"\(.number)\t\(.title)"'
+  if [ "$open_blocks" = "0" ] && [ "$assignee" = "0" ]; then
+    gh issue view "$n" --json number,title --jq '"\(.number)\t\(.title)"'
+  fi
 done
 ```
+
+It takes about half a minute: one API call per open ticket.
 
 `wayfinder:map` and `wayfinder:phase` issues are never frontier tickets.
 
