@@ -11,7 +11,7 @@ precursor**, and the numbers in the "why" section are evidence for the candidate
 
 | Candidate | Evidence | Status |
 |---|---|---|
-| Green tea leaves | microwave pyrolysis in water, ~2 nm, quantum yield ~45 %, excitation-dependent [todo: cite once the DOI is audited] | leading, thin literature, conditions still unread |
+| Green tea leaves | microwave pyrolysis in water, ~2 nm, quantum yield ~45 %, excitation-dependent (10.1002/cnma.202500140, abstract read; not yet in the bib) | leading, thin literature, conditions still unread |
 | Lemon juice | microwave carbonisation of lemon and onion juice, quantum yield 23.6 %, mean size 6.15 nm [montefilho2019lemon]; hydrothermal lemon at 14.9-24.9 % depending on temperature [he2018lemon] | fallback, best documented |
 | Milk | microwave cooking gives fluorescent dots, but the reported details are paywalled | screened only, no usable number |
 
