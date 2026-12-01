@@ -1,0 +1,877 @@
+                                             TRENDS IN SCIENCES 2026; 23(10): 13254
+https://doi.org/10.48048/tis.2026.13254                                                          RESEARCH ARTICLE
+
+
+Blue Emissive Carbon Quantum Dots Derived from Green Tea Leaves
+Cultivated from Gayo High Land for Quantification of Antibiotics
+
+Cut Mutiah1,*, Abdurrahman2, Bustami2,
+Erlangga Galih Zulva Nugroho2 and Muhammad Nazar3
+
+1
+    Department of Midwifery, Politeknik Kesehatan Aceh, Aceh 23231, Indonesia
+2
+    Department of Nursing, Politeknik Kesehatan Aceh, Aceh 23231, Indonesia
+3
+    Department of Chemistry Education, Universitas Syiah Kuala, Banda Aceh 23111, Indonesia
+
+
+(*Corresponding author’s e-mail: cut.mutiah@poltekkesaceh.ac.id)
+
+Received: 3 January 2026, Revised: 5 March 2026, Accepted: 15 March 2026, Published: 20 April 2026
+
+
+Abstract
+      Carbon Quantum Dots (CQDs) have emerged as highly attractive nanomaterials in recent decades due to their rapid,
+cost-effective performance in chemical detection through fluorescence quenching. This study aims to synthesize CQDs
+from green tea leaves (GTL-CQDs) and utilize them as sensors for antibiotics. The CQDs were synthesized using a
+hydrothermal method at 180 °C for 4 in an oven, followed by purification, and characterization. The synthesized GTL-
+CQDs exhibited an average particle size of approximately 10.5 nm. UV-Vis and fluorescence spectroscopy analyses
+revealed that the CQDs strongly absorb UV light with a maximum absorption peak at 273 nm, and emit visible light in
+the wavelength range of 350 - 550 nm, with an emission peak centered at 430 nm. The CQDs were employed to test their
+selectivity toward the detection of various antibiotics, including amoxicillin, cefixime, and ciprofloxacin. The GTL-CQDs
+were found to be effective in detecting the selected antibiotics but demonstrated greater selectivity toward cefixime with
+a limit of detection (LOD) of 0.11 mg·L−1 or equivalent to 243 nM. Sensing application in real samples (tap water and
+river water) recoveries 98.90% - 113.35% with RSD ≤ 0.19 confirmed the accuracy of cefixime quantification. The
+developed probe enables reliable, sustainable, and efficient on-site detection of cefixime for environmental monitoring.
+
+
+Keywords: Carbon Quantum Dots (CQDs), Matcha leaves, Green tea leaves, Antibiotics sensor, Quantification
+
+Introduction                                                           Among the key features of CQDs, their unique
+     Carbon quantum dots (CQDs) are a class of zero-             optical properties are considered as the most notable [7].
+dimensional carbon materials with diameters typically            CQDs exhibit unique and remarkable optical properties
+below 10 nm, which have gained significant popularity            that are primarily attributed to their nanoscale
+over the past few decades due to their fluorescence              dimensions, carbon core structure, and surface
+properties [1]. Generally, CQDs are defined as                   functional groups [8]. In terms of absorption, CQDs
+nanoscale carbon particles exhibiting unique                     display strong peaks in the UV to visible light range,
+characteristics, including strong fluorescence, high             arising from electronic transitions such as π → π*
+chemical stability, and biocompatibility [2-4]. CQDs             transitions in C=C bonds and n → π* transitions in
+were initially discovered as byproducts during the               carbonyl groups [9]. Their fluorescence emission is one
+synthesis of other carbon-based nanomaterials [5,6].             of their most prominent features, with the emission
+Structurally, CQDs comprise an amorphous or semi-                wavelength being excitation-dependent and exhibiting a
+crystalline carbon core decorated with oxygen-                   significant Stokes shift [10]. This fluorescence
+containing functional groups on their surface, which             originates from several mechanisms, including
+impart hydrophilicity and specific chemical reactivity.          excitation recombination, surface transitions, and
+Trends Sci. 2026; 23(10): 13254                                                                                2 of 20
+
+
+
+structural defects. Additionally, the fluorescence color     contamination can result in the accumulation of
+of CQDs can be tuned by altering particle size or by         antibiotics in the food chain, posing risks to both
+modifying their functional groups; smaller particles tend    wildlife and human health. Public health is another
+to emit blue light, whereas larger particles emit green or   critical factor [27], trace antibiotic residues in food,
+red light. The high fluorescence stability of CQDs           water, and the environment can cause adverse health
+renders them resistant to photobleaching, making them        effects, including allergic reactions, organ toxicity, and
+suitable for repeated applications in bioimaging and         other long-term complications. Moreover, prolonged
+sensing [11]. CQDs are also environmentally sensitive,       exposure to sub-therapeutic antibiotic levels may
+with their fluorescence being affected by factors such as    contribute to antimicrobial resistance (AMR) [28]. This
+pH or specific metal ions, such as Fe2+/Fe³⁺ [12], and       phenomenon, where bacteria evolve to resist antibiotic
+Cd2+ [13,14], enabling their use as pH sensors or in         treatments, is exacerbated by the presence of even
+heavy metal detection. Furthermore, CQDs demonstrate         minimal antibiotic residues in the environment. AMR
+nonlinear optical properties, including 2-photon             represents a significant global health crisis, making
+absorption, which are relevant for laser technologies and    common infections harder to treat and increasing the
+high-resolution imaging [15]. The combination of             risk of severe outcomes [29].
+quantum confinement effects, carbon structure, and                 Regulatory compliance and food safety further
+functional groups provides exceptional versatility for a     underscore the need for detecting trace antibiotics.
+wide range of scientific and technological applications.     Governments and international bodies enforce stringent
+     The active functional groups on the surface of          limits on antibiotic residues in food and other
+CQDs, such as carbonyl (C=O), hydroxyl (−OH), and            consumables to protect consumers and ensure fair trade
+carboxyl (−COOH), play a critical role in their ability to   practices [30]. Accurate monitoring enables producers
+absorb UV light and emit visible light [16]. These           to meet these regulations and fosters trust in food and
+functional groups make CQDs a promising platform for         water supplies. Overall, efficient detection methods,
+detecting a wide range of chemical substances. They          such as sensors based on CQDs, are crucial tools for
+enable specific interactions with target molecules           protecting ecosystems, safeguarding public health, and
+through processes such as metal ion binding, redox           mitigating the spread of AMR. In this work, the
+reactions, or the formation of chemical complexes            detection of 3 commonly administered antibiotics,
+[17,18]. For instance, CQD fluorescence can be               including amoxicillin, cefixime, and ciprofloxacin were
+quenched or enhanced upon interaction with heavy             conducted using a relatively low-cost UV-Vis
+metal ions such as Fe (III), Hg (II), and Pb (II),           spectrophotometer to avoid the higher laboratory costs
+facilitating rapid and sensitive detection of heavy metals   associated   with    the    use    of   a   fluorescence
+[19-21]. Additionally, CQDs can also detect organic          spectrophotometer.
+compounds, such as pesticides, pharmaceuticals, or
+hazardous dyes [22], through changes in their                Materials and methods
+fluorescence properties induced by interactions with             Chemicals and green tea leaves sample
+these molecules. This capability makes CQDs highly                 Deionized water, ethanol (96%), amoxicillin,
+relevant for applications in cosmetics [23], food safety,    cefixime, ciprofloxacin, NaCl, NaNO3, and CH3COOH
+environmental monitoring, and pharmaceutical analysis,       were purchased from a local pharmacy of the city of
+including the detection of trace antibiotic compounds        Banda Aceh, Aceh Province, Indonesia. All chemicals
+[14,24,25].                                                  unless previously stated were used as received without
+      The detection of trace amounts of antibiotics is       further purification. The green tea leaves were obtained
+crucial for several interconnected reasons. In the           from Gayo Highland, Central Aceh Regency at the
+environment, antibiotics from healthcare, agriculture,       coordinate: 4°34'52.8"N 96°53'10.8"E.
+and aquaculture can enter water bodies and soil, leading
+to contamination [26]. Even at low concentrations, these          Green tea leaves extraction
+residues can disrupt ecosystems, harming aquatic life             Green tea extraction using ethanol via maceration
+and beneficial soil microorganisms. Over time, such          was conducted to isolate bioactive compounds and was
+Trends Sci. 2026; 23(10): 13254                                                                                  3 of 20
+
+
+
+performed according to Ngoc et al. [31] with slight          (approximately 0.5 - 1.0 mg/mL) was sonicated for 10 -
+modification. Fifty g of dried green tea leaves were         15 min to ensure uniform dispersion and minimize
+accurately weighed and ground into a fine powder using       aggregation. A small volume of the solution (around 5
+a mortar and pestle. This step aimed to increase the         µL) was drop-cast onto a 300-mesh copper grid coated
+surface area for efficient interaction between the plant     with a carbon support film, followed by air drying at
+material and the solvent. Ethanol (96%) was used to          room temperature for 12 - 24 h. The dried grid was then
+extract both polar and semi-polar compounds from the         inserted into the HRTEM instrument and examined
+green tea. The maceration process was performed by           under an accelerating voltage of 200 kV. High-
+immersing the powdered green tea in a 1:10 (w/v) ratio       resolution images were captured to observe the particle
+of the ethanol solution in a 500 mL conical flask. The       morphology, distribution, and lattice structures. Particle
+flask was sealed and kept at ambient temperature (25 ±       size measurements were conducted using image analysis
+2 °C) for 48 h to ensure adequate extraction. During this    software, where diameters of at least 100 individual
+period, the mixture was stirred intermittently every 6 - 8   nanoparticles were measured to determine the average
+h to enhance solvent penetration and facilitate the          size and distribution. Lattice fringes observed in the
+dissolution of phytochemicals. Following the                 HRTEM images were used to estimate the interplanar
+maceration period, the mixture was filtered using filter     spacing (d-spacing), providing information on the
+paper and a funnel to separate the liquid extract from the   crystallinity and graphitic nature of the CQDs. This
+plant residue. The filtrate was then concentrated using a    method allowed for a detailed assessment of the
+rotary evaporator at 40 ± 2 °C under reduced pressure,       nanostructure, confirming the successful synthesis of
+which removed the ethanol and yielded a semi-solid           well-dispersed, nanoscale carbon dots.
+extract rich in bioactive constituents. The final
+concentrated extract was transferred into an amber glass           Chemical analysis using FTIR
+container and stored at 4 °C to preserve its chemical              FTIR spectroscopy (Shimadzu IR-Prestige 21)
+stability. This extract was prepared for further analysis    was employed to identify the functional groups present
+and synthesis of GTL-CQDs.                                   in both the green tea leaf (GTL) extract and the
+                                                             synthesized GTL-CQDs. Prior to analysis, the dried
+     Synthesis of GTL-CQDs                                   GTL extract and freeze-dried CQDs powder were finely
+     GTL-CQDs were prepared                by     thermal    ground and mixed with spectroscopic-grade KBr in an
+decomposition [32] with minor modifications. To              approximate ratio of 1:100 (w/w). The mixtures were
+prepare the GTL solution, 20 mL of deionized water was       then pressed into thin, transparent pellets using a
+mixed with 1 g of concentrated GTL extract in a              hydraulic press under vacuum. The FTIR spectra were
+hydrothermal autoclave. The solution was heated at a         recorded using a Bruker Tensor 27 spectrometer in the
+constant temperature of 180 °C for 4 h. The resulting        range of 4,000 - 400 cm⁻¹ with a resolution of 4 cm⁻¹,
+brownish liquid was then allowed to cool naturally to        and each spectrum was averaged over 32 scans to
+ambient temperature overnight. The products were then        improve signal-to-noise ratio. The spectra of the GTL
+centrifuged at 2,000 rpm for 60 min, filtered using filter   extract were used to identify the original phytochemical
+paper, diluted in deionized water, and the GTL-CQDs          functional groups, such as hydroxyl, carbonyl, and
+were filtered using a 0.22 μm membrane filter to obtain      aromatic moieties, while the spectra of GTL-CQDs
+a homogeneous particle size. Further work and analysis       provided insight into the surface chemistry of the carbon
+were performed using the diluted GTL-CQDs.                   dots, highlighting any chemical modifications or
+                                                             retention of functional groups from the precursor.
+     Morphology and particle size analysis using             Comparative analysis of both spectra allowed for the
+HRTEM                                                        evaluation of chemical transformations occurring during
+   The morphology and particle size of the                   the carbonization and passivation processes, particularly
+synthesized CQDs were analyzed using high-resolution         the formation of oxygen- and nitrogen-containing
+transmission electron microscopy (HRTEM). To                 surface functionalities that are critical for the solubility
+prepare the sample, a dilute aqueous dispersion of CQDs      and photoluminescence behavior of the CQDs.
+Trends Sci. 2026; 23(10): 13254                                                                                 4 of 20
+
+
+
+     Optical stability of GTL-CQDs                              Antibiotic sensing characteristics of GTL-
+     To evaluate the optical stability of the GTL-CQDs,      CQDs
+2 sets of experiments were conducted: pH-dependent               To evaluate the selectivity of the antibiotic sensor,
+stability and photostability under prolonged light           5 mL of a diluted CQDs solution with an absorbance
+exposure. For the pH-dependent analysis, a series of         below 1.0 a.u was prepared. Subsequently, varying
+GTL-CQDs aqueous solutions were adjusted to pH               concentrations of each antibiotic solution were added to
+values ranging from 2 to 11 using 0.1 M HCl and 0.1 M        the CQDs solution, and absorbance measurements were
+NaOH. Each solution was allowed to equilibrate for 30        performed over the wavelength range of 200 - 800 nm.
+min at room temperature before recording its UV-Vis          A gradual decrease in absorbance intensity at 273 nm
+absorption spectrum using a Shimadzu UV-2,600                with increasing antibiotic concentration indicated an
+spectrophotometer in the wavelength range of 200 - 800       interaction and confirmed the sensing capability of the
+nm. For photostability testing, 2 identical GTL-CQDs         CQDs.
+solutions (pH = 7) were prepared and placed in quartz
+cuvettes; one was exposed to continuous UV irradiation            Feasibility test and recovery analysis in real
+at 295 nm using a UV transilluminator (power = 8 W)          water samples
+and the other was exposed to ambient sunlight under               The feasibility of the proposed CQD-based sensor
+clear sky conditions. Both exposures were carried out        for antibiotic detection in real samples was evaluated
+for a total of 8 hours. At 1-hour intervals, aliquots were   using tap water and spiked environmental water
+withdrawn and their UV-Vis absorbance spectra were           samples. Tap water was collected from the laboratory
+recorded immediately without dilution. The stability         supply, while environmental water samples (river water)
+was evaluated by monitoring changes in absorbance            were collected in clean polyethylene bottles from the
+intensity, particularly at the characteristic absorption     following coordinate: 5°34'18.8"N 95°21'37.3"E, and
+peak around 270 nm, which is indicative of π–π*              filtered through a 0.45 μm membrane filter to remove
+transitions in aromatic domains. A minimal change in         suspended particulates. All samples were stored at 4 °C
+absorbance over time was taken to indicate high optical      and analyzed within 24 h. Prior to analysis, the pH of the
+stability, while a significant decrease or spectral shift    samples was adjusted to the optimal sensing pH
+was interpreted as photodegradation or structural            determined in the selectivity study. Serial concentrations
+transformation of the CQDs under light exposure or           (10 - 50 mg·L−1) of cefixime were spiked into the water
+extreme pH conditions.                                       samples within the linear detection range of the CQD
+                                                             sensor. Unspiked samples were analyzed in parallel as
+     Preparation of antibiotic samples                       blank controls to assess matrix interference.
+      Each tablet of amoxicillin, cefixime, and                 For spectrometric measurements, an aliquot of
+ciprofloxacin was dissolved in 100 mL of ethanol to          CQD solution was mixed with the spiked or unspiked
+prepare the stock solutions. These stock solutions were      water sample in a ratio of 1:1 and incubated for an
+subsequently diluted to obtain a concentration of 100        optimized interaction time at ambient temperature. The
+mg·L−1 for each antibiotic. Further serial dilutions were    UV Vis spectra were recorded under 273 nm, and the
+carried out to achieve concentrations suitable for sensing   absorbance intensity change (ΔA or A/A0) was used to
+experiments. After repeated trials to determine the          quantify the antibiotic concentration based on the
+optimal concentration range for sensor performance           calibration curve obtained in deionized water. The
+using GTL-CQDs, the ideal working concentrations             recovery percentage was calculated using the Eq. (1).
+were established as follows: 0.5 - 4 mg·L−1 for
+amoxicillin, 0.15 - 1.2 mg·L−1 for cefixime, and 1.5 - 11    𝑅𝑒𝑐𝑜𝑣𝑒𝑟𝑦 (%) =
+                                                                                (𝐶𝑠𝑝𝑖𝑘𝑒𝑑 −𝐶𝑢𝑛𝑠𝑝𝑖𝑘𝑒𝑑 )
+                                                                                                        × 100      (1)
+     −1                                                                               𝐶𝑎𝑑𝑑𝑒𝑑
+mg·L for ciprofloxacin.
+
+                                                                  All measurements were performed in triplicate,
+                                                             and the results were reported as mean recovery ±
+                                                             standard deviation (SD).
+Trends Sci. 2026; 23(10): 13254                                                                                  5 of 20
+
+
+
+Results and discussion                                        spherical shapes. The UV-Vis spectrum exhibited a
+     The CQDs were successfully synthesized from              characteristic absorption band in the ultraviolet region,
+green tea leaves through a simple and environmentally         indicative of π-π* transitions of aromatic C=C bonds,
+friendly hydrothermal method. The obtained CQDs               while fluorescence (FL) spectroscopy demonstrated
+were     subsequently   characterized    using    various     strong and stable emission in the visible range,
+techniques to determine their morphological and optical       confirming the potential of these CQDs for applications
+properties. HRTEM analysis revealed a uniform particle        in various fields.
+size distribution at the nanometer-scale with nearly
+
+
+
+
+Figure 1 TEM images of GTL-CQDs with different magnifications (a) 10,000× (c) 50,000× and (b) the inset of particle
+size distribution.
+
+
+        Figure 1 presents a HR-TEM image of GTL-                   Figure 1(b) illustrates the particle size distribution
+CQDs at different magnifications. The micrograph              histogram, obtained by measuring the diameters of a
+reveals a substantial number of discrete, quasi-spherical     statistically significant number of individual CQDs from
+nanoparticles, uniformly dispersed across the supporting      the TEM image. The data show a Gaussian-like
+carbon grid. The particles exhibit strong contrast against    distribution with a peak (mode) centered around 8 - 10
+the background, indicating well-defined, dense                nm, which represents the most frequently occurring size
+carbonaceous structures with high electron density. This      class. The particle sizes range broadly from
+morphology is characteristic of CQDs and supports the         approximately 4 to 21 nm, indicating a relatively narrow
+successful formation of carbon-based nanostructures.          but not monodisperse size distribution. The slight
+The scale bar of 100 nm suggests that the individual          asymmetry in the distribution tail suggests the presence
+particles are within the nanometer range, primarily           of a small number of larger particles, which is common
+between 5 and 20 nm in diameter. Furthermore, the             in biomaterial-derived nanostructures due to the
+images suggest minimal visible agglomeration, which           inherent variability in natural precursors [35].
+implies good dispersibility and colloidal stability traits    Importantly, the use of green tea as a precursor
+commonly attributed to the surface functional groups          introduces eco-friendly, low-cost, and non-toxic
+introduced during green synthesis using phytochemicals        advantages, aligning with the principles of green
+such as polyphenols, catechins, and flavonoids from           chemistry [36-38]. The abundant phytochemicals
+green tea leaves [33]. These bioactive molecules can act      present in green tea likely play multiple roles in the
+as both carbon sources and natural passivating agents,        synthesis process: Acting as reducing agents, carbon
+contributing to the uniformity and stability of the CQDs      donors, and surface passivators [39,40]. This integrated
+[34].                                                         role not only simplifies the synthetic route - requiring
+                                                              fewer external reagents or stabilizers - but also
+Trends Sci. 2026; 23(10): 13254                                                                                   6 of 20
+
+
+
+contributes to the observed monodispersity and colloidal      [41-43]. In addition, the presence of surface functional
+stability of the resulting CQDs.                              groups originating from green tea (e.g., hydroxyl,
+Furthermore, the average particle size below 10 nm            carboxyl, or amine groups) enhances the solubility in
+(Figure 1(b)) is particularly advantageous for several        aqueous media and provides accessible sites for
+applications. In bioimaging and biosensing, smaller           chemical functionalization, enabling their use in
+CQDs typically exhibit stronger fluorescence, higher          targeted drug delivery [17,44], metal ion sensing, or
+surface-to-volume ratios, and better tissue permeability      environmental pollutant detection [45,46].
+
+
+
+
+Figure 2 (a) Absorbance and fluorescent intensity of GTL-CQDs (the inset image of GTL-CQDs observed under UV
+light at 365 nm), (b) indirect energy band gap of the GTL-CQDs estimated using Tauc plot.
+
+
+     The optical properties of GTL-CQDs were                  functional groups, which enable electronic transitions
+analyzed using a UV-Vis spectrophotometer where the           and efficient fluorescence [18,49]. The UV absorption
+absorbance was measured over the wavelength range of          at 273 nm and the fluorescence emission at 430 nm
+200 to 600 nm, and a fluorescence spectrophotometer at        observed in GTL-CQDs are direct consequences of their
+different excitation wavelengths from 250 to 400 nm           quantum-confined energy band gap of 4.01 eV, as
+with 10 nm increments. CQDs typically exhibit                 depicted in Figure 2(b). Because GTL-CQDs are
+excellent UV absorbance within the range of 200 - 300         nanoscale, their electrons and holes occupy discrete
+nm, attributed to chromophores with double bonds, such        energy levels rather than continuous bands. The gap
+as C=C and C=O [47,48]. The GTL-CQDs synthesized              between the valence and conduction levels corresponds
+in this study showed a maximum absorption peak at a           to the energy of UV light around 273 nm, which they
+wavelength of 273 nm and an emission peak at 430 nm,          effectively absorb through π → π* and n → π*
+as indicated by the UV-Vis spectrum and the                   transitions involving C=C and C=O chromophores
+fluorescence spectrum presented in Figure 2(a). The           [1,50]. When these excited electrons relax back to lower
+optical characterization of GTL-CQDs revealed their           energy states, they emit blue light as depicted in the inset
+strong UV absorption and blue fluorescence emission,          photo of Figure 2(a).
+characteristic features of CQDs. These properties stem
+from their inherent carbon-based structure and surface
+Trends Sci. 2026; 23(10): 13254                                                                              7 of 20
+
+
+
+
+Figure 3 (a) excitation-dependent FL spectra of GTL-CQDs, and (b) normalized FL intensity confirming the emission
+peak shift due to varied excitation wavelength.
+
+      The fluorescence analysis of GTL-CQDs with             electronic states that interact differently depending on
+excitation wavelengths ranging from 250 to 400 nm            the excitation energy, resulting in varied emission
+reveals excitation-dependent fluorescence, with a            intensities and wavelengths [54,55]. Structural defects,
+maximum emission at an excitation wavelength of 330          such as irregularities in the carbon lattice or the
+nm (Figure 3(a)). The variation in the excitation            incorporation of heteroatoms, create additional energy
+wavelength also causes the emission peak to shift to         levels that contribute to wavelength-specific emissions
+longer wavelengths as the excitation wavelength              [56]. Furthermore, lower-energy excitations may only
+increases (Figure 3(b)). This common phenomenon of           activate specific transitions, leading to distinct
+CQDs arises from several factors, including the              fluorescence outputs compared to higher-energy
+distribution of particle sizes, surface states, structural   excitations.    These excitation-dependent properties
+defects, and the efficiency of energy transfer [51,52].      highlight the complexity of the electronic structure of
+Smaller particles with larger band gaps emit light at        GTL-CQDs and expand their potential for applications
+shorter wavelengths, while larger particles emit at          in multicolor fluorescence detection, bioimaging, and
+longer wavelengths [53]. Surface functional groups such      optical technologies, where tunable light emission is
+as C=O, −OH, and −COOH introduce localized                   crucial [57].
+
+
+
+
+Figure 4 FTIR spectra of GT-Extract and the GTL-CQDs.
+Trends Sci. 2026; 23(10): 13254                                                                               8 of 20
+
+
+
+     The FTIR spectra of the GTL extract and GTL-           vibrations, reflecting the presence of alcohols, ethers,
+CQDs in Figure 4 reveal significant insights into the       and amines. These functional groups persist in the
+chemical transformations that occur during the              CQDs, supporting the incorporation of oxygen- and
+carbonization process and the functional groups retained    nitrogen-containing moieties on the particle surface
+on the CQD surface. A broad and intense absorption          [63]. In the fingerprint region below 1,000 cm⁻¹, the
+band observed around 3,200 - 3,500 cm⁻¹ in both spectra     GTL extract displays a series of complex, sharp peaks
+corresponds to the O–H stretching vibrations of             typical of various phytochemical skeletons, including
+hydroxyl groups and possible N–H stretching from            flavonoids and alkaloids. In contrast, the CQDs
+amine-containing compounds [58]. This peak remains          spectrum is smoother and less complex in this region,
+broad and pronounced in the CQD spectrum, indicating        which may be attributed to the decomposition of
+the retention of polar functional groups such as            complex biomolecules and the formation of more
+hydroxyls and amines, which contribute to the               uniform carbonaceous frameworks during carbon dot
+hydrophilicity and dispersibility of the carbon dots in     synthesis [64]. Overall, the FTIR analysis confirms that
+aqueous media [59]. In the region of 2,800 - 3,000 cm⁻¹,    while the GTL-CQDs retain several surface
+both spectra exhibit weak bands associated with             functionalities inherited from the precursor, including
+aliphatic C–H stretching vibrations from –CH₂ and –         hydroxyl, carbonyl, and amine groups, the carbonization
+CH₃ groups. However, these bands are slightly reduced       process also introduces structural simplification and
+in intensity in the CQDs spectrum, suggesting partial       new functional groups essential for the optical and
+degradation of long-chain aliphatic structures during the   chemical properties of the CQDs.
+synthesis [60]. A notable peak near 1,700 cm⁻¹ is evident
+in both spectra, assigned to the C=O stretching                  Optical stability of GTL-CQDs
+vibrations of carbonyl or carboxyl groups. In the CQDs,          The optical stability of GTL-CQDs was evaluated
+this peak becomes more defined and slightly shifted,        under varying pH conditions and exposure to UV light
+indicating the formation or enrichment of carboxylic        and sunlight over an extended period. In solutions with
+acid functionalities, likely as a result of oxidative       different pH values, the GTL-CQDs exhibited notable
+cleavage of polyphenols and          other   oxygenated     changes in their UV-Vis absorption spectra as the pH
+compounds in the GTL extract.                               increased, while maintaining excellent stability under
+      The region from 1,500 to 1,650 cm⁻¹ in the GTL        acidic conditions. On the other hand, when subjected to
+extract shows multiple absorptions attributed to            UV light at 295 nm for 8 h, the absorbance intensity in
+aromatic C=C stretching vibrations and amide bonds,         the UV region (250 - 300 nm) remained relatively
+possibly arising from polyphenolic structures and           unchanged,   showcasing   their   photostability.
+protein residues. In the CQDs, the peaks in this region     Furthermore, exposure to direct sunlight for 8 h did not
+are attenuated or altered, which is consistent with the     result in a significant reduction in absorbance intensity,
+partial breakdown and restructuring of aromatic rings       reflecting their excellent resistance to photodegradation.
+and     nitrogen-containing compounds    during             These findings highlight the robust structural and
+hydrothermal treatment [61,62]. Meanwhile, the              chemical properties of GTL-CQDs, making them
+presence of peaks in the range of 1,000 - 1,300 cm⁻¹ in     suitable for applications requiring high optical stability
+both samples corresponds to C–O and C–N stretching          under diverse environmental conditions.
+Trends Sci. 2026; 23(10): 13254                                                                              9 of 20
+
+
+
+
+Figure 5 (a) pH-dependent UV-Vis spectra of GTL-CQDs, (b) absorbance of GTL-CQDs after being exposed to UV
+(365 nm) at different durations, (c) pH-dependent absorbance of GTL-CQDs at the maximum peak (273 nm), and (d)
+the UV-Vis spectra of GTL-CQDs after sunlight exposure.
+
+
+
+Figure 5 illustrates the results of the stability test of   create new pathways for electronic transitions, including
+CQDs against changes in the environmental pH of the         π → π* and n → π* transitions, thereby increasing the
+solution, as well as the optical stability of GTL-CQDs      efficiency of UV absorption. Additionally, protonation
+under UV light and sunlight exposure for 0 - 8 h. The       can reduce the bandgap of CQDs, modifying their
+UV-Vis spectra in Figure 5a show that the solvent’s pH      energy levels to favor stronger absorption in the UV
+affects the UV absorption by GTL-CQDs, with                 region. Furthermore, lower pH can influence the
+relatively higher UV absorption observed at low pH          aggregation behavior of CQDs [67]. Acidic conditions
+levels (2 - 6) as illustrated in Figure 5c. The UV          reduce the electrostatic repulsion between particles,
+absorption decreases as the pH of the solution increases.   enabling them to approach one another and form
+CQDs often exhibit stronger UV absorption at lower pH       aggregates. This aggregation can intensify UV
+levels primarily due to changes in their surface            absorption due to the increased interaction of light with
+chemistry and electronic structure [65]. At low pH,         closely packed particles. Simultaneously, the
+acidic conditions lead to the protonation of surface        stabilization of surface defects or functional groups
+functional groups such as carboxyl (−COOH), hydroxyl        under acidic conditions can quench non-radiative
+(−OH), and amino (−NH2). This protonation alters the        recombination pathways, leading to more effective
+electronic environment of the CQDs, enhancing their         absorption in the UV spectrum [68].
+ability to absorb UV light [66]. The protonated groups
+Trends Sci. 2026; 23(10): 13254                                                                                10 of 20
+
+
+
+    The GTL-CQDs were found to be optically stable           mechanism was based on a measurable decrease in the
+when exposed to UV light and natural sunlight up to 8 h      UV-Vis absorption peak of the CQDs at 273 nm, which
+during daylight. The UV-Vis measurements revealed            diminished progressively with increasing concentrations
+negligible changes in the UV absorption capability of        of the antibiotics. This spectral change provides a
+the CQDs after exposure to UV light at a wavelength of       straightforward and sensitive approach for quantifying
+295 nm for 8 h. The absorbance intensity in the UV           these pharmaceutical compounds. This subsection
+region, specifically in the wavelength range of 250 - 300    presents the detailed data and analytical evaluation of
+nm, remained relatively stable without any notable           the green tea leaf-derived CQDs in detecting each
+decrease, as shown in Figure 5(b). Similarly, the            antibiotic.
+durability of the GTL-CQDs under sunlight exposure              The absorbance reduction measurements of the
+demonstrated excellent stability, with no significant        CQDs following the addition of antibiotics at varying
+reduction in absorbance intensity observed after             concentrations revealed a consistent decreasing trend, as
+continuous exposure to sunlight for 8 h, as shown in         illustrated in Figures 6(a) - 6(c). Several rounds of trial
+Figure 5(d). The stability of GTL-CQDs, under                and error were conducted to determine the ideal
+prolonged UV and sunlight exposure, is primarily due to      absorbance condition of the CQDs for evaluating their
+their robust carbon core structure, which resists            interactions with each antibiotic. As a result, the
+photodegradation [69]. Functional groups such as             antibiotic concentrations used in this study differ from
+hydroxyl (−OH) and carboxyl (−COOH) on the CQD               one another to ensure the accuracy of the measurements.
+surface act as a passivating layer, shielding the material   The concentration ranges employed were 0.5 - 4 mg·L−1
+from oxidative and photochemical damage [60].                for amoxicillin, 0.15 - 1.2 mg·L−1 for cefixime, and 1.5
+Additionally, CQDs efficiently dissipate absorbed UV         - 11 mg·L−1 for ciprofloxacin. These ranges were
+energy through fluorescence emission or non-radiative        established after repeated experiments showed that the
+processes, preventing energy buildup that could lead to      amount of antibiotic added influenced the absorbance of
+structural damage [70]. Their nanoscale size and             CQDs to different extents, depending on the specific
+quantum confinement effects further enhance optical          antibiotic used. Figure 6(d) compares the normalized
+stability, while their high thermal and chemical             absorbance response of the sensing system toward target
+resilience ensures consistent performance under varying      antibiotics in the presence of common ionic
+environmental conditions [71-73].                            interferences (NaCl, NaNO₃, and CH₃COONa). Overall,
+                                                             the results clearly demonstrate that simple inorganic
+     Antibiotic-sensing properties of GTL-CQDs               salts exert negligible influence on the absorbance signal,
+     In recent years, CQDs have attracted considerable       whereas    antibiotics   induce    a   pronounced      and
+interest as versatile nanomaterials for chemical sensing,    distinguishable response. The 3 ionic species show
+particularly due to their ease of synthesis,                 normalized absorbance values close to unity, with NaCl
+biocompatibility, surface tunability, and strong optical     even slightly exceeding the blank. This behavior
+responses [74,75]. Their application in antibiotic           indicates that monovalent ions (Na⁺, Cl⁻, NO₃⁻ and
+detection has become increasingly important given the        CH₃COO⁻) do not significantly interact with the active
+widespread occurrence of pharmaceutical residues in          sites of the sensing material or perturb its electronic
+environmental and clinical settings. In this study, GTL-     structure [76]. Their weak electrostatic interactions and
+CQDs were utilized in sensing selected antibiotics.          lack of specific coordination capability prevent them
+Unlike many previous studies that rely on expensive          from inducing notable changes in absorbance,
+fluorescence spectroscopy, this research employed a          confirming strong resistance of the system to ionic
+low-cost UV-Vis spectroscopy to monitor the                  strength variations commonly encountered in real water
+interactions between CQDs and selected antibiotics -         matrices [77].
+amoxicillin, cefixime, and ciprofloxacin. The sensing
+Trends Sci. 2026; 23(10): 13254                                                                                11 of 20
+
+
+
+
+Figure 6 (a) The UV-Vis spectra of GTL-CQDs with the addition of amoxicillin at different concentration, (b) The UV-
+Vis spectra of GTL-CQDs with the addition of cefixime at different concentration, (c) The UV-Vis spectra of GTL-CQDs
+with the addition of ciprofloxacin at different concentration, and (d) the normalized absorbance of each antibiotic and
+interference substances at similar concentrations.
+
+      In contrast, the presence of antibiotics leads to a      groups, resulting in enhanced absorbance modulation
+clear decrease in normalized absorbance, with cefixime         [78].
+showing the most pronounced effect, followed by                      After testing various concentration ranges, optimal
+amoxicillin, while ciprofloxacin exhibits a moderate but       conditions were achieved as presented in Figures 7(a) -
+still significant response. This trend suggests selective      7(c). The calculated LOD for amoxicillin, cefixime, and
+interactions between the antibiotics and the sensing           ciprofloxacin were found to be 0.45, 0.11, and 0.32
+material, likely arising from a combination of hydrogen        mgL−1, respectively. These values were corroborated by
+bonding, π–π stacking, and possible charge-transfer            the calibration plots in Figure 7, which display a linear
+interactions involving functional groups such as –NH, –        regression between absorbance and antibiotic
+OH, and aromatic rings present in the antibiotic               concentration. Notably, the regression plot for cefixime
+molecules. The stronger response observed for cefixime         (Figure 7(b)) demonstrated the highest degree of
+can be attributed to its more complex molecular                linearity with an R² value of 0.9952, surpassing those of
+structure and higher affinity toward surface functional        amoxicillin (R² = 0.94537, Figure            7(a))   and
+                                                               ciprofloxacin (R² = 0.9712, Figure 7(c)).
+Trends Sci. 2026; 23(10): 13254                                                                                12 of 20
+
+
+
+
+Figure 7 The linear plot of absorbance of CQDs against the antibiotics at increasing concentrations (a) amoxicillin, (b)
+cefixime, and (c) ciprofloxacin.
+
+
+      Recent studies have revealed that CQDs can be             tetracycline     antibiotics     like     tetracycline,
+utilized in antibiotic sensing at very low concentrations       oxytetracycline, and chlorotetracycline with detection
+[32]. This promising application stems from the unique          limits as low as 5.18, 6.06 and 14 nM, respectively in
+photoluminescent properties of carbon quantum dots              complex matrices such as milk and tobacco [82]. In
+(CQDs), which can undergo significant fluorescence              another example, a dual-mode sensor based on Au-CQD
+changes—either enhancement or quenching - upon                  nanocomposites achieved detection of gentamicin and
+interaction with specific antibiotic molecules [79].            kanamycin at approximately 120 - 195 nM, integrating
+These interactions are typically driven by mechanisms           both fluorescence and colorimetric responses for
+such as the inner filter effect (IFE), Förster resonance        enhanced reliability [83]. These findings not only
+energy transfer (FRET), and static or dynamic                   demonstrate the ultra-sensitive capabilities of CQDs but
+quenching, allowing for precise detection of various            also their selectivity, which is often enhanced through
+antibiotic    classes     including     tetracyclines,          doping (e.g., with nitrogen, sulfur, or phosphorus) or
+fluoroquinolones, and aminoglycosides [80,81].                  surface functionalization using polymers or peptides.
+     Notably, the sensitivity of CQD-based sensors is           The full comparison of various antibiotics detections
+remarkably high. For instance, a recent study                   and the precursors used in tabulated in Table 1.
+demonstrated that nitrogen-doped CQDs could detect
+Trends Sci. 2026; 23(10): 13254                                                                                     13 of 20
+
+
+
+Table 1 Comparison of CQDs prepared from different precursors for antibiotic detection.
+ No             Precursor              Detection method      Target antibiotics            LOD (nM)              Reference
+         Brown granulated sugar           Ratiometric
+  1                                                             Amoxicillin                  2.39                  [84]
+             and tree leaves               fluorescent
+              Citric acid and
+  2                                    Lateral flow assay      aflatoxin M1                  0.21                  [85]
+            polyethyleneimine
+          Citric acid, zirconium
+                                          Fluorescence        tetracycline and
+  3            chloride, and                                                               29 and 16               [86]
+                                           quenching          oxytetracycline
+             ethylenediamine
+                                           Ratiometric          tetracycline
+  4          PEI and L-Cys                                                                   5.92                  [87]
+                                          fluorescence         hydrochloride
+        Diphenylamine, Eu3+, and                               Tetracycline,
+                1,2,4,5-                   Ratiometric        oxytetracycline,
+  5                                                                                  73.0, 51.7 and 54.9           [88]
+         benzenetetracarboxylic           fluorescence        and doxycycline
+              acid (h4btec)                                    hydrochloride
+                                         fluorescence,
+                                      spectrophotometric,                             5.16, 138.08, 560
+  6          Onion and urea                                      Cefixime                                          [89]
+                                      smartphone, and test                                  and 650
+                                             strip
+         Ascorbic acid, uric acid,      Absorbance and
+  7                                                              Cefadroxil                20 and 4.0              [90]
+               and glucose                fluorescence
+        Graphene oxide and gold             Electro-
+  8                                                              Cefixime                     7.1                  [78]
+                nanowires                polymerization
+  9          Green tea leaves         Spectrophotometric         Cefixime                     243                This work
+
+
+    Moreover, researchers have embraced green                 need to be addressed. Nonetheless, the future is bright
+chemistry approaches in synthesizing CQDs, using              for CQDs as next-generation sensors in food safety,
+biomass waste or simple precursors like citric acid and       environmental monitoring, and clinical diagnostics,
+urea through hydrothermal methods [91]. This low-cost,        where detecting antibiotics at nanomolar levels is crucial
+eco-friendly synthesis is not only scalable but also          for managing contamination and antibiotic resistance.
+enhances quantum yield and surface reactivity. CQDs
+integrated with other nanostructures including metal-               Analysis of Cefixime in real water samples
+organic frameworks (MOFs)—have also shown dual-                   To verify the practical feasibility of the proposed
+emission or ratiometric properties, allowing visual or        GTL-CQDs fluorescent sensing platform beyond
+wavelength-based discrimination between antibiotics.          controlled      laboratory    conditions,    its    analytical
+In practical applications, these CQDs have performed          performance was further evaluated using real water
+well in detecting antibiotics in real-world samples like      samples. Environmental water matrices typically
+honey, chicken feed, tap water, and milk, with high           contain diverse dissolved salts, residual disinfectants,
+recovery rates (typically 91% - 110%) and excellent           and natural organic matter that can potentially interfere
+accuracy [92,93].                                             with fluorescence-based detection through competitive
+Despite these advances, the transition of CQD-based           interactions or signal modulation. Therefore, recovery
+sensors from laboratory settings to real-time, field-         studies using spiked tap water and river water samples
+deployable platforms remains a challenge. Issues such         were conducted to systematically assess the accuracy,
+as potential interference from sample matrices,               precision, and matrix tolerance of the GTL-CQDs probe
+variability in synthesis, and long-term photostability        for cefixime quantification.
+Trends Sci. 2026; 23(10): 13254                                                                                    14 of 20
+
+
+
+Table 2 Detecting results of cefixime in real water samples using GTL-CQDs (n = 3).
+                            Spiked con.                                                  Recovery              RSD
+ Water Sample                         −1
+                                                      Measured Con. (mg·L−1)
+                             (mg·L )                                                       (%)                  (%)
+ Tap water                       10                            9.89                        98.90                0.14
+                                 20                           20.91                       104.55                0.13
+                                 30                           33.21                       110.70                0.22
+                                 40                           45.34                       113.35                0.12
+                                 50                           52.76                       105.52                0.17
+ River water                     10                           10.12                       101.20                0.09
+                                 20                           20.01                       100.05                0.19
+                                 30                           31.72                       105.73                0.07
+                                 40                           42.53                       106.33                0.09
+                                 50                           49.45                        98.90                0.11
+
+
+      The practical applicability of the GTL-CQDs                competitively interact with the GTL-CQDs surface or
+probe for antibiotics was critically assessed through            perturb the cefixime-induced absorbance response.
+recovery studies in spiked tap water and river water             Consequently, these results highlight the inherent
+samples (Table 2), which represent matrices of                   selectivity of GTL-CQDs toward cefixime as a result of
+increasing chemical complexity. Over the examined                specific surface functional group interactions and
+concentration range of 10 - 50 mg·L⁻¹, the method                effective electronic coupling between the antibiotic and
+demonstrated reliable quantitative performance in both           the CQD surface functional groups.
+matrices, indicating that the fluorescence response of
+GTL-CQDs toward cefixime is sufficiently robust for              Conclusions
+real-world aqueous environments. For tap water                       The current work has successfully synthesized the
+samples, the close correspondence between measured               monodisperse CQDs from green tea leaves cultivated in
+and spiked concentrations resulted in recoveries ranging         the Gayo highlands, Province of Aceh, Indonesia. The
+from 98.90% to 113.35%, confirming acceptable                    GTL-CQDs with an average particle size of 10 ± 0.11
+analytical accuracy. The gradual increase in recovery at         nm exhibit notable optical stability when exposed to UV
+higher cefixime levels (≥ 30 mg·L⁻¹) suggests a minor            light up to 8 h and demonstrated excellent stability in
+positive deviation, which may be attributed to enhanced          acidic solutions. The evaluation of the sensing
+probe-analyte interactions or cumulative absorbance              properties against various antibiotics revealed that GTL-
+amplification at elevated analyte concentrations rather          CQDs exhibited selective recognition toward
+than    significant    matrix-induced   interference.            amoxicillin and cefixime, with notably higher sensitivity
+Importantly, the remarkably low RSD values (≤ 0.22%,             observed for cefixime with LOD of 0.11 mgL−1.
+n = 3) indicate excellent repeatability and high signal          Recovery studies in tap and river water confirm that the
+stability of the GTL-CQDs system, confirming its                 GTL-CQDs probe enables accurate, precise, and matrix-
+suitability for routine quantitative analysis [94].              tolerant quantification of cefixime, with recoveries close
+    In river water samples, which contain a more                 to 100% and very low RSDs, demonstrating its
+complex mixture of dissolved ions and natural organic            robustness, selectivity, and suitability for reliable
+matter, recoveries remained tightly distributed between          antibiotic detection in real aqueous environments.
+98.90% and 106.33%, with RSD values consistently
+below 0.19%. This level of accuracy and precision                Acknowledgements
+demonstrates the strong matrix tolerance of the sensing              The authors would like to express gratitude to the
+platform. The absence of pronounced signal destruction           head   of   Chemistry     Laboratory,   Department     of
+or enhancement effects suggests that common                      Chemistry Education, Universitas          Syiah    Kuala,
+interferents present in natural waters do not                    Indonesia for spectrometric analysis.
+Trends Sci. 2026; 23(10): 13254                                                                               15 of 20
+
+
+
+Declaration of Generative AI in Scientific Writing           [7]   Z Zhu, H Niu, R Li, Z Yang, J Wang, X Li, P Pan,
+     AI-assisted technologies, including ChatGPT and               J Liu and B Zhou. One-pot hydrothermal synthesis
+Grammarly, were utilized during manuscript                         of fluorescent carbon quantum dots with tunable
+preparation to enhance readability and language quality.           emission      color    for    application    in
+                                                                   electroluminescence    detection    of   dopamine.
+CRediT author statement                                            Biosensors and Bioelectronics: X 2022; 10,
+    Cut Mutiah: Conceptualization; Methodology;                    100141.
+Resources; Writing-Review & Editing. Abdurrahman:            [8]   SA Al-Ghamdi, AAA Darwish, TA Hamdalla, A
+Data curation; preparation; supervision. Bustami:                  Pasha, ME Elnair, A Al-Atawi and S Khasim.
+Formal  Analysis; Visualization; Investigation.                    Biological synthesis of novel carbon quantum dots
+Erlangga Galih Zulva Nugroho: Supervision;                         using Halimeda opuntia green algae with
+Validation; Formal Analysis. Muhammad Nazar:                       improved optical properties and electrochemical
+Software; Methodology; Visualization; Writing -                    performance     for possible energy storage
+Original draft.                                                    applications.     International Journal  of
+                                                                   Electrochemical Science 2023; 18(5), 100102.
+References                                                   [9]   T Yuan, T Meng, P He, YX Shi, Y Li, X Li, L Fan
+[1]   SY Lim, W Shen and Z Gao. Carbon quantum dots                and S Yang. Carbon quantum dots: An emerging
+      and their applications. Chemical Society Reviews             material for optoelectronic applications. Journal
+      2015; 44(1), 362-381.                                        of Materials Chemistry C 2019; 7(23), 6820-6835.
+[2]   L Liu, Z Mi, Q Hu, C Li, X Li and F Feng. Green        [10] A Vibhute, T Patil, R Gambhir and AP Tiwari.
+      synthesis of fluorescent carbon dots as an effective        Fluorescent carbon quantum dots: Synthesis
+      fluorescence probe for morin detection. Analytical           methods, functionalization and biomedical
+      Methods 2019; 11(3), 353-358.                                applications. Applied Surface Science Advances
+[3]   R Atchudan, TNJI Edison, KR Aseer, S Perumal                2022; 11, 100311.
+      and YR Lee. Hydrothermal conversion of                 [11] J Shen, S Shang, X Chen, D Wang and Y Cai.
+      Magnolia liliiflora into nitrogen-doped carbon               Facile synthesis of fluorescence carbon dots from
+      dots as an effective turn-off fluorescence sensing,          sweet potato for Fe3+ sensing and cell imaging.
+      multi-colour cell imaging and fluorescent ink.               Materials Science and Engineering: C 2017; 76,
+      Colloids and Surfaces B: Biointerfaces 2018; 169,           856-864.
+      321-328.                                               [12] J Janshongsawang, N Pimsin, D Nugroho, P
+[4]   H Lin, J Huang and L Ding. Preparation of Carbon             Nuengmatcha, P Porrawatkul and S Chanthai.
+      Dots with high-fluorescence quantum yield and                Selective fluorescence quenching sensor for trace
+      their application in dopamine fluorescence probe             determination of iron (Fe2+/Fe3+) in water sample
+      and Cellular Imaging. Journal of Nanomaterials               using natural Carbon Dots (CDs) synthesized by
+      2019; 2019(1), 5037243.                                      microorganisms from leech lime (Citrus hystrix
+[5]   H Liu, Z Li, Y Sun, X Geng, Y Hu, H Meng, J Ge               DC.) fermentation extract. Trends in Sciences
+      and L Qu. Synthesis of luminescent carbon dots               2025; 22(12), 10639.
+      with ultrahigh quantum yield and inherent folate       [13] M Nazar, M Hasan, B Wirjosentono, BA Gani and
+      receptor-positive cancer cell targetability.                 CE Nada. Microwave synthesis of carbon quantum
+      Scientific Reports 2018; 8(1), 1086.                         dots from arabica coffee ground for fluorescence
+[6]   C Yu, T Xuan, Y Chen, Z Zhao, X Liu, G Lian and              detection of Fe3+, Pb2+, and Cr3+. ACS Omega
+      H Li. Gadolinium-doped carbon dots with high                 2024; 9(18), 20571-20581.
+      quantum yield as an effective fluorescence and         [14] SA Akbar, M Hasan, M Nazar, I Zulfahmi, E
+      magnetic resonance bimodal imaging probe.                   Miswar, M Iqhrammullah and Z Jalil. Fluorescent
+      Journal of Alloys and Compounds 2016; 688, 611-              carbon quantum dots from Syzygium aromaticum
+      619.                                                         as a selective sensor for Fe3+ and Cd2+ detection in
+Trends Sci. 2026; 23(10): 13254                                                                          16 of 20
+
+
+
+     aqueous solution. Case Studies in Chemical and           Abu Bakar and WS Althubaiti. Formulation of
+     Environmental Engineering 2025; 11, 101166.              peel-off mask loaded with blue emissive carbon
+[15] M Gao and Q Chang. Nonlinear absorption                  dots from Hylocereus polyrhizus peels as a UV-
+     characteristics of carbon quantum dots. Advances         blocking active agent. Results in Engineering
+     in Laser Technology and Applications 2015; 9671,         2025; 27, 105848.
+     56-61.                                              [24] A Kaur, K Pandey, R Kaur, N Vashishat and M
+[16] A Kolanowska, G Dzido, M Krzywiecki, MM                  Kaur. Nanocomposites of carbon quantum dots
+     Tomczyk, D Lukowiec, S Ruczka and S Boncel.              and graphene quantum dots: Environmental
+     Carbon quantum dots from amino acids revisited:          applications as sensors. Chemosensors 2022;
+     Survey of renewable precursors toward high               10(9), 367.
+     quantum-yield blue and green fluorescence. ACS      [25] MJ Molaei.        Principles,   mechanisms,     and
+     Omega 2022; 7(45), 41165-41176.                          application of carbon quantum dots in sensors: A
+[17] A Nair, JT Haponiuk, S Thomas and S Gopi.                review. Analytical Methods 2020; 12(10), 1266-
+     Natural carbon-based quantum dots and their              1287.
+     applications in drug delivery: A review.            [26] AJ Thibodeau, M Barret, F Mouchet, VX Nguyen
+     Biomedicine & Pharmacotherapy 2020; 132,                 and E Pinelli. The potential contribution of aquatic
+     110834.                                                  wildlife to antibiotic resistance dissemination in
+[18] P Namdari, B Negahdari and A Eatemadi.                   freshwater ecosystems: A review. Environmental
+     Synthesis, properties and biomedical applications        Pollution 2024; 350, 123894.
+     of carbon-based quantum dots: An updated            [27] MP Gomes. The convergence of antibiotic
+     review. Biomedicine & Pharmacotherapy 2017;              contamination, resistance, and climate dynamics
+     87, 209-222.                                             in freshwater ecosystems. Water 2024; 16(18),
+[19] F Limosani, EM Bauer, D Cecchetti, S Biagioni,           2606.
+     V Orlando, R Pizzoferrato, P Prosposito and M       [28] C Manyi-Loh, S Mamphweli, E Meyer and A
+     Carbone. Top-down N-doped carbon quantum                 Okoh. Antibiotic use in agriculture and its
+     dots for multiple purposes: Heavy metal detection        consequential resistance in environmental sources:
+     and intracellular fluorescence. Nanomaterials            potential public health implications. Molecules
+     2021; 11(9), 2249.                                       2018; 23(4), 795.
+[20] KG Nguyen, IA Baragau, R Gromicova, A               [29] MA Salam, MY Al-Amin, MT Salam, JS Pawar,
+     Nicolaev, SAJ Thomson, A Rennie, NP Power,               N Akhter, AA Rabaan and MA Alqumber.
+     MT Sajjad and S Kellici. Investigating the effect        Antimicrobial resistance: A growing serious threat
+     of N-doping on carbon quantum dots structure,            for global public health. Healthcare 2023; 11(13),
+     optical properties and metal ion screening.              1946.
+     Scientific Reports 2022; 12(1), 13806.              [30] K Duan, G Pang, Y Duan, H Onyeaka and J Krebs.
+[21] J Dhariwal, GK Rao and D Vaya. Recent                    Current research development on food
+     advancements towards the green synthesis of              contaminants, future risks, regulatory regime and
+     carbon quantum dots as an innovative and eco-            detection technologies: A systematic literature
+     friendly solution for metal ion sensing and              review. Journal of Environmental Management
+     monitoring. RSC Sustainability 2024; 2(1), 11-36.        2025; 381, 125246.
+[22] U Abd Rani, LY Ng, YS Ng, CY Ng, YH Ong and         [31] LTN Ngoc, JY Moon and YC Lee. Plant extract-
+     YP Lim. Photocatalytic degradation of methyl             derived carbon dots as cosmetic ingredients.
+     green dye by nitrogen-doped carbon quantum               Nanomaterials 2023; 13(19), 2654.
+     dots: Optimisation study by Taguchi approach.       [32] MA Mousa, HH Abdelrahman, MA Fahmy, DG
+     Materials Science and Engineering: B 2022; 283,          Ebrahim and AH Moustafa. Pure and doped
+     115820.                                                  carbon quantum dots as fluorescent probes for the
+[23] M Nazar, M Hasan, M Maghfira, S Mustiqillah,             detection of phenol compounds and antibiotics in
+     CE Nada, S Syahrial, K Puspita, R Rusman, NHH            aquariums. Scientific Reports 2023; 13(1), 12863.
+Trends Sci. 2026; 23(10): 13254                                                                           17 of 20
+
+
+
+[33] P Raji, AV Samrot, DB Rohan, MD Kumar, R               [43] A Hajji, PED Soto Rodriguez, A Souemti, L
+     Geetika, VK Sharma and D Keerthana. Extraction,             Wang, IR Martin and A Megriche. Optical
+     characterization and in vitro bioactivity evaluation        ratiometric probes based on photoluminescent
+     of alkaloids, flavonoids, saponins and tannins of           core-shell structured carbon dots@silica for
+     cassia alata, Thespesia populnea, Euphorbia hirta           temperature sensing. Journal of the American
+     and Wrightia tinctoria. Rasayan Journal of                  Ceramic Society 2026; 109(1), e70278.
+     Chemistry 2019; 12(1), 123-137.                        [44] S Parveen, R Misra and SK Sahoo. Nanoparticles:
+[34] M Usman and S Cheng. Recent trends and                      A boon to drug delivery, therapeutics, diagnostics
+     advancements in green synthesis of biomass-                 and imaging. In: L Balogh (Ed.). Nanomedicine in
+     derived carbon dots. Eng 2024; 5(3), 2223-2263.             cancer. Jenny Stanford Publishing, New York,
+[35] N Javed and DM O’Carroll. Long-term effects of              2017, p. 47-98.
+     impurities on the particle size and optical emission   [45] P Chaudhary, A Verma, A Mishra, D Yadav, K
+     of carbon dots. Nanoscale Advances 2021; 3(1),              Pal, BC Yadav, E Ranjith Kumar, KB Thapa, S
+     182-189.                                                    Mishra and DK Dwivedi. Preparation of carbon
+[36] Y Liu, CY Liu and ZY Zhang. Graphitized carbon              quantum dots using bike pollutant soot: Evaluation
+     dots emitting strong green photoluminescence.               of structural, optical and moisture sensing
+     Journal of Materials Chemistry C 2013; 1(32),               properties. Physica E: Low-dimensional Systems
+     4902-4907.                                                  and Nanostructures 2022; 139, 115174.
+[37] S Chahal, JR Macairan, N Yousefi, N Tufenkji and       [46] BK John, AR Chacko, C Mohan and B Mathew. A
+     R Naccache. Green synthesis of carbon dots and              review on carbon quantum dot based
+     their applications. RSC Advances 2021; 11(41),              semiconductor photocatalysts for the abatement of
+     25354-25363.                                                refractory pollutants.   ChemPhysChem       2022;
+[38] SS Makone and SN Niwadange. Green chemistry                 23(12), e202100873.
+     alternatives for sustainable development in            [47] YP Sun, B Zhou, Y Lin, W Wang, KAS Fernando,
+     organic synthesis. International Advanced                   P Pathak, MJ Meziani, BA Harruff, X Wang, H
+     Research Journal in Science, Engineering and                Wang, PG Luo, H Yang, ME Kose, B Chen, LM
+     Technology 2016; 3(6), 114-118.                             Veca and SY Xie. Quantum-sized carbon dots for
+[39] K Sato, R Katakami, Y Iso and T Isobe. Surface-             bright and colorful photoluminescence. Journal of
+     modified   carbon   dots  with   improved                   the American Chemical Society 2006; 128(24),
+     photoluminescence quantum yield for color                   7756-7757.
+     conversion in white-light-emitting diodes. ACS         [48] A Kolanowska, G Dzido, M Krzywiecki, MM
+     Applied Nano Materials 2022; 5(6), 7664-7669.               Tomczyk, D Lukowiec, S Ruczka and S Boncel.
+[40] M Nazar, CE Nada, S Syahrial, R Rusman, I                   Carbon quantum dots from amino acids revisited:
+     Khaldun, M Hasan, B Wirjosentono and B Basri.               Survey of renewable precursors toward high
+     Carbon quantum dots synthesis optimization using            quantum-yield blue and green fluorescence. ACS
+     response surface methodology. AIP Conference                Omega 2022; 7(45), 41165-41176.
+     Proceedings 2024; 3082(1), 040016.                     [49] A Nair, JT Haponiuk, S Thomas and S Gopi.
+[41] L Cao, X Wang, MJ Meziani, F Lu, H Wang, PG                 Natural carbon-based quantum dots and their
+     Luo, Y Lin, BA Harruff, LM Veca, D Murray, SY               applications in drug delivery: A review.
+     Xie and YP Sun. Carbon dots for multiphoton                 Biomedicine & Pharmacotherapy 2020; 132,
+     bioimaging. Journal of the American Chemical                110834.
+     Society 2007; 129(37), 11318-11319.                    [50] T Chatzimitakos and C Stalikas. Antimicrobial
+[42] Z Peng, X Han, S Li, AO Al-Youbi, AS                        properties of carbon quantum dots. In: S
+     Bashammakh, MS El-Shahawi and RM Leblanc.                   Rajendran, A Mukherjee, TA Nguyen, C Godugu
+     Carbon    dots:   Biomacromolecule      interaction,        and RK Shukla (Eds.). Nanotoxicity. Elsevier,
+     bioimaging and nanomedicine. Coordination                   Amsterdam, Netherlands, 2020, p. 301-315.
+     Chemistry Reviews 2017; 343, 256-277.
+Trends Sci. 2026; 23(10): 13254                                                                           18 of 20
+
+
+
+[51] MS Zaini, LY Jian, JYC Liew and MA                         Scientific and Industrial Research 2022; 57(2), 91-
+     Kamarudin. Impact of carbon concentration on               98.
+     optical and zeta potential properties of carbon       [60] M Sudolska, M Dubecky, S Sarkar, CJ Reckmeier,
+     quantum dots. Fullerenes, Nanotubes and Carbon             R Zboril, AL Rogach and M Otyepka. Nature of
+     Nanostructures 2024; 32(11), 1039-1049.                    absorption   bands     in   oxygen-functionalized
+[52] A Navidfar, MI Peker, E Budak, C Unlu and L                graphitic carbon dots. The Journal of Physical
+     Trabzon. Carbon quantum dots enhanced                      Chemistry C 2015; 119(23), 13369-13373.
+     graphene/carbon nanotubes polyurethane hybrid         [61] V Arul and MG Sethuraman. Hydrothermally
+     nanocomposites. Composites Part B: Engineering             green synthesized nitrogen-doped carbon dots
+     2022; 247, 110310.                                         from Phyllanthus emblica and their catalytic
+[53] NA Nazibudin, MF Zainuddin and CC Abdullah.                ability in the detoxification of textile effluents.
+     Hydrothermal synthesis of carbon quantum dots:             ACS Omega 2019; 4(2), 3449-3457.
+     An updated review. Journal of Advanced Research       [62] E Dhandapani, N Duraisamy and P Periasamy.
+     in Fluid Mechanics and Thermal Sciences 2023;              Highly green fluorescent carbon quantum dots
+     101(1), 192-206.                                           synthesis via hydrothermal method from fish
+[54] J Zheng, Y Xie, Y Wei, Y Yang, X Liu, Y Chen               scale. Materials Today: Proceedings 2020; 26,
+     and B Xu. An efficient synthesis and photoelectric         A1-A5.
+     properties of green carbon quantum dots with high     [63] Y Xie, D Cheng, X Liu and A Han. Green
+     fluorescent quantum yield. Nanomaterials 2020;             hydrothermal synthesis of N-doped carbon dots
+     10(1), 82.                                                 from biomass highland barley for the detection of
+[55] K Anpalagan, H Yin, I Cole, T Zhang and DT Lai.            Hg2+. Sensors 2019; 19(14), 3169.
+     Quantum yield enhancement of carbon quantum           [64] ZM Khan, RS Rahman, S Islam and M Zulfequar.
+     dots using chemical-free precursors for sensing Cr         Hydrothermal treatment of red lentils for the
+     (VI) ions. Inorganics 2024; 12(4), 96.                     synthesis of fluorescent carbon quantum dots and
+[56] D Kumar, K Singh, V Verma and HS Bhatti.                   its application for sensing Fe3+. Optical Materials
+     Synthesis and characterization of carbon quantum           2019; 91, 386-395.
+     dots from orange juice. Journal of Bionanoscience     [65] S Elkun, M Ghali, T Sharshar and MM Mosaad.
+     2014; 8(4), 274-279.                                       Green synthesis of fluorescent N-doped carbon
+[57] L Pan, S Sun, A Zhang, K Jiang, L Zhang, C Dong,           quantum dots from castor seeds and their
+     Q Huang, A Wu and H Lin. Truly fluorescent                 applications in cell imaging and pH sensing.
+     excitation-dependent carbon     dots   and    their        Scientific Reports 2024; 14(1), 27927.
+     applications in multicolor cellular imaging and       [66] Y Deng, M Chen, G Chen, W Zou, Y Zhao, H
+     multidimensional sensing. Advanced Materials               Zhang and Q Zhao. Visible-ultraviolet
+     2015; 27(47), 7782-7787.                                   upconversion carbon quantum dots for
+[58] MM Mata-Miranda, M           Guerrero-Ruiz,     JR         enhancement of the photocatalytic activity of
+     Gonzalez-Fuentes, CM Hernandez-Toscano, JR                 titanium dioxide. ACS Omega 2021; 6(6), 4247-
+     Garcia-Andino, M Sanchez-Brito and GJ                      4254.
+     Vazquez-Zapien.     Characterization     of    the    [67] C Liu, F Zhang, J Hu, W Gao and M Zhang. A
+     biological fingerprint and identification of               mini review on pH-sensitive photoluminescence in
+     associated parameters in stress fractures by FTIR          carbon nanodots. Frontiers in Chemistry 2021; 8,
+     spectroscopy. BioMed Research International                605028.
+     2019; 2019(1), 1241452.                               [68] RJ Murphy, D Pristinski, K Migler, JF Douglas
+[59] A Debnath, MN Uddin, RA Jahan, AA Rana and                 and VM Prabhu. Dynamic light scattering
+     MM Karim. Development of methods for                       investigations of nanoparticle aggregation
+     quantification and classification of gelatin in            following a light-induced pH jump. The Journal of
+     capsule shell using chemometric analysis of FTIR           Chemical Physics 2010; 132(19), 194903.
+     spectroscopic data. Bangladesh Journal of
+Trends Sci. 2026; 23(10): 13254                                                                            19 of 20
+
+
+
+[69] J Li, W Wang, BL An, X Jia, YH Zhang, JR Li,                molecular imprinted polymer. Materials Science
+     YL Bai and JQ Xu. Luminescence color regulation             and Engineering: C 2019; 96, 654-660.
+     of carbon quantum dots by surface modification.        [79] F Zu, F Yan, Z Bai, J Xu, Y Wang, Y Huang and
+     Journal of Luminescence 2022; 246, 118811.                  X Zhou. The quenching of the fluorescence of
+[70] H Shabbir, E Csapo and M Wojnicki. Carbon                   carbon dots: A review on mechanisms and
+     quantum dots: The role of surface functional                applications. Microchimica Acta 2017; 184(7),
+     groups and proposed mechanisms for metal ion                1899-1914.
+     sensing. Inorganics 2023; 11(6), 262.                  [80] H Qi, Z Zhai, X Dong and Z Zhang. Nitrogen
+[71] DA Hines and PV Kamat. Quantum dot surface                  doped carbon quantum dots (N-CQDs) with high
+     chemistry: Ligand effects and electron transfer             luminescence for sensitive and selective detection
+     reactions. The Journal of Physical Chemistry C              of hypochlorite ions by fluorescence quenching.
+     2013; 117(27), 14418-14426.                                 Spectrochimica Acta Part A: Molecular and
+[72] S Masha and O Samuel Oluwafemi. Cost-effective              Biomolecular Spectroscopy 2022; 279, 121456.
+     synthesis of red-emitting carbon-based quantum         [81] CE Enyoh, Q Wang, W Wang, M Suzuki, G
+     dots and its photothermal profiling. Materials              Masuda, D Nakajima and S Lu. Green one-step
+     Letters 2022; 325, 132590.                                  synthesis and characterization of fluorescent
+[73] EO Chukwuocha, MC Onyeaju and TS Harry.                     carbon quantum dots from PET waste as a dual-
+     Theoretical studies on the effect of confinement on         mode sensing probe for Pd (II), ciprofloxacin, and
+     quantum dots using the brus equation. World                 fluoxetine   via   fluorescence   quenching    and
+     Journal of Condensed Matter Physics 2012; 2(2),             enhancement mechanisms. Surfaces 2025; 8(2),
+     96-100.                                                     24.
+[74] WH Melhuish. Quantum efficiencies of                   [82] H Miao, Y Wang and X Yang. Carbon dots
+     fluorescence of organic substances: Effect of               derived from tobacco for visually distinguishing
+     solvent and concentration of the fluorescent solute.        and detecting three kinds of tetracyclines.
+     The Journal of Physical Chemistry 1961; 65(2),              Nanoscale 2018; 10(17), 8139-8145.
+     229-235.                                               [83] RK Sajwan and PR Solanki. Gold@carbon
+[75] D Ni, Q Shang, T Guo, X Wang, Y Wu, H Guan,                 quantum dots nanocomposites based 2-in-one
+     D Wang and M Zhang. An effective strategy to                sensor: A novel approach for sensitive detection of
+     improve dynamic and cyclic stability of                     aminoglycosides antibiotics in food samples. Food
+     HQC/TiO2 photocatalyst by introducing carbon                Chemistry 2023; 415, 135590.
+     quantum dots or iron ion via metal-complex.            [84] L Li, L Yang, D Lin, S Xu, M Mei, S Yu and C
+     Applied Catalysis B: Environmental 2017; 210,               Jiang. Hydrogen-bond induced enhanced emission
+     504-512.                                                    ratiometric fluorescent handy needle for
+[76] M Ghosh, L Madauss, M Schleberger, H Lebius,                visualization assay of amoxicillin by smartphone
+     A Benyagoub, JA Wood and RG Lammertink.                     sensing platform. Journal of Hazardous Materials
+     Understanding mono-and bivalent ion selectivities           2023; 444, 130403.
+     of nanoporous graphene using ionic and bi-ionic        [85] H Singh, S Singh, SK Bhardwaj, G Kaur, M
+     potentials. Langmuir 2020; 36(26), 7400-7407.               Khatri, A Deep and N Bhardwaj. Development of
+[77] C Bertei, E Bilotti and JE Gautrot. Anion-and               carbon quantum dot-based lateral flow
+     Cation-Specific Response of the Aqueous                     immunoassay for sensitive detection of aflatoxin
+     Conformation of Strong and Weak Polyanionic                 M1 in milk. Food Chemistry 2022; 393, 133374.
+     Brushes. Langmuir 2025; 41(44), 29502-29515.           [86] X Lu, Q Gao, L Xu, Y Ren, F Tong, Y Wang, L
+[78] M Dehghani, N Nasirizadeh and ME                            Wang, N Ge and W Ge. Rapid determination of
+     Yazdanshenas. Determination of cefixime using a             tetracycline utilizing a ratiometric fluorescence
+     novel electrochemical sensor produced with gold             with Co-doped carbon quantum dots. Journal of
+     nanowires/graphene       oxide/electropolymerized           Food Composition and Analysis 2025; 140,
+                                                                 107252.
+Trends Sci. 2026; 23(10): 13254                                                                        20 of 20
+
+
+
+[87] L Ma, F Wang, Y Hua, Q Chen, M Zhang, Q Zhao,        [91] R Pramudita, S Gea, A Daulay, M Harahap, YZ
+     G Yang and Y Zhao. A ratiometric fluorescent              Tan, R Goei and AIY Tok. Synthesis of
+     nanoprobe for the specific and portable detection         fluorescent citric acid carbon dots composites
+     of tetracycline based on Eu/N, S-doped carbon             derived from empty fruit bunches of palm oil tree
+     dots. Spectrochimica Acta Part A: Molecular and           and its anti-bacterial property. Case Studies in
+     Biomolecular Spectroscopy 2025; 336, 127063.              Chemical and Environmental Engineering 2022;
+[88] M Jie, A Zhu, J He, B Liu, X Yue, Z Xu and Y              6, 100277.
+     Bai. Smartphone-based fluorescence Eu/Ce-            [92] Q Zhang, Y Ao, J Liu, S Tang, F Tian, X Tian, X
+     MOFs hydrogel sensor for sensitive and visual             Luo and M Xie. Red-emissive carbon dot as
+     detection of tetracyclines with machine learning-         fluorescent probe for the sensitive detection of
+     assistance. Food Chemistry 2025; 493(1), 145721.          sunset yellow in foodstuffs. Food Chemistry 2025;
+[89] S Asadi and N Ziraksaz. Dual mode fluorescence            463, 141477.
+     and spectrophotometric cefixime sensing using        [93] B Fu, Q Liu, M Liu, X Chen, H Lin, Z Zheng, J
+     onion juice nitrogen doped carbon dots with               Zhu, C Dai, X Dong and DP Yang. Carbon dots
+     smartphone and paper strip readouts. Scientific           enhanced gelatin/chitosan bio-nanocomposite
+     Reports 2025; 15, 44626.                                  packaging film for perishable foods. Chinese
+[90] ST Alsharif, AMBH Ali and MM El-Wekil.                    Chemical Letters 2022; 33(10), 4577-4582.
+     Colorimetric and fluorometric dual-mode sensing      [94] G Ding, F Yan, S Yang and Y Fu. Recent advances
+     of cefadroxil based on peroxidase-like activity of        in carbon quantum dots for antibiotics detection.
+     iron and nitrogen co-doped carbon dots.                   Reviews in Inorganic Chemistry 2025; 45(1), 151-
+     Spectrochimica Acta Part A: Molecular and                 173.
+     Biomolecular Spectroscopy 2025; 339, 126313.
+

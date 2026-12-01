@@ -6,16 +6,12 @@ was downloaded. `REPORT.md` is the narrative, `facts.md` the hard numbers with D
 
 ## Where the full texts are
 
-Not in git (31 MB of publisher PDFs and JATS XML, and they are not ours to republish).
+**In the repository:** [`../../pdfs/`](../../pdfs/) holds 21 of them (30 MB), with the licence of each
+in its README. The 22nd, `pham2019`, has no licence and is kept outside git on Alfred in
+`quantum-physics-literature-excluded/`.
 
-| Machine | Path |
-|---|---|
-| Blackwall outpost | `/home/oboda/work/qp-articles/` |
-| Alfred | `/home/oboda/Projects/Nano capsule/quantum-physics-literature/` |
-
-22 of 24 sources are there: 10 PDF and 12 XML, verified readable on Alfred (XML parses, `pdftotext`
-extracts 3-6 k words per paper). `manifest.csv` names the local file for each DOI. The two that could
-not be obtained:
+A working copy also lives on the outpost at `/home/oboda/work/qp-articles/` for the research agent.
+`manifest.csv` names the file for each DOI. The two that could not be obtained:
 
 | DOI | Why it is not here | Consequence |
 |---|---|---|

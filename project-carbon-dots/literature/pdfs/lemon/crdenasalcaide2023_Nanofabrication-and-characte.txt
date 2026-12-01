@@ -1,0 +1,384 @@
+RESEARCH ARTICLE
+Nanofabrication and characterization
+of green-emitting N-doped carbon dots derived
+from pulp-free lemon juice extract
+Article history:                       María Fernanda Cárdenas-Alcaidea, Reyna Berenice
+Received: 06-01-2023                   González-Gonzálezb, Angel M. Villalba-Rodríguezc,
+Revised: 10-02-2023                    Itzel Y. López-Pachecod, Roberto Parra-Saldívare,
+Accepted: 19-02-2023                   Hafiz M. N. Iqbalf
+
+
+                                       Abstract: In this work, highly fluorescent green-emitting
+                                       N-doped carbon dots (N-CDs) were derived from pulp-free
+a
+    Tecnologico de Monterrey, School
+    of Engineering and Sciences,
+                                       lemon juice extract, as a green precursor, through a one-pot
+    Monterrey 64849, Mexico.           carbonization at 180 oC for 3 to 5 h. The newly fabricated
+    Institute of Advanced Materials    N-CDs were thoroughly characterized using different imaging
+    for Sustainable Manufacturing,
+    Tecnologico de Monterrey,
+                                       and analytical techniques, including Scanning electron micros-
+    Monterrey 64849, Mexico.           copy (SEM), Fourier-transform infrared spectroscopy (FTIR),
+    Corresponding author:              Fluorescence spectroscopy, X-ray diffraction analysis (XRD),
+    a00828385@tec.mx
+                                       and Ultraviolet-visible (UV-Vis) spectroscopy. The preliminary
+b
+    Tecnologico de Monterrey, School
+    of Engineering and Sciences,
+                                       evaluation showed that N-CDs synthesized at 180 ºC for 3
+    Monterrey 64849, Mexico.           and 5 hours emit bright green light under UV or blue light
+    Institute of Advanced Materials    irradiation with a quantum yield of 16.33% and 21.80%, re-
+    for Sustainable Manufacturing,
+    Tecnologico de Monterrey,
+                                       spectively. The fluorescence spectroscopic profiles revealed
+    Monterrey 64849, Mexico.           that as-developed N-CDs exhibit excitation-independent pho-
+c
+    Tecnologico de Monterrey, School   toluminescence (PL) emission at 365 nm. FTIR profile reveals
+    of Engineering and Sciences,       the functional group entities with evident peaks in 3190 cm−1,
+    Monterrey 64849, Mexico.
+    Institute of Advanced Materials
+                                       1660 cm−1, 1580 cm−1, 1405 cm−1, 1365 cm−1, 1190 cm−1,
+    for Sustainable Manufacturing,     and 1060 cm−1 regions, among others that correspond to the
+    Tecnologico de Monterrey,          presence of N-H, C-H, C=O and C=N, C=C, C-H, COOH, C-O-C,
+    Monterrey 64849, Mexico.
+                                       and C-O. SEM unveils uniform and well-crystalline morphology
+d
+    Tecnologico de Monterrey, School
+    of Engineering and Sciences,
+                                       of N-CDs..
+    Monterrey 64849, Mexico.           Keywords: carbon dots; fabrication; green precursor; lemon
+    Institute of Advanced Materials    juice; photoluminescence.
+    for Sustainable Manufacturing,
+    Tecnologico de Monterrey,
+    Monterrey 64849, Mexico.
+e
+    Tecnologico de Monterrey, School   List of abbreviations
+    of Engineering and Sciences,
+    Monterrey 64849, Mexico.
+    Institute of Advanced Materials
+                                             Abbreviation                   Definition
+    for Sustainable Manufacturing,              CDs              Carbon dots
+    Tecnologico de Monterrey,
+    Monterrey 64849, Mexico.                    QDs              Quantum dots
+    Corresponding author:
+                                                PL               Photoluminescence
+    r.parra@tec.mx
+f
+    Tecnologico de Monterrey, School            N-CDs            Nitrogen doped carbon dots
+    of Engineering and Sciences,                FTIR             Fourier-transform infrared
+    Monterrey 64849, Mexico.
+    Institute of Advanced Materials             SEM              Scanning electron microscopy
+    for Sustainable Manufacturing,
+                                                PALS             Phase-analysis light scattering
+    Tecnologico de Monterrey,
+    Monterrey 64849, Mexico.                    UV-Vis           ultraviolet-visible
+    Corresponding author:
+    r.parra@tec.mx                              XRD              X-Ray Diffraction
+                                                QY               Quantum yield
+© The Author(s), 2023
+
+https://doi.org/10.37819/nanofab.008.299                                  Nanofabrication (2023) 8 | 1
+RESEARCH ARTICLE                                                                   Cárdenas-Alcaide et al.
+
+1. INTRODUCTION                                           CDs (González-González et al., 2022). However,
+                                                          the distinction between carbon precursors and the
+With ever-increasing scientific knowledge and me-         fabrication process recognizes CDs’ morphological
+chanical awareness, carbon-based fluorescent ma-          variation and structural diversity.
+terials, so-called carbon dots (CDs), as a mixture             So far, various multi-process approaches (e.g.,
+of quantum dots (QDs) and multifunctional mole-           microwave, laser ablation, solvothermal ultrason-
+cules, which make this new interface of materials         ication, electrochemical oxidation, hydrothermal,
+fascinating in recent years. For said reason, CDs         and other synthetic processes) have been proposed
+offer combined advantages from photo-physics and          and developed to fabricate CDs with robust and
+quantum chemistry (Wang and Lu 2022), making              requisite features. It is evident from the literature
+them robust candidates for multipurpose applica-          that each of the techniques mentioned above has
+tions. For instance, some key characteristics and         its own merits and demerits. However, the one-pot
+highly requisite attributes of CDs include excellent      fabrication of CDs via the carbonization of green
+optical features (i.e., photoluminescence - PL), pho-     precursors, e.g., lemon juice, that follows the green
+to-catalytic potential, high aqueous solubility, size     agenda is of supreme interest, as it exploits facile,
+effect, photo-induced electron transfer properties,       low-cost, and large-scale preparation routes (He et
+up-conversion photoluminescence, photochemical            al., 2022). Moreover, one-pot synthesis yields high-
+stability, conductivity, low/no toxicity with high        ly fluorescent CDs as new materials of interest to
+biocompatibility, sensing attributes, robust bio-car-     replace conventional QDs. In addition, green syn-
+riers or delivery vehicles, environmentally friend-       thesis approaches also limit the utilization of heavy
+ly and green reaction conditions, etc. (Sun and Lei       metals, which can lead to toxicity concerns and en-
+2017; Cruz-Cruz et al., 2022; He et al., 2022).           vironmental problems (Zuo et al., 2016).
+    For a sustainable and efficient application, it            By considering the above critiques and green
+is equally essential to understand CDs’ structure,        synthesis requisites, herein, we report the one-pot
+chemistry, and surface available functional entities.     fabrication of N-CDs from lemon juice as a green
+From the structural viewpoint, a single CD’s central      precursor through a carbonization mechanism. The
+core comprises sp2 carbon, whereas the surface is         present work also aimed to develop a cost-effective
+tunable with multifunctional groups. Doping with          and energy-saving process by performing carbon-
+oxygen, nitrogen, and/or other entities, the CD’s sur-    ization at relatively low-temperatures and minimal
+face can be functionalized. For instance, the combi-      reaction periods. Moreover, the exploitation of lem-
+nation of N-doped sp2-based carbon core, s-triazine       on juice as a green precursor supports the green
+constructs, and aliphatic functional groups are con-      chemistry agenda, thus keeping the CDs synthesis
+nected by C-N bonds (Mintz et al., 2021). The cen-        sustainable compared to the chemical-based syn-
+tral core diversity is also reported as graphitic-like,   thesis process. N-CDs were thoroughly character-
+which is related to the amorphous or crystalline-like     ized using different imaging and analytical tech-
+appearance with rich amino, carboxyl, and hydrox-         niques, including Scanning electron microscopy
+yl groups on its surface (Ansi et al., 2019; Gallare-     (SEM), Fourier-transform infrared spectroscopy
+ta-Olivares et al., 2023). An amorphous core of pure      (FTIR), Fluorescence spectroscopy, X-ray diffrac-
+sp3 carbon or a ratio of sp3:sp2 carbon has also been     tion analysis (XRD), and Ultraviolet-visible (UV-
+reported (Tepliakov et al., 2019).                        Vis) spectroscopy.
+    Furthermore, surface passivation and doping
+enhance the PL properties and broaden the appli-          2. MATERIALS AND METHODS
+cation scope of CDs (González-González et al.,            2.1. Chemicals/reagents
+2022). Doping is a valuable method for controlling
+the physicochemical characteristics of CDs. It has        Lemon (citrus aurantifolia) was purchased from the
+attracted much research interest in recent years          local market. Urea and sodium fluorescein were ob-
+due to its additional benefits compared to pristine       tained from Sigma-Aldrich, USA. Other reagents
+CDs. The overlapping atomic orbitals of the he-           and chemicals were of analytical grade and used
+teroatoms and carbon atoms, as well as the push/          without further purification unless otherwise spec-
+pull electron action of heteroatoms, lead to modi-        ified. Deionized water (DI) was used to prepare
+fications in the electronic structure, nanostructure,     triplicate samples for fabrication and analytical
+and chemical composition of heteroatom-doped              purposes.
+
+2 | Nanofabrication (2023) 8                                      https://doi.org/10.37819/nanofab.008.299
+RESEARCH ARTICLE                                             Nanofabrication and characterization…
+
+2.2. Preparation of N-CDs                              2.4. Quantum yield measurements
+
+The one-step carbonization treatment was used to       Linearizing integrated fluorescence intensities per-
+prepare all N-CDs as follows. First, fresh lemons      formed the measurement of the quantum yield (QY)
+were hand squeezed to obtain their crude juices.       at an excitation wavelength of 365 nm of N-CDs
+These juices were centrifuged at 4,000 rpm for         and the fluorescence standard versus their corre-
+15 min and the obtained supernatant was passed         sponding absorbance. QY was then calculated by
+through a filter paper (with a pore diameter of 25     the following equation (1):
+µm) under a vacuum. Afterwards, 1.6 g of urea was
+                                                                      (m ) ( η ² )
+dissolved in 15 mL of the as-prepared pulp-free                         m        η²
+                                                          QY = QYr                                          (1)
+lemon juice. The solution was lightly mixed and                           r       r
+
+then transferred into porcelain capsules to create a
+uniform solution. The capsules were kept at a con-         Where, QY is the quantum yield of the N-CDs,
+stant temperature of 180 °C for 3 and 5 hours in       m is the slope of the curve, and n is the refractive
+an oven. After cooling at room temperature, the        index of the solvent. The subscript “r” refers to the
+resulting black powder was dispersed in acetone.       fluorescence standard reference sodium fluorescein
+This solution was centrifuged at 4,000 rpm for 20      in 0.1 M NaOH (QYr = 0.79). The refractive index
+min. The N-CDs in the precipitates were purified by    of the 0.1 M NaOH solution and deionized water is
+washing with acetone and methanol/acetone solu-        1.33. The absorbance was kept below 0.1.
+tion (10/90 v/v). Subsequently, the purified N-CDs
+were stored at -80 °C for 12 h and freeze-dried for    3. RESULTS AND DISCUSSION
+48 h. Finally, the N-CDs (1 mg mL-1) were redis-
+persed in DI water and stored in a dry and dark        The functional groups present on the surface of the
+place for further usage.                               N-CDs were determined by FTIR spectroscopy.
+                                                       The surface chemistry of both samples was identi-
+2.3. Characterization                                  cal. As shown in Figure 1a, the peaks at 3440-3340,
+                                                       3190 and 2765 cm-1, can be attributed to stretch-
+The Fourier-transform infrared (FTIR) spectra of       ing vibrations of O−H, N−H (corresponding to the
+the N-CDs were recorded on a FrontierTM FTIR           presence of −NH2 groups), and C−H, respectively
+Spectrometer (PerkinElmer, Waltham, MA, USA)           (Monte-Filho et al., 2019; Wang et al., 2022a). The
+in a transmission range of 400 cm-1 to 4000 cm-1       absorption peak at 1365 cm-1 is usually ascribed to
+with 64 scans. The surface morphology was ob-          the vibration of the COOH group. This peak may be
+served by scanning electron microscopy (SEM)           related to the presence of acids in the synthesis when
+EVOMA25 (Carl Zeiss, Oberkochen, BW, GE) with          the temperature ranges between 150 and 200 °C
+a voltage of 20kV. To analyze the surface charge,      (Hoan et al., 2019). The presence of these hydrophil-
+the ζ potential values were measured by Phase-anal-    ic groups (−OH, −COOH, and −NH2) on the surface
+ysis light scattering (PALS) with a Nanobrook 90       of the N-CDs indicate good dispersibility in water
+Plus PALS (Brookhaven instruments, Holtsville,         (Khairol Anuar et al., 2021). The absorption peaks
+NY, USA). Four measurements per sample were            at 1660-1580, 1445, and 1405 cm-1 can be attributed
+performed, and using the Smoluchowski equation,        to the stretching vibrations of C=C/C=O, N−H and
+the electrophoretic mobility was converted into the    C−N, respectively (Mondal et al., 2016; Monte-Filho
+ζ potential. The ultraviolet-visible (UV-Vis) absor-   et al., 2019; Wang et al., 2022a). In addition, peaks at
+bance was measured using a UV/Vis Lambda 365           1190-1150 and 1060 cm–1 correspond to the stretch-
+instrument (PerkinElmer, Waltham, MA, USA) in          ing of the C−O−C, and C−O bonds, respectively
+a 200-800 nm wavelength range. The fluorescence        (Mondal et al., 2016; Hoan et al., 2019).
+measurements were carried out with a QE Pro-FL             As can be seen in Figure 1b, the XRD pattern of
+Fluorescence Spectrometer (OceanInsight, Orlan-        both samples of N-CDs is displayed from 0 to 80º.
+do, FL, USA) with an excitation light of 365 nm.       The diffraction pattern shows a sharp peak centered
+X-ray diffraction (XRD) patterns were investigated     at 27º, corresponding to the typical (002) diffraction
+using a Rigaku Miniflex 600 (Rigaku Corporation,       of crystalline graphitic carbon. Therefore, the exis-
+Tokyo, JP) using Cu-Kα as a radiation source and a     tence of CDs is successfully demonstrated (Tammi-
+current and voltage of 15mA and 30kV.                  na et al., 2019; Wang et al., 2022b).
+
+https://doi.org/10.37819/nanofab.008.299                                      Nanofabrication (2023), 8 | 3
+RESEARCH ARTICLE                                                                   Cárdenas-Alcaide et al.
+
+    The obtained ζ potential results (Table 1)               UV-Vis absorption and fluorescence emission
+show negative values due to a dense electron             spectra of N-CDs were measured accordingly to anal-
+cloud concentrating on the N-CDs. Highly dis-            yse the optical properties. As shown in Figure 1c, the
+persed CDs typically have values above 30 mV             optical absorption spectrum showed two main ab-
+or below -30 mV, indicating electrostatic stabil-        sorption centers with 310 and 400 nm peaks in both
+ity. Since the obtained ζ potential results from         samples. The first absorption peak corresponds to the
+N-CDs are not high enough to exceed -30 mV, its          n−p* transition of the C=O (nonbonding oxygen states)
+stability can be considered neutral (Yahaya Pud-         band (He et al., 2018). The second peak indicates the
+za et al., 2020).                                        n−p* transition of the C=C (sp² domain) groups (Khai-
+                                                         rol Anuar et al., 2021). In the fluorescence spectra of
+         Sample          ζ potential (mV)                N-CDs (Figure 1d), the samples synthesized for 3 and
+       3 h, 180 °C     -8.53      ±     15.64            5 hours displayed identical emission peaks at 570 nm
+                                                         when excited at 365 nm. This emission wavelength
+       5 h, 180 °C     -7.04      ±     14.10            indicates strong fluorescence from both samples in the
+        Table 1. ζ potential from the N-CDs.             light green region (Kasprzyk et al., 2018).
+
+
+
+
+ Figure 1. a) FTIR spectrum, b) XRD pattern, c) UV-Vis absorption spectra, and d) fluorescence emission
+ spectra with photographs (“OFF” under natural light and “ON” under UV light at 365 nm) of the N-CDs.
+
+
+    The SEM images (Figure 2) display finely dis-        et al., 2016). However, big chunks formed on the sur-
+persed particles in a size 2-100 nm range. This mor-     face of the dispersed N-CDs due to agglomeration of
+phology characteristic contributes to the high disper-   the N-CDs. These big particles contain smaller parti-
+sion of the N-CDs particles in a solution (Nuryadin      cles with a minimum size of 2-3 nm on their surface.
+
+4 | Nanofabrication (2023) 8                                     https://doi.org/10.37819/nanofab.008.299
+RESEARCH ARTICLE                                             Nanofabrication and characterization…
+
+    The most common technique for QY determi-          deionized water were prepared, so their absorption
+nation is the relative method, which involves the      was below 0.1 to avoid the inner filter effects (Brou-
+comparison of the luminescent intensity of a sam-      wer, 2011). The absorption and luminescent spectra
+ple with a standard compound. The sample and           with an absorbance and excitation wavelength of
+standard must be absorbed and emitted in the same      365 nm were measured. As can be seen in Figure
+regions (Hoan et al., 2019). The sodium fluorescein,   3, the results of the standard (Figure 3a) and the
+with a known QY of 0.79, was selected as a stan-       N-CDs produced at different reaction times (Fig-
+dard reference for the QY determination because its    ures 3b and 3c) display a linear dependence of inte-
+absorption spectra are located in the same region      gral luminescence intensity on the absorbance. The
+as the N-CDs. In addition, the solvent chosen for      QY of the N-CDs synthesized at 180 ºC for 3 and
+the N-CDs was deionized water (n = 1.33). The lit-     5 hours was 16.33% and 21.80%, respectively. In-
+erature has reported that the luminescence of the      terestingly, N-CDs exhibited a higher QY than the
+CDs is the highest in water due to its stronger po-    previous CDs from various natural carbon precur-
+larization than other solvents (Hoan et al., 2019).    sors reported in the literature. These results reveal
+Five different concentrations of the sodium fluores-   that the lemon juice used in this study enhanced the
+cein diluted in 0.1 M NaOH and N-CDs diluted in        QYs to a certain extent.
+
+
+
+
+                 Figure 2. SEM images of the N-CDs synthesized at 180 ºC for 3 and 5 h,
+                                 with zoom-in at a) 10 µm and b) 1 µm.
+
+
+
+
+https://doi.org/10.37819/nanofab.008.299                                    Nanofabrication (2023), 8 | 5
+RESEARCH ARTICLE                                                                Cárdenas-Alcaide et al.
+
+
+
+
+      Figure 3. The dependence of luminescent intensity on the absorption of a) Sodium fluorescein,
+          b) N-CDs synthesized at 180 ºC for 3 h, and c) N-CDs synthesized at 180 ºC for 5 h.
+
+
+
+4. CONCLUSION                                         photoluminescence mechanism are still highly de-
+                                                      sirable in this field. It is hopeful that through this
+In this study, a one-pot method to synthesize the     study, more progress can be made to maximize the
+nitrogen-doped carbon dots (N-CDs) with strong        potential of CDs.
+fluorescence intensity with a QY of 16.33% and
+21.33% was achieved via a simple, cost-effective,     Acknowledgement
+and eco-friendly approach without any passivation
+or chemical modification. The surface morpholog-      This work is a part of the program “Estancia de
+ical evaluation by SEM unveils the uniform and        investigación” of Tecnologico de Monterrey, Mex-
+well-crystalline appearance of in-house fabricated    ico. Authors thankfully acknowledged the support
+N-CDs. However, further research and develop-         provided under the project entitled: “Enhanced pro-
+ment of strategies to fully understand the correla-   duction of bioplastics by adding nanomaterials to
+tion of material structure and properties with the    microalgae”.
+
+6 | Nanofabrication (2023) 8                                  https://doi.org/10.37819/nanofab.008.299
+RESEARCH ARTICLE                                              Nanofabrication and characterization…
+
+Competing interests                                     Huang, H., Lv, J.-J., Zhou, D.-L., Bao, N., Xu, Y.,
+                                                           Wang, A.-J., & Feng, J.-J. (2013). One-pot green
+The authors declare no conflicting interests. ♦            synthesis of nitrogen-doped carbon nanoparti-
+                                                           cles as fluorescent probes for mercury ions. RSC
+                                                           Advances, 3(44), 21691. https://doi.org/10.1039/
+REFERENCES                                                 c3ra43452d
+                                                        K asprzyk, W., Świergosz, T., Bednarz, S., Walas,
+Ansi, V. A., & Renuka, N. K. (2019). Exfoliated gra-       K., Bashmakova, N. V., & Bogdał, D. (2018).
+   phitic carbon dots: application in heavy metal ion      Luminescence phenomena of carbon dots de-
+   sensing. Journal of Luminescence, 205, 467-474.         rived from citric acid and urea – a molecular in-
+Brouwer, A. M. (2011). Standards for photolumi-            sight. Nanoscale, 10(29), 13889-13894. https://
+   nescence quantum yield measurements in solu-            doi.org/10.1039/C8NR03602K
+   tion (IUPAC Technical Report). Pure and Ap-          Khairol Anuar, N. K., Tan, H. L., Lim, Y. P., So’aib,
+   plied Chemistry, 83(12), 2213-2228. https://doi.        M. S., & Abu Bakar, N. F. (2021). A Review on
+   org/10.1351/PAC-REP-10-09-31                            Multifunctional Carbon-Dots Synthesized From
+Cruz-Cruz, A., Gallareta-Olivares, G., Rivas-San-          Biomass Waste: Design/ Fabrication, Character-
+   chez, A., González-González, R. B., A hmed,             ization and Applications. Frontiers in Energy
+   I., Parra-Saldívar, R., & Iqbal, H. (2022). Re-         Research, 9, 626549. https://doi.org/10.3389/
+   cent Advances in Carbon Dots Based Biocata-             fenrg.2021.626549
+   lysts for Degrading Organic Pollutants. Cur-         Liu, Y., Liu, Y., Park, M., Park, S.-J., Zhang, Y.,
+   rent Pollution Reports, 8, 384-394. https://doi.        Akanda, M. R., Park, B.-Y., & Kim, H. Y. (2017).
+   org/10.1007/s40726-022-00228-5                          Green synthesis of fluorescent carbon dots from
+Gallareta-Olivares, G., Rivas-Sanchez, A., Cruz-           carrot juice for in vitro cellular imaging. Car-
+   Cruz, A., Hussain, S. M., González-González,            bon Letters, 21, 61-67. https://doi.org/10.5714/
+   R. B., Cárdenas-Alcaide, M. F., … & Par-                CL.2017.21.061
+   ra-Saldívar, R. (2023). Metal-doped carbon           Mintz, K. J., Bartoli, M., Rovere, M., Zhou, Y.,
+   dots as robust nanomaterials for the monitoring         Hettiarachchi, S. D., Paudyal, S., … & Leb-
+   and degradation of water pollutants. Chemo-             lanc, R. M. (2021). A deep investigation into
+   sphere, 312, 137190.                                    the structure of carbon dots. Carbon, 173,
+González-González, R. B., Murillo, M. B. M.,               433-447.
+   Martínez-Prado, M. A., Melchor-Martínez,             Mondal, T. K., Gupta, A., Shaw, B. K., Mondal,
+   E. M., Ahmed, I., Bilal, M., … & Iqbal, H. M.           S., Ghorai, U. K., & Saha, S. K. (2016). High-
+   (2022). Carbon dots-based nanomaterials for             ly luminescent N-doped carbon quantum dots
+   fluorescent sensing of toxic elements in environ-       from lemon juice with porphyrin-like structures
+   mental samples: Strategies for enhanced perfor-         surrounded by graphitic network for sensing ap-
+   mance. Chemosphere, 300, 134515.                        plications. RSC Advances, 6(65), 59927-59934.
+He, C., Xu, P., Zhang, X., & Long, W. (2022). The          https://doi.org/10.1039/C6RA12148A
+   synthetic strategies, photoluminescence mech-        Monte-Filho, S. S., Andrade, S. I. E., Lima, M. B.,
+   anisms and promising applications of carbon             & Araujo, M. C. U. (2019). Synthesis of highly
+   dots: Current state and future perspective. Car-        fluorescent carbon dots from lemon and onion
+   bon, 186, 91-127.                                       juices for determination of riboflavin in multi-
+He, M., Zhang, J., Wang, H., Kong, Y., Xiao, Y., &         vitamin/mineral supplements. Journal of Phar-
+   Xu, W. (2018). Material and Optical Properties          maceutical Analysis, 9(3), 209-216. https://doi.
+   of Fluorescent Carbon Quantum Dots Fabricat-            org/10.1016/j.jpha.2019.02.003
+   ed from Lemon Juice via Hydrothermal Reac-           Sahu, S., Behera, B., Maiti, T. K., & Mohapatra, S.
+   tion. Nanoscale Research Letters, 13(1), 175.           (2012). Simple one-step synthesis of highly lu-
+   https://doi.org/10.1186/s11671-018-2581-7               minescent carbon dots from orange juice: Appli-
+Hoan, B. T., Tam, P. D., & Pham, V.-H. (2019).             cation as excellent bio-imaging agents. Chemi-
+   Green Synthesis of Highly Luminescent Car-              cal Communications, 48(70), 8835. https://doi.
+   bon Quantum Dots from Lemon Juice. Jour-                org/10.1039/c2cc33796g
+   nal of Nanotechnology, 2019, 1-9. https://doi.       Sun, C., Zhang, Y., Wang, P., Yang, Y., Wang, Y.,
+   org/10.1155/2019/2852816                                Xu, J., Wang, Y., & Yu, W. W. (2016). Synthesis
+
+https://doi.org/10.37819/nanofab.008.299                                    Nanofabrication (2023), 8 | 7
+RESEARCH ARTICLE                                                                  Cárdenas-Alcaide et al.
+
+   of Nitrogen and Sulfur Co-doped Carbon Dots             Chemical Physics Impact, 5, 100112. https://doi.
+   from Garlic for Selective Detection of Fe3+. Na-        org/10.1016/j.chphi.2022.100112
+   noscale Research Letters, 11(1), 110. https://doi.   Wang, Y., Gao, P., Feng, L., Liu, Y., Du, Z., &
+   org/10.1186/s11671-016-1326-8                           Zhang, L. (2022b). Enhanced Photocatalyt-
+Sun, X., & Lei, Y. (2017). Fluorescent carbon dots         ic Formaldehyde Degradation Using N-Cqds/
+   and their sensing applications. TrAC Trends in          Ovs-Tio2 Composites: Clarifying the Syner-
+   Analytical Chemistry, 89, 163-180.                      gistic Effects between N-Cqds and Oxygen
+Tammina, S. K., Yang, D., Koppala, S., Cheng, C.,          Vacancy. SSRN Electronic Journal. https://doi.
+   & Yang, Y. (2019). Highly photoluminescent              org/10.2139/ssrn.4078399
+   N, P doped carbon quantum dots as a fluores-         Yahaya Pudza, M., Zainal Abidin, Z., Abdul
+   cent sensor for the detection of dopamine and           R ashid, S., Md Yasin, F., Noor, A. S. M., & Issa,
+   temperature. Journal of Photochemistry and              M. A. (2020). Eco-Friendly Sustainable Fluores-
+   Photobiology B: Biology, 194, 61-70. https://doi.       cent Carbon Dots for the Adsorption of Heavy
+   org/10.1016/j.jphotobiol.2019.01.004                    Metal Ions in Aqueous Environment. Nano-
+Tepliakov, N. V., Kundelev, E. V., Khavlyuk, P. D.,        materials, 10(2), 315. https://doi.org/10.3390/
+   Xiong, Y., Leonov, M. Y., Zhu, W., … & Rukh-            nano10020315
+   lenko, I. D. (2019). sp2-sp3-Hybridized atomic       Yang, K., Liu, M., Wang, Y., Wang, S., Miao,
+   domains determine optical features of carbon            H., Yang, L., & Yang, X. (2017). Carbon dots
+   dots. ACS nano, 13(9), 10737-10744.                     derived from fungus for sensing hyaluron-
+Wang, B., & Lu, S. (2022). The light of carbon dots:       ic acid and hyaluronidase. Sensors and Actu-
+   From mechanism to applications. Matter, 5(1),           ators B: Chemical, 251, 503-508. https://doi.
+   110-149.                                                org/10.1016/j.snb.2017.05.086
+Wang, S., Huo, X., Zhao, H., Dong, Y., Cheng, Q.,       Zuo, P., Lu, X., Sun, Z., Guo, Y., & He, H. (2016).
+   & Li, Y. (2022a). One-pot green synthesis of            A review on syntheses, properties, characteriza-
+   N,S co-doped biomass carbon dots from natural           tion and bioanalytical applications of fluorescent
+   grapefruit juice for selective sensing of Cr(VI).       carbon dots. Microchimica Acta, 183(2), 519-542.
+
+
+                                               rs
+                   Publisher’s note: Eurasia Academic Publishing Group (EAPG) remains neutral
+                   with regard to jurisdictional claims in published maps and institutional affiliations.
+Open Access. This article is licensed under a Creative Commons Attribution-NoDerivatives 4.0
+International (CC BY-ND 4.0) licence, which permits copy and redistribute the material in any me-
+dium or format for any purpose, even commercially. The licensor cannot revoke these freedoms as
+long as you follow the licence terms. Under the following terms you must give appropriate credit,
+provide a link to the license, and indicate if changes were made. You may do so in any reasonable
+manner, but not in any way that suggests the licensor endorsed you or your use. If you remix,
+transform, or build upon the material, you may not distribute the modified material. To view a copy
+of this license, visit https://creativecommons.org/licenses/by-nd/4.0/.
+
+
+
+
+8 | Nanofabrication (2023) 8                                    https://doi.org/10.37819/nanofab.008.299
+

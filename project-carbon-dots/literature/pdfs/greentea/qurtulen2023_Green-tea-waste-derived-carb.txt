@@ -1,0 +1,1031 @@
+Green Tea Waste-Derived Carbon Quantum Dots:
+E cient Degradation of RhB Dye and Selective
+Sensing of Cu2+
+Qurtul en (  qurtulen.123@gmail.com )
+ Aligarh Muslim University https://orcid.org/0000-0003-0117-7329
+Anees ahmad
+ Aligarh Muslim University
+
+
+Research Article
+
+Keywords: Carbon Quantum Dots, Green Tea waste, Hydrothermal treatment, Photocatalytic degradation,
+Florescence quenching, Sensing of Cu2+
+
+Posted Date: August 31st, 2023
+
+DOI: https://doi.org/10.21203/rs.3.rs-3238485/v1
+
+License:   This work is licensed under a Creative Commons Attribution 4.0 International License.
+Read Full License
+
+
+Version of Record: A version of this preprint was published at Environmental Science and Pollution
+Research on November 13th, 2023. See the published version at https://doi.org/10.1007/s11356-023-
+30735-x.
+ 1
+
+ 2
+
+ 3
+
+ 4   Green Tea Waste-Derived Carbon Quantum Dots: Efficient
+ 5        Degradation of RhB Dye and Selective Sensing of Cu2+
+
+ 6                                  Qurtul ena*, Anees Ahmada
+
+      a
+ 7        Department of chemistry, Aligarh Muslim University, Aligarh (202002), India
+
+                 *
+ 8                   Corresponding author: Qurtul en (qurtulen.123@gmail.com)
+
+ 9
+
+10
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+20
+
+21
+
+22
+
+23
+
+
+                                                                                        1
+24   Abstract
+
+25   Herein, we have synthesized Carbon Quantum Dots (TCDs) by using hydrothermal method from green tea waste, a
+26   biomass-derived source with high fluorescent property and excellent solubility in water. The synthesis of TCDs was
+27   validated by using several characterization techniques such as HRTEM (High-Resolution Transmission Electron
+28   Microscopy), UV-Vis spectroscopy, FL (Fluorescence) spectroscopy, XPS (X-ray Photoelectron Spectroscopy), and
+29   EDX (Energy-Dispersive X-ray Spectroscopy). The as prepared TCDs exhibit excellent stability at higher pH, and
+30   different concentration of salt. Furthermore, the TCDs have demonstrated a high quantum yield of 11.63%, which
+31   signifies their efficiency in emitting fluorescent light upon excitation. This high quantum yield is advantageous for
+32   the fluorescence-based sensing applications. In addition to their fluorescence properties, the TCDs have shown the
+33   capability to detect Cu2+ ions fluorometrically in a sensitive and selective manner without interference from other
+34   ions. This suggests their potential as a sensing platform for heavy metal ion detection, which is crucial for
+35   environmental monitoring and biomedical applications. Moreover, the TCDs have exhibited photocatalytic activity
+36   by degrading RhB (Rhodamine B) dye under various parameters such as pH, dosage, and dye concentration. This
+37   photocatalytic property implies their potential in environmental remediation and wastewater treatment applications.
+
+38   Keywords: Carbon Quantum Dots, Green Tea waste, Hydrothermal treatment, Photocatalytic degradation,
+39   Florescence quenching, Sensing of Cu2+
+
+40   Graphical abstract
+
+
+
+
+                                                                                                                           2
+41
+
+42
+
+43       1.   Introduction
+
+44   Food loss and waste (FLW) is a severe issue that affects the entire globe today (H.I. Abdel-Shafy et al, 2018).
+45   Biowaste from the kitchen contains massive quantities of biomolecules (J.K. Lee et al, 2020, P Ezati, 2022).
+46   Vitamins, polyphenols, polysaccharides, protein, iron, nitrogen, and other organic and inorganic substances were
+47   found in waste products (U.A. Rani et al, 2020, J. Fan et al, 2022). These molecules not only include a high quantity
+48   of carbon, but also oxygen, nitrogen, sulfur, phosphorus, and other elements bonded in the form of functional groups
+49   (P Sharma et al, 2020, C Wang et al, 2020). These functional groups allow biomass to participate in a variety of
+50   complex reactions such as ion exchange, adsorption, and chelation (H. Salimi Shahraki et al, 2022). These functional
+51   materials undergo numerous physical and chemical alterations to generate compounds for reuse in a variety of
+52   intriguing applications such as sensing and adsorption (H.S. Shahraki et al, 2023, D. Yu et al et al, 2022). Presently,
+53   the ecosystem is continuously polluted by the organic and inorganic waste materials that are released from the
+54   industrial effluents (T.G. Ambaye et al, 2020). Millions of tons of organic and inorganic waste annually released
+55   from the various industries (like textile, leather, painting, food and electronic industries etc.) based on the current
+56   values (K. Palanimuthu et al, 2023). In the current environment, various organic dye contaminants present in the
+
+
+                                                                                                                          3
+57   industrial effluent such as methyl orange, rhodamine B, methylene blue etc. (A. Mehta et al, 2018). Various
+58   nanomaterials, including ZnO, TiO2, Ag2O, Fe2O3, CeO2, and ZrO2, have been employed periodically in the domains
+59   of catalysis, sensors, and wastewater environmental remediation (M. Govarthananet al, 2020, F.H. Abdullah et al,
+60   2022, K.S. Varma et al, 2020, S. Sagadevan et al, 2023, E.A. Abdelrahman et al, 2019). However, those particular
+61   nanomaterials have substantial drawbacks, such as their high rates of recombination and the difficulties associated
+62   with their separation and recycling (M. Vijayan et al, 2023). In recent years, heavy metal ions detection, sensors, and
+63   wastewater applications have all made use of the luminescence property of various CQDs (G.M. Alshammari et al,
+64   2023).
+
+65   Currently, biomass is used to synthesize various kinds of nanoparticles. Biomass, which possesses enough carbon
+66   sources is also a good material for synthesis of nanomaterial but has not received much attention utilization of food
+67   waste had a huge benefit to economic development and environment protection (C. Wanget et al, 2020). Hence
+68   utilizing food waste as a starting material in nanotechnology research offers several advantages and aligns with the
+69   principles of sustainability and waste reduction. CQDs were also synthesized from wastes from the kitchen. CQDs
+70   were accidently discovered by Xu.et.al the electrochemical in 2004 (M. Najjar et al, 2022). CQDs with sizes smaller
+71   than 10nm indeed possess several unique characteristics that make them highly desirable for various applications
+72   such as excellent thermal stability,( allowing them to withstand high temperatures without significant degradation),
+73   ease of functionalization (easily functionalized with different organic or inorganic ligands, enabling surface
+74   modifications for specific applications. This functionalization enhances their stability, solubility, and compatibility
+75   with other materials), High Biocompatibility (can be used safely in biological systems without causing significant
+76   harm or toxicity. This property makes them attractive for applications in biomedicine, such as bioimaging, drug
+77   delivery, and biosensing, Good Fluorescence Properties (possess exceptional fluorescence properties, including high
+78   quantum yield and tunable emission wavelengths), resistance to Photo-Bleaching (less prone to photo-bleaching
+79   compared to other fluorescent materials), Non-Blinking (or "non-fluctuating" fluorescence. Unlike conventional
+80   quantum dots, CQDs do not exhibit intermittent on-off blinking behavior, resulting in more stable and continuous
+81   fluorescence signals) (G.S. Das et al, 2019 , V.P. Aswathi et al, 2022, Z. Nan et al, 2020 ).
+
+82   CQDs can be synthesized using two main approaches: top-down and bottom-up methods. The “Top-down” approach
+83   involves the fabrication of CQDs by breaking down larger carbon structures into smaller particles. This method
+84   typically starts with a carbon source, such as carbon nanotubes or graphite, which are then subjected to various
+85   physical or chemical treatments to produce CQDs. The “Bottom-up” approach involves the synthesis of CQDs by
+86   building them up from smaller molecular precursors or carbon-containing molecules. In this method, small organic
+87   molecules or polymers containing carbon are used as starting materials (S.Ding et al, 2021). The researchers are
+88   more preferred to use the top down method because of the use of simple non-toxic materials as precursor such as
+89   Grass (Qurtulen et al, 2023), Onion peel (H. Salimi Shahraki et al, 2023). Sugarcane bagasse (T. S., R.S. D, 2016) ,
+90   papaya peel (H.S. Shahraki et al, 2023), lemon peel ( A. Su, 2018) cabbage (N. Sharma et al, 2020) without using
+91   any chemical (toxic) substance. Carbon quantum dots (CQDs) have been widely used in bioimaging (W. Liu et al,
+
+
+
+
+                                                                                                                          4
+ 92   2017), photovoltaics, photocatalysis (Qurtulen et al, 2023), electrode materials, and sensing (P. Devi et al 2019) due
+ 93   to their excellent physicochemical, optical, and electronic properties (W.F. Wang et al, 2018).
+
+ 94   Increasing the concentration of heavy metals in water bodies causes serious problems to animal and human health.
+ 95   In toxicological research, the monitoring of Cu 2+ concentration has drawn more attention (R. Atchudan et al, 2017).
+ 96   Numerous biological processes, such as the control of hemoglobin levels, the operation of neurons, mitochondrial
+ 97   respiration, cellular metabolism, and others, are influenced by copper (N. Murugan et al, 2019). As a cofactor of
+ 98   various enzymes in the body, Cu2+ is crucial in both physiological and pathological processes. Many disorders,
+ 99   including Wilson's disease, prion disease, and Parkinson's disease, are caused by excessive levels of Cu 2+ in the
+100   human body (Y. Song et al, 2010, N. Ullah et al, 2018).. Toxic heavy metal cause serious threat to all living
+101   organism. To address this issue, the development of sensitive, selective, and inexpensive sensors for the detection of
+102   Cu2+ (copper ions) is crucial (Y. Wang et al, 2015). In the development of a sensor, factors such as sensitivity,
+103   selectivity, cost, stability, and reproducibility need to be considered. There have been various methods developed for
+104   the detection of heavy metals like Cu2+, Fe3+, Cr2+, Hg2+, Pb2+ etc (Y. Lu et al, 2018). CQDs synthesized from citric
+105   acid as a carbon source and performed a test to determine the presence of Cu 2+ in fruit juice by Zhao et al.( V. Arias
+106   Velasco et al, 2021) For this we have developed a pure green and highly economical approach for the synthesis of
+107   highly fluorescent TCDs from green tea bags. The as synthesized TCDs (Tea-Carbon Dots) contain oxygen as
+108   hydroxyl and carboxylic functional groups confirmed by FTIR, XPS, UV-Vis etc. and the size is analyzed by
+109   HRTEM images with good quantum yield. The synthesized composite shows excellent sensitivity and selectivity to
+110   Cu2+ in the environmental sample. The photocatalytic activity of the product was evaluated by the degradation of
+111   RhB (97%) in the presence of TCDs. The results obtained showed that these TCDs were capable of exhibiting strong
+112   photocatalytic activity in the elimination of organic dyes and sensing of Cu 2+. Hence, this study showed that the
+113   TCDs have potential uses in the sectors of analytical and environmental chemistry.
+
+114       2.   Experiments
+115   2.1. Materials and reagents
+
+116   Green tea bags were brought from the local market of Aligarh (India). Quinine sulfate, Silver nitrate (Ag(NO 3)),
+117   Cobalt sulfate (Co(SO4)), Copper nitrate (Cu(NO3)2), Zinc nitrate (Zn(NO3)), Nickel sulfate (Ni(SO4)), Lead nitrate
+118   (Pb(NO3)2), Cadmium sulfate(Cd(NO3)2), Magnesium sulfate (Mg(SO4), Calcium chloride (CaCl2), Manganese
+119   chloride (MnCl2), Aluminium chloride (AlCl3), Sodium sulfate (Na2SO4), Potassium chloride (KCl), Sodium
+120   bicarbonate (Na2CO3) and rhodamine B all the chemicals were purchased from the sigma Aldrich, India. All
+121   reagents were Analytical reagent grade. Double distilled water (DDW) is used for the preparation of all the solutions
+
+122   2.2. Instruments
+
+123   FTIR (Fourier Transform Infrared Spectroscopy, Model Spectrum-BX, USA) is a commonly used technique to
+124   analyze the functional groups present on the surface of carbon quantum dots (CQDs). Morphology of the
+125   synthesized product was determined by the HRTEM (high resolution transmission electron microscopy) and the avg.
+126   particle size was analyzed by the ImageJ software. The elemental composition and chemical composition of the
+
+                                                                                                                           5
+127   synthesized product was analyzed by XPS on Theroscientific (Portland, OR, USA) with K-Alpha monochromatic
+128   source. The UV-Vis analysis of the TCDs was performed by using the UV-Vis spectrophotometer (PerkinElmer) in
+129   the range of 200-700nm.and the charge on the surface of TCDs was determined by using the zeta sizer. Lastly, the
+130   photoluminescence (PL) spectrum of the synthesized product was recorded by using the florospectrophotometer.
+
+131   2.3. Synthesis of TCDs
+
+132   TCDs from green tea leaves were synthesized by using one step hydrothermal process. Used green tea bags were
+133   collected and dried. Dried tea leaves were ground into powdered form by using mortar and pestle and add this
+134   powder to the 50ml DDW and sonicated it for 30min. After that put the whole suspension in the Teflon lined
+135   autoclave at 1800C for 3hrs (as shown in Fig.1). The light brown suspension was cooled to room temperature and
+136   then filtered through a 0.22 m micro-pore film filter to remove the big dots and unreacted raw ingredients. Finally, a
+137   dialysis membrane (MWAG of 100 Da) was used to dialyze the acquired TCDs through ultrapure water for three
+138   days to eliminate contaminants. The DDW was replaced every 8 hours (R. Atchudan et al, 2017).
+
+
+
+
+139
+
+140                                   Figure.1. Synthesis of TCDs
+
+141   2.4. Detection of Cu2+
+
+142   The detection of Cu2+ ions was conducted at room temperature. The procedure involved preparing 100µM aqueous
+143   solutions of twenty different metal ions in 100ml of DDW (deionized distilled water). The concentration of TCDs
+144   was adjusted to 100µg ml-1. Following this, standard Cu2+ solutions with various concentrations were added to the
+
+                                                                                                                          6
+145   prepared solutions. After 15 minutes, it was subjected to fluorescence measurements. Evaluation for selectivity and
+146   sensitivity was done in triplicate manner. By analyzing the selectivity of Cu2+ sensing with stock solutions of several
+147   common metal ions, it was proven to be effective. (including Ag +, Al3+, Ca2+, Cd2+, Cr3+, Co2+, Cu2+, Fe2+, Hg2+, K+,
+148   Mg2+, Mn2+, Na+, Ni2+, Pb2+, and Zn2+ ions) instead of Fe3+. The fluorescence was measured at 370 nm, which is the
+149   excitation wavelength. All tests were carried out at room temperature (X. Zhao et al, 2019)
+
+150   In order to evaluate the Cu2+ detection capabilities of the constructed TCDs sensor in environmental samples, a
+151   water sample obtained from the tap water of our laboratory was used as a replacement for ultrapure water. This was
+152   done to simulate real-world conditions and assess the sensor's performance in a more realistic setting. To prepare the
+153   spiked samples, standard iron ion solutions with final concentrations of 2µM, 4µM, and 6µM were added to aliquots
+154   (100 mL) of the tap water sample. These spiked samples were then diluted to a final volume of 2 mL PBS
+155   containing TCDs and analyzed using the procedure described above (X. Sheng et al, 2021).
+
+156   2.5. Photocatalytic activity
+
+157   In previous study, the investigation of the photocatalytic activity of TCDs by studied the photodegradation of a
+158   Rhodamine B aqueous solution under visible light exposure. Rhodamine B is a commonly used dye in photocatalytic
+159   studies as it undergoes photodegradation, meaning it can be broken down or transformed by the action of light in the
+160   presence of a photocatalyst. By measuring the degradation of rhodamine B (RhB) solutions in the presence and
+161   absence of TCDs under sunlight irradiation, it was possible to determine the capacity of TCDs as photocatalysts in
+162   the photocatalytic degradation of organic dyes. First, 100 mL of dye solution (5mg/L) was mixed with 5 mL of
+163   diluted TCDs. The solution was held in the dark for 30 minutes before being exposed to sunlight to guarantee that
+164   the reactants and TCDs attained adsorption and desorption equilibrium. The solution was then exposed to sunlight
+165   for up to 30 minutes, and a control run of 100 mL of dye solution (5mg/L) without TCDs was also subjected to
+166   sunlight (Qurtulen et al 2023). A UV-Vis spectrophotometer was used to examine the degraded dye solutions. The
+167   degradation percentage of dye solutions was estimated using the equation (1):
+
+                                            (𝐴𝑜 − 𝐴𝑡 )
+168                     𝐷𝑒𝑔𝑟𝑎𝑑𝑎𝑡𝑖𝑜𝑛% =                 × 100%                                         (1)
+                                               𝐴𝑜
+
+169   Where, A0 is the initial dye absorbance and At is the dye absorbance at a specified period. A UV-Vis
+170   spectrophotometer may be used to get absorbance values for RhB solution by scanning at 370 nm, respectively.
+
+171   3.   Results and discussion
+
+172   3.1. Surface functional group of the TCDs
+
+173   The functional groups present on the surface of TCDs were verified by FTIR analysis. Fig.2A illustrated the FTIR
+174   Spectra of the synthesized product. As shown the FTIR spectrum the strong absorption peak at 3600nm, which is
+175   corresponds to the O-H stretching. Apart from that, the peak at 2200nm is for the alkyne stretching frequency (C≡C)
+
+
+
+                                                                                                                           7
+176   and the peak at 1640nm and 1155nm is for the carbonyl group (C=O) because of the presence of Caffeine present in
+177   Green tea. The peak at 745nm is corresponds for the C-H bending vibrations (C. Wang et al, 2020).
+
+
+
+
+178
+
+179   Figure 2 (A) FTIR spectrum of TCDs (B) HRTEM image (C) Particle size distribution (D) EDX spectrum of
+180   the synthesized product
+
+181   3.2. Morphology of the TCDs
+
+182   HRTEM analysis proved the successful synthesis of TCDs. Fig.2.B shows the HRTEM image of the synthesized
+183   product which exhibit the spherical morphology of TCDs. All the TCDs were showed amorphous nature, which
+184   have avg. particle diameter 9nm evaluated by ImageJ sowftware. The carbon dots exist in large agglomeration
+185   cluster due to their small size (Qurtulen et al, 2023). The elemental composition of the synthesized product was
+186   identified by EDX spectrum, which reveals that the TCDs were composed of mainly C and O, with the
+187   corresponding atomic percentage of 54.71% and 43.3% respectively as shown in fig. 2D. Zeta sizer is used to
+188   measure the zeta potential of TCDs for the determination of surface charge. There is single peak of zeta potential
+189   having surface charge -10mV as shown in fig.3.
+
+
+
+
+                                                                                                                      8
+190
+
+191   Figure 3. Zeta potential of the synthesized product
+
+192   3.3. XPS
+
+193   The XPS analysis findings (in Fig. 4), as described, indicate the presence of specific elements and their chemical
+194   bonds in the sample. The XPS analysis of the elemental composition of TCDs shows that the synthesized CDs were
+195   mainly composed of carbon (C) 54.71% and oxygen (O) 43.3% peaks in Fig. 4(A). The carbon peak appears at
+196   286.0 eV, and the oxygen peak appears at 532.0 eV. High-resolution spectra of C1s in Fig. 4(B): The C1s spectra
+197   display three distinct peaks, indicating the presence of three types of carbon bonds: sp 2 C (C=C) peak is observed at
+198   284.5 eV, sp3 C from C-O peak appears at 286.5 eV and C=O peak is observed at 288.3 eV. O 1s spectrum is shown
+199   in Fig. 4(C). The O 1s spectra exhibit two peaks, representing different oxygen-containing functional groups: C=O
+200   peak appears at 532 eV and C-OH peak is observed at 534.9 eV.( W. Liu et al 2017, Y. Wang et al 2017, B. Bin
+201   Chen et al 2016).
+
+
+
+
+                                                                                                                          9
+202
+
+203   Figure 4 (A) XPS spectrum of the synthesized TCDs (B) C1S XPS spectrum (C) O1S spectrum of the TCDs
+
+204   3.4. Optical Properties
+
+205   For the investigation of optical properties of TCDs, UV-Vis absorption analysis was carried out. The ultraviolet and
+206   visible regions of sunlight are represented by the absorption area. The optical characteristics of the synthesized
+207   TCDs were shown in fig 5 (A and B). The UV-Vis absorption spectra of TCDs dispersed in water showed a strong
+208   absorption peak at 280nm and 330nm corresponding to the π-π* transition of C=C (sp2 C) and n-π* transition of
+209   C=O bond respectively. Additionally, TCDs have a characteristic absorption and emission behavior, with absorption
+210   (excitation) occurring around 370 nm (absorb light most efficiently at this specific wavelength or in the near-
+211   ultraviolet range) and emission peaking at 450 nm (they emit light predominantly in the blue region of the
+212   electromagnetic spectrum). Furthermore, when the wavelength increases from 275nm to 420nm, the fluorescence
+213   spectra of TCDs exhibit excitation dependent emission spectra (Fig. 5 B), this might be due to the intricacy of TCD's
+214   surface excited states. The calculated value of band-gap of TCDs was about 2.75eV (as shown in fig. S3). TCDs had
+215   a QY of 11.63% when compared to quinine sulfate (dissolved in 0.1 M H 2SO4) (QY 54% at 360 nm) (W. Qing et al,
+216   2020,L. L et al, 2015).
+
+
+
+                                                                                                                        10
+217
+
+218   Figure 5 (A) UV-Vis spectrum of the TCDs (B) fluorescence spectrum of the synthesized product at different
+219   wavelength
+
+220   Investigating the chemical and photostability of TCDs provides valuable information for optimizing their
+221   performance, assessing their long-term functionality, determining their application suitability, and addressing safety
+222   considerations. Thus, the fluorescence intensity of TCDs is examined at different concentration of NaCl in order to
+223   assess the fluorescent probe's ionic strength tolerance. And there is very little decrease in the fluorescence intensity
+224   when the concentration of NaCl reaches to 1M (Fig. S1(A)), showing that the TCDs are salt resistant. The effect of
+225   medium on the fluorescence of TCDs is next examined, and it is shown that when the pH value fluctuates from 1 to
+226   8, the normalized intensity of TCDs remains mostly constant, although it decreases dramatically as the solution
+227   becomes more basic (Fig. S1(B)), indicating that TCDs may be used in alkaline solutions. When used within the
+228   typical physiological pH range. Additionally, the fluorescence intensities of TCDs exposed to Xe lamp radiation
+229   across a range of time periods are investigated. (Fig. S1(D)), and as the irradiation time increases, the normalized
+230   fluorescence intensity somewhat decreases. TCDs fluorescence intensity is still above 90% after 60 days after
+231   exposure to natural light at room temperature. (Fig. S1(D)), indicating the extraordinary photostability of TCDs (X.
+232   Zhao et al, 2019). All of these results show that the synthesized TCDs are suitable for practical implementation. The
+233   luminescence decay curve of TCDs has been performed, which can be fitted second order exponential function with
+234   the following eq.
+
+                                                𝑡               𝑡
+235                                𝐼 = 𝐴1 𝑒𝑥𝑝        + 𝐴2 𝑒𝑥𝑝                                         (2)
+                                                𝜏1              𝜏2
+
+
+236   A1 and A2 are the pre-exponential factors, while τ1 and τ 2 are the fast and slow components of the luminescence
+237   lifetimes. The fitting luminescence lifetimes τ 1 and τ 2 are 2.38 and 3.95 ns, respectively.
+
+238   3.5. Different metal ions detection
+
+
+
+                                                                                                                           11
+239   TCDs were exposed to different metal ions at a concentration of 100 µM to evaluate their impact on the
+240   fluorescence intensity. The fluorescence intensity was measured at 370 nm. It was observed that the addition of Cu 2+
+241   resulted in fluorescence quenching of TCDs, as shown in Fig. 6A. The functional groups present on the surface of
+242   TCDs likely interacted with Cu2+, leading to the reduction in fluorescence intensity. The results indicated that the as-
+243   prepared TCDs exhibited high selectivity for sensing Cu 2+. This means that TCDs have a specific affinity for
+244   detecting and interacting with Cu2+ ions. To determine the optimal incubation time for detecting Cu2+, the effects of
+245   incubation time on the fluorescence intensity of TCDs in the presence of Cu 2+ were investigated. It was observed
+246   that when Cu2+ was added at a concentration of 100 µM, the fluorescence intensity at 370 nm (I 370) decreased
+247   significantly and reached a relatively stable value after 1 minute. This suggests that the reaction between TCDs and
+248   Cu2+ occurs rapidly, indicating a fast reaction rate. As a result, TCDs are a potential fluorescent probe for Cu 2+in the
+249   solution ( Z. Xu et al 2021, S. Zhao et al 2020).
+
+250   3.6. Mechanism for the detection of Cu2+
+
+251   To study of the mechanism behind the detection of Cu 2+ using TCDs, the UV-Vis absorption spectra of TCDs were
+252   evaluated in the absence and presence of Cu 2+. It was observed that the inclusion of Cu2+ broadened the absorption
+253   spectra of TCDs. To understand the interaction between TCDs and Cu 2+ without the influence of Cu2+ absorption (as
+254   shown in fig.S5), the absorption spectrum of Cu2+ was subtracted from the absorption spectrum of the combination
+255   of TCDs and Cu2+. This resulted in a net absorption spectrum that specifically reveals the interaction between TCDs
+256   and Cu2+. The net absorption spectrum was found to be higher than that of TCDs alone, as shown in Fig. 6C. This
+257   indicates that the addition of Cu2+ in the concentration range of 0.02 to 50 µM affected the absorption spectra of
+258   TCDs. The interaction between TCDs and Cu2+ exhibited both static and dynamic quenching effects. In the
+259   concentration range of 0.02 to 50 µM, static quenching was observed. Static quenching refers to the formation of a
+260   non-fluorescent complex between TCDs and Cu2+. In the concentration range of 60 to 100 µM, dynamic quenching
+261   was observed, which suggests that Cu2+ interacts with TCDs through a collisional mechanism, leading to the
+262   reduction of fluorescence intensity. (N. Ullah et al, 2018)
+
+263   3.7. Detection of Cu2+
+
+264   The sensitivity of the TCDs for Cu2+ was examined under optimized circumstances by introducing varying
+265   concentrations of Cu2+ into the solution of TCDs and recording the associated fluorescence response. As the Cu 2+
+266   concentration rose, the fluorescence intensity of TCDs gradually decreased, but there was no change in fluorescence
+267   emission peak. A plot of F0-F vs Cu2+ concentration was formed, and strong linearity in the range of 0.05-60µM was
+268   seen, with a correlation value of 0.9975. The results showed that TCDs might be an effective choice for determining
+269   Cu2+ in solution. (W. Xiong et al, 2021).
+
+
+
+
+                                                                                                                            12
+270
+
+271   Figure.6 (A) Fluorescence intensity of TCDs in the presence of different metal ions (B) Fluorescence spectra
+272   of TCDs in the presence of Cu2+. (C) The linear relationship between (Fo-F) versus concentration of Cu2+ ions.
+273   (from 0.02 to 50 µM). (D) non-linear relationship from 60 to 100 µM)
+
+274   3.8. Detection of Cu2+ in environmental sample
+
+275   The established method was expanded to measure the amount of Cu 2+ in laboratory tap water samples in order to
+276   confirm its applicability. The fluorescence intensity of TCDs decreased when the samples were spiked with standard
+277   solutions.. The proposed approach was used to determine the concentration of Cu 2+ in actual samples. . The
+278   fluorescence signals were then observed when varied concentrations of Cu 2+ were applied. For the calculation of
+279   recoveries eq. (3) was used:
+
+                        (𝐶2 −𝐶1 )
+280       𝑅𝑒𝑐𝑜𝑣𝑒𝑟𝑦 =                × 100%                                                  (3)
+                           𝐶𝑖
+
+
+281   Where Ci is the concentration of Cu2+ added to the real samples, and C1 and C2 are the concentrations of Cu2+ in the
+282   real samples before and after the addition of the standard Cu 2+.The outcomes were depicted in Table 1. All samples
+283   recovered between 94.2 to 104.06%, with low relative standard deviations (RSDs) ranging from 0.81% to 1.12%,
+284   showing the suggested method's accuracy. These results show that with the current approach, it is possible to
+
+
+                                                                                                                       13
+285   identify Cu2+ in tap water. Additionally, the inexpensive, environmentally friendly preparative method would foster
+286   application and development.
+
+287   Table 1 Recovery of Cu2+ ions in tap water detected by the proposed method (n=3)
+
+      Samples                Added              Total found        Recovery (%)        RSD (%)
+
+                             (µmolL-1)
+
+      Tap water              0                  0.276              0                   0.81
+
+                             2                  2.16               94.2                1.01
+
+                             4                  4.43               101.35              0.97
+
+                             6                  6.52               104.06              1.12
+
+288
+
+289   3.9 Photodegradation studies
+
+290   By illuminating a visible light source through an aqueous solution of the dye, the photodegradation of RhB was
+291   examined by monitoring changes in its concentration or by analyzing its degradation products. Before the
+292   photodegradation process, equilibrium between adsorption and desorption was established. To achieve this
+293   equilibrium, the dye and photocatalyst solution were kept in the dark for approximately 20 minutes with continuous
+294   stirring. Fig.3.(A) shows The UV-vis absorption spectra of the RhB-TCDs solution were measured at different time
+295   intervals, which shows that when irradiation time increases there is significantly fall in absorption intensity, and
+296   about 97% degradation of RhB was observed within 30min of irradiation time. To understand the mechanism of
+297   degradation and the role of photocatalysts in the process, the concentration change against irradiation time of the
+298   degradation of aqueous solutions of Rhodamine B (RhB) with and without photocatalysts was studied. It was
+299   observed that the self-degradation of RhB without a catalyst was insignificant, typically around 3-4%. This indicates
+300   that direct photolysis, meaning degradation solely due to light exposure without the presence of a catalyst, had
+301   minimal impact on the stability of RhB. The low self-degradation percentage suggests that the stability of RhB was
+302   maintained during the irradiation process. The degradation of the aqueous solution of RhB in the presence of
+303   photocatalysts was monitored over time. The concentration of RhB was likely measured at specific time intervals
+304   during the irradiation process as shown in Fig.7.(B) The results indicate that TCDs are an excellent photocatalyst
+305   for the removal of contaminants in water when exposed to visible light. Table 2 gives a review of previous
+306   investigations on the degradation of dye in visible light utilizing different photocatalysts. Overall, the table reveals
+307   that our synthesized product had the greatest photocatalytic activity against RhB degradation under visible light (M.
+308   Danish et al, 2021).
+
+309   3.9.1.    Effect of initial dye concentration
+
+                                                                                                                           14
+310   The photocatalytic degradation study was also evaluated at different initial concentration of dye (5-20 ppm) for the
+311   investigation of effect of initial dye concentration as shown in fig. 7D. As the starting concentration increases the
+312   degradation rate decreases. Due to the fact that high concentrations prevent light intensity from penetrating the
+313   solution, the degradation performance of dye decreases as the initial concentration rises. Another possible
+314   explanation for the reduction in degradation rate at greater concentrations is that the number of adsorbed molecules
+315   on the surface of the catalyst rises while the formation of reactive species (•OH and O 2•) remains constant. As a
+316   result, from this study maximum degradation of 5 ppm dye occurs. The degradation rate follows the order 5 > 10 >
+317   15 > 20 ppm. (The mechanism involved in degradation of RhB is shown in fig. S4) (H. Salimi Shahraki et at, 2023)
+
+
+
+
+318
+
+319   Figure.7 (A) and (B) Change in concentration RhB at different time interval under visible light source over
+320   nanomaterial TCDs. (C) For the degradation of rhodamine B, the plot of ln C t/C0 vs irradiation time follows
+321   pseudo-first-order kinetics. (D) Degradation % of RhB at different concentration (5-20mgL-1)
+
+322   3.9.2.   Effect of dosage of photocatalyst
+
+323   The photocatalytic experiment involved the use of TCDs as a photocatalyst to degrade Rhodamine B (RhB), an
+324   organic pollutant. The dosage concentration of the photocatalyst was varied from 0.5 to 3 g/L. The results indicate
+
+
+                                                                                                                        15
+325   that the rate of degradation of RhB increases with an increase in the dosage concentration of the photocatalyst from
+326   0.5 to 2 g/L. This suggests that as the dosage concentration of TCDs increases, more active sites become available
+327   for the interaction between the dye molecules and the photocatalyst. Consequently, the degradation performance of
+328   the pollutant improves. However, when the dosage concentration of the photocatalyst exceeds a certain threshold
+329   value (likely above 2 g/L), the degradation percentage of the pollutant starts to decrease as shown in Fig. 8A. This
+330   decrease could be attributed to particle accumulation, which hinders the absorption of light by the photocatalyst. As
+331   a result, the efficiency of the degradation process is decreased. So, by carefully adjusting the photocatalyst dosage,
+332   researchers can maximize the efficiency and effectiveness of the photocatalytic degradation process. (M. Vijayan et
+333   al, 2023)
+
+334   3.9.3.      Effect of pH
+
+335   For the examination of the photodegradation of Rhodamine B (RhB) in the presence of TCDs at different pH levels,
+336   solution of RhB with an initial concentration of 10 ppm was prepared. TCDs were added to the solution at a
+337   concentration of 2 g/L. The pH of the solution was adjusted to three different values: acidic (pH 3), neutral or
+338   slightly acidic (pH 6), and basic (pH 11). The pH adjustments were achieved by using 1M NaOH to raise the pH and
+339   1M HNO3 to lower the pH. The photodecolorization process of RhB in the presence of TCDs was examined under
+340   visible light illumination. The efficiency of the photocatalytic degradation was assessed based on the extent of
+341   decolorization. The results demonstrated that the pH of the solution significantly influenced the photocatalytic
+342   removal of RhB. Due to the cationic nature of RhB in aqueous solution, it carries a positive charge. TCDs, on the
+343   other hand, have a negatively charged surface. Under basic conditions, cationic dyes like RhB can strongly interact
+344   with the negatively charged TCDs, leading to enhanced photocatalytic degradation. The photocatalytic activity of
+345   RhB dye was observed to follow the order of pH 11 > pH 6 > pH 3 when using TCDs (as shown in Fig. 8B). This
+346   implies that the highest degradation efficiency was achieved at pH 11, followed by pH 6, and pH 3. The basic pH
+347   condition facilitated stronger interactions between RhB and TCDs, resulting in more effective photocatalytic
+348   degradation of the dye. Optimizing the pH conditions can be important for maximizing the photocatalytic efficiency
+349   of TCDs in removing cationic dyes like RhB (Momina, K. Ahmad 2022).
+
+
+
+
+350
+                                                                                                                         16
+351   Figure 8(A) Effect of different concentration of dosage on the photocatalytic degradation (B) Effect of pH on
+352   the degradation of RhB dye
+
+353        Table 2. Literature review of dye degradation efficiency with different materials
+
+           Photocatalyst             Dye                 Degradation %           Source                Ref.
+           CQDs               from   MG                  91%                     Sunlight              P. Kowsalya et al,
+           Spirulina platensis                                                                         2023
+           CQDs        from   fish   MB                  96.5%                   Visible light         G.M. Alshammari
+           scale waste                                                                                 et al, 2023
+
+           CQDs               from   Reactive Red M8B    95.5%                   Sunlight              K. Palanimuthu et
+           spirulina                                                                                   al, 2023
+           CQDs from grass           TB                  98%                     Visible light         Qurtulen      et    al,
+                                                                                                       2023
+           N-CQDs             from   Amido Black 10B     94%                     Visible light         Y. Vyas et al, 2021
+           pomegranate
+           CQDs                      MB                                          Natural light         M. Najjar et al,
+                                                                                                       2022
+           N-CQDs                    Indigo Carmine      97%                     Natural light         Y. Hu et al, 2020
+           CQDs from Nigella         MG                  98%                     Visible light         A.B. Pebdeni et al,
+           sativa seeds                                                                                2021
+           TCDs from          Aloe   Eosin Yellow        100%                    Visible light         J.P. Malavika et al,
+           vera                                                                                        2021
+           TCDs        from    tea   RhB                 97.89%                  Visible light         This study
+           waste
+354
+
+355   4.       Kinetic studies
+
+356   In this work, pseudo-1st order, pseudo-2nd order adsorption kinetics models were used to mathematically define
+357   adsorption constants and to establish the adsorption mechanism. According to the pseudo-first order model, the rate
+358   of adsorption is inversely proportional to the difference between the equilibrium adsorption capacity and the amount
+359   adsorbed. Furthermore, the rate at which adsorbate occupies empty sites is proportional to the number of vacant
+360   sites. Physical adsorption happens in the literature if the model is clearly described by pseudo first order kinetics,
+361   and weak interaction or weak forces are involved between the adsorbate and adsorbent (H. Salimi Shahraki et al,
+362   2023).
+
+363   The photocatalytic degradation rate of RhB (follow pseudo-first-order kinetics), was determined using the equation
+364   below
+
+                                                                                                                          17
+365       𝑙𝑛𝐶𝑡 = −𝑘𝑡 + 𝑙𝑛𝐶𝑜                                                       (4)
+366
+
+367   Where, C0 and Ct represent the starting and final dye concentrations at t = 0, t = t, and k represents the pseudo-first-
+368   order rate constant, which may be reduced to obtain the eq(2)
+
+                𝐶
+369       𝑙𝑛 0 = 𝑘𝑡                                                                (5)
+                𝐶𝑡
+
+
+370   The graph of -ln(Ct/C0) with irradiation duration (Fig. 7C) shows a linear deterioration fit for RhB that was
+371   rationalized using the Langmuir-Hinshelwood (L-H) model. In addition, the L-H model was drawn using the stated
+372   equation.
+
+            1               1       𝐶
+373                  =             + 𝑂                                             (6)
+          𝑘𝑎𝑝𝑝           𝑘𝑟𝐾𝐿𝐻      𝑘𝑟
+
+
+
+374   Where, kapp is the apparent dye adsorption constant on the photocatalyst surface (L mg -1), kr is the maximal
+375   photocatalytic reaction rate (mg L-1 min-1), and C0 is the starting concentration (mg L-1). The value of pseudo-first
+376   order constant (kapp) and corresponding correlation coefficient (R2) values for the removal of RhB using visible light
+377   source by using TCDs. The greater kapp value of TCDs for the removal of RhB might be attributed to an increase in
+378   dye molecule migration onto the catalyst surface and the development of heterojunction. This causes rapid electron-
+379   hole pair separation and, as a result, a greater degradation rate (M. Danish et al, 2021).
+
+380   4.1. Isotherm studies
+
+381   Using both the Freundlich and Langmuir isotherms, the adsorption of cationic dyes (RhB) on the surface of
+382   adsorbent nanoparticles (TCDs) was investigated.
+
+383   The Freundlich isotherm model (Eqs. (7) and (8)) is written as
+
+                            1/𝑛
+384       𝑞𝑒 = 𝐾𝐹 𝐶𝑒                                                        (7)
+385
+                                    1
+386       𝑙𝑛𝑞𝑒 = 𝑙𝑛𝐾𝐹 + 𝑙𝑛𝐶𝑒                                                (8)
+                                    𝑛
+
+
+387   The Langmuir adsorption isotherm is
+
+                     𝑄𝑚𝑎𝑥 𝐾𝐿 𝐶𝑒
+388       𝑞𝑒 =                                                               (9)
+                         1+𝐾𝐿 𝐶𝑒
+
+
+389   Where, KL (L mg-1) is the Langmuir equilibrium constant describing the adsorbate's affinity for the adsorbent, Q max
+390   (mg g-1) is the maximum adsorption capacity, Ce (mg L-1) is the concentration of dye at equilibrium conditions, and
+391   qe (mg g-1) is the mass of adsorbed dye per gram of catalyst. The linearity index and Freundlich constants relating to
+392   the adsorption capacity are assigned by the values of n and K F, respectively. Table 3 shows the results of fitting
+393   Freundlich (Fig. 10A) and Langmuir (Fig. 10B) adsorption isotherms for RhB. When compared to the Langmuir
+
+                                                                                                                           18
+394   isotherm, the RhB adsorption results fit well with the Freundlich isotherm. For RhB, the R 2 value of the Freundlich
+395   isotherm model is greater than that of the Langmuir-adsorption isotherm model. Higher KF and n values (>1)
+396   indicate a significant contact between adsorbate and adsorbent, implying favourable adsorption (H. Salimi Shahraki
+397   et al, 2023).
+
+398   The pseudo-first order and pseudo-second order kinetics model was determined by the following eq.
+
+399       𝑞𝑡 = 𝑞𝑒 − 𝑞𝑒 𝑒 −𝑘𝑡                                                   (10)
+400
+                  𝐾2 𝑞𝑒2 𝑡
+401       𝑞𝑡 =                                                                 (11)
+                 1+𝐾2 𝑞𝑒 𝑡
+
+
+402   In the preceding equations, qe and qt are the adsorption capacities of an adsorbent at equilibrium and at time t,
+403   respectively. K1 (1/min) is the pseudo first order rate constant, while K2 (g/ mg min) is the pseudo second order rate
+404   constant. These constants were determined by graphing log (q e/qt) versus t and qt vs t, respectively as shown in fig.9
+405   C and D. Table 4 displays the values of these constants for starting dye concentrations 5 mg/L at 30°C. The
+406   correlation coefficients for all concentrations are found to be better for the pseudo 1st order model when compared
+407   to the pseudo 2nd order model, and the qt values are also near to the experimental values (Momina, K. Ahmad,
+408   2022).
+
+
+
+
+                                                                                                                          19
+409
+410   Figure 9(A) Freundlich adsorption isotherm (B) Langmuir adsorption Isotherm (C) Pseudo first order
+411   kinetics (B) Pseudo second kinetics for the degradation of dye over TCDs
+
+412   Table3. Freundlich and Langmuir isotherm parameters for RhB
+
+      Isotherm model                       Parameters                            RhB
+
+      Langmuir isotherm                    KL(L mg-1)                            2.29
+
+                                           qmax (mg g-1)                         19.5
+
+                                           R2                                    0.93
+
+
+
+
+                                                                                                     20
+      Freundlich isotherm                      KF(L mg-1)                              11.46
+
+                                               n                                       0.53
+
+                                               R2                                      0.97
+
+
+413
+
+414   Table 4. Adsorption kinetic parameters
+
+      Kinetic Model                 Parameters
+
+      Pseudo-first order            qe,cal                        (mg g-1)                       16.08
+
+                                    K1                            min-1                          -0.0001
+
+                                    R2                                                           0.99
+
+      Pseudo-second order           qe,cal                        (mg g-1)                       227
+
+                                    K1                            mg g-1min-1                    0.02
+
+                                    R2                                                           0.69
+
+415
+
+416   5.    Recyclability
+
+417   From an application standpoint, the stability of a photocatalyst has always been an important aspect. For the stability
+418   of the synthesized product, we ran 4 repeated cycles under similar conditions of photocatalytic degradation
+419   experiments, we added the recovered catalyst to RhB solution. The material was retrieved and meticulously cleaned
+420   with double distilled water many times before being applied for the subsequent cycle, followed by 6 hours of drying
+421   at 90o C. Fig.10 (A and B) shows the % degradation and FTIR (Fourier Transform Infrared) spectrum of TCDs were
+422   analyzed across four successive cycles, showing high photo stability and a small reduction in photocatalytic activity.
+423   However, the results indicate that TCDs demonstrated a high degree of degradation across multiple cycles,
+424   suggesting their effectiveness and stability over repeated use. The small reduction in photocatalytic activity observed
+425   suggests that the TCDs retain their effectiveness and can continue to be employed as a catalyst for organic pollutant
+426   removal. Their high photo stability and retained catalytic activity make them suitable candidates for such
+427   applications (R. Behnood et al,2020).
+428
+
+
+
+
+                                                                                                                          21
+429
+
+430   Figure 10 A) Recyclability of TCDs in photocatalytic rhodamine B degradation for four consecutive. B) FTIR
+431   spectrum of TCDs before and after degradation.
+
+432   6.    Conclusion
+
+433   To summarize, we have developed a cost-effective and environmentally friendly hydrothermal process to produce
+434   TCDs. The TCDs were synthesized using biomass as a starting material, resulting in monodispersed particles with a
+435   uniform size of approximately 10 nm. These TCDs demonstrated the ability to detect Cu2+ ions without any
+436   interference from other substances or factors. This suggests that the synthesized TCDs have potential applications as
+437   a selective and efficient fluorescent probe for Cu 2+ detection. The as-prepared TCDs have a high quantum yield of
+438   11.63%, indicating their efficient emission of fluorescent light. The TCDs display excellent stability across a range
+439   of pH values, ensuring their robust performance in various environmental conditions and demonstrate the ability to
+440   selectively detect Cu2+ ions in aqueous solutions. They exhibit a linear detection range of 0.02-100 µM for Cu2+
+441   concentration, providing a reliable method for Cu 2+ sensing. The TCDs exhibit significant photocatalytic
+442   performance in the degradation of Rhodamine B (RhB) dye. This highlights their potential application in
+443   environmental chemistry for the removal of organic pollutants. The study suggests that the synthesized TCDs have
+444   promising prospects in analytical and environmental chemistry due to their high quantum yield, stability, selective
+445   detection capabilities, and photocatalytic performance. Their properties make them valuable tools for various
+446   applications, including fluorescence-based sensing, pollutant degradation, and environmental remediation.
+
+447   Acknowledgment
+
+448   The authors are thankful to Aligarh Muslim University for providing the financial and technical assistance.
+
+449   Data availability
+
+450   All relevant data are within the paper.
+
+451   References
+
+
+                                                                                                                        22
+452   A.B. Pebdeni, C.A. Khurshid, S.D. Abkenar, M. Hosseini, Green Synthesis of Carbon Quantum Dots Doped
+453   on Nickel Oxide Nanoparticles as Recyclable Visible Light Photocatalysts for Enhanced Degradation of
+454   Malachite Green, ChemistrySelect. 6 (2021) 5034–5042. https://doi.org/10.1002/SLCT.202101116.
+
+455   A. Mehta, A. Mishra, S. Kainth, S. Basu, Carbon quantum dots/TiO2 nanocomposite for sensing of toxic
+456   metals and photodetoxification of dyes with kill waste by waste concept, Mater. Des. 155 (2018) 485–493.
+457   https://doi.org/10.1016/J.MATDES.2018.06.015.
+
+458   A. Su, D. Wang, X. Shu, Q. Zhong, Y. Chen, J. Liu, Y. Wang, Synthesis of Fluorescent Carbon Quantum
+459   Dots from Dried Lemon Peel for Determination of Carmine in Drinks, Chem. Res. Chinese Univ. 34 (2018)
+460   164–168. https://doi.org/10.1007/S40242-018-7286-Z/METRICS.
+
+461   B. Bin Chen, Z.X. Liu, W.C. Deng, L. Zhan, M.L. Liu, C.Z. Huang, A large-scale synthesis of
+462   photoluminescent carbon quantum dots: a self-exothermic reaction driving the formation of the
+463   nanocrystalline core at room temperature, Green Chem. 18 (2016) 5127–5132.
+464   https://doi.org/10.1039/C6GC01820C.
+
+465   C. Wang, H. Shi, M. Yang, Y. Yan, E. Liu, Z. Ji, J. Fan, Facile synthesis of novel carbon quantum dots from
+466   biomass waste for highly sensitive detection of iron ions, Mater. Res. Bull. 124 (2020) 110730.
+467   https://doi.org/10.1016/J.MATERRESBULL.2019.110730.
+
+468   D. Yu, Y. Yu, J. Tang, X. Li, C. Ke, Z. Yao, Application fields of kitchen waste biochar and its prospects as
+469   catalytic material: A review, Sci. Total Environ. 810 (2022) 152171.
+470   https://doi.org/10.1016/J.SCITOTENV.2021.152171.
+
+471   E.A. Abdelrahman, R.M. Hegazey, Y.H. Kotp, A. Alharbi, Facile synthesis of Fe2O3 nanoparticles from
+472   Egyptian insecticide cans for efficient photocatalytic degradation of methylene blue and crystal violet dyes,
+473   Spectrochim. Acta Part A Mol. Biomol. Spectrosc. 222 (2019) 117195.
+474   https://doi.org/10.1016/J.SAA.2019.117195.
+
+475   F.H. Abdullah, N.H.H.A. Bakar, M.A. Bakar, Current advancements on the fabrication, modification, and
+476   industrial application of zinc oxide as photocatalyst in the removal of organic and inorganic contaminants in
+477   aquatic systems, J. Hazard. Mater. 424 (2022) 127416. https://doi.org/10.1016/J.JHAZMAT.2021.127416.
+
+478   G.M. Alshammari, M.S. Al-Ayed, M.A. Abdelhalim, L.N. Al-Harbi, A.A. Qasem, M. Abdo Yahya,
+479   Development of luminescence carbon quantum dots for metal ions detection and photocatalytic degradation
+480   of organic dyes from aqueous media, Environ. Res. 226 (2023) 115661.
+481   https://doi.org/10.1016/J.ENVRES.2023.115661..
+
+482   G.S. Das, J.P. Shim, A. Bhatnagar, K.M. Tripathi, T.Y. Kim, Biomass-derived Carbon Quantum Dots for
+483   Visible-Light-Induced Photocatalysis and Label-Free Detection of Fe(III) and Ascorbic acid, Sci. Reports
+
+
+                                                                                                                 23
+484   2019 91. 9 (2019) 1–9. https://doi.org/10.1038/s41598-019-49266-y.
+
+485   H.I. Abdel-Shafy, M.S.M. Mansour, Solid waste issue: Sources, composition, disposal, recycling, and
+486   valorization, Egypt. J. Pet. 27 (2018) 1275–1290. https://doi.org/10.1016/J.EJPE.2018.07.003
+
+487   H. Salimi Shahraki, A. Ahmad, R. Bushra, Green carbon dots with multifaceted applications– Waste to
+488   wealth strategy, FlatChem. 31 (2022) 100310. https://doi.org/10.1016/J.FLATC.2021.100310.
+
+489   H.S. Shahraki, R. Bushra, N. Shakeel, A. Ahmad, Quratulen, M. Ahmad, C. Ritzoulis, Papaya peel waste
+490   carbon dots/reduced graphene oxide nanocomposite: From photocatalytic decomposition of methylene blue
+491   to antimicrobial activity, J. Bioresour. Bioprod. 8 (2023) 162–175.
+492   https://doi.org/10.1016/J.JOBAB.2023.01.009.
+
+493   H. Salimi Shahraki, Qurtulen, A. Ahmad, Synthesis, characterization of carbon dots from onion peel and
+494   their application as absorbent and anticancer activity, Inorg. Chem. Commun. 150 (2023) 110514.
+495   https://doi.org/10.1016/J.INOCHE.2023.110514
+
+496   H. Salimi Shahraki, A. Ahmad, Q. Qurtulen, S. Gupta, U. Meraj, Carbon dots from natural‐product:
+497   applications as adsorbent and Sensing of Fe 3+ Ions, (2023). https://doi.org/10.21203/RS.3.RS-2569839/V1.
+
+498   J.P. Malavika, C. Shobana, M. Ragupathi, P. Kumar, Y.S. Lee, M. Govarthanan, R.K. Selvan, A
+499   sustainable green synthesis of functionalized biocompatible carbon quantum dots from Aloe barbadensis
+500   Miller and its multifunctional applications, Environ. Res. 200 (2021) 111414.
+501   https://doi.org/10.1016/J.ENVRES.2021.111414.
+
+502   J.K. Lee, S.K.S. Patel, B.H. Sung, V.C. Kalia, Biomolecules from municipal and food industry wastes: An
+503   overview, Bioresour. Technol. 298 (2020) 122346. https://doi.org/10.1016/J.BIORTECH.2019.122346.
+
+504   J. Fan, L. Kang, X. Cheng, D. Liu, S. Zhang, Biomass-Derived Carbon Dots and Their Sensing
+505   Applications, Nanomater. 2022, Vol. 12, Page 4473. 12 (2022) 4473.
+506   https://doi.org/10.3390/NANO12244473.
+
+507   K. Palanimuthu, U.B. Subbiah, S. Sundharam, C. Munusamy, S pirulina carbon dots: a promising
+508   biomaterial for photocatalytic textile industry Reactive Red M8B dye degradation, Environ. Sci. Pollut. Res.
+509   30 (2023) 52073–52086. https://doi.org/10.1007/S11356-023-25987-6/FIGURES/12.
+
+510   K.S. Varma, R.J. Tayade, K.J. Shah, P.A. Joshi, A.D. Shukla, V.G. Gandhi, Photocatalytic degradation of
+511   pharmaceutical and pesticide compounds (PPCs) using doped TiO2 nanomaterials: A review, Water-Energy
+512   Nexus. 3 (2020) 46–61. https://doi.org/10.1016/J.WEN.2020.03.008
+
+513   L. Li, B. Yu, T. You, Nitrogen and sulfur co-doped carbon dots for highly selective and sensitive detection
+514   of Hg (Ⅱ) ions, Biosens. Bioelectron. 74 (2015) 263–269. https://doi.org/10.1016/J.BIOS.2015.06.050.
+
+
+                                                                                                                24
+515   M. Govarthanan, C.H. Jeon, Y.H. Jeon, J.H. Kwon, H. Bae, W. Kim, Non-toxic nano approach for
+516   wastewater treatment using Chlorella vulgaris exopolysaccharides immobilized in iron-magnetic
+517   nanoparticles, Int. J. Biol. Macromol. 162 (2020) 1241–1249.
+518   https://doi.org/10.1016/J.IJBIOMAC.2020.06.227.
+
+519   M. Vijayan, V. Manikandan, C. Rajkumar, A.A. Hatamleh, B.K. Alnafisi, G. Easwaran, X. Liu, K.
+520   Sivakumar, H. Kim, Constructing Z-scheme g-C3N4/TiO2 heterostructure for promoting degradation of the
+521   hazardous dye pollutants, Chemosphere. 311 (2023) 136928.
+522   https://doi.org/10.1016/J.CHEMOSPHERE.2022.136928.
+
+523   M. Najjar, M.A. Nasseri, A. Allahresani, M. Darroudi, Green and efficient synthesis of carbon quantum dots
+524   from cordia myxa L. and their application in photocatalytic degradation of organic dyes, J. Mol. Struct. 1266
+525   (2022) 133456. https://doi.org/10.1016/J.MOLSTRUC.2022.133456.
+
+526   M. Danish, M. Muneer, Excellent visible-light-driven Ni-ZnS/g-C3N4 photocatalyst for enhanced pollutants
+527   degradation performance: Insight into the photocatalytic mechanism and adsorption isotherm, Appl. Surf.
+528   Sci. 563 (2021) 150262. https://doi.org/10.1016/J.APSUSC.2021.150262.
+
+529   Momina, K. Ahmad, Remediation of anionic dye from aqueous solution through adsorption on
+530   polyaniline/FO nanocomposite-modelling by artificial neural network (ANN), J. Mol. Liq. 360 (2022)
+531   119497. https://doi.org/10.1016/J.MOLLIQ.2022.119497.
+
+532   N. Murugan, M. Prakash, M. Jayakumar, A. Sundaramurthy, A.K. Sundramoorthy, Green synthesis of
+533   fluorescent carbon quantum dots from Eleusine coracana and their application as a fluorescence ‘turn-off’
+534   sensor probe for selective detection of Cu2+, Appl. Surf. Sci. 476 (2019) 468–480.
+535   https://doi.org/https://doi.org/10.1016/j.apsusc.2019.01.090.
+
+536   N. Sharma, G.S. Das, K. Yun, Green synthesis of multipurpose carbon quantum dots from red cabbage and
+537   estimation of their antioxidant potential and bio-labeling activity, Appl. Microbiol. Biotechnol. 104 (2020)
+538   7187–7200. https://doi.org/10.1007/S00253-020-10726-5/FIGURES/9.
+
+539   N. Ullah, M. Mansha, I. Khan, A. Qurashi, Nanomaterial-based optical chemical sensors for the detection of
+540   heavy metals in water: Recent advances and challenges, TrAC Trends Anal. Chem. 100 (2018) 155–166.
+541   https://doi.org/10.1016/J.TRAC.2018.01.002.
+
+542   P. Ezati, R. Priyadarshi, J.W. Rhim, Prospects of sustainable and renewable source-based carbon quantum
+543   dots for food packaging applications, Sustain. Mater. Technol. 33 (2022) e00494.
+544   https://doi.org/10.1016/J.SUSMAT.2022.E00494.
+
+545   P. Devi, P. Rajput, A. Thakur, K.H. Kim, P. Kumar, Recent advances in carbon quantum dot-based sensing
+546   of heavy metals in water, TrAC Trends Anal. Chem. 114 (2019) 171–195.
+
+
+                                                                                                                  25
+547   https://doi.org/10.1016/J.TRAC.2019.03.003.
+
+548   P. Sharma, V.K. Gaur, S.H. Kim, A. Pandey, Microbial strategies for bio-transforming food waste into
+549   resources, Bioresour. Technol. 299 (2020) 122580. https://doi.org/10.1016/J.BIORTECH.2019.122580
+
+550   P. Kowsalya, S.U. Bharathi, S. Sivasankar, M. Chamundeeswari, Chemical-free natural dots as
+551   photocatalysts: A novel and cost-effective approach for dye degradation, Int. J. Environ. Sci. Technol. 20
+552   (2023) 5557–5570. https://doi.org/10.1007/S13762-022-04251-3/FIGURES/10.
+
+553   Qurtulen, A. Ahmad, H.S. Shahraki, N. Shakeel, R. Bushra, Cynodon dactylon derived fluorescent N-doped
+554   carbon dots: Implications of photocatalytic and biological applications, Surfaces and Interfaces. 38 (2023)
+555   102812. https://doi.org/10.1016/J.SURFIN.2023.102812.
+
+556   R. Atchudan, T.N.J.I. Edison, D. Chakradhar, S. Perumal, J.J. Shim, Y.R. Lee, Facile green synthesis of
+557   nitrogen-doped carbon dots using Chionanthus retusus fruit extract and investigation of their suitability for
+558   metal ion sensing and biological applications, Sensors Actuators B Chem. 246 (2017) 497–509.
+559   https://doi.org/10.1016/J.SNB.2017.02.119.
+
+560   R. Behnood, G. Sodeifian, Synthesis of N doped-CQDs/Ni doped-ZnO nanocomposites for visible light
+561   photodegradation of organic pollutants, J. Environ. Chem. Eng. 8 (2020) 103821.
+562   https://doi.org/10.1016/J.JECE.2020.103821.
+
+563   S. Ding, Y. Gao, B. Ni, X. Yang, Green synthesis of biomass-derived carbon quantum dots as fluorescent
+564   probe for Fe3+ detection, Inorg. Chem. Commun. 130 (2021) 108636.
+565   https://doi.org/10.1016/J.INOCHE.2021.108636.
+
+566   S. Sagadevan, S.F. Alshahateet, J. Anita Lett, I. Fatimah, R. Poonchi Sivasankaran, A. Kassegn Sibhatu, E.
+567   Leonard, M.V. Le, T. Soga, Highly efficient photocatalytic degradation of methylene blue dye over Ag2O
+568   nanoparticles under solar light irradiation, Inorg. Chem. Commun. 148 (2023) 110288.
+569   https://doi.org/10.1016/J.INOCHE.2022.110288.
+
+570   S. Zhao, X. Song, X. Chai, P. Zhao, H. He, Z. Liu, Green production of fluorescent carbon quantum dots
+571   based on pine wood and its application in the detection of Fe3+, J. Clean. Prod. 263 (2020) 121561.
+572   https://doi.org/10.1016/J.JCLEPRO.2020.121561.
+
+573   T.G. Ambaye, M. Vaccari, E.D. van Hullebusch, A. Amrane, S. Rtimi, Mechanisms and adsorption
+574   capacities of biochar for the removal of organic and inorganic pollutants from industrial wastewater, Int. J.
+575   Environ. Sci. Technol. 2020 1810. 18 (2020) 3273–3294. https://doi.org/10.1007/S13762-020-03060-W.
+
+576   T. S., R.S. D., Green synthesis of highly fluorescent carbon quantum dots from sugarcane bagasse pulp,
+577   Appl. Surf. Sci. 390 (2016) 435–443. https://doi.org/10.1016/J.APSUSC.2016.08.106.
+
+
+
+                                                                                                                    26
+578           U.A. Rani, L.Y. Ng, C.Y. Ng, E. Mahmoudi, A review of carbon quantum dots and their applications in
+579           wastewater treatment, Adv. Colloid Interface Sci. 278 (2020) 102124.
+580           https://doi.org/10.1016/J.CIS.2020.102124.
+
+581           V.P. Aswathi, S. Meera, C.G.A. Maria, M. Nidhin, Green synthesis of nanoparticles from biodegradable
+582           waste extracts and their applications: a critical review, Nanotechnol. Environ. Eng. 2022 82. 8 (2022) 377–
+583           397. https://doi.org/10.1007/S41204-022-00276-8.
+
+584           Y. Wang, W.T. Wu, M.B. Wu, H. Di Sun, H. Xie, C. Hu, X.Y. Wu, J.S. Qiu, Yellow-visual fluorescent
+585           carbon quantum dots from petroleum coke for the efficient detection of Cu2+ ions, New Carbon Mater. 30
+586           (2015) 550–559. https://doi.org/10.1016/S1872-5805(15)60204-9.
+
+587           Y. Vyas, P. Chundawat, Dharmendra, P.B. Punjabi, C. Ameta, Green and Facile Synthesis of Luminescent
+588           CQDs from Pomegranate Peels and its Utilization in the Degradation of Azure B and Amido Black 10B by
+589           Decorating it on CuO Nanorods, ChemistrySelect. 6 (2021) 8566–8580.
+590           https://doi.org/10.1002/SLCT.202102156.
+
+591           Y. Hu, R. Guan, C. Zhang, K. Zhang, W. Liu, X. Shao, Q. Xue, Q. Yue, Fluorescence and photocatalytic
+592           activity of metal-free nitrogen-doped carbon quantum dots with varying nitrogen contents, Appl. Surf.
+593           Sci.531 (2020) 147344. https://doi.org/10.1016/J.APSUSC.2020.147344.
+
+594           Z. Nan, C. Hao, X. Zhang, H. Liu, R. Sun, Carbon quantum dots (CQDs) modified ZnO/CdS nanoparticles
+595           based fluorescence sensor for highly selective and sensitive detection of Fe(III), Spectrochim. Acta Part A
+596           Mol. Biomol. Spectrosc. 228 (2020) 117717. https://doi.org/10.1016/J.SAA.2019.117717.
+
+597           Z. Xu, J. Liu, K. Wang, B. Yan, S. Hu, X. Ren, Z. Gao, Facile synthesis of N-doped carbon dots for
+598           direct/indirect detection of heavy metal ions and cell imaging, Environ. Sci. Pollut. Res. 28 (2021) 19878–
+599           19889. https://doi.org/10.1007/S11356-020-11880-Z/FIGURES/7.
+
+600   Declaration of interest
+
+601   The authors have no relevant financial or non-financial interests to disclose.
+
+602   Author contributions
+
+603   All authors contributed to the study conception and design. Material preparation, data collection and analysis were
+604   performed by Qurtulen, and Anees Ahmad. The first draft of the manuscript was written by Qurtulen and all authors
+605   commented on previous versions of the manuscript. All authors read and approved the final manuscript.
+
+606   Funding
+
+607   The authors declare that no funds, grants, or other support were received during the preparation of this manuscript.
+
+
+
+                                                                                                                            27
+608   Authors information
+
+609   Authors and Affiliation
+
+610   Department of Chemistry. Aligarh Muslim University, Aligarh (202002), U.P., India.
+
+611   Qurtulen, Anees Ahmad
+
+612   Corresponding Author
+
+613   Correspondance to Qurtulen
+
+614   Ethics declarations
+
+615   Ethical approval
+
+616   Not required
+
+617   Consent to participate
+
+618   Not applicable
+
+619   Consent to publication
+
+620   Not applicable
+
+
+
+
+                                                                                           28
+Supplementary Files
+This is a list of supplementary les associated with this preprint. Click to download.
+
+    SupplimentryInformation.docx
+

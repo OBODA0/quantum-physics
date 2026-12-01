@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="UTF-8"?><article xml:lang="en" article-type="research-article"><front><journal-meta><journal-id journal-id-type="pmc-domain-id">3686</journal-id><journal-id journal-id-type="pmc-domain">acsomega</journal-id><journal-title-group><journal-title>ACS Omega</journal-title><abbrev-journal-title>ACS Omega</abbrev-journal-title></journal-title-group><publisher><publisher-name>American Chemical Society</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC10552100</article-id><article-id pub-id-type="pmcaid">10552100</article-id><article-id pub-id-type="pmcaiid">10552100</article-id><article-id pub-id-type="pmid">37810728</article-id><article-id pub-id-type="doi">10.1021/acsomega.3c05424</article-id><title-group><article-title>Upcycling Waste: <italic><italic>Citrus limon</italic></italic> Peel-Derived
+Carbon Quantum Dots for Sensitive Detection
+of Tetracycline in the Nanomolar Range</article-title></title-group><contrib-group content-type="author"><contrib><name name-style="western"><surname>Kundu</surname><given-names initials="A">Aayushi</given-names></name><xref ref-type="aff" rid="aff1">†</xref></contrib><contrib><name name-style="western"><surname>Basu</surname><given-names initials="S">Soumen</given-names></name><xref ref-type="aff" rid="aff2">‡</xref><xref rid="cor1" ref-type="author-notes">*</xref></contrib><contrib><name name-style="western"><surname>Maity</surname><given-names initials="B">Banibrata</given-names></name><xref ref-type="aff" rid="aff2">‡</xref><xref rid="cor2" ref-type="author-notes">*</xref></contrib></contrib-group><aff id="aff1"><label>†</label>School
+of Chemistry and Biochemistry, Senior Research Fellow—TIET-Virginia
+Tech Center of Excellence in Emerging Materials, Thapar Institute of Engineering and Technology, Patiala 147004, India</aff><aff id="aff2"><label>‡</label>School
+of Chemistry and Biochemistry, Affiliate Faculty—TIET-Virginia
+Tech Center of Excellence in Emerging Materials, Thapar Institute of Engineering and Technology, Patiala 147004, India</aff><author-notes><fn id="cor1"><label>*</label><p>Email: <email>soumen.basu@thapar.edu</email>.</p></fn><fn id="cor2"><label>*</label><p>Email: <email>banibrata.maity@thapar.edu</email>.</p></fn></author-notes><pub-date><day>22</day><month>9</month><year>2023</year></pub-date><volume>8</volume><issue>39</issue><fpage>36449</fpage><page-range>36449–36459</page-range><pub-history><event event-type="pmc-release"><date><day>6</day><month>10</month><year>2023</year></date></event></pub-history><permissions><copyright-statement>© 2023 The Authors. Published by American Chemical Society</copyright-statement><license><license-p>Permits non-commercial access and re-use, provided that author attribution and integrity are maintained; but does not permit creation of adaptations or other derivative works (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://creativecommons.org/licenses/by-nc-nd/4.0/" ext-link-type="uri">https://creativecommons.org/licenses/by-nc-nd/4.0/</ext-link>).</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ao3c05424.pdf" content-type="pmc-pdf"><?cloudpmc-path 9cd0/10552100/c90dd7bc06b8/ao3c05424.pdf?><?cloudpmc-bucket app?><?size 10197076?></self-uri><abstract id="abstract1"><title>Abstract</title><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="ab-tgrw1" xlink:href="ao3c05424_0011.jpg"><?cloudpmc-path blobs/9cd0/10552100/7bba37da570a/ao3c05424_0011.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 361?><?original-width 735?><?scaled-height 361?><?scaled-width 735?></graphic><p>In this work, a sustainable
+method was developed for
+the production
+of water-soluble carbon quantum dots employing a green approach. The
+synthetic protocol was employed using the microwave pyrolysis technique,
+while lemon peel served as a carbon precursor. Fabrication of highly
+fluorescent lemon-peel-derived CQDs (LP-CQDs) having inherent nitrogen
+functionality was validated by X-ray photoelectron spectroscopy, FTIR,
+X-ray diffraction, Raman spectroscopic analysis, and TEM techniques.
+The average particle size of fabricated LP-CQDs was 4.46 nm. LP-CQDs
+yielded a remarkable quantum yield of 49.5%, which displayed excellent
+salinity, photostability, storage time, conditions, and pH stability.
+LP-CQDs displayed encouraging results for tetracycline (TC) detection
+using a PL turn-off approach. The sensitivity of LP-CQDs toward TC
+was seen in a nanomolar range having a detection limit of 50.4 nM.
+Method validation was comprehensively studied to ensure the precision
+of the nanosensor. A complete analysis of different photophysical
+parameters of LP-CQDs was performed with TC to gain a deeper understanding
+of the sensing mechanism. Fabricated LP-CQDs showed fluorescence quenching
+toward TC, elucidated by the inner filter effect (IFE) mechanism.
+The synthesized nanoprobe demonstrated a lesser detection limit with
+a broad linear range, enabling facile, cheap, environmentally friendly,
+and fast detection of TC. Practicality of the detection method was
+assessed through analysis of real samples, resulting in satisfactory
+recovery percentage and relative standard deviation with respect to
+the developed probes. Furthermore, LP-CQDs were used as fluorescent
+inks and to fabricate paper-based fluorescent strips. This study lays
+the door for the sensing platform of LP-CQDs toward detection of TC,
+which may impact the potential role of environmental sustainability.</p></abstract><custom-meta-group><custom-meta><meta-name>status</meta-name><meta-value>released</meta-value></custom-meta><custom-meta><meta-name>display-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>is-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-journal-matter</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-scanned</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>is-retracted</meta-name><meta-value>no</meta-value></custom-meta></custom-meta-group></article-meta><notes notes-type="article-notes"><sec id="historyarticle-meta1" sec-type="history" disp-level="2"><p>Received 2023 Jul 26; Accepted 2023 Sep 11; Collection date 2023 Oct 3.</p></sec></notes></front><body><sec id="sec1" disp-level="1"><title>Introduction</title><p>The
+emerging science of nanotechnology
+has substantial influence
+on a number of disciplines, including chemistry, optics, medicine,
+thermology, and electricity. Recently, nanomaterials research has
+captivated the interest of scientists and engineers worldwide.<sup><xref rid="ref1" ref-type="bibr">1</xref></sup> Carbon dots have garnered considerable attention
+as unique fluorescent zero-dimensional nanomaterial. Carbon quantum
+dots (CQDs) have an average diameter of less than 10 nm and a spherical
+shape, with carbon networks arranged by sp<sup>2</sup>- and sp<sup>3</sup>-hybridized carbon atoms.<sup><xref rid="ref2" ref-type="bibr">2</xref></sup> CQDs
+are regarded as excellent nanoprobes for a variety of applications
+in optoelectronics, sensors, biomedicines, drug administrations, catalysis,
+and biological imaging, due to their outstanding photostability, highly
+tunable photoluminescence (PL) property, water solubility, compact
+size, low toxicity, favorable biocompatibility, electrochemiluminescence
+capability, and eco-friendly nature.<sup><xref rid="ref3" ref-type="bibr">3</xref></sup></p><p>Generally, CQDs have been synthesized using organic compounds and
+naturally available precursors, including biomass. Organic chemicals
+like glycerol, chitosan, and citric acid have been used for developing
+CQDs, but they have certain limitations such as harsh reaction conditions,
+requirements for postsurface passivation/modification, high cost,
+and toxicity.<sup><xref rid="ref4" ref-type="bibr">4</xref>,<xref rid="ref5" ref-type="bibr">5</xref></sup> Therefore, it is desirable to
+use affordable, facile, and ecologically benign methods to synthesize
+CQDs using biomass waste as a precursor. Also, transforming biomass
+into high-value products serves a dual purpose: effectively managing
+solid waste disposal and alleviating escalating resource, environmental,
+and energy challenges. Natural biomass inherently possesses a substantial
+amount of oxygen, carbon, and heteroatoms such as nitrogen (N) and
+sulfur (S), which impart self-passivation or self-doping properties
+to CQDs. The abundant presence of various functional oxygenic groups
+like hydroxyl, alkyl, epoxide, carboxyl, and carbonyl on the biomass-derived
+CQD surface contributes to their remarkable water-soluble characteristics.<sup><xref rid="ref6" ref-type="bibr">6</xref></sup><italic>Citrus limon</italic>,
+commonly known as lemon, is the most significant citrus fruit in the
+world, serving both culinary and nonculinary purposes.<sup><xref rid="ref7" ref-type="bibr">7</xref></sup> However, once the juice is extracted, the peels are frequently
+discarded away and allowed to biodegrade, which potentially pollutes
+air by forming dust.<sup><xref rid="ref8" ref-type="bibr">8</xref></sup> Therefore, it is
+essential to research low-cost strategies for transforming lemon peel
+into value-added products. Remarkably, the lemon peels are rich in
+proteins and fibers, which can serve as a potential carbon source
+for synthesizing CQDs. Tyagi et al. synthesized CQDs using lemon peel
+via a hydrothermal method with a quantum yield of 14%. They used synthesized
+CQDs for the detection of Cr<sup>6+</sup>.<sup><xref rid="ref8" ref-type="bibr">8</xref></sup> Su et al. fabricated CQDs from dried lemon peels through the hydrothermal
+method with 11% quantum yield for the detection of carmine.<sup><xref rid="ref9" ref-type="bibr">9</xref></sup> Vadia et al. used lemon peels for the synthesis
+of carbon dots for the detection of Fe<sup>3+</sup> and propiconazole
+pesticide using a turn off–on mechanism with a quantum yield
+of 32%. However, the limitation found in the literature of lemon peel-derived
+CQDs is achieving high quantum yield.</p><p>Tetracycline (TC), a broad-spectrum
+antibiotic with excellent sterilization,
+disinfection efficiency, antimicrobial activity, and low toxicity,
+is a cost-effective option. It is extensively utilized in animal husbandry
+to effectively combat various bacteria that cause diseases including
+rickettsia, chlamydia, and mycoplasma.<sup><xref rid="ref10" ref-type="bibr">10</xref></sup> However, improper use of TC in veterinary medication along with
+food products has led to its presence in common food such as milk,
+meat, and honey.<sup><xref rid="ref11" ref-type="bibr">11</xref></sup> This causes a major
+risk to human health including liver damage, visual problems, bacterial
+resistance, and human tooth problems.<sup><xref rid="ref12" ref-type="bibr">12</xref></sup> Due to these side effects, numerous analytical techniques, including
+enzyme-linked immunosorbent assays,<sup><xref rid="ref13" ref-type="bibr">13</xref></sup> capillary
+electrophoresis,<sup><xref rid="ref14" ref-type="bibr">14</xref></sup> electrochemical studies,<sup><xref rid="ref15" ref-type="bibr">15</xref></sup> high-performance liquid chromatography (HPLC),<sup><xref rid="ref16" ref-type="bibr">16</xref></sup> and other various techniques have been developed
+to identify TC antibiotics. Nevertheless, these techniques necessitate
+time-consuming sample preparation stages, costly equipment, and professional
+operators, becoming considerable hurdles for real detection.</p><p>To overcome these disadvantages, a fluorescence-based technique
+has gained attention as a viable alternative for the quantification
+and detection of TCs. These methods offer operational convenience,
+affordability, real-time detection capabilities, high sensitivity
+and selectivity, and fast analysis time.<sup><xref rid="ref2" ref-type="bibr">2</xref>,<xref rid="ref3" ref-type="bibr">3</xref>,<xref rid="ref17" ref-type="bibr">17</xref>,<xref rid="ref18" ref-type="bibr">18</xref></sup> Liu et al. synthesized
+blue emissive europium-doped CQDs using carbonization, using them
+for TC detection with a 0.3 μM limit of detection.<sup><xref rid="ref19" ref-type="bibr">19</xref></sup> Fan et al. fabricated S, N-doped CQDs for the
+detection of TC antibiotics with a 0.56 μmol/L detection limit
+in the range of 1.88–60 μmol/L.<sup><xref rid="ref20" ref-type="bibr">20</xref></sup> Wang et al. prepared N-CQDs with a quantum yield of 10.97% from
+ethylenediamine and glucose for the detection of TC antibiotics such
+as chlortetracycline, oxytetracycline, and TC with 0.117, 0.265, and
+0.344 μM, respectively.<sup><xref rid="ref11" ref-type="bibr">11</xref></sup> Qi et al.
+utilized rice residue and glycine as biomass precursors for fabrication
+of N-doped CQDs using the hydrothermal method, which was used for
+the detection of Fe<sup>3+</sup> and TC.<sup><xref rid="ref21" ref-type="bibr">21</xref></sup> Zhang and Fan fabricated Ce–N-codoped CQDs with low cytotoxicity
+for TC residues and bioimaging with the detection limit of 0.25 μM.<sup><xref rid="ref22" ref-type="bibr">22</xref></sup> John et al. utilized <italic><italic>Ruta graveolens</italic></italic> leaves for the preparation
+of CQDs with an 18% quantum yield. The probe was used for the electrochemical
+sensing of TC.<sup><xref rid="ref23" ref-type="bibr">23</xref></sup></p><p>In this paper, biomass-derived
+CQDs were synthesized as a fluorescent
+nanoprobe from dried peels of <italic>C. limon</italic>, abbreviated as LP-CQDs. The synthesis methodology was purely maintained
+in green protocol without the usage of any chemicals with high quantum
+yield (49.5%). The fluorescent nanoprobe with inherent nitrogen was
+sustainable, simple, and inexpensive. The formation of LP-CQDs was
+stable and displayed excellent selectivity toward TC. Therefore, it
+was utilized as an efficacious probe for quantitative detection of
+TC in real samples of river, tap water, and tablet. The outcome of
+the present study possesses special aspects and offers many advantages
+compared to earlier literature studies: (i) The synthesis of LP-CQDs
+utilizes a readily available and eco-friendly biowaste with reduced
+time requirement; (ii) the synthesis was done without the incorporation
+of any harsh chemicals and complex techniques; (iii) high quantum
+yield was observed with nanomolar-level detection of TC; and (iv)
+the sensor is free from metallic components, enabling its safe application
+across various fields without any adverse effects.</p></sec><sec id="sec2" disp-level="1"><title>Materials and
+Methods</title><p>Lemon peels were taken from a
+local juice shop in Patiala, India.
+Tetracycline hydrochloride was procured from Sigma-Aldrich and used
+as such. Dialysis Membrane-110 was acquired from HiMedia Laboratories
+Private Limited. The chemicals essential to making solutions of metal
+ions and other analytes were bought from Loba Chemie. Deionized (D.I.)
+water was used for experiments.</p><sec id="sec2.1" disp-level="2"><title>Synthesis of Lemon Peel-Carbon Quantum Dots
+(LP-CQDs)</title><p>First, lemon peels were thoroughly cleaned with
+D.I. water and oven-dried
+at 90 °C, followed by grinding in a mixer. The powder was carbonized
+at 200 °C for 2 h in a muffle furnace. The collected black powder
+was dispersed in D.I. water, sonicated for 1 h, and transferred to
+a vial, which was retained for heating for 5 min at 150 °C (300
+W) under microwave irradiation. Collected solution was filtered with
+a 0.22 μm syringe filter and then kept in a dialysis bag (1
+day) to obtain light-brown-colored LP-CQDs (<xref rid="sch1" ref-type="fig">Scheme <xref rid="sch1" ref-type="fig">1</xref></xref>).</p><fig id="sch1" position="float"><?disp-level 3?><label>Scheme 1</label><caption><title>Fabrication of LP-CQDs from <italic><italic>Citrus limon</italic></italic> Peels</title></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="gr1" xlink:href="ao3c05424_0009.jpg"><?cloudpmc-path blobs/9cd0/10552100/966f2601e775/ao3c05424_0009.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 886?><?original-width 1500?><?scaled-height 443?><?scaled-width 750?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ao3c05424_0009.gif"><?cloudpmc-path blobs/9cd0/10552100/943f581fa8d4/ao3c05424_0009.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec><sec id="sec2.2" disp-level="2"><title>Sample-Solution Formulation</title><p>Standard
+solutions (1 mM)
+of different metal cations (Co<sup>2+</sup>, Fe<sup>3+</sup>, Zn<sup>2+</sup>, Al<sup>3+</sup>, Cr<sup>3+</sup>, Cu<sup>2+</sup>, Ni<sup>2+</sup>, Hg<sup>2+</sup>, Fe<sup>2+</sup>) and analytes (amoxicillin
+(AC), ofloxacin (OFX), ascorbic acid (AA), ciprofloxacin (CPX), TC,
+nitrobenzene (NB), levofloxacin (LF), streptomycin (SPM), chlortetracycline
+(CTC), and thiamethoxam (TM)) were prepared in D.I. water for the
+selectivity experiments of prepared LP-CQDs. 20 μL of LP-CQDs
+in 2 mL of D.I. water along with 0.1 mM of the analyte solution was
+pipetted in a cuvette, and emission spectra were measured. The sensitivity
+was studied using stock solution of 1 μΜ of TC.</p></sec><sec id="sec2.3" disp-level="2"><title>Real-Sample
+Analysis</title><p>To inspect the utility of the
+developed sensing system, the study was carried out with real samples
+(river water and tap water). The water sample was collected from the
+Bhakra River in Patiala. The collected samples were subjected to filtration
+using nylon filters before the analysis using nylon filters having
+a pore size of 0.45 μm. Following the addition of specific concentrations
+of TC (spiking) to the samples, LP-CQDs were added. The fluorescence
+studies were carried out at 330 nm.</p></sec><sec id="sec2.4" disp-level="2"><title>Measurement of Quantum
+Yield</title><p>Quantum yield (QY) is
+vital for analyzing properties of fluorescent materials. The QY of
+LP-CQDs in the presence of TC was recorded with quinine sulfate<sup><xref rid="ref24" ref-type="bibr">24</xref></sup> solution as reference (ϕ<sub>R</sub>=
+0.546) using <xref rid="eq1" ref-type="disp-formula">eq <xref rid="eq1" ref-type="disp-formula">1</xref></xref>:</p><disp-formula id="eq1"><label>1</label><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="ao3c05424_m001.jpg"><?cloudpmc-path blobs/9cd0/10552100/3145ff484b3d/ao3c05424_m001.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 39?><?original-width 160?><?scaled-height 39?><?scaled-width 160?></graphic></disp-formula><p>“ϕ<sub>s</sub>” and “ϕ<sub>R</sub>” denote the
+QY of LP-CQDs and quinine sulfate, respectively. “η”,
+“Abs”, and “A” refer to the refractive
+index, absorbance, and integral area of PL emission, respectively.
+The subscripts “R” and “S” represent reference
+and sample, respectively.</p></sec></sec><sec id="sec3" disp-level="1"><title>Results and Discussion</title><sec id="sec3.1" disp-level="2"><title>Characterizations</title><p>TEM was used to examine the morphology
+and size of the fabricated LP-CQDs. <xref rid="fig1" ref-type="fig">Figure <xref rid="fig1" ref-type="fig">1</xref></xref>a,b displays the nearly spherical particles
+with monodispersity. The inset of <xref rid="fig1" ref-type="fig">Figure <xref rid="fig1" ref-type="fig">1</xref></xref>a illustrates the particle size histogram
+ranging from 2 to 7 nm, having a particle size of 4.46 nm. Lattice
+fringes of 0.36 nm resemble the (002) graphitic plane (<xref rid="fig1" ref-type="fig">Figure <xref rid="fig1" ref-type="fig">1</xref></xref>b inset).<sup><xref rid="ref25" ref-type="bibr">25</xref></sup> The hydrodynamic particle size was calculated to be ∼52
+nm using DLS data (Supporting <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acsomega.3c05424/suppl_file/ao3c05424_si_001.pdf" ext-link-type="uri">Figure S1a</ext-link>). <xref rid="fig1" ref-type="fig">Figure <xref rid="fig1" ref-type="fig">1</xref></xref>c depicts
+the XRD of LP-CQDs with a diffraction peak at 2θ = 24.5°
+indexing to the C(002) plane.<sup><xref rid="ref25" ref-type="bibr">25</xref></sup> The <italic>d</italic>-spacing was determined by using Bragg’s equation
+(<italic>n</italic>λ = 2<italic>d</italic>sin θ), which
+is consistent with the HR-TEM results. The FTIR spectra in <xref rid="fig1" ref-type="fig">Figure <xref rid="fig1" ref-type="fig">1</xref></xref>d show a broad peak
+at 3200–3400 cm<sup>–1</sup>, which corresponds to the
+O–H/N–H stretching vibrations. A minor band appears
+at 2976 cm<sup>–1</sup> signifying C–H stretching vibration,
+and signals at 1732 and 1626 cm<sup>–1</sup> are attributed
+to C=O and C=C stretching vibrations, respectively.
+Signals at 1467 cm<sup>–1</sup> resemble C–N stretching.
+Peaks at 1266 and 1159 cm<sup>–1</sup> confirm the C–O
+stretching. The peak at 1088 cm<sup>–1</sup> is attributed
+to C=C bending vibrations.<sup><xref rid="ref26" ref-type="bibr">26</xref></sup> The
+occurrence of the hydrophilic functionalities on LP-CQDs, as obtained
+from FTIR analysis, signifies the reason for excellent water solubility.<sup><xref rid="ref23" ref-type="bibr">23</xref></sup> The zeta potential was −17. 5 mV affirms
+the abundance of negatively charged functional groups on LP-CQDs (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acsomega.3c05424/suppl_file/ao3c05424_si_001.pdf" ext-link-type="uri">Figure S1b</ext-link>).<sup><xref rid="ref27" ref-type="bibr">27</xref></sup></p><fig id="fig1" position="float"><?disp-level 3?><label>Figure 1</label><caption><p>(a) TEM image
+of LP-CQDs with the inset representing the size distribution
+histogram. (b) TEM image with the inset showing lattice spacing. (c)
+XRD spectrum and (d) FTIR spectrum of LP-CQDs.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="gr2" xlink:href="ao3c05424_0001.jpg"><?cloudpmc-path blobs/9cd0/10552100/4da12a698f5f/ao3c05424_0001.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1480?><?original-width 1810?><?scaled-height 592?><?scaled-width 724?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ao3c05424_0001.gif"><?cloudpmc-path blobs/9cd0/10552100/361850ef0840/ao3c05424_0001.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><p>An XPS analysis was conducted to determine the
+surface composition
+and oxidation states of LP-CQDs. The survey spectrum in <xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>a shows the peaks at 284.5,
+400.1, and 532.2 eV allocated to C (78.96%), N (5.67%), and O (15.37%),
+respectively.<sup><xref rid="ref28" ref-type="bibr">28</xref></sup> C 1s (<xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>b) high-resolution spectra
+showed three peaks at 284.7, 286.2, and 288.2 eV ascribed to C–C/C=C,
+C–O/C–N, and C=O/C=N groups, respectively.
+O 1s spectra exhibited peaks at 531.3, 532.6, and 534.0 eV conforming
+to C=O, C–O, and C–OH/C–O–C, respectively
+(<xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>c).<sup><xref rid="ref23" ref-type="bibr">23</xref></sup> N 1s spectra (<xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>d) showed peaks at 397.8 and 400.3 eV corresponding
+to pyridinic and pyrrolic N, respectively,<sup><xref rid="ref29" ref-type="bibr">29</xref></sup> while a strong peak was seen at 406.8, which is due to existence
+of −NO<sub>3</sub>.<sup><xref rid="ref30" ref-type="bibr">30</xref></sup> The occurrence
+of these functional groups indicates the hydrophilicity on the LP-CQD
+surface, which aligns with FTIR results.</p><fig id="fig2" position="float"><?disp-level 3?><label>Figure 2</label><caption><p>(a) Survey graph of LP-CQDs.
+High-resolution spectra of (b) C 1s,
+(c) O 1s, and (d) N 1s of LP-CQDs.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="gr3" xlink:href="ao3c05424_0002.jpg"><?cloudpmc-path blobs/9cd0/10552100/6b4892ddca15/ao3c05424_0002.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1109?><?original-width 1250?><?scaled-height 555?><?scaled-width 625?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ao3c05424_0002.gif"><?cloudpmc-path blobs/9cd0/10552100/0067806e477c/ao3c05424_0002.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><p>Raman spectra (<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>a) of LP-CQDs displayed two broad peaks at
+1368 and 1574 cm<sup>–1</sup> representing D (sp<sup>3</sup>-hybridized disordered
+D) and G (sp<sup>2</sup>-hybridized graphitic G) bands, respectively,
+with an <italic>I</italic><sub>D</sub>/<italic>I</italic><sub>G</sub> band intensity of 0.86.<sup><xref rid="ref23" ref-type="bibr">23</xref></sup> The observed <italic>I</italic><sub>D</sub>/<italic>I</italic><sub>G</sub> ratio is less
+than 1, signifying the well-graphitized carbon components.<sup><xref rid="ref23" ref-type="bibr">23</xref></sup> Raman results confirmed the existence of both
+sp<sup>2</sup> carbon (G) with defective sp<sup>3</sup> carbons (D)
+within LP-CQDs.<sup><xref rid="ref3" ref-type="bibr">3</xref></sup></p><fig id="fig3" position="float"><?disp-level 3?><label>Figure 3</label><caption><p>(a) Raman spectrum of
+LP-CQDs, and (b) UV–vis. absorption
+spectra with inset showing LP-CQDs in UV and Visible light, and (c)
+excitation and emission spectra of LP-CQDs.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="gr4" xlink:href="ao3c05424_0003.jpg"><?cloudpmc-path blobs/9cd0/10552100/d2adf9d0cacf/ao3c05424_0003.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 527?><?original-width 1906?><?scaled-height 211?><?scaled-width 762?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ao3c05424_0003.gif"><?cloudpmc-path blobs/9cd0/10552100/844c641783be/ao3c05424_0003.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec><sec id="sec3.2" disp-level="2"><title>Optical Studies of LP-CQDs</title><p>UV–vis absorption
+spectra were employed, in conjunction with fluorescence emission spectra,
+to investigate the optical properties. <xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>b shows a shoulder band at around 272 and
+320 nm, which are assigned to π–π* transitions
+of sp<sup>2</sup> C=C bonds and <italic>n</italic>–π*
+transitions of C=O of LP-CQDs.<sup><xref rid="ref31" ref-type="bibr">31</xref></sup> The LP-CQDs emit a strong emissive green fluorescence upon UV-light
+irradiation (365 nm), while light-brown fluorescence under visible
+light is seen, as depicted in the inset of <xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>b. This fluorescence emission of LP-CQDs
+is believed to be a result of radiative recombination between holes
+and electrons, which occurs due to photoinduced charge separation
+and surface site trapping.<sup><xref rid="ref32" ref-type="bibr">32</xref></sup> By employing <xref rid="eq1" ref-type="disp-formula">eq <xref rid="eq1" ref-type="disp-formula">1</xref></xref>, the fluorescence QY of
+LP-CQDs was 49.5%. For studying fluorescence behavior, the excitation
+and emission spectra were recorded, as illustrated in <xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>c. Upon excitation of 330 nm,
+LP-CQDs showed the maximum PL emission intensity at 445 nm.</p><p>The fluorescence emission spectra at different excitation wavelengths
+were studied, as shown in <xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>a. A bathochromic shift was observed in the emission
+wavelengths from 400 to 498 nm upon changing λ<sub>ex</sub>.
+The excitation-dependent emission observed in LP-CQDs can be attributed
+to factors such as the quantum confinement effect, presence of sp<sup>2</sup> aromatic domains, surface edge defects, and variations in
+size. These factors influence the fluorescence excitation energy.<sup><xref rid="ref33" ref-type="bibr">33</xref></sup></p><fig id="fig4" position="float"><?disp-level 3?><label>Figure 4</label><caption><p>(a) PL emission spectra of LP-CQDs under various excitation
+wavelengths,
+(b) The influence of pH (2–13) on PL emission behavior of LP-CQDs,
+(c) impact of irradiation time (in min), and (d) Effect of storage
+time (in days) on the fluorescence emission of LP-CQDs.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="gr5" xlink:href="ao3c05424_0004.jpg"><?cloudpmc-path blobs/9cd0/10552100/38f345275006/ao3c05424_0004.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1084?><?original-width 1334?><?scaled-height 542?><?scaled-width 667?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ao3c05424_0004.gif"><?cloudpmc-path blobs/9cd0/10552100/a3a0371ed567/ao3c05424_0004.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec><sec id="sec3.3" disp-level="2"><title>Stability Studies</title><p>Assessing the stability of LP-CQDs
+is a crucial factor to consider before proceeding with further sensing
+applications. Influence of pH, storage days, irradiation time, temperature,
+and storage conditions was studied on the PL intensity of LP-CQDs. <xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>b shows the slight
+increase in PL intensity as pH varied from 2 to 7, while a small decrease
+in PL intensity is seen as the pH value shifts toward 13. Variation
+in PL intensity of LP-CQDs occurred as a result of protonation and
+deprotonation of emissive sites on the CQD surface.<sup><xref rid="ref18" ref-type="bibr">18</xref>,<xref rid="ref34" ref-type="bibr">34</xref></sup> The maximum fluorescence intensity was seen at neutral pH, and further
+studies were performed at pH 7 of LP-CQDs. To evaluate the photostability,
+LP-CQDs were irradiated with a Xe-arc lamp up to 90 min and no noticeable
+change in intensity was observed (<xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>c). Additionally, LP-CQDs were subjected
+to a storage period of 55 days and PL spectra were periodically measured.
+These PL emission spectra showed minimal change in intensity throughout
+the duration (<xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>d). These studies confirm the remarkable stability of LP-CQDs. The
+temperature dependence (20–70 °C) of the fluorescence
+spectrum of LP-CQDs at 330 nm excitation is shown in <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acsomega.3c05424/suppl_file/ao3c05424_si_001.pdf" ext-link-type="uri">Figure S2a</ext-link>. The PL intensity of the synthesized LP-CQDs decreases
+with increase in temperature as the stability of the complex decreases.<sup><xref rid="ref35" ref-type="bibr">35</xref></sup> This may be attributed to the fact that the
+nonradiative decay rate increases with the temperature increase, which
+led to a decrease in quantum efficiency along with the PL intensity.<sup><xref rid="ref36" ref-type="bibr">36</xref></sup> Also, synthesized LP-CQDs were stored at room
+temperature (20 °C) and in a refrigerator (3 °C) to check
+the fluorescence stability and no significant difference in intensity
+was seen, confirming the stability of LP-CQDs (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acsomega.3c05424/suppl_file/ao3c05424_si_001.pdf" ext-link-type="uri">Figure S2b</ext-link>).</p></sec><sec id="sec3.4" disp-level="2"><title>Method Validation</title><p>The method developed
+was validated
+following the guidelines specified in ICHQ2(R1) to ensure its reliability
+and accuracy.<sup><xref rid="ref37" ref-type="bibr">37</xref></sup></p></sec><sec id="sec3.5" disp-level="2"><title>Linearity and Range</title><p>In order to assess the sensitivity
+of the prepared sensor, the effect of different concentrations of
+TC (nM) on the PL intensity of LP-CQDs was examined. <xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>a illustrates the gradual quenching
+of fluorescence intensity of LP-CQDs when exposed to different concentrations
+of TC. The quenching efficiency was evaluated by plotting the graph
+of <italic>F</italic><sub>0</sub>/<italic>F</italic> vs quencher [<italic>Q</italic>] concentration, following the principles of the Stern–Volmer
+equation.<sup><xref rid="ref38" ref-type="bibr">38</xref></sup></p><disp-formula id="eq2"><label>2</label><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="ao3c05424_m002.jpg"><?cloudpmc-path blobs/9cd0/10552100/3782046c5129/ao3c05424_m002.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 29?><?original-width 88?><?scaled-height 29?><?scaled-width 88?></graphic></disp-formula><fig id="fig5" position="float"><?disp-level 3?><label>Figure 5</label><caption><p>(a)
+Change in fluorescence
+intensity of LP-CQDs with the change
+in concentrations of TC. (b) Stern–Volmer plot of LP-CQDs.
+(c) Linear relation between fluorescence response (<italic>F</italic><sub>0</sub> – <italic>F</italic>/<italic>F</italic><sub>0</sub>) and different concentrations of TC with the inset image showing
+the TC structure. (d) B–H plot of TC with LP-CQDs.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="gr6" xlink:href="ao3c05424_0005.jpg"><?cloudpmc-path blobs/9cd0/10552100/ed015ac221b3/ao3c05424_0005.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1034?><?original-width 1361?><?scaled-height 517?><?scaled-width 680?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ao3c05424_0005.gif"><?cloudpmc-path blobs/9cd0/10552100/89f734b4ce4a/ao3c05424_0005.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><p><italic>K</italic><sub>SV</sub> signifies the Stern–Volmer
+quenching constant, <italic>F</italic><sub>0</sub> represents the
+PL intensity of LP-CQDs without quencher (i.e., TC), and <italic>F</italic> is the intensity with TC. <xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>b illustrates a linear correlation among values of <italic>F</italic><sub>0</sub>/<italic>F</italic> and the concentrations
+of TC ranging from 0 to 345 nM through a linear regression equation:</p><disp-formula id="eq3"><label>3</label><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="ao3c05424_m003.jpg"><?cloudpmc-path blobs/9cd0/10552100/e3a05a4ed586/ao3c05424_m003.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 17?><?original-width 216?><?scaled-height 17?><?scaled-width 216?></graphic></disp-formula><p>The values of the correlation
+coefficient (<italic>R</italic><sup>2</sup>) approaching unity in <xref rid="tbl1" ref-type="table">Table <xref rid="tbl1" ref-type="table">1</xref></xref> indicate the satisfactory
+linearity of the system.</p><table-wrap id="tbl1" position="float"><?disp-level 3?><label>Table 1</label><caption><title>Methodical Sensing
+Performance of
+the Developed Sensor for TC</title></caption><table frame="hsides" rules="groups" border="0"><colgroup span="1"><col align="left" span="1"/><col align="left" span="1"/></colgroup><thead><tr><th style="border:none;" align="center" colspan="1" rowspan="1">parameters</th><th style="border:none;" align="center" colspan="1" rowspan="1">TC</th></tr></thead><tbody><tr><td style="border:none;" align="left" colspan="1" rowspan="1">linearity range (nM)</td><td style="border:none;" align="left" colspan="1" rowspan="1">0–345</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">limit of detection<xref rid="t1fn1" ref-type="table-fn"><sup>a</sup></xref> (nM)</td><td style="border:none;" align="left" colspan="1" rowspan="1">50.4</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">limit of quantification<xref rid="t1fn2" ref-type="table-fn"><sup>b</sup></xref> (nM)</td><td style="border:none;" align="left" colspan="1" rowspan="1">168.1</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">regression equation</td><td style="border:none;" align="left" colspan="1" rowspan="1"><italic>F</italic><sub>0</sub>/<italic>F</italic> = 0.0066 [TC] + 0.835</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">correlation
+coefficient</td><td style="border:none;" align="left" colspan="1" rowspan="1">0.992</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">binding efficacy
+(nM<sup>–1</sup>)</td><td style="border:none;" align="left" colspan="1" rowspan="1">1828</td></tr></tbody></table><table-wrap-foot><fn id="t1fn1"><label>a</label><p>LOD = 3σ/<italic>K</italic>.</p></fn><fn id="t1fn2"><label>b</label><p>LOQ = 10σ/<italic>K;</italic> σ denotes the intercept’s standard deviation,
+and <italic>K</italic> is the slope.</p></fn></table-wrap-foot></table-wrap></sec><sec id="sec3.6" disp-level="2"><title>Limit of Detection (LOD) and Quantification (LOQ)</title><p>The
+detection limit for TC can be computed using 3σ/<italic>K</italic>, while the limit of quantification is computed using 10σ/<italic>K</italic> (<xref rid="tbl1" ref-type="table">Table <xref rid="tbl1" ref-type="table">1</xref></xref>), where σ denotes standard deviation (intercept) and <italic>K</italic> signifies the slope of the linear line. The detection
+limit calculated from <xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>c was 50.4 nM (<xref rid="tbl1" ref-type="table">Table <xref rid="tbl1" ref-type="table">1</xref></xref>). The LOQ value was 168.1 nM. <xref rid="tbl2" ref-type="table">Table <xref rid="tbl2" ref-type="table">2</xref></xref> demonstrates that the fabricated sensor
+demonstrates high sensitivity toward TC and boasts a lower detection
+limit when compared to other sensor systems documented in literature.</p><table-wrap id="tbl2" position="float"><?disp-level 3?><label>Table 2</label><caption><title>Comparison of Quantum-Dot-Based Sensing
+Systems for TC Detection</title></caption><table frame="hsides" rules="groups" border="0"><colgroup span="1"><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/></colgroup><thead><tr><th style="border:none;" align="center" colspan="1" rowspan="1">sr. no.</th><th style="border:none;" align="center" colspan="1" rowspan="1">sensor’s
+system</th><th style="border:none;" align="center" colspan="1" rowspan="1">linear range</th><th style="border:none;" align="center" colspan="1" rowspan="1">detection
+limit</th><th style="border:none;" align="center" colspan="1" rowspan="1">ref.</th></tr></thead><tbody><tr><td style="border:none;" align="left" colspan="1" rowspan="1">1</td><td style="border:none;" align="left" colspan="1" rowspan="1">N-CQDs</td><td style="border:none;" align="left" colspan="1" rowspan="1">0–100 μΜ</td><td style="border:none;" align="left" colspan="1" rowspan="1">0.344 μΜ</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref rid="ref11" ref-type="bibr">11</xref>)</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">2</td><td style="border:none;" align="left" colspan="1" rowspan="1">CDs</td><td style="border:none;" align="left" colspan="1" rowspan="1">10–400 μΜ</td><td style="border:none;" align="left" colspan="1" rowspan="1">6.0 μΜ</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref rid="ref39" ref-type="bibr">39</xref>)</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">3</td><td style="border:none;" align="left" colspan="1" rowspan="1">self-N-doped CQDs</td><td style="border:none;" align="left" colspan="1" rowspan="1">0.158–40 μΜ</td><td style="border:none;" align="left" colspan="1" rowspan="1">158 nM</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref rid="ref40" ref-type="bibr">40</xref>)</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">4</td><td style="border:none;" align="left" colspan="1" rowspan="1">CQDs</td><td style="border:none;" align="left" colspan="1" rowspan="1">1.0–60 μmol·L<sup>–1</sup></td><td style="border:none;" align="left" colspan="1" rowspan="1">0.17 μmol·L<sup>–1</sup></td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref rid="ref41" ref-type="bibr">41</xref>)</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">5</td><td style="border:none;" align="left" colspan="1" rowspan="1">N-GQDs</td><td style="border:none;" align="left" colspan="1" rowspan="1">0–60 μΜ</td><td style="border:none;" align="left" colspan="1" rowspan="1">0.21 μmol·L<sup>–1</sup></td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref rid="ref42" ref-type="bibr">42</xref>)</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">6</td><td style="border:none;" align="left" colspan="1" rowspan="1">S, N-CDs</td><td style="border:none;" align="left" colspan="1" rowspan="1">0–60 μΜ</td><td style="border:none;" align="left" colspan="1" rowspan="1">0.25 μΜ</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref rid="ref43" ref-type="bibr">43</xref>)</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">7</td><td style="border:none;" align="left" colspan="1" rowspan="1">S, N-CQDs</td><td style="border:none;" align="left" colspan="1" rowspan="1">1.88–60 μmol·L<sup>–1</sup></td><td style="border:none;" align="left" colspan="1" rowspan="1">0.56 μmol·L<sup>–1</sup></td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref rid="ref20" ref-type="bibr">20</xref>)</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">8</td><td style="border:none;" align="left" colspan="1" rowspan="1">N-CQDs</td><td style="border:none;" align="left" colspan="1" rowspan="1">0–600 nM</td><td style="border:none;" align="left" colspan="1" rowspan="1">60 nM</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref rid="ref23" ref-type="bibr">23</xref>)</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">9</td><td style="border:none;" align="left" colspan="1" rowspan="1">LP-CQDs</td><td style="border:none;" align="left" colspan="1" rowspan="1">0–345 nM</td><td style="border:none;" align="left" colspan="1" rowspan="1">50.4 nM</td><td style="border:none;" align="left" colspan="1" rowspan="1">present work</td></tr></tbody></table></table-wrap></sec><sec id="sec3.7" disp-level="2"><title>Binding Efficiency</title><p>A 1:1 linear Benesi–Hildebrand
+(B–H) equation was used to predict the excited-state binding
+constant in order to assess the binding interaction among LP-CQDs
+and TC.</p><disp-formula id="eq4"><label>4</label><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" xlink:href="ao3c05424_m004.jpg"><?cloudpmc-path blobs/9cd0/10552100/cb5670094d8f/ao3c05424_m004.jpg?><?cloudpmc-bucket cdn?><?image-server-status NEVER_LOAD?><?original-height 32?><?original-width 176?><?scaled-height 32?><?scaled-width 176?></graphic></disp-formula><p><italic>F</italic><sub>0</sub> and <italic>F</italic> signify PL intensities in the absence
+and presence of a quencher, i.e., TC. <italic>Q</italic> signifies
+the quencher's concentration. <italic>F</italic><sub>1</sub> is
+the
+intensity of 1:1 stoichiometric CQDs-TC. <italic>K</italic> represents
+the binding constant of CQDs with TC. The graph among (1/<italic>F</italic><sub>0</sub> – <italic>F</italic>) versus 1/[<italic>Q</italic>] shows a linear line with <italic>K</italic> = 1828 nM<sup>–1</sup> and <italic>R</italic><sup>2</sup> = 0.995 (<xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>d, <xref rid="tbl1" ref-type="table">Table <xref rid="tbl1" ref-type="table">1</xref></xref>).</p></sec><sec id="sec3.8" disp-level="2"><title>Precision Analysis</title><p>Three different
+concentrations and
+three replicas of each concentration were used in an experiment to
+determine the intraday and interday precisions. The %RSD value, which
+was below 2%, indicates that the method exhibits acceptable precision
+(<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acsomega.3c05424/suppl_file/ao3c05424_si_001.pdf" ext-link-type="uri">Table S1</ext-link>).</p></sec><sec id="sec3.9" disp-level="2"><title>Sensing of TC by LP-CQDs</title><p>While developing a potent
+sensor, it is crucial to thoroughly investigate the parameter of selectivity.
+The variation in the PL intensity of the LP-CQDs with 200 μL
+of the stock solution (1 mM) with different analytes was examined.
+It is clearly observed from <xref rid="fig6" ref-type="fig">Figure <xref rid="fig6" ref-type="fig">6</xref></xref>a that the maximum fluorescence intensity of LP-CQDs
+got reduced in the presence of TC. However, streptomycin (SPM) showed
+some quenching in intensity of LP-CQDs possibly due to hydrogen bond
+formation with surface groups of LP-CQDs but very less as compared
+to TC.<sup><xref rid="ref44" ref-type="bibr">44</xref></sup> Fe<sup>3+</sup> showed little
+quenching with LP-CQDs, which may be due to coordination complex formation
+(<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acsomega.3c05424/suppl_file/ao3c05424_si_001.pdf" ext-link-type="uri">Figure S3</ext-link>).<sup><xref rid="ref45" ref-type="bibr">45</xref></sup> Nevertheless, as shown by the interference investigations, none
+of these compounds significantly interfered with the detection of
+TC (<xref rid="fig6" ref-type="fig">Figure <xref rid="fig6" ref-type="fig">6</xref></xref>b). The
+selectivity was also studied under UV-light illumination, and it was
+seen that LP-CQDs have high selectivity for TC (<xref rid="fig6" ref-type="fig">Figure <xref rid="fig6" ref-type="fig">6</xref></xref>c). The reason for the high selectivity toward
+TC can be attributed to the fact that TC reacts with carboxyl and
+hydroxyl groups present on the LP-CQD surface, leading to quenching.<sup><xref rid="ref31" ref-type="bibr">31</xref></sup></p><fig id="fig6" position="float"><?disp-level 3?><label>Figure 6</label><caption><p>(a) Selectivity studies of LP-CQDs toward different analytes.
+(b)
+Interreference study with and without TC with diverse analytes. (c)
+Selectivity picture of LP-CQDs containing different analytes in UV-light
+irradiation.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="gr7" xlink:href="ao3c05424_0006.jpg"><?cloudpmc-path blobs/9cd0/10552100/22ce6e74386a/ao3c05424_0006.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 981?><?original-width 1347?><?scaled-height 490?><?scaled-width 673?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ao3c05424_0006.gif"><?cloudpmc-path blobs/9cd0/10552100/6631f8a886c0/ao3c05424_0006.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><p>Under optimal conditions, a range
+of TC concentrations
+(0–345
+nM) were added to determine the linear dynamic range and sensitivity
+of LP-CQDs toward TC. As shown in <xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>a, the intensity of LP-CQDs gradually decreased
+with an incremental rise in TC concentrations. <xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>b shows the linear response of <italic>F</italic><sub>0</sub>/<italic>F</italic> with TC concentrations by the regression
+equation (<italic>F</italic><sub>0</sub>/<italic>F</italic> = 0.0066
+[TC] + 0.835) having a 0.992 correlation coefficient. The detection
+limit was calculated to be 50.4 nM (<xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>c) within the linear range 0–345 nM,
+which is significantly lower than the sensitivity parameters reported
+in earlier studies (<xref rid="tbl2" ref-type="table">Table <xref rid="tbl2" ref-type="table">2</xref></xref>). The LOQ was calculated to be 168.1 nM. The binding efficiency
+plot between (1/<italic>F</italic><sub>0</sub> – <italic>F</italic>) vs 1/[<italic>Q</italic>] shows a linear line with <italic>K</italic> = 1828 nM<sup>–1</sup>, <italic>R</italic><sup>2</sup> =
+0.995 (<xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>d).
+Based on the results, the developed sensor offers rapid and facile
+detection of TC.</p></sec><sec id="sec3.10" disp-level="2"><title>Quenching Mechanism</title><p>The fluorescence
+intensity of LP-CQDs
+got quenched (76.1%) in the presence of TC. The underlying process
+of the plausible quenching mechanism was investigated through a number
+of experiments. Commonly, fluorescence quenching can be attributed
+to five main mechanisms, namely, the inner filter effect (IFE), dynamic
+quenching, static quenching, photoinduced electron transfer (PET),
+and Forster energy resonance transfer (FRET).<sup><xref rid="ref46" ref-type="bibr">46</xref></sup> First, optical properties of LP-CQDs and TC were studied to investigate
+the possibility of IFE. <xref rid="fig7" ref-type="fig">Figure <xref rid="fig7" ref-type="fig">7</xref></xref>a exhibits the excitation and emission spectra of LP-CQDs
+along with the absorption spectra of TC. Here, the TC had strong absorption
+peaks at 274 and 341 nm, which overlap with the excitation spectra
+of LP-CQDs. The phenomenon referred to as the IFE occurs when there
+is an overlap between the absorption band of the absorber with the
+excitation/emission band of the fluorophore.<sup><xref rid="ref47" ref-type="bibr">47</xref></sup> Hence, the fluorescence quenching is attributed to the IFE. As a
+result, TCs would absorb the probe’s excitation light, lowering
+its fluorescence intensity without affecting its lifetime.<sup><xref rid="ref48" ref-type="bibr">48</xref></sup> Moreover, fluorescence studies of LP-CQDs with
+and without TC were performed to validate the quenching mechanism.
+The average lifetime values of LP-CQDs were 2.09 and 2.03 ns with
+the addition of TC, showing minimal change in the values of average
+lifetime (<xref rid="fig7" ref-type="fig">Figure <xref rid="fig7" ref-type="fig">7</xref></xref>b, <xref rid="tbl3" ref-type="table">Table <xref rid="tbl3" ref-type="table">3</xref></xref>), which signifies
+negligible electron transfer between LP-CQDs and TC; thus, the mechanism
+was attributed to the IFE.<sup><xref rid="ref49" ref-type="bibr">49</xref>,<xref rid="ref50" ref-type="bibr">50</xref></sup> Furthermore, the mechanism
+was confirmed by the UV–vis spectra of LP-CQDs, TC, and LP-CQDs
++ TC. <xref rid="fig7" ref-type="fig">Figure <xref rid="fig7" ref-type="fig">7</xref></xref>c shows
+the strengthening of the absorption peak in the presence of TC with
+no change in peak positions, signifying that no new substance was
+formed from LP-CQDs and TC.<sup><xref rid="ref10" ref-type="bibr">10</xref></sup><xref rid="sch2" ref-type="fig">Scheme <xref rid="sch2" ref-type="fig">2</xref></xref> shows the plausible
+detection mechanism.</p><fig id="fig7" position="float"><?disp-level 3?><label>Figure 7</label><caption><p>(a) Overlapping of absorption spectra of TC with excitation
+spectra
+of LP-CQDs. (b) Lifetime decay curves of LP-CQDs and LP-CQDs+ TC.
+(c) UV–vis absorption spectra of LP-CQDs, TC, and LP-CQDs +
+TC.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="gr8" xlink:href="ao3c05424_0007.jpg"><?cloudpmc-path blobs/9cd0/10552100/68507363dc83/ao3c05424_0007.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 1082?><?original-width 1413?><?scaled-height 541?><?scaled-width 706?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ao3c05424_0007.gif"><?cloudpmc-path blobs/9cd0/10552100/5d4c894f0746/ao3c05424_0007.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig><table-wrap id="tbl3" position="float"><?disp-level 3?><label>Table 3</label><caption><title>Fluorescence Lifetime
+Parameters of
+LP-CQDs in the Presence of TC</title></caption><table frame="hsides" rules="groups" border="0"><colgroup span="1"><col align="left" span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/></colgroup><thead><tr><th style="border:none;" align="center" colspan="1" rowspan="1">system</th><th style="border:none;" align="center" colspan="1" rowspan="1">τ<sub>1</sub> (ns)</th><th style="border:none;" align="center" colspan="1" rowspan="1"><italic>a</italic><sub>1</sub></th><th style="border:none;" align="center" colspan="1" rowspan="1">τ<sub>2</sub> (ns)</th><th style="border:none;" align="center" colspan="1" rowspan="1"><italic>a</italic><sub>2</sub></th><th style="border:none;" align="center" colspan="1" rowspan="1">τ<sub>3</sub> (ns)</th><th style="border:none;" align="center" colspan="1" rowspan="1"><italic>a</italic><sub>3</sub></th><th style="border:none;" align="center" colspan="1" rowspan="1"><xref rid="t3fn1" ref-type="table-fn"><sup>a</sup></xref>&lt;τ<sub>av</sub>&gt; (ns)</th><th style="border:none;" align="center" colspan="1" rowspan="1">χ<sup>2</sup></th></tr></thead><tbody><tr><td style="border:none;" align="left" colspan="1" rowspan="1">LP-CQDs</td><td style="border:none;" align="center" colspan="1" rowspan="1">2.92</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.32</td><td style="border:none;" align="center" colspan="1" rowspan="1">5.61</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.15</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.62</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.53</td><td style="border:none;" align="center" colspan="1" rowspan="1">2.09</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.94</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">LP-CQDs + TC</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.97</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.28</td><td style="border:none;" align="center" colspan="1" rowspan="1">5.89</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.22</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.38</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.50</td><td style="border:none;" align="center" colspan="1" rowspan="1">2.03</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.93</td></tr></tbody></table><table-wrap-foot><fn id="t3fn1"><label>a</label><p>&lt;τ<sub>av</sub>&gt; (ns)
+=
+τ<sub>1</sub><italic>a</italic><sub>1</sub> + τ<sub>2</sub><italic>a</italic><sub>2</sub> + τ<sub>3</sub><italic>a</italic><sub>3</sub>.</p></fn></table-wrap-foot></table-wrap><fig id="sch2" position="float"><?disp-level 3?><label>Scheme 2</label><caption><title>Plausible Mechanism of TC Detection</title></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="gr9" xlink:href="ao3c05424_0010.jpg"><?cloudpmc-path blobs/9cd0/10552100/f0a607eb21f6/ao3c05424_0010.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 726?><?original-width 1750?><?scaled-height 290?><?scaled-width 700?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ao3c05424_0010.gif"><?cloudpmc-path blobs/9cd0/10552100/65b2c41298b7/ao3c05424_0010.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec><sec id="sec3.11" disp-level="2"><title>Real-Sample Analysis</title><p>To study the feasibility of the
+developed method, the detection of TC in real samples was done. River
+water was collected from Bhakra River (Patiala), tap water was taken
+from Patiala, and TC tablet (Abbott) was purchased from a local market.
+The standard addition method was followed for the analysis. <xref rid="tbl4" ref-type="table">Table <xref rid="tbl4" ref-type="table">4</xref></xref> represents the workability
+of LP-CQDs toward sensing of TC in river water, tap water, and tablet
+dosage. The data indicated a favorable percentage of recovery and
+a relative standard deviation (%RSD). The measured values demonstrated
+satisfactory precision, affirming the suitability of the prepared
+LP-CQDs for effective detection of TC in real samples.</p><table-wrap id="tbl4" position="float"><?disp-level 3?><label>Table 4</label><caption><title>Application of the Fabricated Sensor
+for TC Detection in Real Samples (<italic>n</italic> = 3)</title></caption><table frame="hsides" rules="groups" border="0"><colgroup span="1"><col align="left" span="1"/><col align="left" span="1"/><col align="char" char="." span="1"/><col align="left" span="1"/><col align="char" char="." span="1"/></colgroup><thead><tr><th style="border:none;" align="center" colspan="1" rowspan="1">sample</th><th style="border:none;" align="center" colspan="1" rowspan="1">spiked (μM)</th><th style="border:none;" align="center" colspan="1" rowspan="1">found (μM)</th><th style="border:none;" align="center" colspan="1" rowspan="1">recovery
+(%)</th><th style="border:none;" align="center" colspan="1" rowspan="1">RSD (%)</th></tr></thead><tbody><tr><td rowspan="3" style="border:none;" align="left" colspan="1"><bold>river
+water</bold></td><td style="border:none;" align="left" colspan="1" rowspan="1">0.5</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.48</td><td style="border:none;" align="left" colspan="1" rowspan="1">96.60</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.26</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">1</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.02</td><td style="border:none;" align="left" colspan="1" rowspan="1">102</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.29</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">1.5</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.48</td><td style="border:none;" align="left" colspan="1" rowspan="1">98.66</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.78</td></tr><tr><td rowspan="3" style="border:none;" align="left" colspan="1"><bold>tap water</bold></td><td style="border:none;" align="left" colspan="1" rowspan="1">0.5</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.51</td><td style="border:none;" align="left" colspan="1" rowspan="1">102.6</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.12</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">1</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.02</td><td style="border:none;" align="left" colspan="1" rowspan="1">101.9</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.52</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">1.5</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.47</td><td style="border:none;" align="left" colspan="1" rowspan="1">98.0</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.40</td></tr><tr><td rowspan="3" style="border:none;" align="left" colspan="1"><bold>TC supplement</bold></td><td style="border:none;" align="left" colspan="1" rowspan="1">0.5</td><td style="border:none;" align="center" colspan="1" rowspan="1">0.47</td><td style="border:none;" align="left" colspan="1" rowspan="1">94.80</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.46</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">1</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.03</td><td style="border:none;" align="left" colspan="1" rowspan="1">103</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.47</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">1.5</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.49</td><td style="border:none;" align="left" colspan="1" rowspan="1">99.53</td><td style="border:none;" align="center" colspan="1" rowspan="1">1.39</td></tr></tbody></table></table-wrap></sec><sec id="sec3.12" disp-level="2"><title>Application of the Synthesized LP-CQDs as
+Fluorescent Ink</title><p>The green synthesis of LP-CQDs from <italic>C. limon</italic> peels exhibits intrinsic fluorescence and
+excellent aqueous stability,
+indicating potential for utilization in paper-based devices and fluorescent
+ink. The solution of LP-CQDs was used to write the fluorescent characters
+(handwritten words and images), as shown in <xref rid="fig8" ref-type="fig">Figure <xref rid="fig8" ref-type="fig">8</xref></xref>a,b, without the requirement of any sample
+pretreatment. Also, a paper-based fluorescence strip was made using
+Whatman filter paper. It shows highly green luminescence under UV-light
+irradiation (<xref rid="fig8" ref-type="fig">Figure <xref rid="fig8" ref-type="fig">8</xref></xref>c). The disappearance of green fluorescence was seen in the presence
+of TC (<xref rid="fig8" ref-type="fig">Figure <xref rid="fig8" ref-type="fig">8</xref></xref>d) making
+it more reliable.</p><fig id="fig8" position="float"><?disp-level 3?><label>Figure 8</label><caption><p>Photographs of LP-CQDs in fluorescent characters of handwritten
+(a) words and (b) images. (c) Paper-based fluorescent strip of LP-CQDs
+and (d) LP-CQDs in the presence of TC.</p></caption><alternatives><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="image" id="gr10" xlink:href="ao3c05424_0008.jpg"><?cloudpmc-path blobs/9cd0/10552100/a95a9a21d160/ao3c05424_0008.jpg?><?cloudpmc-bucket cdn?><?image-server-status LOAD_COMPLETED?><?original-height 710?><?original-width 1250?><?scaled-height 355?><?scaled-width 625?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" content-type="thumb" xlink:href="ao3c05424_0008.gif"><?cloudpmc-path blobs/9cd0/10552100/4c8fd0458270/ao3c05424_0008.gif?><?cloudpmc-bucket cdn?></graphic></alternatives></fig></sec></sec><sec id="sec4" disp-level="1"><title>Conclusions</title><p>The present study employed a cost-efficacious
+and environmentally
+friendly method to produce highly water-soluble fluorescent CQDs from
+lemon peel. Microwave irradiation was used without the addition of
+chemical substituents in the synthesis process. Intrinsic nitrogen-functionalized
+CQDs have been obtained without the use of any dopants. The prepared
+LP-CQDs are stable and emit green luminescence exhibiting excitation-dependent
+emission ranging from 240 to 410 nm. LP-CQDs act as a nanosensor for
+the highly sensitive and selective detection of TC with 76.1% quenching
+with a 50.4 nM detection limit in the concentration range of 0–345
+nM. The fluorescence quenching was accredited to the IFE. Validation
+of the prepared sensor was conducted following the recommendations
+outlined by ICH. Furthermore, the developed method was successfully
+employed to detect TC in real samples, demonstrating acceptable precision
+and %RSD values. Also, LP-CQDs were utilized as fluorescent inks for
+drawing and writing without any chemical alteration. It was further
+successfully used to make a paper-based fluorescence strip. The present
+method and detection strategy offer an affordable, convenient, and
+sustainable approach for the detection of TC in diverse applications.</p></sec><sec id="ack1" sec-type="ack" disp-level="1"><title>Acknowledgments</title><p>A.K. is grateful to the TIET-VT
+Center of Excellence
+in Emerging Materials (CEEMS) for the fellowship. The authors are
+grateful to IIT Roorkee for XPS analysis; to CIL, PU, Chandigarh,
+for HR-TEM analysis; to SPMS, TIET, Patiala, for XRD and Raman analyses;
+to B. N. Chudasama for zeta potential analysis; and to Prof. Vijay
+Luxami for lifetime studies. B.M. acknowledges financial assistance
+from the Science and Engineering Research Board (SERB) for the SRG
+grant (SRG/2022/000942).</p></sec><sec id="notes1" disp-level="1"><title>Supporting Information Available</title><p>The Supporting Information is
+available free of charge at <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.acs.org/doi/10.1021/acsomega.3c05424?goto=supporting-info" ext-link-type="uri">https://pubs.acs.org/doi/10.1021/acsomega.3c05424</ext-link>.</p><list list-type="simple" id="silist"><list-item><p>Characterizations; precision
+data for detection of TC
+by the fabricated sensor; DLS size distribution; zeta potential of
+LP-CQDs; effect of temperature and storage conditions on the fluorescence
+stability of LP-CQDs; and selectivity of LP-CQDs with different metal
+ions (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acsomega.3c05424/suppl_file/ao3c05424_si_001.pdf" ext-link-type="uri">PDF</ext-link>)</p></list-item></list></sec><sec id="notes2" disp-level="1"><p>The authors
+declare no competing financial interest.</p></sec><sec id="sec21" disp-level="1"><title>Supplementary Material</title><supplementary-material id="sifile1" position="float"><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ao3c05424_si_001.pdf" mimetype="application" mime-subtype="pdf"><?cloudpmc-path 9cd0/10552100/e9f8cb74b438/ao3c05424_si_001.pdf?><?cloudpmc-bucket app?><?size 382053?><caption><p>ao3c05424_si_001.pdf</p></caption></media></supplementary-material></sec><sec id="ref-list1" sec-type="ref-list" disp-level="1"><title>References</title><sec id="ref-list1_sec2" disp-level="2"><ref-list><ref id="ref1"><mixed-citation id="cit1"><named-content content-type="citation-string">Sudha P. N.; Sangeetha K.; Vijayalakshmi K.; Barhoum A.. Nanomaterials
+History, Classification, Unique Properties, Production and Market. In Emerging applications of nanoparticles and architecture
+nanostructures; Elsevier, 2018; pp 341–384.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="title=Emerging applications of nanoparticles and architecture nanostructures&amp;publication_year=2018&amp;"/></mixed-citation></ref><ref id="ref2"><mixed-citation id="cit2"><named-content content-type="citation-string">Sohal N.; Maity B.; Basu S.
+Morphology-Dependent
+Performance
+of MnO2 Nanostructure-Carbon Dot-Based Biosensors for the Detection
+of Glutathione. ACS Appl. Bio Mater.
+2021, 4 (6), 5158–5168. 10.1021/acsabm.1c00353.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/acsabm.1c00353"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="35006999"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=ACS Appl. Bio Mater.&amp;title=Morphology-Dependent Performance of MnO2 Nanostructure-Carbon Dot-Based Biosensors for the Detection of Glutathione&amp;author=N. Sohal&amp;author=B. Maity&amp;author=S. Basu&amp;volume=4&amp;issue=6&amp;publication_year=2021&amp;pages=5158-5168&amp;pmid=35006999&amp;doi=10.1021/acsabm.1c00353&amp;"/></mixed-citation></ref><ref id="ref3"><mixed-citation id="cit3"><named-content content-type="citation-string">Kundu A.; Maity B.; Basu S.
+Rice Husk-Derived Carbon Quantum
+Dots-Based Dual-Mode nanoprobe for Selective and Sensitive Detection
+of Fe3+ and Fluoroquinolones. ACS Biomater.
+Sci. Eng.
+2022, 8, 4764. 10.1021/acsbiomaterials.2c00798.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/acsbiomaterials.2c00798"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="36200295"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=ACS Biomater. Sci. Eng.&amp;title=Rice Husk-Derived Carbon Quantum Dots-Based Dual-Mode nanoprobe for Selective and Sensitive Detection of Fe3+ and Fluoroquinolones&amp;author=A. Kundu&amp;author=B. Maity&amp;author=S. Basu&amp;volume=8&amp;publication_year=2022&amp;pages=4764&amp;pmid=36200295&amp;doi=10.1021/acsbiomaterials.2c00798&amp;"/></mixed-citation></ref><ref id="ref4"><mixed-citation id="cit4"><named-content content-type="citation-string">Khan Z. M. S. H.; Rahman R. S.; Shumaila; Islam S.; Zulfequar M.
+Hydrothermal
+Treatment of Red Lentils for the Synthesis of Fluorescent Carbon Quantum
+Dots and Its Application for Sensing Fe3+. Opt.
+Mater. (Amst.)
+2019, 91, 386–395. 10.1016/j.optmat.2019.03.054.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.optmat.2019.03.054"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Opt. Mater. (Amst.)&amp;title=Hydrothermal Treatment of Red Lentils for the Synthesis of Fluorescent Carbon Quantum Dots and Its Application for Sensing Fe3+&amp;author=Z. M. S. H. Khan&amp;author=R. S. Rahman&amp;author= Shumaila&amp;author=S. Islam&amp;author=M. Zulfequar&amp;volume=91&amp;publication_year=2019&amp;pages=386-395&amp;doi=10.1016/j.optmat.2019.03.054&amp;"/></mixed-citation></ref><ref id="ref5"><mixed-citation id="cit5"><named-content content-type="citation-string">Atchudan R.; Edison T. N. J. I.; Aseer K. R.; Perumal S.; Karthik N.; Lee Y. R.
+Highly Fluorescent Nitrogen-Doped
+Carbon Dots Derived
+from Phyllanthus Acidus Utilized as a Fluorescent Probe for Label-Free
+Selective Detection of Fe3+ Ions, Live Cell Imaging and Fluorescent
+Ink. Biosens. Bioelectron.
+2018, 99, 303–311. 10.1016/j.bios.2017.07.076.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.bios.2017.07.076"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="28780346"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Biosens. Bioelectron.&amp;title=Highly Fluorescent Nitrogen-Doped Carbon Dots Derived from Phyllanthus Acidus Utilized as a Fluorescent Probe for Label-Free Selective Detection of Fe3+ Ions, Live Cell Imaging and Fluorescent Ink&amp;author=R. Atchudan&amp;author=T. N. J. I. Edison&amp;author=K. R. Aseer&amp;author=S. Perumal&amp;author=N. Karthik&amp;volume=99&amp;publication_year=2018&amp;pages=303-311&amp;pmid=28780346&amp;doi=10.1016/j.bios.2017.07.076&amp;"/></mixed-citation></ref><ref id="ref6"><mixed-citation id="cit6"><named-content content-type="citation-string">Jones S. S.; Sahatiya P.; Badhulika S.
+One Step,
+High Yield Synthesis of
+Amphiphilic Carbon Quantum Dots Derived from Chia Seeds: A Solvatochromic
+Study. New J. Chem.
+2017, 41 (21), 13130–13139. 10.1039/C7NJ03513F.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/C7NJ03513F"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=New J. Chem.&amp;title=One Step, High Yield Synthesis of Amphiphilic Carbon Quantum Dots Derived from Chia Seeds: A Solvatochromic Study&amp;author=S. S. Jones&amp;author=P. Sahatiya&amp;author=S. Badhulika&amp;volume=41&amp;issue=21&amp;publication_year=2017&amp;pages=13130-13139&amp;doi=10.1039/C7NJ03513F&amp;"/></mixed-citation></ref><ref id="ref7"><mixed-citation id="cit7"><named-content content-type="citation-string">Chatzimitakos T.; Kasouni A.; Sygellou L.; Avgeropoulos A.; Troganis A.; Stalikas C.
+Two of a Kind but Different:
+Luminescent
+Carbon Quantum Dots from Citrus Peels for Iron and Tartrazine Sensing
+and Cell Imaging. Talanta
+2017, 175, 305–312. 10.1016/j.talanta.2017.07.053.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.talanta.2017.07.053"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="28841995"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Talanta&amp;title=Two of a Kind but Different: Luminescent Carbon Quantum Dots from Citrus Peels for Iron and Tartrazine Sensing and Cell Imaging&amp;author=T. Chatzimitakos&amp;author=A. Kasouni&amp;author=L. Sygellou&amp;author=A. Avgeropoulos&amp;author=A. Troganis&amp;volume=175&amp;publication_year=2017&amp;pages=305-312&amp;pmid=28841995&amp;doi=10.1016/j.talanta.2017.07.053&amp;"/></mixed-citation></ref><ref id="ref8"><mixed-citation id="cit8"><named-content content-type="citation-string">Tyagi A.; Tripathi K. M.; Singh N.; Choudhary S.; Gupta R. K.
+Green Synthesis of Carbon Quantum
+Dots from Lemon Peel
+Waste: Applications in Sensing and Photocatalysis. RSC Adv.
+2016, 6 (76), 72423–72432. 10.1039/C6RA10488F.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/C6RA10488F"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=RSC Adv.&amp;title=Green Synthesis of Carbon Quantum Dots from Lemon Peel Waste: Applications in Sensing and Photocatalysis&amp;author=A. Tyagi&amp;author=K. M. Tripathi&amp;author=N. Singh&amp;author=S. Choudhary&amp;author=R. K. Gupta&amp;volume=6&amp;issue=76&amp;publication_year=2016&amp;pages=72423-72432&amp;doi=10.1039/C6RA10488F&amp;"/></mixed-citation></ref><ref id="ref9"><mixed-citation id="cit9"><named-content content-type="citation-string">Su A.; Wang D.; Shu X.; Zhong Q.; Chen Y.; Liu J.; Wang Y.
+Synthesis
+of Fluorescent Carbon Quantum Dots from Dried
+Lemon Peel for Determination of Carmine in Drinks. Chem. Res. Chin. Univ.
+2018, 34 (2), 164–168. 10.1007/s40242-018-7286-z.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/s40242-018-7286-z"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Chem. Res. Chin. Univ.&amp;title=Synthesis of Fluorescent Carbon Quantum Dots from Dried Lemon Peel for Determination of Carmine in Drinks&amp;author=A. Su&amp;author=D. Wang&amp;author=X. Shu&amp;author=Q. Zhong&amp;author=Y. Chen&amp;volume=34&amp;issue=2&amp;publication_year=2018&amp;pages=164-168&amp;doi=10.1007/s40242-018-7286-z&amp;"/></mixed-citation></ref><ref id="ref10"><mixed-citation id="cit10"><named-content content-type="citation-string">Qi H.; Huang D.; Jing J.; Ran M.; Jing T.; Zhao M.; Zhang C.; Sun X.; Sami R.; Benajiba N.
+Transforming Waste into Value: Pomelo-Peel-Based
+Nitrogen-Doped
+Carbon Dots for the Highly Selective Detection of Tetracycline. RSC Adv.
+2022, 12 (12), 7574–7583. 10.1039/D2RA00134A.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/D2RA00134A"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC8982453"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="35424683"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=RSC Adv.&amp;title=Transforming Waste into Value: Pomelo-Peel-Based Nitrogen-Doped Carbon Dots for the Highly Selective Detection of Tetracycline&amp;author=H. Qi&amp;author=D. Huang&amp;author=J. Jing&amp;author=M. Ran&amp;author=T. Jing&amp;volume=12&amp;issue=12&amp;publication_year=2022&amp;pages=7574-7583&amp;pmid=35424683&amp;doi=10.1039/D2RA00134A&amp;"/></mixed-citation></ref><ref id="ref11"><mixed-citation id="cit11"><named-content content-type="citation-string">Wang C.; Sun Q.; Yang M.; Liu E.; Xue W.; Fan J.
+Preparation
+of Highly Luminescent Nitrogen-Doped Carbon Quantum Dots and Their
+Detection of Tetracycline Antibiotics. Colloids
+Surf., A
+2022, 653, 129982 10.1016/j.colsurfa.2022.129982.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.colsurfa.2022.129982"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Colloids Surf., A&amp;title=Preparation of Highly Luminescent Nitrogen-Doped Carbon Quantum Dots and Their Detection of Tetracycline Antibiotics&amp;author=C. Wang&amp;author=Q. Sun&amp;author=M. Yang&amp;author=E. Liu&amp;author=W. Xue&amp;volume=653&amp;publication_year=2022&amp;pages=129982&amp;doi=10.1016/j.colsurfa.2022.129982&amp;"/></mixed-citation></ref><ref id="ref12"><mixed-citation id="cit12"><named-content content-type="citation-string">Zhao W.; Zuo H.; Guo Y.; Liu K.; Wang S.; He L.; Jiang X.; Xiang G.; Zhang S.
+Porous Covalent Triazine-Terphenyl
+Polymer as Hydrophilic–Lipophilic Balanced Sorbent for Solid
+Phase Extraction of Tetracyclines in Animal Derived Foods. Talanta
+2019, 201, 426–432. 10.1016/j.talanta.2019.04.010.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.talanta.2019.04.010"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="31122445"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Talanta&amp;title=Porous Covalent Triazine-Terphenyl Polymer as Hydrophilic–Lipophilic Balanced Sorbent for Solid Phase Extraction of Tetracyclines in Animal Derived Foods&amp;author=W. Zhao&amp;author=H. Zuo&amp;author=Y. Guo&amp;author=K. Liu&amp;author=S. Wang&amp;volume=201&amp;publication_year=2019&amp;pages=426-432&amp;pmid=31122445&amp;doi=10.1016/j.talanta.2019.04.010&amp;"/></mixed-citation></ref><ref id="ref13"><mixed-citation id="cit13"><named-content content-type="citation-string">Wang G.; Zhang H. C.; Liu J.; Wang J. P.
+A Receptor-Based
+Chemiluminescence Enzyme Linked Immunosorbent Assay for Determination
+of Tetracyclines in Milk. Anal. Biochem.
+2019, 564, 40–46. 10.1016/j.ab.2018.10.017.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.ab.2018.10.017"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30339811"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Anal. Biochem.&amp;title=A Receptor-Based Chemiluminescence Enzyme Linked Immunosorbent Assay for Determination of Tetracyclines in Milk&amp;author=G. Wang&amp;author=H. C. Zhang&amp;author=J. Liu&amp;author=J. P. Wang&amp;volume=564&amp;publication_year=2019&amp;pages=40-46&amp;pmid=30339811&amp;doi=10.1016/j.ab.2018.10.017&amp;"/></mixed-citation></ref><ref id="ref14"><mixed-citation id="cit14"><named-content content-type="citation-string">Mu G.; Liu H.; Xu L.; Tian L.; Luan F.
+Matrix Solid-Phase
+Dispersion Extraction and Capillary Electrophoresis Determination
+of Tetracycline Residues in Milk. Food Anal.
+Methods
+2012, 5, 148–153. 10.1007/s12161-011-9225-1.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/s12161-011-9225-1"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Food Anal. Methods&amp;title=Matrix Solid-Phase Dispersion Extraction and Capillary Electrophoresis Determination of Tetracycline Residues in Milk&amp;author=G. Mu&amp;author=H. Liu&amp;author=L. Xu&amp;author=L. Tian&amp;author=F. Luan&amp;volume=5&amp;publication_year=2012&amp;pages=148-153&amp;doi=10.1007/s12161-011-9225-1&amp;"/></mixed-citation></ref><ref id="ref15"><mixed-citation id="cit15"><named-content content-type="citation-string">Sattayasamitsathit S.; Thavarungkul P.; Kanatharana P.
+Bismuth Film Electrode for Analysis
+of Tetracycline in Flow Injection System. Electroanal.:
+Int. J. Fundam. Pract. Aspects Electroanal.
+2007, 19 (4), 502–505. 10.1002/elan.200603726.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/elan.200603726"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Electroanal.: Int. J. Fundam. Pract. Aspects Electroanal.&amp;title=Bismuth Film Electrode for Analysis of Tetracycline in Flow Injection System&amp;author=S. Sattayasamitsathit&amp;author=P. Thavarungkul&amp;author=P. Kanatharana&amp;volume=19&amp;issue=4&amp;publication_year=2007&amp;pages=502-505&amp;doi=10.1002/elan.200603726&amp;"/></mixed-citation></ref><ref id="ref16"><mixed-citation id="cit16"><named-content content-type="citation-string">Charoenraks T.; Chuanuwatanakul S.; Honda K.; Yamaguchi Y.; Chailapakul O.
+Analysis of
+Tetracycline Antibiotics Using HPLC with
+Pulsed Amperometric Detection. Anal. Sci.
+2005, 21 (3), 241–245. 10.2116/analsci.21.241.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.2116/analsci.21.241"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="15790106"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Anal. Sci.&amp;title=Analysis of Tetracycline Antibiotics Using HPLC with Pulsed Amperometric Detection&amp;author=T. Charoenraks&amp;author=S. Chuanuwatanakul&amp;author=K. Honda&amp;author=Y. Yamaguchi&amp;author=O. Chailapakul&amp;volume=21&amp;issue=3&amp;publication_year=2005&amp;pages=241-245&amp;pmid=15790106&amp;doi=10.2116/analsci.21.241&amp;"/></mixed-citation></ref><ref id="ref17"><mixed-citation id="cit17"><named-content content-type="citation-string">Kundu A.; Maity B.; Basu S.
+Coal-Derived Graphene Quantum Dots
+with a Mn2+/Mn7+ nanosensor for Selective Detection of Glutathione
+by a Fluorescence Switch-off-on Assay. New J.
+Chem.
+2022, 46 (16), 7545–7556. 10.1039/D2NJ00220E.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/D2NJ00220E"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=New J. Chem.&amp;title=Coal-Derived Graphene Quantum Dots with a Mn2+/Mn7+ nanosensor for Selective Detection of Glutathione by a Fluorescence Switch-off-on Assay&amp;author=A. Kundu&amp;author=B. Maity&amp;author=S. Basu&amp;volume=46&amp;issue=16&amp;publication_year=2022&amp;pages=7545-7556&amp;doi=10.1039/D2NJ00220E&amp;"/></mixed-citation></ref><ref id="ref18"><mixed-citation id="cit18"><named-content content-type="citation-string">Sohal N.; Bhatia S. K.; Basu S.; Maity B.
+nanomolar Level Detection
+of Metal Ions by Improving the monodispersity and Stability of Nitrogen-Doped
+Graphene Quantum Dots. New J. Chem.
+2021, 45 (42), 19941–19949. 10.1039/D1NJ04551B.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/D1NJ04551B"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=New J. Chem.&amp;title=nanomolar Level Detection of Metal Ions by Improving the monodispersity and Stability of Nitrogen-Doped Graphene Quantum Dots&amp;author=N. Sohal&amp;author=S. K. Bhatia&amp;author=S. Basu&amp;author=B. Maity&amp;volume=45&amp;issue=42&amp;publication_year=2021&amp;pages=19941-19949&amp;doi=10.1039/D1NJ04551B&amp;"/></mixed-citation></ref><ref id="ref19"><mixed-citation id="cit19"><named-content content-type="citation-string">Liu M. L.; Chen B.; Bin; Yang T.; Wang J.; Liu X. D.; Huang C. Z.
+One-Pot Carbonization Synthesis of
+Europium-Doped Carbon
+Quantum Dots for Highly Selective Detection of Tetracycline. Methods Appl. Fluoresc.
+2017, 5 (1), 015003 10.1088/2050-6120/aa5e2b.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1088/2050-6120/aa5e2b"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="28248640"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Methods Appl. Fluoresc.&amp;title=One-Pot Carbonization Synthesis of Europium-Doped Carbon Quantum Dots for Highly Selective Detection of Tetracycline&amp;author=M. L. Liu&amp;author=B. Chen&amp;author= Bin&amp;author=T. Yang&amp;author=J. Wang&amp;volume=5&amp;issue=1&amp;publication_year=2017&amp;pages=015003&amp;pmid=28248640&amp;doi=10.1088/2050-6120/aa5e2b&amp;"/></mixed-citation></ref><ref id="ref20"><mixed-citation id="cit20"><named-content content-type="citation-string">Fan Y.; Qiao W.; Long W.; Chen H.; Fu H.; Zhou C.; She Y.
+Detection
+of Tetracycline Antibiotics
+Using Fluorescent “Turn-off” Sensor Based on S, N-Doped
+Carbon Quantum Dots. Spectrochim. Acta, Part
+A
+2022, 274, 121033 10.1016/j.saa.2022.121033.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.saa.2022.121033"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="35305520"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Spectrochim. Acta, Part A&amp;title=Detection of Tetracycline Antibiotics Using Fluorescent “Turn-off” Sensor Based on S, N-Doped Carbon Quantum Dots&amp;author=Y. Fan&amp;author=W. Qiao&amp;author=W. Long&amp;author=H. Chen&amp;author=H. Fu&amp;volume=274&amp;publication_year=2022&amp;pages=121033&amp;pmid=35305520&amp;doi=10.1016/j.saa.2022.121033&amp;"/></mixed-citation></ref><ref id="ref21"><mixed-citation id="cit21"><named-content content-type="citation-string">Qi H.; Teng M.; Liu M.; Liu S.; Li J.; Yu H.; Teng C.; Huang Z.; Liu H.; Shao Q.; Umar A.; Ding T.; Gao Q.; Guo Z.
+Biomass-Derived
+Nitrogen-Doped Carbon Quantum Dots: Highly Selective Fluorescent Probe
+for Detecting Fe 3+ Ions and Tetracyclines. J. Colloid Interface Sci.
+2019, 539, 332–341. 10.1016/j.jcis.2018.12.047.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jcis.2018.12.047"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30594008"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Colloid Interface Sci.&amp;title=Biomass-Derived Nitrogen-Doped Carbon Quantum Dots: Highly Selective Fluorescent Probe for Detecting Fe 3+ Ions and Tetracyclines&amp;author=H. Qi&amp;author=M. Teng&amp;author=M. Liu&amp;author=S. Liu&amp;author=J. Li&amp;volume=539&amp;publication_year=2019&amp;pages=332-341&amp;pmid=30594008&amp;doi=10.1016/j.jcis.2018.12.047&amp;"/></mixed-citation></ref><ref id="ref22"><mixed-citation id="cit22"><named-content content-type="citation-string">Zhang Z.; Fan Z.
+Application of Cerium–Nitrogen
+Co-Doped Carbon Quantum Dots
+to the Detection of Tetracyclines Residues and Bioimaging. Microchem. J.
+2021, 165, 106139 10.1016/j.microc.2021.106139.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.microc.2021.106139"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Microchem. J.&amp;title=Application of Cerium–Nitrogen Co-Doped Carbon Quantum Dots to the Detection of Tetracyclines Residues and Bioimaging&amp;author=Z. Zhang&amp;author=Z. Fan&amp;volume=165&amp;publication_year=2021&amp;pages=106139&amp;doi=10.1016/j.microc.2021.106139&amp;"/></mixed-citation></ref><ref id="ref23"><mixed-citation id="cit23"><named-content content-type="citation-string">John B. K.; John N.; Korah B. K.; Thara C.; Abraham T.; Mathew B.
+Nitrogen-Doped Carbon Quantum Dots
+as a Highly Selective
+Fluorescent and Electrochemical Sensor for Tetracycline. J. Photochem. Photobiol., A
+2022, 432, 114060 10.1016/j.jphotochem.2022.114060.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jphotochem.2022.114060"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Photochem. Photobiol., A&amp;title=Nitrogen-Doped Carbon Quantum Dots as a Highly Selective Fluorescent and Electrochemical Sensor for Tetracycline&amp;author=B. K. John&amp;author=N. John&amp;author=B. K. Korah&amp;author=C. Thara&amp;author=T. Abraham&amp;volume=432&amp;publication_year=2022&amp;pages=114060&amp;doi=10.1016/j.jphotochem.2022.114060&amp;"/></mixed-citation></ref><ref id="ref24"><mixed-citation id="cit24"><named-content content-type="citation-string">Demasa J. N.; Crosby G. A.
+The Measurement
+of Photoluminescence Quantum Yields.
+1 A Review2. J. Chem. Phys.
+1968, 48, 4726.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Chem. Phys.&amp;title=The Measurement of Photoluminescence Quantum Yields. 1 A Review2&amp;author=J. N. Demasa&amp;author=G. A. Crosby&amp;volume=48&amp;publication_year=1968&amp;pages=4726&amp;"/></mixed-citation></ref><ref id="ref25"><mixed-citation id="cit25"><named-content content-type="citation-string">Atchudan R.; Edison T. N. J. I.; Perumal S.; Lee Y. R.
+Green Synthesis
+of Nitrogen-Doped Graphitic Carbon Sheets with Use of Prunus Persica
+for Supercapacitor Applications. Appl. Surf.
+Sci.
+2017, 393, 276–286. 10.1016/j.apsusc.2016.10.030.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.apsusc.2016.10.030"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Appl. Surf. Sci.&amp;title=Green Synthesis of Nitrogen-Doped Graphitic Carbon Sheets with Use of Prunus Persica for Supercapacitor Applications&amp;author=R. Atchudan&amp;author=T. N. J. I. Edison&amp;author=S. Perumal&amp;author=Y. R. Lee&amp;volume=393&amp;publication_year=2017&amp;pages=276-286&amp;doi=10.1016/j.apsusc.2016.10.030&amp;"/></mixed-citation></ref><ref id="ref26"><mixed-citation id="cit26"><named-content content-type="citation-string">Wang J.; An J.; Zhang Z.; Zhu H.; Liang X.; Yang S.; Sheng K.; Chen L.; Lu H.; Wang Y.
+High Fluorescent
+Nitrogen– Doped Carbon Dots Derived from Sanghuangporus Lonicericola
+for Detecting Tetracyclines in Aquaculture Water and Rat Serum Samples. Microchem. J.
+2023, 189, 108517 10.1016/j.microc.2023.108517.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.microc.2023.108517"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Microchem. J.&amp;title=High Fluorescent Nitrogen– Doped Carbon Dots Derived from Sanghuangporus Lonicericola for Detecting Tetracyclines in Aquaculture Water and Rat Serum Samples&amp;author=J. Wang&amp;author=J. An&amp;author=Z. Zhang&amp;author=H. Zhu&amp;author=X. Liang&amp;volume=189&amp;publication_year=2023&amp;pages=108517&amp;doi=10.1016/j.microc.2023.108517&amp;"/></mixed-citation></ref><ref id="ref27"><mixed-citation id="cit27"><named-content content-type="citation-string">Singh V. K.; Singh V.; Yadav P. K.; Chandra S.; Bano D.; Kumar V.; Koch B.; Talat M.; Hasan S. H.
+Bright-Blue-Emission
+Nitrogen and Phosphorus-Doped Carbon Quantum Dots as a Promising nanoprobe
+for Detection of Cr(vi) and Ascorbic Acid in Pure Aqueous Solution
+and in Living Cells. New J. Chem.
+2018, 42 (15), 12990–12997. 10.1039/C8NJ02126K.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/C8NJ02126K"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=New J. Chem.&amp;title=Bright-Blue-Emission Nitrogen and Phosphorus-Doped Carbon Quantum Dots as a Promising nanoprobe for Detection of Cr(vi) and Ascorbic Acid in Pure Aqueous Solution and in Living Cells&amp;author=V. K. Singh&amp;author=V. Singh&amp;author=P. K. Yadav&amp;author=S. Chandra&amp;author=D. Bano&amp;volume=42&amp;issue=15&amp;publication_year=2018&amp;pages=12990-12997&amp;doi=10.1039/C8NJ02126K&amp;"/></mixed-citation></ref><ref id="ref28"><mixed-citation id="cit28"><named-content content-type="citation-string">Kundu A.; Maity B.; Basu S.
+Orange Pomace-Derived
+Fluorescent
+Carbon Quantum Dots: Detection of Dual Analytes in the nanomolar Range. ACS Omega
+2023, 8 (24), 22178–22189. 10.1021/acsomega.3c02474.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/acsomega.3c02474"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmcid" xlink:href="PMC10285992"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="37360434"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=ACS Omega&amp;title=Orange Pomace-Derived Fluorescent Carbon Quantum Dots: Detection of Dual Analytes in the nanomolar Range&amp;author=A. Kundu&amp;author=B. Maity&amp;author=S. Basu&amp;volume=8&amp;issue=24&amp;publication_year=2023&amp;pages=22178-22189&amp;pmid=37360434&amp;doi=10.1021/acsomega.3c02474&amp;"/></mixed-citation></ref><ref id="ref29"><mixed-citation id="cit29"><named-content content-type="citation-string">Yang F.; Bao W.; Liu T.; Zhang B.; Huang S.; Yang W.; Li Y.; Li N.; Wang C.; Pan C.; Li Y.
+Nitrogen-Doped
+Graphene Quantum Dots Prepared by Electrolysis of Nitrogen-Doped Nanomesh
+Graphene for the Fluorometric Determination of Ferric Ions. Microchim. Acta
+2020, 187 (6), 1–10. 10.1007/s00604-020-04294-8.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/s00604-020-04294-8"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="32394285"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Microchim. Acta&amp;title=Nitrogen-Doped Graphene Quantum Dots Prepared by Electrolysis of Nitrogen-Doped Nanomesh Graphene for the Fluorometric Determination of Ferric Ions&amp;author=F. Yang&amp;author=W. Bao&amp;author=T. Liu&amp;author=B. Zhang&amp;author=S. Huang&amp;volume=187&amp;issue=6&amp;publication_year=2020&amp;pages=1-10&amp;pmid=32394285&amp;doi=10.1007/s00604-020-04294-8&amp;"/></mixed-citation></ref><ref id="ref30"><mixed-citation id="cit30"><named-content content-type="citation-string">Wang C.; Pan C.; Wei Z.; Liu J.; Song Z.; Ma W.; Wang M.; Mao L.
+One-Step Synthesis
+of Nitrogen-Doped
+Multi-Emission Carbon Dots and Their Fluorescent Sensing in HClO and
+Cellular Imaging. Microchim. Acta
+2021, 188, 1–11. 10.1007/s00604-021-04973-0.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/s00604-021-04973-0"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="34498123"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Microchim. Acta&amp;title=One-Step Synthesis of Nitrogen-Doped Multi-Emission Carbon Dots and Their Fluorescent Sensing in HClO and Cellular Imaging&amp;author=C. Wang&amp;author=C. Pan&amp;author=Z. Wei&amp;author=J. Liu&amp;author=Z. Song&amp;volume=188&amp;publication_year=2021&amp;pages=1-11&amp;pmid=34498123&amp;doi=10.1007/s00604-021-04973-0&amp;"/></mixed-citation></ref><ref id="ref31"><mixed-citation id="cit31"><named-content content-type="citation-string">Liang Y.-M.; Yang H.; Zhou B.; Chen Y.; Yang M.; Wei K.-S.; Yan X.-F.; Kang C.
+Waste Tobacco Leaves
+Derived Carbon Dots for Tetracycline Detection: Improving Quantitative
+Accuracy with the Aid of Chemometric Model. Anal. Chim. Acta
+2022, 1191, 339269 10.1016/j.aca.2021.339269.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.aca.2021.339269"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="35033278"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Anal. Chim. Acta&amp;title=Waste Tobacco Leaves Derived Carbon Dots for Tetracycline Detection: Improving Quantitative Accuracy with the Aid of Chemometric Model&amp;author=Y.-M. Liang&amp;author=H. Yang&amp;author=B. Zhou&amp;author=Y. Chen&amp;author=M. Yang&amp;volume=1191&amp;publication_year=2022&amp;pages=339269&amp;pmid=35033278&amp;doi=10.1016/j.aca.2021.339269&amp;"/></mixed-citation></ref><ref id="ref32"><mixed-citation id="cit32"><named-content content-type="citation-string">Ding H.; Yu S. B.; Wei J. S.; Xiong H. M.
+Full-Color
+Light-Emitting
+Carbon Dots with a Surface-State-Controlled Luminescence Mechanism. ACS Nano
+2016, 10 (1), 484–491. 10.1021/acsnano.5b05406.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/acsnano.5b05406"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26646584"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=ACS Nano&amp;title=Full-Color Light-Emitting Carbon Dots with a Surface-State-Controlled Luminescence Mechanism&amp;author=H. Ding&amp;author=S. B. Yu&amp;author=J. S. Wei&amp;author=H. M. Xiong&amp;volume=10&amp;issue=1&amp;publication_year=2016&amp;pages=484-491&amp;pmid=26646584&amp;doi=10.1021/acsnano.5b05406&amp;"/></mixed-citation></ref><ref id="ref33"><mixed-citation id="cit33"><named-content content-type="citation-string">Gan Z.; Xu H.; Hao Y.
+Mechanism for Excitation-Dependent Photoluminescence
+from Graphene Quantum Dots and Other Graphene Oxide Derivates: Consensus,
+Debates and Challenges. Nanoscale
+2016, 8 (15), 7794–7807. 10.1039/C6NR00605A.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/C6NR00605A"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="27030656"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nanoscale&amp;title=Mechanism for Excitation-Dependent Photoluminescence from Graphene Quantum Dots and Other Graphene Oxide Derivates: Consensus, Debates and Challenges&amp;author=Z. Gan&amp;author=H. Xu&amp;author=Y. Hao&amp;volume=8&amp;issue=15&amp;publication_year=2016&amp;pages=7794-7807&amp;pmid=27030656&amp;doi=10.1039/C6NR00605A&amp;"/></mixed-citation></ref><ref id="ref34"><mixed-citation id="cit34"><named-content content-type="citation-string">Kurniawan D.; Chiang W.-H.
+Microplasma-Enabled
+Colloidal Nitrogen-Doped Graphene
+Quantum Dots for Broad-Range Fluorescent PH Sensors. Carbon
+2020, 167, 675–684. 10.1016/j.carbon.2020.05.085.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.carbon.2020.05.085"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Carbon&amp;title=Microplasma-Enabled Colloidal Nitrogen-Doped Graphene Quantum Dots for Broad-Range Fluorescent PH Sensors&amp;author=D. Kurniawan&amp;author=W.-H. Chiang&amp;volume=167&amp;publication_year=2020&amp;pages=675-684&amp;doi=10.1016/j.carbon.2020.05.085&amp;"/></mixed-citation></ref><ref id="ref35"><mixed-citation id="cit35"><named-content content-type="citation-string">Zhang J.; Na L.; Jiang Y.; Lou D.; Jin L.
+Graphene Quantum Dots
+as a Fluorescence-Quenching Probe for Quantitative Analysis of Ponceau
+4R Solution. Anal. Methods
+2016, 8 (39), 7242–7246. 10.1039/C6AY02203K.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/C6AY02203K"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Anal. Methods&amp;title=Graphene Quantum Dots as a Fluorescence-Quenching Probe for Quantitative Analysis of Ponceau 4R Solution&amp;author=J. Zhang&amp;author=L. Na&amp;author=Y. Jiang&amp;author=D. Lou&amp;author=L. Jin&amp;volume=8&amp;issue=39&amp;publication_year=2016&amp;pages=7242-7246&amp;doi=10.1039/C6AY02203K&amp;"/></mixed-citation></ref><ref id="ref36"><mixed-citation id="cit36"><named-content content-type="citation-string">Li C.; Yue Y.
+Fluorescence Spectroscopy
+of Graphene Quantum Dots: Temperature Effect
+at Different Excitation Wavelengths. Nanotechnology
+2014, 25 (43), 435703 10.1088/0957-4484/25/43/435703.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1088/0957-4484/25/43/435703"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="25299977"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nanotechnology&amp;title=Fluorescence Spectroscopy of Graphene Quantum Dots: Temperature Effect at Different Excitation Wavelengths&amp;author=C. Li&amp;author=Y. Yue&amp;volume=25&amp;issue=43&amp;publication_year=2014&amp;pages=435703&amp;pmid=25299977&amp;doi=10.1088/0957-4484/25/43/435703&amp;"/></mixed-citation></ref><ref id="ref37"><mixed-citation id="cit37"><named-content content-type="citation-string">Guideline I. C. H. H. T.
+Validation of Analytical Procedures: Text and Methodology. Q2(R1)
+2005, 1 (20), 5.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Q2(R1)&amp;title=Validation of Analytical Procedures: Text and Methodology&amp;author=I. C. H. H. T. Guideline&amp;volume=1&amp;issue=20&amp;publication_year=2005&amp;pages=5&amp;"/></mixed-citation></ref><ref id="ref38"><mixed-citation id="cit38"><named-content content-type="citation-string">Lakowicz J. R.Principles of Fluorescence
+Spectroscopy; Springer, 2006. 10.1007/978-0-387-46312-4.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/978-0-387-46312-4"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="title=Principles of Fluorescence Spectroscopy&amp;publication_year=2006&amp;"/></mixed-citation></ref><ref id="ref39"><mixed-citation id="cit39"><named-content content-type="citation-string">Yan Y.; Liu J. H.; Li R. S.; Li Y. F.; Huang C. Z.; Zhen S. J.
+Carbon Dots Synthesized at Room Temperature for Detection
+of Tetracycline Hydrochloride. Anal. Chim. Acta
+2019, 1063, 144–151. 10.1016/j.aca.2019.02.047.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.aca.2019.02.047"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="30967178"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Anal. Chim. Acta&amp;title=Carbon Dots Synthesized at Room Temperature for Detection of Tetracycline Hydrochloride&amp;author=Y. Yan&amp;author=J. H. Liu&amp;author=R. S. Li&amp;author=Y. F. Li&amp;author=C. Z. Huang&amp;volume=1063&amp;publication_year=2019&amp;pages=144-151&amp;pmid=30967178&amp;doi=10.1016/j.aca.2019.02.047&amp;"/></mixed-citation></ref><ref id="ref40"><mixed-citation id="cit40"><named-content content-type="citation-string">Zhou R.; Chen C.; Hu J.; Liao X.; Hu H.; Tong Z.; Liang J.; Huang F.
+The Self-Nitrogen-Doped
+Carbon Quantum Dots Derived from Morus Alba L. Leaves for the Rapid
+Determination of Tetracycline. Ind. Crops Prod.
+2022, 188, 115705 10.1016/j.indcrop.2022.115705.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.indcrop.2022.115705"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Ind. Crops Prod.&amp;title=The Self-Nitrogen-Doped Carbon Quantum Dots Derived from Morus Alba L. Leaves for the Rapid Determination of Tetracycline&amp;author=R. Zhou&amp;author=C. Chen&amp;author=J. Hu&amp;author=X. Liao&amp;author=H. Hu&amp;volume=188&amp;publication_year=2022&amp;pages=115705&amp;doi=10.1016/j.indcrop.2022.115705&amp;"/></mixed-citation></ref><ref id="ref41"><mixed-citation id="cit41"><named-content content-type="citation-string">Wei X.; Lv L.; Zhang Z.; Guan W.
+Preparation of Molecularly Imprinted
+Fluorescence Sensor Based on Carbon Quantum Dots via Precipitation
+Polymerization for Fluorescence Detection of Tetracycline. J. Appl. Polym. Sci.
+2020, 137 (38), 49126. 10.1002/app.49126.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/app.49126"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Appl. Polym. Sci.&amp;title=Preparation of Molecularly Imprinted Fluorescence Sensor Based on Carbon Quantum Dots via Precipitation Polymerization for Fluorescence Detection of Tetracycline&amp;author=X. Wei&amp;author=L. Lv&amp;author=Z. Zhang&amp;author=W. Guan&amp;volume=137&amp;issue=38&amp;publication_year=2020&amp;pages=49126&amp;doi=10.1002/app.49126&amp;"/></mixed-citation></ref><ref id="ref42"><mixed-citation id="cit42"><named-content content-type="citation-string">Yang Y.; Liu Z.; Chen D.; Gu B.; Gao B.; Wang Z.; Guo Q.; Wang G.
+Multifunctional
+N-Doped Graphene Quantum Dots towards
+Tetracycline Detection, Temperature Sensing and High-Performance WLEDs. J. Photochem. Photobiol., A
+2021, 405, 112977 10.1016/j.jphotochem.2020.112977.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jphotochem.2020.112977"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Photochem. Photobiol., A&amp;title=Multifunctional N-Doped Graphene Quantum Dots towards Tetracycline Detection, Temperature Sensing and High-Performance WLEDs&amp;author=Y. Yang&amp;author=Z. Liu&amp;author=D. Chen&amp;author=B. Gu&amp;author=B. Gao&amp;volume=405&amp;publication_year=2021&amp;pages=112977&amp;doi=10.1016/j.jphotochem.2020.112977&amp;"/></mixed-citation></ref><ref id="ref43"><mixed-citation id="cit43"><named-content content-type="citation-string">Xing X.; Huang L.; Zhao S.; Xiao J.; Lan M.
+S, N-Doped
+Carbon Dots for Tetracyclines Sensing with a Fluorometric Spectral
+Response. Microchem. J.
+2020, 157, 105065 10.1016/j.microc.2020.105065.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.microc.2020.105065"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Microchem. J.&amp;title=S, N-Doped Carbon Dots for Tetracyclines Sensing with a Fluorometric Spectral Response&amp;author=X. Xing&amp;author=L. Huang&amp;author=S. Zhao&amp;author=J. Xiao&amp;author=M. Lan&amp;volume=157&amp;publication_year=2020&amp;pages=105065&amp;doi=10.1016/j.microc.2020.105065&amp;"/></mixed-citation></ref><ref id="ref44"><mixed-citation id="cit44"><named-content content-type="citation-string">Shi W.; Guo F.; Han M.; Yuan S.; Guan W.; Li H.; Huang H.; Liu Y.; Kang Z.
+N, S Co-Doped Carbon
+Dots as a Stable Bio-Imaging Probe for Detection of Intracellular
+Temperature and Tetracycline. J. Mater. Chem.
+B
+2017, 5 (18), 3293–3299. 10.1039/C7TB00810D.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/C7TB00810D"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="32264395"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Mater. Chem. B&amp;title=N, S Co-Doped Carbon Dots as a Stable Bio-Imaging Probe for Detection of Intracellular Temperature and Tetracycline&amp;author=W. Shi&amp;author=F. Guo&amp;author=M. Han&amp;author=S. Yuan&amp;author=W. Guan&amp;volume=5&amp;issue=18&amp;publication_year=2017&amp;pages=3293-3299&amp;pmid=32264395&amp;doi=10.1039/C7TB00810D&amp;"/></mixed-citation></ref><ref id="ref45"><mixed-citation id="cit45"><named-content content-type="citation-string">Deng X.; Feng Y.; Li H.; Du Z.; Teng Q.; Wang H.
+N-Doped Carbon Quantum Dots as Fluorescent Probes for Highly Selective
+and Sensitive Detection of Fe3+ Ions. Particuology
+2018, 41, 94–100. 10.1016/j.partic.2017.12.009.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.partic.2017.12.009"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Particuology&amp;title=N-Doped Carbon Quantum Dots as Fluorescent Probes for Highly Selective and Sensitive Detection of Fe3+ Ions&amp;author=X. Deng&amp;author=Y. Feng&amp;author=H. Li&amp;author=Z. Du&amp;author=Q. Teng&amp;volume=41&amp;publication_year=2018&amp;pages=94-100&amp;doi=10.1016/j.partic.2017.12.009&amp;"/></mixed-citation></ref><ref id="ref46"><mixed-citation id="cit46"><named-content content-type="citation-string">Zu F.; Yan F.; Bai Z.; Xu J.; Wang Y.; Huang Y.; Zhou X.
+The Quenching of the
+Fluorescence of Carbon Dots: A Review on Mechanisms
+and Applications. Microchim. Acta
+2017, 184 (7), 1899–1914. 10.1007/s00604-017-2318-9.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1007/s00604-017-2318-9"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Microchim. Acta&amp;title=The Quenching of the Fluorescence of Carbon Dots: A Review on Mechanisms and Applications&amp;author=F. Zu&amp;author=F. Yan&amp;author=Z. Bai&amp;author=J. Xu&amp;author=Y. Wang&amp;volume=184&amp;issue=7&amp;publication_year=2017&amp;pages=1899-1914&amp;doi=10.1007/s00604-017-2318-9&amp;"/></mixed-citation></ref><ref id="ref47"><mixed-citation id="cit47"><named-content content-type="citation-string">Lin M.; Zou H. Y.; Yang T.; Liu Z. X.; Liu H.; Huang C. Z.
+An Inner
+Filter Effect Based Sensor of Tetracycline
+Hydrochloride as Developed by Loading Photoluminescent Carbon Nanodots
+in the Electrospun Nanofibers. Nanoscale
+2016, 8 (5), 2999–3007. 10.1039/C5NR08177G.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1039/C5NR08177G"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="26781447"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=Nanoscale&amp;title=An Inner Filter Effect Based Sensor of Tetracycline Hydrochloride as Developed by Loading Photoluminescent Carbon Nanodots in the Electrospun Nanofibers&amp;author=M. Lin&amp;author=H. Y. Zou&amp;author=T. Yang&amp;author=Z. X. Liu&amp;author=H. Liu&amp;volume=8&amp;issue=5&amp;publication_year=2016&amp;pages=2999-3007&amp;pmid=26781447&amp;doi=10.1039/C5NR08177G&amp;"/></mixed-citation></ref><ref id="ref48"><mixed-citation id="cit48"><named-content content-type="citation-string">Zhao C.; Jiao Y.; Gao Z.; Yang Y.; Li H.
+N, S Co-Doped
+Carbon Dots for Temperature Probe and the Detection of Tetracycline
+Based on the Inner Filter Effect. J. Photochem.
+Photobiol., A
+2018, 367, 137–144. 10.1016/j.jphotochem.2018.08.023.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jphotochem.2018.08.023"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Photochem. Photobiol., A&amp;title=N, S Co-Doped Carbon Dots for Temperature Probe and the Detection of Tetracycline Based on the Inner Filter Effect&amp;author=C. Zhao&amp;author=Y. Jiao&amp;author=Z. Gao&amp;author=Y. Yang&amp;author=H. Li&amp;volume=367&amp;publication_year=2018&amp;pages=137-144&amp;doi=10.1016/j.jphotochem.2018.08.023&amp;"/></mixed-citation></ref><ref id="ref49"><mixed-citation id="cit49"><named-content content-type="citation-string">Han L.; Fan Y. Z.; Qing M.; Liu S. G.; Yang Y. Z.; Li N. B.; Luo H. Q.
+Smartphones
+and Test Paper-Assisted
+Ratiometric Fluorescent Sensors for Semi-Quantitative and Visual Assay
+of Tetracycline Based on the Target-Induced Synergistic Effect of
+Antenna Effect and Inner Filter Effect. ACS
+Appl. Mater. Interfaces
+2020, 12 (41), 47099–47107. 10.1021/acsami.0c15482.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1021/acsami.0c15482"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33003698"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=ACS Appl. Mater. Interfaces&amp;title=Smartphones and Test Paper-Assisted Ratiometric Fluorescent Sensors for Semi-Quantitative and Visual Assay of Tetracycline Based on the Target-Induced Synergistic Effect of Antenna Effect and Inner Filter Effect&amp;author=L. Han&amp;author=Y. Z. Fan&amp;author=M. Qing&amp;author=S. G. Liu&amp;author=Y. Z. Yang&amp;volume=12&amp;issue=41&amp;publication_year=2020&amp;pages=47099-47107&amp;pmid=33003698&amp;doi=10.1021/acsami.0c15482&amp;"/></mixed-citation></ref><ref id="ref50"><mixed-citation id="cit50"><named-content content-type="citation-string">Zhang L.; Wang Y.; Jia L.; Bi N.; Bie H.; Chen X.; Zhang C.; Xu J.
+Ultrasensitive
+and
+Visual Detection of Tetracycline Based on Dual-Recognition Units Constructed
+Multicolor Fluorescent Nano-Probe. J. Hazard.
+Mater.
+2021, 409, 124935 10.1016/j.jhazmat.2020.124935.</named-content><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1016/j.jhazmat.2020.124935"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmid" xlink:href="33433337"/><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="google-scholar" xlink:href="journal=J. Hazard. Mater.&amp;title=Ultrasensitive and Visual Detection of Tetracycline Based on Dual-Recognition Units Constructed Multicolor Fluorescent Nano-Probe&amp;author=L. Zhang&amp;author=Y. Wang&amp;author=L. Jia&amp;author=N. Bi&amp;author=H. Bie&amp;volume=409&amp;publication_year=2021&amp;pages=124935&amp;pmid=33433337&amp;doi=10.1016/j.jhazmat.2020.124935&amp;"/></mixed-citation></ref></ref-list></sec></sec><sec id="_ad93_" xml:lang="en" sec-type="associated-data" disp-level="1"><title>Associated Data</title><sec id="_adsm93_" xml:lang="en" sec-type="supplementary-materials" disp-level="2"><title>Supplementary Materials</title><supplementary-material id="db_ds_supplementary-material1_reqid_" position="float"><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ao3c05424_si_001.pdf" mimetype="application" mime-subtype="pdf"><?cloudpmc-path 9cd0/10552100/e9f8cb74b438/ao3c05424_si_001.pdf?><?cloudpmc-bucket app?><?size 382053?><caption><p>ao3c05424_si_001.pdf</p></caption></media></supplementary-material></sec></sec></body></article>

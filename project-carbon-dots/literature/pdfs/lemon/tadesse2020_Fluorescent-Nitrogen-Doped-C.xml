@@ -1,0 +1,672 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article article-type="research-article" xml:lang="EN" dtd-version="1.4"><front><journal-meta><journal-id journal-id-type="nlm-ta">ACS Omega</journal-id><journal-id journal-id-type="iso-abbrev">ACS Omega</journal-id><journal-id journal-id-type="pmc-domain-id">3686</journal-id><journal-id journal-id-type="pmc-domain">acsomega</journal-id><journal-id journal-id-type="nlm-id">101691658</journal-id><journal-id journal-id-type="publisher-id">ao</journal-id><journal-title-group><journal-title>ACS Omega</journal-title></journal-title-group><issn pub-type="epub">2470-1343</issn><?publisher_abbrev acs?><publisher><publisher-name>American Chemical Society</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC7057337</article-id><article-id pub-id-type="pmcid-ver">PMC7057337.1</article-id><article-id pub-id-type="pmcaid">7057337</article-id><article-id pub-id-type="pmcaiid">7057337</article-id><article-id pub-id-type="pmid">32149215</article-id><article-id pub-id-type="doi">10.1021/acsomega.9b03175</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group><subject>Article</subject></subj-group></article-categories><title-group><article-title>Fluorescent-Nitrogen-Doped Carbon Quantum Dots Derived
+from Citrus Lemon Juice: Green Synthesis, Mercury(II) Ion Sensing,
+and Live Cell Imaging</article-title></title-group><contrib-group><contrib contrib-type="author" corresp="yes" id="ath1"><name name-style="western"><surname>Tadesse</surname><given-names initials="A">Aschalew</given-names></name><xref rid="cor1" ref-type="other">*</xref><xref rid="aff1" ref-type="aff">†</xref></contrib><contrib contrib-type="author" id="ath2"><name name-style="western"><surname>Hagos</surname><given-names initials="M">Mebrahtu</given-names></name><xref rid="aff2" ref-type="aff">‡</xref></contrib><contrib contrib-type="author" id="ath3"><name name-style="western"><surname>RamaDevi</surname><given-names initials="D">Dharmasoth</given-names></name><xref rid="aff3" ref-type="aff">§</xref></contrib><contrib contrib-type="author" id="ath4"><name name-style="western"><surname>Basavaiah</surname><given-names initials="K">Kaloth</given-names></name><xref rid="aff4" ref-type="aff">∥</xref></contrib><contrib contrib-type="author" id="ath5"><name name-style="western"><surname>Belachew</surname><given-names initials="N">Neway</given-names></name><xref rid="aff5" ref-type="aff">⊥</xref></contrib><aff id="aff1"><label>†</label>Department
+of Applied Chemistry, <institution>Adama Science and
+Technology University</institution>, Oromia 1888, <country>Ethiopia</country></aff><aff id="aff2"><label>‡</label>Faculty
+of Natural and Computational Sciences, <institution>Woldia
+University</institution>, Woldia 400, <country>Ethiopia</country></aff><aff id="aff3"><label>§</label>AU College
+of Pharmaceutical Sciences, <institution>Andhra University</institution>, Visakhapatnam530003, <country>India</country></aff><aff id="aff4"><label>∥</label>Department
+of Inorganic and Analytical chemistry, <institution>Andhra
+University</institution>, Visakhapatnam 530003, <country>India</country></aff><aff id="aff5"><label>⊥</label>Department
+of Chemistry, <institution>Debrebirahan University</institution>, Debre-Berhan 445, <country>Ethiopia</country></aff></contrib-group><author-notes><corresp id="cor1"><label>*</label>E-mail: <email>asche.best@gmail.com</email>. Tel: <phone>+251-0901732147</phone>.</corresp></author-notes><pub-date pub-type="epub"><day>21</day><month>02</month><year>2020</year></pub-date><pub-date pub-type="collection"><day>03</day><month>03</month><year>2020</year></pub-date><volume>5</volume><issue>8</issue><issue-id pub-id-type="pmc-issue-id">353806</issue-id><fpage>3889</fpage><lpage>3898</lpage><history><date date-type="received"><day>27</day><month>09</month><year>2019</year></date><date date-type="accepted"><day>12</day><month>02</month><year>2020</year></date></history><pub-history><event event-type="pmc-release"><date><day>21</day><month>02</month><year>2020</year></date></event><event event-type="pmc-live"><date><day>06</day><month>03</month><year>2020</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2024-03-27 13:25:14.767"><day>27</day><month>03</month><year>2024</year></date></event></pub-history><permissions><copyright-statement>Copyright © 2020 American Chemical
+Society</copyright-statement><copyright-year>2020</copyright-year><copyright-holder>American Chemical
+Society</copyright-holder><license><license-p>This is an open access article published under an ACS AuthorChoice <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://pubs.acs.org/page/policy/authorchoice_termsofuse.html">License</ext-link>, which permits copying and redistribution of the article or any adaptations for non-commercial purposes.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="ao9b03175.pdf"><?pdf-name ao9b03175.pdf?><?pdf-size 4882556?><?pdf-md5 2c1863193c95fbae491f7f204fe53234?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:4877/7057337/2c1863193c95/ao9b03175.pdf?></self-uri><related-article xmlns:xlink="http://www.w3.org/1999/xlink" related-article-type="correction-forward" xml:lang="en" xlink:title="correction" vol="5" journal-id="ACS Omega" journal-id-type="nlm-ta" ext-link-type="pmc" xlink:href="PMC7098025"><article-title>Correction to “Fluorescent-Nitrogen-Doped Carbon
+Quantum Dots Derived from Citrus Lemon Juice: Green Synthesis, Mercury(II)
+Ion Sensing, and Live Cell Imaging”</article-title><volume>5</volume><issue>11</issue><date><day>10</day><month>3</month><year>2020</year></date><fpage>6228</fpage><lpage>6228</lpage><source>ACS Omega</source><pub-id pub-id-type="doi">10.1021/acsomega.0c00832</pub-id><pub-id pub-id-type="pmcid">PMC7098025</pub-id><pub-id pub-id-type="pmid">32226909</pub-id></related-article><abstract><p content-type="toc-graphic"><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="ab-tgr1" position="float" orientation="portrait" xlink:href="ao9b03175_0009.jpg"><?image-name ao9b03175_0009.jpg?><?image-size 53813?><?image-md5 c4c0139a11552a57bf10e85dca8d6dd0?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 560?><?image-original-width 810?><?image-scaled-height 373?><?image-scaled-width 540?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/c4c0139a1155/ao9b03175_0009.jpg?><?thumb-name ao9b03175_0009.gif?><?thumb-size 12532?><?thumb-md5 f0766b16f6c51d5a0fa2acee36d213bd?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 115?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/f0766b16f6c5/ao9b03175_0009.gif?></graphic></p><p>In this study, we report a green and economical
+hydrothermal synthesis of fluorescent-nitrogen-doped carbon quantum
+dots (NCQDs) using citrus lemon as a carbon source. The prepared NCQDs
+possess high water solubility, high ionic stability, resistance to
+photobleaching, and bright blue color under ultraviolet radiation
+with a high quantum yield (∼31%). High-resolution transmission
+electron microscopy (HRTEM) results show that the prepared NCQDs have
+a narrow size distribution (1–6 nm) with an average particle
+size of 3 nm. The mercury ion (Hg<sup>2+</sup>) sensing efficiency
+of the NCQDs was studied, and the result indicated that the material
+has high sensitivity, high precision, and good selectivity for Hg<sup>2+</sup>. The limit of detection (LOD) is 5.3 nM and the limit of
+quantification (LOQ) is 18.3 nM at a 99% confidence level. The cytotoxicity
+was evaluated using MCF7 cells, and the cell viabilities were determined
+to be greater than 88% upon the addition of NCQDs over a wide concentration
+range from 0 to 2 mg/mL. Based on the low cytotoxicity, good biocompatibility,
+and other revealed interesting merits, we also applied the prepared
+NCQDs as an effective fluorescent probe for multicolor live cell imaging.</p></abstract><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>document-id-old-9</meta-name><meta-value>ao9b03175</meta-value></custom-meta><custom-meta><meta-name>document-id-new-14</meta-name><meta-value>ao9b03175</meta-value></custom-meta><custom-meta><meta-name>ccc-price</meta-name><meta-value/></custom-meta></custom-meta-group></article-meta></front><body><sec id="sec1"><title>Introduction</title><p>At present, water contamination
+by heavy metals has become a serious
+problem.<sup><xref ref-type="bibr" rid="ref1">1</xref></sup> Heavy metals are toxic to aquatic
+living organisms and harmful to humans through food-chain accumulation.<sup><xref ref-type="bibr" rid="ref2">2</xref></sup> Mercury is a heavy metal well known for its extremely
+high toxicity and a threat to human life and the whole environment.<sup><xref ref-type="bibr" rid="ref3">3</xref></sup> Inorganic mercury in water mainly appears in
+the toxic form of the Hg<sup>2+</sup> oxidation state. As per the
+World Health Organization (WHO) recommendation, the maximum uptake
+of Hg<sup>2+</sup> is 0.3 mg/week and the maximum acceptable limit
+in drinking water is 1 μg/L.<sup><xref ref-type="bibr" rid="ref4">4</xref></sup> The
+maximum level of mercury in drinking water permitted by the US Environmental
+Protection Agency is 2 ppb.<sup><xref ref-type="bibr" rid="ref5">5</xref></sup> In this regard,
+monitoring the concentration of Hg<sup>2+</sup> in water is very essential.
+Techniques for accurate quantification of trace concentrations of
+mercury such as atomic absorption spectroscopy<sup><xref ref-type="bibr" rid="ref6">6</xref></sup> and inductively coupled plasma atomic emission spectrometry<sup><xref ref-type="bibr" rid="ref7">7</xref></sup> provide limits of detection up to parts per billion
+levels. However, their excellent performance is achieved at a high
+cost and time-consuming sample preparation and preconcentration procedures.
+As an alternative, fluorescent detection methods that can encompass
+a variety of advantages, including real-time and remote measurements,
+sensitivity and selectivity against competing analytes, and reliable,
+compact, and low-cost detection, have been developed for sensing of
+Hg<sup>2+</sup> ions in an aquatic environment. Ncube et al.<sup><xref ref-type="bibr" rid="ref8">8</xref></sup> reported a fluorescent sensing probe based on
+a naphthyl azo dye modified dibenzo-18-crown-6-ether for the detection
+and determination of Hg<sup>2+</sup> ions in water, and the probe
+showed high sensitivity and selectivity for Hg<sup>2+</sup> ions among
+various alkali, alkaline earth, and transition-metal ions. Xia and
+Zhu<sup><xref ref-type="bibr" rid="ref9">9</xref></sup> used surface-modified CdTe quantum
+dots as fluorescent probes in the sensing of Hg<sup>2+</sup> ions.
+However, the highly toxic effect of inorganic quantum dots, low quantum
+yield, and easy photobleaching of organic dyes have limited the application
+of these materials in the real-environment detection of Hg<sup>2+</sup> ions. Recently, Hg<sup>2+</sup> ion probe based on the fluorescence
+quenching of carbon quantum dots (CQDs) has been developed and received
+intense attention because of its simplicity, sensitivity, and selectivity.<sup><xref ref-type="bibr" rid="ref10">10</xref>−<xref ref-type="bibr" rid="ref12">12</xref></sup></p><p>Carbon dots, which are also known as carbon quantum dots (CQDs),
+are a class of fluorescent nanomaterials with ultralow particle size
+(&lt;10 nm). CQDs have interesting properties such as unique bright
+and tunable photoluminescence, high water solubility, excellent biocompatibility,
+and stability to photodegradation and photobleaching.<sup><xref ref-type="bibr" rid="ref13">13</xref></sup> In comparison with other quantum dots that are derived
+from heavy-metal precursors, CQDs are environmentally green and nontoxic
+to cell.<sup><xref ref-type="bibr" rid="ref14">14</xref></sup> Because of these important properties,
+the CQDs have attracted immense attention in various applications
+such as analytical sensing,<sup><xref ref-type="bibr" rid="ref15">15</xref></sup> bioimaging,<sup><xref ref-type="bibr" rid="ref14">14</xref></sup> and photocatalysis.<sup><xref ref-type="bibr" rid="ref16">16</xref></sup></p><p>Much progress has been made in the synthesis of photoluminescent
+CQDs using different methods. Researchers frequently used the hydrothermal
+method since it is a facile, eco-friendly, one-step process with a
+low synthesis cost as compared to other methods.<sup><xref ref-type="bibr" rid="ref17">17</xref></sup> Carbonization carried out by the hydrothermal method at
+low temperature with self-created pressure is a green method because
+no pollutant is released into the environment. Different natural products
+like orange juice<sup><xref ref-type="bibr" rid="ref18">18</xref></sup> and amino acids<sup><xref ref-type="bibr" rid="ref19">19</xref></sup> have been used as precursors to prepare fluorescent
+CQDs. Investigating new and green precursors for the economical synthesis
+of fluorescent CQDs is important. In the search for new precursors
+for carbon quantum dots, using environmentally green plant materials
+is becoming most encouraging. However, the quantum yield of most of
+the carbon quantum dots prepared from plant materials is relatively
+low.<sup><xref ref-type="bibr" rid="ref20">20</xref>−<xref ref-type="bibr" rid="ref24">24</xref></sup> In the search for high quantum yield carbon quantum dots from natural
+products, we investigated the synthesis of NPQDs from lemon fruit
+juice as a source of carbon.</p><p>Studies have shown that citric
+acid is an excellent precursor for
+the synthesis of CQDs because it has well-known low carbonization
+temperature,<sup><xref ref-type="bibr" rid="ref18">18</xref></sup> and amine-containing molecules
+such as ethylenediamine are able to passivate CQDs with amines and
+form nitrogen-doped carbon quantum dots, thus increasing the quantum
+yield and selectively sensing analytes, such as Hg<sup>2+</sup>, Cu<sup>2+</sup>, and Cr<sup>6+</sup> ions.<sup><xref ref-type="bibr" rid="ref14">14</xref></sup> In
+spite of the controversy regarding the mechanism of the photoluminescence
+(PL) of doped CQDs, it is agreed that trap states with different energy
+levels can be introduced by surface groups, which result in excitation-dependent
+fluorescence.<sup><xref ref-type="bibr" rid="ref25">25</xref></sup></p><p>The sour taste of
+lemon juice is due to the presence of a high
+concentration of citric acid.<sup><xref ref-type="bibr" rid="ref26">26</xref></sup> Motivated
+by these, we synthesized water-soluble highly fluorescent-nitrogen-doped
+carbon quantum dots (NCQDs) with high quantum yield (QY ∼ 31%)
+using eco-friendly green hydrothermal synthesis methods utilizing
+lemon juice as a precursor and ethylenediamine as the co-reagent.
+The fluorescence intensity of the prepared NCQDs is based on the pH
+value, and they have high photostability under different salt conditions,
+high photobleaching resistance, and high water solubility. The cell
+viability study using the 3-(4,5-dimethylthiazol-2-yl)-2,5-diphenyl
+tetrazolium bromide (MTT) assay of the MCF7 cell line indicated that
+the as-synthesized NCQDs are nontoxic. The prepared NCQDs were used
+for Hg<sup>2+</sup> ion sensing in water and cell imaging, and the
+results revealed that they have great potential in sensing and biological
+application.</p></sec><sec id="sec2"><title>Experimental Section</title><sec id="sec2.1"><title>Chemicals and Reagents</title><p>Citrus lemons were collected
+fresh from the nearby market in Andhra University, India, and NCQDs
+were prepared from the juice of these lemons using the hydrothermal
+method. All the reagents were of analytical grade and used without
+any further purification. Milli-Q water was used throughout the analysis.</p></sec><sec id="sec2.2"><title>Synthesis of NCQDs</title><p>Twenty milliliters of filtered fresh
+lemon juice and 2 mL of ethylenediamine co-reagent were mixed in 100
+mL hydrothermal autoclave and kept in a furnace at 200 °C for
+3 h. The as-obtained black paste was cooled down to room temperature
+and then dissolved in 15 mL of water and centrifuged at 3000 rpm for
+15 min to separate insoluble matter. Then, dichloromethane was added
+to the brown solution of NCQDs and centrifuged at 3000 rpm for 20
+min to remove unreacted organic moieties. The separated upper aqueous
+layer was then centrifuged at 12 000 rpm for 20 min thrice
+to remove larger-sized particles, and a brown-yellowish supernatant
+was finally obtained. NCQDs with smaller particle sizes were separated
+using column chromatography taking silica gel as the stationary phase
+and dichloromethane as the solvent. The as-prepared NCQDs were stored
+at 4 °C for characterization and used for applications.</p></sec><sec id="sec2.3"><title>Characterization</title><p>High-resolution transmission electron
+microscopy (HRTEM, Jeol/JEM 2100, LaB6) operated at 200 kV was used
+to determine the morphological and microstructural properties of the
+prepared NCQDs. Further morphological and compositional information
+of the samples was determined using field emission scanning electron
+microscopy (FESEM, Zeiss Ultra-60) equipped with an X-ray energy-dispersive
+spectroscope. PANalytical X’pert pro X-ray diffraction (XRD)
+using Cu Kα<sub>1</sub> radiation (45 kV, 1.54056 Å; scan
+rate of 0.02°/s) was used to determine the crystalline pattern.
+The IR spectra were obtained over the range of 400–4000 cm<sup>–1</sup> using an Fourier transform infrared (FTIR) spectrometer
+(Bruker). The emission properties of the NCQDs were determined with
+a Fluoromax-4 spectrofluorometer (HORIBA Scientific). The absorbance
+spectra of NCQDs were recorded using a UNICAM UV 500 spectrophotometer
+(Thermo Electron Corporation).</p></sec><sec id="sec2.4"><title>Quantum Yield</title><p>The following <xref rid="eq1" ref-type="disp-formula">eq <xref rid="eq1" ref-type="disp-formula">1</xref></xref> was
+used to calculate the quantum yield (QY)
+by taking quinine sulfate in 0.1 M H<sub>2</sub>SO<sub>4</sub> (the
+quantum yield of 54% at 365 nm) as a reference.<sup><xref ref-type="bibr" rid="ref27">27</xref></sup> The QY of NCQDs was determined by following the reported
+protocol. The UV–vis absorption at 365 nm and PL emission spectra
+(excited at 365 nm) of carbon dots and reference was measured, respectively.
+To reduce the reabsorption effects, the absorbance was kept under
+0.05 at the excitation wavelength. The QY can be calculated using
+the following equation<disp-formula id="eq1"><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" orientation="portrait" xlink:href="ao9b03175_m001.jpg"><?image-name ao9b03175_m001.jpg?><?image-size 2986?><?image-md5 eaca0314c524465de04c2295501b7e7a?><?image-image-server-status NEVER_LOAD?><?image-original-height 19?><?image-original-width 262?><?image-scaled-height 19?><?image-scaled-width 262?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/eaca0314c524/ao9b03175_m001.jpg?><?thumb-name ao9b03175_m001.gif?><?thumb-size 2121?><?thumb-md5 3c279a5b1453f31c20bd250bd8c02d7e?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 15?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/3c279a5b1453/ao9b03175_m001.gif?></graphic><label>1</label></disp-formula>where QY<sub>samp</sub> and QY<sub>ref</sub> are the quantum yields; <italic toggle="yes">I</italic><sub>samp</sub> and <italic toggle="yes">I</italic><sub>ref</sub> are emission
+intensities; <italic toggle="yes">A</italic><sub>samp</sub> and <italic toggle="yes">A</italic><sub>ref</sub> are the UV–vis
+absorbances; and <italic toggle="yes">n</italic><sub>samp</sub> and <italic toggle="yes">n</italic><sub>ref</sub> are refractive indexes of the sample and reference,
+respectively.</p></sec><sec id="sec2.5"><title>Sensing of Hg<sup>2+</sup></title><p>The fluorescent
+(FL) assay
+of Hg<sup>2+</sup> was carried out at room temperature using fluorescence
+quenching of 25 μg/mL of NCQDs in phosphate-buffered solution
+(PBS) at pH 7.4 (absorbance of solution = 0.05). For the detection
+of Hg<sup>2+</sup> ion, the NCQDs solution was taken in a cuvette
+and 30 μL of different concentrations of Hg<sup>2+</sup> was
+added, and finally, the volume was adjusted to 3 mL by the NCQDs solution.
+The FL emission spectra at 365 nm excitation were measured after reaction
+for 5 min at room temperature. Selectivity study was done using competing
+ions in place of Hg<sup>2+</sup> and a mixture of other cations with
+Hg<sup>2+</sup>. The reproducibility of the method was investigated
+by recording the FL spectra of nine solutions prepared side by side
+containing 1 × 10<sup>–8</sup> M Hg<sup>2+</sup> prepared
+in the same procedure as mentioned above.</p></sec><sec id="sec2.6"><title>Cytotoxicity Test</title><p>The biocompatibility of NCQDs was
+tested on human breast adenocarcinoma (MCF7) cells using the MTT assay.
+Cytotoxicity was evaluated by determining the activity of mitochondrial
+enzymes in live MCF7 cells to transform the yellow MTT solution to
+an insoluble purple formazan. MCF7 cells were cultured in 96-well
+tissue culture plates at a density of 1 × 10<sup>4</sup> cells
+per well and then the cells were incubated in a medium containing
+different doses of NCQDs for 24 h. Subsequently, the medium was removed
+and the cells were washed with the phosphate-buffered solution (PBS).
+Fresh medium with 10 μL of 0.5 mg/mL MTT solution was supplemented
+to each well and incubated for 4 h and then the medium was replaced
+with 150 μL of dimethyl sulfoxide (DMSO) followed by shaking
+for 15 min to dissolve the formazan crystals. The absorbance of each
+well was measured at 570 nm using a multimode microplate reader (Biotek,
+Cytation3). The untreated cells were used as controls for determining
+the cell viability from the following equation<disp-formula id="eq2"><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" orientation="portrait" xlink:href="ao9b03175_m002.jpg"><?image-name ao9b03175_m002.jpg?><?image-size 4347?><?image-md5 fff987001aaf8c9a1f2ed0232b6a070e?><?image-image-server-status NEVER_LOAD?><?image-original-height 16?><?image-original-width 375?><?image-scaled-height 16?><?image-scaled-width 375?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/fff987001aaf/ao9b03175_m002.jpg?><?thumb-name ao9b03175_m002.gif?><?thumb-size 1826?><?thumb-md5 9168d662b1ffeb9adee1752b0ccb4367?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 9?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/9168d662b1ff/ao9b03175_m002.gif?></graphic><label>2</label></disp-formula></p></sec><sec id="sec2.7"><title>Cell Imaging</title><p>The
+bioimaging potential of NCQDs was
+investigated using MCF7 cells. The MCF7 cells were cultured in 6-well
+culture plates at a density of 10<sup>5</sup> cells per well in Dulbecco’s
+modified eagle medium (DMEM) having 10% fetal bovine serum (FBS) and
+incubated for 24 h at 37 °C and 5% CO<sub>2</sub>. Then, the
+medium was replaced with a fresh medium of 0.025 mg/mL NCQDs and incubated
+for 6 h. After that the cells were washed thrice with PBS to remove
+extracellular NCQDs, fixed with 4% paraformaldehyde and mounted using
+50% glycerol. Images were obtained using “Zeiss LSM 510 Meta
+confocal Microscopy” at laser excitations of 405, 488, and
+561 nm.</p></sec></sec><sec id="sec3"><title>Results and Discussion</title><sec id="sec3.1"><title>Characterization</title><p>Upon hydrothermal treatment of precursors
+at 200 °C for 3 h and after separation as per procedures, the
+brown solution of NCQDs was obtained, as shown in <xref rid="sch1" ref-type="scheme">Scheme <xref rid="sch1" ref-type="scheme">1</xref></xref>. <xref rid="fig1" ref-type="fig">Figure <xref rid="fig1" ref-type="fig">1</xref></xref> shows the absorption and emission spectra
+of the as-prepared NCQDs. The prepared NCQDs show two typical absorption
+peaks at 245 and 353 nm, as shown in <xref rid="fig1" ref-type="fig">Figure <xref rid="fig1" ref-type="fig">1</xref></xref> (black solid line), which extended with
+a tail to the visible region. The absorption peak at 245 nm could
+be assigned to the π–π* transition of aromatic
+−C=C– bonds in the sp<sup>2</sup>-hybridized
+domain of graphitic core and the other peak at 353 nm could be assigned
+to the <italic toggle="yes">n</italic>–π* transition of −C=O,
+C–N, or −C–OH bonds in the sp<sup>3</sup>-hybridized
+domains, which may be from hydroxyl (−COOH) or amine (−NH<sub>2</sub>) group on the surface of NCQDs.<sup><xref ref-type="bibr" rid="ref28">28</xref>−<xref ref-type="bibr" rid="ref31">31</xref></sup> The aqueous solution of NCQDs
+with brown-yellowish color appears bright blue under ultraviolet radiation
+(inset in <xref rid="fig1" ref-type="fig">Figure <xref rid="fig1" ref-type="fig">1</xref></xref>b),
+which indicates the bright luminescence of the prepared NCQDs. <xref rid="fig1" ref-type="fig">Figure <xref rid="fig1" ref-type="fig">1</xref></xref> (blue broken line)
+indicates the emission spectra of the blue luminescent NCQDs, with
+excitation at 360 nm and emission at 452 nm. Full width at half-maximum
+(FWHM) value obtained at this particular fluorescence emission is
+75 nm, indicating the narrow size distribution of the synthesized
+NCQDs.<sup><xref ref-type="bibr" rid="ref32">32</xref>−<xref ref-type="bibr" rid="ref35">35</xref></sup></p><fig id="fig1" position="float" orientation="portrait"><label>Figure 1</label><caption><p>UV–vis
+absorption (solid black) and fluorescence spectra
+(blue broken) of (a) NCQDs in daylight and (b) NCQDs under ultraviolet
+radiation.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr3" position="float" orientation="portrait" xlink:href="ao9b03175_0012.jpg"><?image-name ao9b03175_0012.jpg?><?image-size 78038?><?image-md5 bdf07c0f5deff0f8a47e4a87f953c760?><?image-image-server-status NEVER_LOAD?><?image-original-height 519?><?image-original-width 700?><?image-scaled-height 519?><?image-scaled-width 700?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/bdf07c0f5def/ao9b03175_0012.jpg?><?thumb-name ao9b03175_0012.gif?><?thumb-size 15535?><?thumb-md5 93d6b96277c7d04a6fa6d218548e605e?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 79?><?thumb-scaled-width 107?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/93d6b96277c7/ao9b03175_0012.gif?></graphic></fig><fig id="sch1" position="float" orientation="portrait"><label>Scheme 1</label><caption><title>Scheme Showing Reaction of Precursors
+to Produce NCQDs</title></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr1" position="float" orientation="portrait" xlink:href="ao9b03175_0005.jpg"><?image-name ao9b03175_0005.jpg?><?image-size 55076?><?image-md5 99243100c1f369c46b1136bdb3b199b7?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 453?><?image-original-width 1255?><?image-scaled-height 226?><?image-scaled-width 627?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/99243100c1f3/ao9b03175_0005.jpg?><?thumb-name ao9b03175_0005.gif?><?thumb-size 14091?><?thumb-md5 c88b7bfd01fd29dec6e7f6690050deba?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 72?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/c88b7bfd01fd/ao9b03175_0005.gif?></graphic></fig><p>To further study the
+optical properties of the as-prepared NCQDs,
+a fluorescence study was carried out at different excitation wavelengths.
+To clarify the concept of photoluminescence, the 2D FL emission spectra
+of the NCQDs can be divided into two parts: one with excitation wavelengths
+from 300 to 410 nm (<xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>a) and the other with the excitation wavelength from 410 to
+490 nm (<xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>b).
+As seen from the figures, the sample shows fluorescence with symmetrical
+peaks. The fluorescence emission intensity increases as the excitation
+wavelength increases from 310 to 360 nm, and the maximum emission
+intensity is obtained at the excitation wavelength of 360 nm. Further
+increase in excitation wavelengths results in a decrease in emission
+intensity. Overall, as the excitation wavelengths increase, the emission
+wavelengths shift to longer wavelengths (red shift). <xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>c depicts the fluorescence
+emission–excitation spectra of the NCQDs, with excitation wavelengths
+increasing from 300 to 400 nm in 4 nm steps and showing symmetrical
+emission peaks. <xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>d indicates the excitation and emission contour map of NCQDs showing
+emission at different excitation wavelengths. The fluorescence of
+NCQDS may be due to the π-plasmon absorption in the core carbon
+nanoparticles,<sup><xref ref-type="bibr" rid="ref36">36</xref></sup> and, to large extent,
+photoluminescence is highly affected by the surface chemistry of NCQDs.<sup><xref ref-type="bibr" rid="ref37">37</xref></sup> The as-synthesized NCQDs show a high FL quantum
+yield (QY ∼ 31%) relative to the standard quinine sulfate.
+This relatively high QY is due to nitrogen doping in NCQDs, as heteroatom
+doping may significantly improve the QY of carbon dots and N doping
+may provide the most effective enhancement to QY.<sup><xref ref-type="bibr" rid="ref38">38</xref>−<xref ref-type="bibr" rid="ref40">40</xref></sup> As shown in <xref rid="tbl1" ref-type="other">Table <xref rid="tbl1" ref-type="other">1</xref></xref>, compared to the
+NCQDs synthesized using different plant materials as precursor, the
+NCQDs synthesized from citrus lemon juice in this work has a high
+QY.<sup><xref ref-type="bibr" rid="ref41">41</xref>−<xref ref-type="bibr" rid="ref46">46</xref></sup> NCQDs showed the conversion FL in addition to strong down-converted
+FL properties. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://pubs.acs.org/doi/suppl/10.1021/acsomega.9b03175/suppl_file/ao9b03175_si_001.pdf">Figure S3a</ext-link> shows the FL
+spectra as NCQDs are excited with a longer-wavelength light with emissions
+centered at a wavelength of 450 nm, which is comparable to that of
+the down-converted FL peaks.</p><fig id="fig2" position="float" orientation="portrait"><label>Figure 2</label><caption><p>(a) FL emission spectra of NCQDs at excitation
+wavelengths from
+300 to 410 nm, (b) FL emission spectra of NCQDs at excitation wavelengths
+from 410 to 490 nm, (c) excitation–emission fluorescence spectra
+of NCQDs (excitation from 300 to 400 nm and corresponding emission),
+and (d) excitation and emission contour map of NCQDs.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr4" position="float" orientation="portrait" xlink:href="ao9b03175_0003.jpg"><?image-name ao9b03175_0003.jpg?><?image-size 120771?><?image-md5 cc7591f225546c4aefbe63745d592a29?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 867?><?image-original-width 1350?><?image-scaled-height 434?><?image-scaled-width 675?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/cc7591f22554/ao9b03175_0003.jpg?><?thumb-name ao9b03175_0003.gif?><?thumb-size 18783?><?thumb-md5 60f6729c217b7b58aa434f5e70b36d4d?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 124?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/60f6729c217b/ao9b03175_0003.gif?></graphic></fig><table-wrap id="tbl1" position="float" orientation="portrait"><label>Table 1</label><caption><title>Comparison of Fluorescence Quantum
+Yields of CQDs Prepared Using Different Plants</title></caption><table frame="hsides" rules="groups" border="0"><colgroup span="1"><col align="char" char="." span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/></colgroup><thead><tr><th style="border:none;" align="center" char="." colspan="1" rowspan="1">sl. no.</th><th style="border:none;" align="center" colspan="1" rowspan="1">plant materials
+as precursor</th><th style="border:none;" align="center" colspan="1" rowspan="1">quantum yield (%)</th><th style="border:none;" align="center" colspan="1" rowspan="1">refs</th></tr></thead><tbody><tr><td style="border:none;" align="char" char="." colspan="1" rowspan="1">1</td><td style="border:none;" align="left" colspan="1" rowspan="1"><italic toggle="yes">Syzygium cumini</italic> fruits</td><td style="border:none;" align="left" colspan="1" rowspan="1">5.9</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref ref-type="bibr" rid="ref21">21</xref>)</td></tr><tr><td style="border:none;" align="char" char="." colspan="1" rowspan="1">2</td><td style="border:none;" align="left" colspan="1" rowspan="1"><italic toggle="yes">Chionanthus retusus</italic> fruit</td><td style="border:none;" align="left" colspan="1" rowspan="1">9</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref ref-type="bibr" rid="ref22">22</xref>)</td></tr><tr><td style="border:none;" align="char" char="." colspan="1" rowspan="1">3</td><td style="border:none;" align="left" colspan="1" rowspan="1">fennel seeds</td><td style="border:none;" align="left" colspan="1" rowspan="1">9.5</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref ref-type="bibr" rid="ref23">23</xref>)</td></tr><tr><td style="border:none;" align="char" char="." colspan="1" rowspan="1">4</td><td style="border:none;" align="left" colspan="1" rowspan="1">quince fruit</td><td style="border:none;" align="left" colspan="1" rowspan="1">8.55</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref ref-type="bibr" rid="ref41">41</xref>)</td></tr><tr><td style="border:none;" align="char" char="." colspan="1" rowspan="1">5</td><td style="border:none;" align="left" colspan="1" rowspan="1">lotus root</td><td style="border:none;" align="left" colspan="1" rowspan="1">19.0</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref ref-type="bibr" rid="ref43">43</xref>)</td></tr><tr><td style="border:none;" align="char" char="." colspan="1" rowspan="1">6</td><td style="border:none;" align="left" colspan="1" rowspan="1">ginkgo fruit</td><td style="border:none;" align="left" colspan="1" rowspan="1">3.33</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref ref-type="bibr" rid="ref44">44</xref>)</td></tr><tr><td style="border:none;" align="char" char="." colspan="1" rowspan="1">7</td><td style="border:none;" align="left" colspan="1" rowspan="1">carrot juice</td><td style="border:none;" align="left" colspan="1" rowspan="1">5.16</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref ref-type="bibr" rid="ref45">45</xref>)</td></tr><tr><td style="border:none;" align="char" char="." colspan="1" rowspan="1">8</td><td style="border:none;" align="left" colspan="1" rowspan="1">unripe <italic toggle="yes">Prunus mume</italic> juice</td><td style="border:none;" align="left" colspan="1" rowspan="1">16</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref ref-type="bibr" rid="ref47">47</xref>)</td></tr><tr><td style="border:none;" align="char" char="." colspan="1" rowspan="1">9</td><td style="border:none;" align="left" colspan="1" rowspan="1"><italic toggle="yes">Citrus aurantium</italic> juice</td><td style="border:none;" align="left" colspan="1" rowspan="1">19.9</td><td style="border:none;" align="left" colspan="1" rowspan="1">(<xref ref-type="bibr" rid="ref48">48</xref>)</td></tr><tr><td style="border:none;" align="char" char="." colspan="1" rowspan="1">10</td><td style="border:none;" align="left" colspan="1" rowspan="1">citrus lemon juice</td><td style="border:none;" align="left" colspan="1" rowspan="1">31</td><td style="border:none;" align="left" colspan="1" rowspan="1">present study</td></tr></tbody></table></table-wrap><p>The ionic strength of the as-synthesized NCQDs was investigated
+at different concentrations (0.25–2 M NaCl), and it was obtained
+that the change in the concentration of salt has no significant effect
+on the fluorescence of NCQDs (<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>a). In addition, NCQDs have shown high FL stability
+in that neither significant shift in emission wavelength nor significant
+reduction in FL intensity is observed upon continuous exposure to
+ultraviolet radiation from 1 to 45 min (<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>b) and after 3 months of storage. The effect
+of pH on the fluorescence property of NCQDs was investigated and the
+fluorescence intensity of the NCQDs depends on the pH of the solution
+but there is no shift in emission wavelength. Decreasing pH from 6
+to 2 increased the FL intensity (<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>c) and increasing the pH from 8 to 12 decreased
+the FL intensity (<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>d). These results described that under low pH values, the
+NCQDs, probably, exist as isolated species in the aqueous solution;
+the nanoparticles agglomerated with increasing pH value because of
+interactions such as hydrogen bonds between the carboxyl groups.<sup><xref ref-type="bibr" rid="ref46">46</xref></sup> The change in fluorescence intensity with pH
+change should result from the transition between isolated C–NH<sub>2</sub> in acidic conditions and agglomerated C=NH in alkaline
+conditions. As shown in <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://pubs.acs.org/doi/suppl/10.1021/acsomega.9b03175/suppl_file/ao9b03175_si_001.pdf">Figure S8</ext-link>, the
+surface nitrogen of NCQDs-OH existed in the form of imino groups in
+the alkaline environment. However, the imino groups could be transformed
+into amino groups in acidic conditions.</p><fig id="fig3" position="float" orientation="portrait"><label>Figure 3</label><caption><p>(a) Fluorescence intensity
+of NCQDs at excitation wavelength of
+365 nm indicating the ionic strength of NaCl solution of concentration
+0.25–2 M. (b) Stability after irradiation at different times
+and after preservation for 1 and 3 months. (c) pH effect in acidic
+media with a pH of 6–2. (d) pH effect in basic media with pH
+of 8–12.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr5" position="float" orientation="portrait" xlink:href="ao9b03175_0001.jpg"><?image-name ao9b03175_0001.jpg?><?image-size 100097?><?image-md5 e0f2402f1c8605a9286dd3a7d1bdd108?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 907?><?image-original-width 1350?><?image-scaled-height 454?><?image-scaled-width 675?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/e0f2402f1c86/ao9b03175_0001.jpg?><?thumb-name ao9b03175_0001.gif?><?thumb-size 16438?><?thumb-md5 8b5f676ec43a9e08b0a9b379f3cd1933?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 119?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/8b5f676ec43a/ao9b03175_0001.gif?></graphic></fig><p>The morphological properties of
+the as-synthesized NCQDs were confirmed
+by HRTEM (<xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>a,b).
+The results indicated that the NCQDs are uniformly distributed quasi-spherical
+nanoparticles with narrow size distribution. Particle sizes of the
+NCQDs are of diameter in the range of 1–6 nm with an average
+of 3 nm based on a statistical analysis of more than 90 dots (histogram
+in <xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>d). <xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>c shows the selected
+area electron diffraction (SAED) of the NCQDs, the holes indicating
+the particle formation and only two bright spots observed indicating
+the amorphous nature. As shown in the inset of <xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>a, the as-synthesized NCQDs exhibit a lattice
+spacing of 0.19 nm, which is similar to the (100) facet of the sp<sup>2</sup> graphitic carbon.<sup><xref ref-type="bibr" rid="ref49">49</xref></sup> X-ray diffraction
+patterns show a broad and intense diffraction peak centered at 2θ
+= 23° and a weak peak at 2θ = 42°, which is assigned
+to the (002) and (101) diffraction patterns of graphitic carbon, as
+shown in <xref rid="fig7" ref-type="fig">Figure <xref rid="fig7" ref-type="fig">7</xref></xref>a,
+which indicates the amorphous nature of the NCQDs and is in accordance
+with previous structure analysis on disordered amorphous graphitic
+CQDs.<sup><xref ref-type="bibr" rid="ref50">50</xref></sup></p><fig id="fig4" position="float" orientation="portrait"><label>Figure 4</label><caption><p>(a, b) Representative TEM and HRTEM (inset)
+images. (c) SAED of
+NCQDs and (d) particle size distribution histogram.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr6" position="float" orientation="portrait" xlink:href="ao9b03175_0011.jpg"><?image-name ao9b03175_0011.jpg?><?image-size 112712?><?image-md5 c0bb88e296598c7ba30f5cee31724ba0?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 859?><?image-original-width 1350?><?image-scaled-height 430?><?image-scaled-width 675?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/c0bb88e29659/ao9b03175_0011.jpg?><?thumb-name ao9b03175_0011.gif?><?thumb-size 15324?><?thumb-md5 8cc4d12761e12f87cfb612ff123d3172?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 125?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/8cc4d12761e1/ao9b03175_0011.gif?></graphic></fig><p>Information regarding the surface functional group of NCQDs
+was
+investigated by Fourier transform infrared spectroscopy (FTIR). As
+can be seen in the spectrum (<xref rid="fig6" ref-type="fig">Figure <xref rid="fig6" ref-type="fig">6</xref></xref>b), there is a broad overlapping strong bands in the
+range of 3070–3600 cm<sup>–1</sup>, which can be due
+to the stretching vibration of the O–H and N–H bonds.
+The vibrational band of the C–O bond at 1112 cm<sup>–1</sup> confirms the presence of primary −OH groups on the surface
+of NCQDs. The appearance of bands at 2934 cm<sup>–1</sup> and
+in the range of 1040–1300 cm<sup>–1</sup> illustrates
+the existence of aliphatic C–H and C–N/C–O functional
+groups, respectively. The sharp band at 1546 cm<sup>–1</sup> can be assigned to the N–H vibration and deformation band,
+which indicates the presence of an amino functional group. In addition,
+the existence of characteristic stretching and bending vibrational
+bands for C–H and stretching vibrations for C=C in aromatic
+hydrocarbons at 3060, 770, and 1434 cm<sup>–1</sup> confirms
+the presence of the aromatic skeleton (sp<sup>2</sup>-hybridized carbon)
+in the prepared NCQDs. Hence, the FTIR analysis shows the presence
+of functional groups such as alcohols, amines, aromatic rings, and
+carbonyls on the surface and sp<sup>2</sup>/sp<sup>3</sup> core carbon
+in NCQDs derived from citrus lemon juice. The presence of different
+functional groups on the surface makes the NCQDs highly water-soluble.<sup><xref ref-type="bibr" rid="ref51">51</xref>−<xref ref-type="bibr" rid="ref53">53</xref></sup></p><p>Raman spectrometer analysis also confirmed the structural
+properties
+of NCQDs. As shown in <xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>, the Raman spectrum of the NCQDs exhibits two peaks at 1348
+and 1547 cm<sup>–1</sup>, corresponding to the D and G bands
+of graphitic carbon, respectively. The ratio of <italic toggle="yes">I</italic><sub>D</sub>/<italic toggle="yes">I</italic><sub>G</sub> is 1.03, which is characteristic
+of the disorder amorphous nature and the ratio of sp<sup>3</sup>/sp<sup>2</sup> carbon, implying structural defects in the synthesized NCQDs.</p><fig id="fig5" position="float" orientation="portrait"><label>Figure 5</label><caption><p>Raman
+spectra of NCQDs.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr7" position="float" orientation="portrait" xlink:href="ao9b03175_0008.jpg"><?image-name ao9b03175_0008.jpg?><?image-size 71199?><?image-md5 f0d74bd27d51b13edf0e3c15e5278eb5?><?image-image-server-status NEVER_LOAD?><?image-original-height 535?><?image-original-width 700?><?image-scaled-height 535?><?image-scaled-width 700?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/f0d74bd27d51/ao9b03175_0008.jpg?><?thumb-name ao9b03175_0008.gif?><?thumb-size 13127?><?thumb-md5 7b29cab96c1595fee727035ce99b5947?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 79?><?thumb-scaled-width 104?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/7b29cab96c15/ao9b03175_0008.gif?></graphic></fig><p>FESEM images of a paper
+sheetlike layer in <xref rid="fig6" ref-type="fig">Figure <xref rid="fig6" ref-type="fig">6</xref></xref>c inset indicate the amorphous nature of
+NCQDs. The result
+from the elemental composition analysis of the energy-dispersive X-ray
+spectroscopy (EDX) spectrum (<xref rid="fig6" ref-type="fig">Figure <xref rid="fig6" ref-type="fig">6</xref></xref>c) reveals the presence of C, O, and N in the as-synthesized
+material, indicating the formation of nitrogen-doped carbon quantum
+dots.</p><fig id="fig6" position="float" orientation="portrait"><label>Figure 6</label><caption><p>(a) XRD peak of NCQDs. (b) FTIR spectrum. (c) Energy dispersive
+spectroscopy (EDS) spectrum (inset elemental composition of NCQDs
+and FESEM image).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr8" position="float" orientation="portrait" xlink:href="ao9b03175_0002.jpg"><?image-name ao9b03175_0002.jpg?><?image-size 91563?><?image-md5 8a2741d667b29e2b5664c7d095443827?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 997?><?image-original-width 1350?><?image-scaled-height 499?><?image-scaled-width 675?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/8a2741d667b2/ao9b03175_0002.jpg?><?thumb-name ao9b03175_0002.gif?><?thumb-size 16156?><?thumb-md5 462c60d23246343449b9a7370043a86a?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 108?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/462c60d23246/ao9b03175_0002.gif?></graphic></fig></sec><sec id="sec3.2"><title>Quantitative Assay</title><p>The mechanism to determine Hg<sup>2+</sup> using fluorescence quenching
+of NCQDs is based on the interaction
+of oxygen/nitrogen-containing groups over the NCQDs surface with Hg<sup>2+</sup> cations. The oxygen/nitrogen-containing groups have a good
+affinity to form a coordination bond with Hg<sup>2+</sup> ions by
+donating electron pair from the functional terminal to the metal ions,
+resulting in the fluorescence quenching effect.<sup><xref ref-type="bibr" rid="ref54">54</xref></sup> The fluorescence quenching of NCQDs by Hg<sup>2+</sup> ions
+presumably due to facilitating nonradiative electron/hole recombination/annihilation
+through partial electron transfer process in coordinate bond formation.<sup><xref ref-type="bibr" rid="ref55">55</xref>,<xref ref-type="bibr" rid="ref56">56</xref></sup> The fluorescence sensing performance of the nitrogen-doped carbon
+quantum dots based on fluorescent quenching was evaluated by adding
+different concentrations of Hg<sup>2+</sup> (0–100 μM)
+into the NCQD solution. As shown in <xref rid="sch2" ref-type="scheme">Scheme <xref rid="sch2" ref-type="scheme">2</xref></xref>, the fluorescence of NCQDs quenched in the
+presence of Hg<sup>2+</sup> ion and the fluorescence quenching intensity
+depends on the concentration of Hg<sup>2+</sup>. The fluorescence
+spectra in the presence of various concentrations of Hg<sup>2+</sup> in NCQDs are shown in <xref rid="fig7" ref-type="fig">Figure <xref rid="fig7" ref-type="fig">7</xref></xref>a. With increasing concentration
+of Hg<sup>2+</sup>, the fluorescence intensity of the NCQDs was gradually
+decreased.<sup><xref ref-type="bibr" rid="ref57">57</xref></sup> A linear relationship between
+the fluorescence quenching factor of NCQDs and the concentration of
+Hg<sup>2+</sup> was obtained within a linear range of 0.001–1
+μM with a correlation coefficient <italic toggle="yes">R</italic><sup>2</sup> of 0.995, as shown in <xref rid="fig7" ref-type="fig">Figure <xref rid="fig7" ref-type="fig">7</xref></xref>b.</p><fig id="fig7" position="float" orientation="portrait"><label>Figure 7</label><caption><p>(a) Fluorescence spectra of NCQDs solution in the presence of different
+concentrations of Hg<sup>2+</sup> and (b) corresponding calibration
+curve. (c) Fluorescence quenching response of NCQDs to different metal
+ions with the same concentration (1 μM). (d) Specific FL quenching
+response of NCQDs to Hg<sup>2+</sup> ions in the presence of other
+cations.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr9" position="float" orientation="portrait" xlink:href="ao9b03175_0007.jpg"><?image-name ao9b03175_0007.jpg?><?image-size 100047?><?image-md5 56f410c2e7e730fa4e5121382771449b?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 997?><?image-original-width 1350?><?image-scaled-height 499?><?image-scaled-width 675?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/56f410c2e7e7/ao9b03175_0007.jpg?><?thumb-name ao9b03175_0007.gif?><?thumb-size 16395?><?thumb-md5 274e3be2ed099cc3aaae0dd85ab76e93?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 108?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/274e3be2ed09/ao9b03175_0007.gif?></graphic></fig><fig id="sch2" position="float" orientation="portrait"><label>Scheme 2</label><caption><title>Scheme Showing Fluorescence Quenching
+of NCQDs by Hg<sup>2+</sup> Ions</title></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr2" position="float" orientation="portrait" xlink:href="ao9b03175_0004.jpg"><?image-name ao9b03175_0004.jpg?><?image-size 46583?><?image-md5 f67f47961ca03c7fe98d7e8dbe0c6d3c?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 321?><?image-original-width 900?><?image-scaled-height 214?><?image-scaled-width 600?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/f67f47961ca0/ao9b03175_0004.jpg?><?thumb-name ao9b03175_0004.gif?><?thumb-size 13520?><?thumb-md5 c1e4ef97ed00f95e161ed211daf34006?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 71?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/c1e4ef97ed00/ao9b03175_0004.gif?></graphic></fig><p>The linear regression equation<sup><xref ref-type="bibr" rid="ref53">53</xref></sup> is<disp-formula id="eq3"><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" orientation="portrait" xlink:href="ao9b03175_m003.jpg"><?image-name ao9b03175_m003.jpg?><?image-size 2326?><?image-md5 e3fe52c0913284da2754b3a1fb6febbe?><?image-image-server-status NEVER_LOAD?><?image-original-height 17?><?image-original-width 194?><?image-scaled-height 17?><?image-scaled-width 194?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/e3fe52c09132/ao9b03175_m003.jpg?><?thumb-name ao9b03175_m003.gif?><?thumb-size 896?><?thumb-md5 95cd452ac07f433baf4537e1b0ade1ac?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 17?><?thumb-scaled-width 194?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/95cd452ac07f/ao9b03175_m003.gif?></graphic><label>3</label></disp-formula>where <italic toggle="yes">I</italic><sub>0</sub> and <italic toggle="yes">I</italic> are the fluorescence
+intensities of NCQDs solutions at
+465 nm without and in the presence of Hg<sup>2+</sup> ions, respectively,
+and [Hg<sup>2+</sup>] is the concentration of Hg<sup>2+</sup> ions.
+Detection limit determined based on the blank is 5.3 nM (<italic toggle="yes">t</italic>. σ, <italic toggle="yes">n</italic> = 9, where σ is the standard
+deviation and <italic toggle="yes">t</italic> is taken from a one-sided Student’s <italic toggle="yes">t</italic> distribution for <italic toggle="yes">n</italic> – 1 degrees
+of freedom at a 99% confidence level) and precision is 1.32% relative
+standard deviation (RSD; 0.01 μM, <italic toggle="yes">n</italic> = 11).
+The limit of quantification for this method is 18.3 nM (10σ, <italic toggle="yes">n</italic> = 9) at a 99% confidence level.</p></sec><sec id="sec3.3"><title>Selectivity</title><p>To
+study the selectivity of Hg<sup>2+</sup> ions over other competing
+cations, 30 μL of 1 × 10<sup>–4</sup> M solution
+of cations (Na<sup>+</sup>, K<sup>+</sup>, Mg<sup>2+</sup>, Mn<sup>2+</sup>, Cu<sup>2+</sup>, Ni<sup>2+</sup>, Ca<sup>2+</sup>, Co<sup>2+</sup>, Cd<sup>2+</sup>, Zn<sup>2+</sup>, Fe<sup>2+</sup>, Fe<sup>3+</sup>, Sn<sup>2+</sup>, Ba<sup>2+</sup>, Hg<sup>2+</sup>, Pb<sup>2+</sup>, Al<sup>3+</sup>) were added to
+NCQD solution in phosphate-buffered solution of pH 7.4 and makeup
+to 3 mL with final concentration of 1 μM. Fluorescence spectrum
+was recorded after 5 min of addition and compared with the fluorescence
+intensity of blank (3 mL of NCQDs in phosphate-buffered solution).
+As shown in <xref rid="fig7" ref-type="fig">Figure <xref rid="fig7" ref-type="fig">7</xref></xref>c, the addition of Hg<sup>2+</sup> and Fe<sup>3+</sup> ions noticeably
+reduces the intensity of NCQDs, whereas the effect of other cations
+is negligible. To further investigate the interference of the above
+cations with Hg<sup>2+</sup> ions, 25 μL of 1 × 10<sup>–4</sup> M solution of cations (Na<sup>+</sup>, K<sup>+</sup>, Mg<sup>2+</sup>, Mn<sup>2+</sup>, Cu<sup>2+</sup>, Ni<sup>2+</sup>, Ca<sup>2+</sup>, Co<sup>2+</sup>, Cd<sup>2+</sup>, Zn<sup>2+</sup>, Fe<sup>2+</sup>, Fe<sup>3+</sup>, Sn<sup>2+</sup>, Ba<sup>2+</sup>, Pb<sup>2+</sup>, Al<sup>3+</sup>) and 30 μL of 1 × 10<sup>–4</sup> M of Hg<sup>2+</sup> were taken in a cuvette containing
+NCQDs and the volume adjusted to 3 mL and then the spectrum was recorded. <xref rid="fig7" ref-type="fig">Figure <xref rid="fig7" ref-type="fig">7</xref></xref>d illustrates that
+the presence of cations (Na<sup>+</sup>, K<sup>+</sup>, Mg<sup>2+</sup>, Mn<sup>2+</sup>, Cu<sup>2+</sup>, Ni<sup>2+</sup>, Ca<sup>2+</sup>, Co<sup>2+</sup>, Cd<sup>2+</sup>, Zn<sup>2+</sup>, Fe<sup>2+</sup>, Sn<sup>2+</sup>, Ba<sup>2+</sup>, Pb<sup>2+</sup>, Al<sup>3+</sup>) with Hg<sup>2+</sup> has no effect on the fluorescence sensing
+of Hg<sup>2+</sup> because the fluorescence decrease is the same as
+that for the solution containing only Hg<sup>2+</sup>. However, the
+presence of Fe<sup>3+</sup> causes more decrease, although it is insignificant.
+Hence, NCQDs can be used for selective fluorescence sensing of Hg<sup>2+</sup> ions in aqueous solution.</p></sec><sec id="sec3.4"><title>Real Water Analysis</title><p>To evaluate the feasibility of
+the fluorescent NCQDs for Hg<sup>2+</sup> sensing, different concentrations
+of Hg<sup>2+</sup> added in water samples were determined by the spike
+recovery method, and the results are listed in <xref rid="tbl2" ref-type="other">Table <xref rid="tbl2" ref-type="other">2</xref></xref>. It can be seen that the recoveries of the
+samples were found to be in the range of 95–101% and the RSDs
+were less than 5.0%. The results showed that it was an applicable
+method for the determination of Hg<sup>2+</sup> in water samples.</p><table-wrap id="tbl2" position="float" orientation="portrait"><label>Table 2</label><caption><title>Result of Hg<sup>2+</sup> Detection
+in Real Water Samples Using Fluorescent NCQDs</title></caption><table frame="hsides" rules="groups" border="0"><colgroup span="1"><col align="left" span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/><col align="char" char="." span="1"/></colgroup><thead><tr><th style="border:none;" align="center" colspan="1" rowspan="1"> </th><th colspan="2" align="center" char="." rowspan="1">concentration
+of Hg<sup>2+</sup>(μM)<hr/></th><th style="border:none;" align="center" char="." colspan="1" rowspan="1"> </th><th style="border:none;" align="center" char="." colspan="1" rowspan="1"> </th></tr><tr><th style="border:none;" align="center" colspan="1" rowspan="1">sample</th><th style="border:none;" align="center" char="." colspan="1" rowspan="1">amount added</th><th style="border:none;" align="center" char="." colspan="1" rowspan="1">amount found</th><th style="border:none;" align="center" char="." colspan="1" rowspan="1">%
+recovery</th><th style="border:none;" align="center" char="." colspan="1" rowspan="1">%RSD (<italic toggle="yes">n</italic> = 3)</th></tr></thead><tbody><tr><td style="border:none;" align="left" colspan="1" rowspan="1">tap water 1</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">0.250</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">0.256</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">100.8</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">2.5</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">tap water
+2</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">0.040</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">0.041</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">95.2</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">4.3</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">packed water 1</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">0.100</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">0.098</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">96.0</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">2.8</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">packed water 2</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">0.100</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">0.097</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">95.0</td><td style="border:none;" align="char" char="." colspan="1" rowspan="1">3.7</td></tr></tbody></table></table-wrap></sec><sec id="sec3.5"><title>Cytotoxicity Test and Live Cell Imaging</title><p>The feasibility
+of NCQDs derived from lemon juice for potential bioimaging applications
+was evaluated by the cytotoxicity test through the MTT assay using
+human breast adenocarcinoma (MCF7) cells. Results of cytotoxicity
+studies performed using various concentrations of NCQDs (0.312–2
+mg/mL) are shown in <xref rid="fig8" ref-type="fig">Figure <xref rid="fig8" ref-type="fig">8</xref></xref>. The NCQDs exhibited low cytotoxicity, with cells maintaining
+the viability of about 88% for MCF7 cells at a high concentration
+of 2 mg/mL after 24 h incubation. The results revealed the low toxicity
+and excellent biocompatibility of the prepared NCQDs derived from
+lemon juice, which made them a suitable fluorescent probe for bioimaging
+application.<sup><xref ref-type="bibr" rid="ref44">44</xref></sup></p><fig id="fig8" position="float" orientation="portrait"><label>Figure 8</label><caption><p>NCQDs Cell Viability
+Using MTT Assay.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr10" position="float" orientation="portrait" xlink:href="ao9b03175_0010.jpg"><?image-name ao9b03175_0010.jpg?><?image-size 72896?><?image-md5 46b13d831f0aac772f1dc9c0d2ef7080?><?image-image-server-status NEVER_LOAD?><?image-original-height 547?><?image-original-width 700?><?image-scaled-height 547?><?image-scaled-width 700?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/46b13d831f0a/ao9b03175_0010.jpg?><?thumb-name ao9b03175_0010.gif?><?thumb-size 14744?><?thumb-md5 5771f09ba6398c9bc487ad4e0a9fb15b?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 102?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/5771f09ba639/ao9b03175_0010.gif?></graphic></fig><p>Fluorescence imaging
+potential of NCQDs was tested by treating
+MCF7 cells with 0.025 mg/mL of NCQDs derived from citrus lemon juice.
+Cell images were recorded with confocal microscopy at laser excitations
+of 405, 488, and 561 nm. <xref rid="fig9" ref-type="fig">Figure <xref rid="fig9" ref-type="fig">9</xref></xref> shows the confocal microscopic images of MCF7 cells
+after incubation with NCQDs. The obtained bright-field image after
+incubation indicates the viability of the cells (<xref rid="fig9" ref-type="fig">Figure <xref rid="fig9" ref-type="fig">9</xref></xref>a). After excitation at 405,
+488, and 561 nm, bright blue, green, and red luminescence in the cytoplasm
+region was observed, respectively, indicating the excellent cell membrane
+permeability of NCQDs.<sup><xref ref-type="bibr" rid="ref58">58</xref></sup> The results indicate
+that fluorescent, water-soluble NCQDS derived from citrus lemon juice
+can be used as an excellent fluorescent bioimaging probe.</p><fig id="fig9" position="float" orientation="portrait"><label>Figure 9</label><caption><p>(a–d)
+Fluorescence images of NCQDs labeled MCF7 cells under
+bright field, 405, 488, and 561 nm excitations, respectively.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr11" position="float" orientation="portrait" xlink:href="ao9b03175_0006.jpg"><?image-name ao9b03175_0006.jpg?><?image-size 53501?><?image-md5 a8a57c4b8f8cd8a60c9c1383df1a862e?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1001?><?image-original-width 1350?><?image-scaled-height 501?><?image-scaled-width 675?><?image-cloudpmc-urn urn:cdn:blobs/4877/7057337/a8a57c4b8f8c/ao9b03175_0006.jpg?><?thumb-name ao9b03175_0006.gif?><?thumb-size 10412?><?thumb-md5 d982238943f461e8e305574efefa7ea6?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 79?><?thumb-scaled-width 107?><?thumb-cloudpmc-urn urn:cdn:blobs/4877/7057337/d982238943f4/ao9b03175_0006.gif?></graphic></fig></sec></sec><sec id="sec4"><title>Conclusions</title><p>A facile, environmentally
+green hydrothermal method was used to
+synthesize highly photofluorescent, water-soluble nitrogen-doped carbon
+quantum dots (NCQDs) using abundantly available fruit, citrus lemon
+juice as a carbon source and ethylenediamine as a coreagent. The obtained
+NCQDs exhibit high quantum yield, narrow size distribution, highest
+fluorescence intensity, good water solubility, excellent stability,
+and good resistance to ionic strength and photobleaching. From an
+environmental perspective, investigation of the sensing efficiency
+of NCQDs for Hg<sup>2+</sup> ions in water samples shows that the
+material is suitable to develop selective sensors with high accuracy
+(LOD = 5.3 nM, LOQ = 18.3 nM) and high precision. From the MTT assay,
+we observed that the prepared NCQDs show low cytotoxicity and excellent
+biocompatibility. The multicolor living cell imaging of the NCQDs
+was investigated, and we conclude that the prepared NCQDs may be used
+as an eco-friendly fluorescent nanomaterial for potential in vitro
+or in vivo multicolor imaging and sensing applications.</p></sec></body><back><notes id="notes-1" notes-type="si"><title>Supporting Information Available</title><p>The Supporting Information
+is available free of charge at <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/10.1021/acsomega.9b03175?goto=supporting-info">https://pubs.acs.org/doi/10.1021/acsomega.9b03175</ext-link>.<list id="silist" list-type="simple"><list-item><p>Optimization of synthesis
+method, quantum yield of synthesized
+NCQDs, FESEM images of NCQDs, upconverted fluorescence of NCQDS, electronic
+properties of NCQDs, <sup>1</sup>H NMR spectra and <sup>13</sup>C
+NMR of NCQDs, quenching effect of Hg<sup>2+</sup> on fluorescence
+of NCQDs, pH effect on fluorescence of NCQDs, and carbon quantum dots
+dFL quenching based methods for Hg<sup>2+</sup> detection (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://pubs.acs.org/doi/suppl/10.1021/acsomega.9b03175/suppl_file/ao9b03175_si_001.pdf">PDF</ext-link>)</p></list-item></list></p></notes><sec sec-type="supplementary-material"><title>Supplementary Material</title><supplementary-material content-type="local-data" id="sifile1" position="float" orientation="portrait"><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="ao9b03175_si_001.pdf" position="float" orientation="portrait"><?suppdata-name ao9b03175_si_001.pdf?><?suppdata-size 917819?><?suppdata-md5 bcdcb2fc23083af7f082e1522fcf5539?><?suppdata-image-server-status NEVER_LOAD?><?suppdata-mime-type application?><?suppdata-mime-sub-type pdf?><?suppdata-cloudpmc-urn urn:app:4877/7057337/bcdcb2fc2308/ao9b03175_si_001.pdf?><caption><p>ao9b03175_si_001.pdf</p></caption></media></supplementary-material></sec><notes notes-type="COI-statement" id="NOTES-d7e1569-autogenerated"><p>The authors declare no
+competing financial interest.</p></notes><ack><title>Acknowledgments</title><p>The authors are grateful for the support from the Ministry
+of Education, Federal Democratic Republic of Ethiopia and Adama Science
+and Technology University. Thanks also go to Dr. P. Shyamala (Head,
+Department of Physical, Nuclear Chemistry and Chemical Oceanography,
+Andhra University) for allowing us to use their instruments.</p></ack><ref-list><title>References</title><ref id="ref1"><mixed-citation publication-type="book" id="cit1"><person-group person-group-type="allauthors"><name name-style="western"><surname>Asrari</surname><given-names>E.</given-names></name></person-group><source>Heavy Metal Contamination
+of Water and Soil: Analysis, Assessment, and Remediation Strategies</source>; <publisher-name>CRC Press</publisher-name>, <year>2014</year>.</mixed-citation></ref><ref id="ref2"><mixed-citation publication-type="journal" id="cit2"><name name-style="western"><surname>Olsson</surname><given-names>P.-E.</given-names></name>; <name name-style="western"><surname>Kling</surname><given-names>P.</given-names></name>; <name name-style="western"><surname>Hogstrand</surname><given-names>C.</given-names></name>
+<article-title>Mechanisms
+of Heavy Metal Accumulation
+and Toxicity in Fish</article-title>. <source>Metal Metab. Aquat. Environ.</source>
+<year>1998</year>, <volume>6</volume>, <fpage>321</fpage>–<lpage>350</lpage>. <pub-id pub-id-type="doi">10.1007/978-1-4757-2761-6_10</pub-id>.</mixed-citation></ref><ref id="ref3"><mixed-citation publication-type="journal" id="cit3"><name name-style="western"><surname>Gopalakrishnan</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Thilagam</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Raja</surname><given-names>P. V.</given-names></name>
+<article-title>Comparison
+of Heavy Metal Toxicity
+in Life Stages (spermiotoxicity, Egg Toxicity, Embryotoxicity and
+Larval Toxicity) of <italic toggle="yes">Hydroides elegans</italic></article-title>. <source>Chemosphere</source>
+<year>2008</year>, <volume>71</volume>, <fpage>515</fpage>–<lpage>528</lpage>. <pub-id pub-id-type="doi">10.1016/j.chemosphere.2007.09.062</pub-id>.<pub-id pub-id-type="pmid">18022210</pub-id></mixed-citation></ref><ref id="ref4"><mixed-citation publication-type="book" id="cit4"><collab>World
+Health Organization</collab>. <source>Guidelines for Drinking-Water
+Quality</source>; <publisher-name>World Health Organization</publisher-name>, <year>2006</year>.</mixed-citation></ref><ref id="ref5"><mixed-citation publication-type="journal" id="cit5"><name name-style="western"><surname>Wu</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Huang</surname><given-names>W.</given-names></name>; <name name-style="western"><surname>Duan</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Lin</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Meng</surname><given-names>Q.</given-names></name>
+<article-title>Highly Sensitive
+Fluorescent Probe for Selective Detection of Hg2 + in DMF Aqueous
+Media</article-title>. <source>Inorg. Chem.</source>
+<year>2007</year>, <volume>46</volume>, <fpage>1538</fpage>–<lpage>1540</lpage>. <pub-id pub-id-type="doi">10.1021/ic062274e</pub-id>.<pub-id pub-id-type="pmid">17266305</pub-id></mixed-citation></ref><ref id="ref6"><mixed-citation publication-type="journal" id="cit6"><name name-style="western"><surname>Hatch</surname><given-names>W. R.</given-names></name>; <name name-style="western"><surname>Ott</surname><given-names>W. L.</given-names></name>
+<article-title>Determination of Submicrogram Quantities of Mercury
+by Atomic Absorption Spectrophotometry</article-title>. <source>Anal.
+Chem.</source>
+<year>1968</year>, <volume>40</volume>, <fpage>2085</fpage>–<lpage>2087</lpage>. <pub-id pub-id-type="doi">10.1021/ac50158a025</pub-id>.</mixed-citation></ref><ref id="ref7"><mixed-citation publication-type="journal" id="cit7"><name name-style="western"><surname>Han</surname><given-names>F. X.</given-names></name>; <name name-style="western"><surname>Dean Patterson</surname><given-names>W.</given-names></name>; <name name-style="western"><surname>Xia</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Maruthi Sridhar</surname><given-names>B. B.</given-names></name>; <name name-style="western"><surname>Su</surname><given-names>Y.</given-names></name>
+<article-title>Rapid Determination
+of Mercury in Plant and Soil Samples Using Inductively
+Coupled Plasma Atomic Emission Spectroscopy, a Comparative Study</article-title>. <source>Water, Air, Soil Pollut.</source>
+<year>2006</year>, <volume>170</volume>, <fpage>161</fpage>–<lpage>171</lpage>. <pub-id pub-id-type="doi">10.1007/s11270-006-3003-5</pub-id>.</mixed-citation></ref><ref id="ref8"><mixed-citation publication-type="journal" id="cit8"><name name-style="western"><surname>Ncube</surname><given-names>P.</given-names></name>; <name name-style="western"><surname>Krause</surname><given-names>R. W. M.</given-names></name>; <name name-style="western"><surname>Ndinteh</surname><given-names>D. T.</given-names></name>; <name name-style="western"><surname>Mamba</surname><given-names>B. B.</given-names></name>
+<article-title>Fluorescent
+Sensing
+and Determination of Mercury (II) Ions in Water</article-title>. <source>Water SA.</source>
+<year>2014</year>, <volume>40</volume>, <elocation-id>175</elocation-id><pub-id pub-id-type="doi">10.4314/wsa.v40i1.21</pub-id>.</mixed-citation></ref><ref id="ref9"><mixed-citation publication-type="journal" id="cit9"><name name-style="western"><surname>Xia</surname><given-names>Y.-S.</given-names></name>; <name name-style="western"><surname>Zhu</surname><given-names>C.-Q.</given-names></name>
+<article-title>Use of Surface-Modified
+CdTe Quantum Dots as Fluorescent
+Probes in Sensing Mercury (II)</article-title>. <source>Talanta</source>
+<year>2008</year>, <volume>75</volume>, <fpage>215</fpage>–<lpage>221</lpage>. <pub-id pub-id-type="doi">10.1016/j.talanta.2007.11.008</pub-id>.<pub-id pub-id-type="pmid">18371870</pub-id></mixed-citation></ref><ref id="ref10"><mixed-citation publication-type="journal" id="cit10"><name name-style="western"><surname>Wu</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Tong</surname><given-names>C.</given-names></name>
+<article-title>Nitrogen- and Sulfur-Codoped
+Carbon Dots for Highly Selective and
+Sensitive Fluorescent Detection of Hg2 Ions and Sulfide in Environmental
+Water Samples</article-title>. <source>J. Agric. Food Chem.</source>
+<year>2019</year>, <volume>67</volume>, <fpage>2794</fpage>–<lpage>2800</lpage>. <pub-id pub-id-type="doi">10.1021/acs.jafc.8b07176</pub-id>.<pub-id pub-id-type="pmid">30789264</pub-id></mixed-citation></ref><ref id="ref11"><mixed-citation publication-type="journal" id="cit11"><name name-style="western"><surname>Zhang</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>He</surname><given-names>Y. H.</given-names></name>; <name name-style="western"><surname>Cui</surname><given-names>P. P.</given-names></name>; <name name-style="western"><surname>Feng</surname><given-names>X. T.</given-names></name>; <name name-style="western"><surname>Chen</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>Y. Z.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>X. G.</given-names></name>
+<article-title>Water-Soluble, Nitrogen-Doped
+Fluorescent
+Carbon Dots for Highly Sensitive and Selective Detection of Hg2 in
+Aqueous Solution</article-title>. <source>RSC Adv.</source>
+<year>2015</year>, <volume>5</volume>, <fpage>40393</fpage>–<lpage>40401</lpage>. <pub-id pub-id-type="doi">10.1039/C5RA04653J</pub-id>.</mixed-citation></ref><ref id="ref12"><mixed-citation publication-type="journal" id="cit12"><name name-style="western"><surname>Liang</surname><given-names>J. Y.</given-names></name>; <name name-style="western"><surname>Han</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>S. G.</given-names></name>; <name name-style="western"><surname>Ju</surname><given-names>Y. J.</given-names></name>; <name name-style="western"><surname>Li</surname><given-names>N. B.</given-names></name>; <name name-style="western"><surname>Luo</surname><given-names>H. Q.</given-names></name>
+<article-title>Carbon
+Dots-Based Fluorescent Turn Off/on Sensor for Highly Selective and
+Sensitive Detection of Hg2 and Biothiols</article-title>. <source>Spectrochim.
+Acta, Part A</source>
+<year>2019</year>, <volume>222</volume>, <elocation-id>117260</elocation-id><pub-id pub-id-type="doi">10.1016/j.saa.2019.117260</pub-id>.<pub-id pub-id-type="pmid">31226617</pub-id></mixed-citation></ref><ref id="ref13"><mixed-citation publication-type="journal" id="cit13"><name name-style="western"><surname>Song</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Zhu</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>B.</given-names></name>
+<article-title>Bioimaging
+Based on Fluorescent Carbon Dots</article-title>. <source>RSC Adv.</source>
+<year>2014</year>, <volume>4</volume>, <elocation-id>27184</elocation-id><pub-id pub-id-type="doi">10.1039/c3ra47994c</pub-id>.</mixed-citation></ref><ref id="ref14"><mixed-citation publication-type="journal" id="cit14"><name name-style="western"><surname>Wang</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Zhang</surname><given-names>P.</given-names></name>; <name name-style="western"><surname>Huang</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>G.</given-names></name>; <name name-style="western"><surname>Leung</surname><given-names>K. C.-F.</given-names></name>; <name name-style="western"><surname>Wáng</surname><given-names>Y. X. J.</given-names></name>
+<article-title>High Performance Photoluminescent
+Carbon Dots for In Vitro and In Vivo Bioimaging: Effect of Nitrogen
+Doping Ratios</article-title>. <source>Langmuir</source>
+<year>2015</year>, <volume>31</volume>, <fpage>8063</fpage>–<lpage>8073</lpage>. <pub-id pub-id-type="doi">10.1021/acs.langmuir.5b01875</pub-id>.<pub-id pub-id-type="pmid">26135003</pub-id></mixed-citation></ref><ref id="ref15"><mixed-citation publication-type="journal" id="cit15"><name name-style="western"><surname>Qian</surname><given-names>Z. S.</given-names></name>; <name name-style="western"><surname>Chai</surname><given-names>L. J.</given-names></name>; <name name-style="western"><surname>Huang</surname><given-names>Y. Y.</given-names></name>; <name name-style="western"><surname>Tang</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Jia Shen</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Chen</surname><given-names>J. R.</given-names></name>; <name name-style="western"><surname>Feng</surname><given-names>H.</given-names></name>
+<article-title>A Real-Time Fluorescent
+Assay for
+the Detection of Alkaline Phosphatase Activity Based on Carbon Quantum
+Dots</article-title>. <source>Biosens. Bioelectron.</source>
+<year>2015</year>, <volume>68</volume>, <fpage>675</fpage>–<lpage>680</lpage>. <pub-id pub-id-type="doi">10.1016/j.bios.2015.01.068</pub-id>.<pub-id pub-id-type="pmid">25660658</pub-id></mixed-citation></ref><ref id="ref16"><mixed-citation publication-type="journal" id="cit16"><name name-style="western"><surname>Wang</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Zhuang</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Velado</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Wei</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Matsui</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Zhou</surname><given-names>S.</given-names></name>
+<article-title>Near-Infrared- and Visible-Light-Enhanced
+Metal-Free Catalytic Degradation
+of Organic Pollutants over Carbon-Dot-Based Carbocatalysts Synthesized
+from Biomass</article-title>. <source>ACS Appl. Mater. Interfaces</source>
+<year>2015</year>, <volume>7</volume>, <fpage>27703</fpage>–<lpage>27712</lpage>. <pub-id pub-id-type="doi">10.1021/acsami.5b08443</pub-id>.<pub-id pub-id-type="pmid">26615668</pub-id></mixed-citation></ref><ref id="ref17"><mixed-citation publication-type="journal" id="cit17"><name name-style="western"><surname>Hua</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Zhu</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Zhao</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>Y.</given-names></name>
+<article-title>Highly Fluorescent
+Carbon Quantum Dots as Nanoprobes for Sensitive and Selective Determination
+of Mercury (II) in Surface Waters</article-title>. <source>Spectrochim.
+Acta, Part A</source>
+<year>2017</year>, <volume>187</volume>, <fpage>149</fpage>–<lpage>155</lpage>. <pub-id pub-id-type="doi">10.1016/j.saa.2017.06.058</pub-id>.<pub-id pub-id-type="pmid">28683370</pub-id></mixed-citation></ref><ref id="ref18"><mixed-citation publication-type="journal" id="cit18"><name name-style="western"><surname>Sahu</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Behera</surname><given-names>B.</given-names></name>; <name name-style="western"><surname>Maiti</surname><given-names>T. K.</given-names></name>; <name name-style="western"><surname>Mohapatra</surname><given-names>S.</given-names></name>
+<article-title>Simple One-Step
+Synthesis of Highly Luminescent Carbon Dots from Orange Juice: Application
+as Excellent Bio-Imaging Agents</article-title>. <source>Chem. Commun.</source>
+<year>2012</year>, <volume>48</volume>, <fpage>8835</fpage>–<lpage>8837</lpage>. <pub-id pub-id-type="doi">10.1039/c2cc33796g</pub-id>.<pub-id pub-id-type="pmid">22836910</pub-id></mixed-citation></ref><ref id="ref19"><mixed-citation publication-type="journal" id="cit19"><name name-style="western"><surname>Pei</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Zhang</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Gao</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Wu</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>R.</given-names></name>
+<article-title>A Facile Hydrothermal Approach towards Photoluminescent Carbon Dots
+from Amino Acids</article-title>. <source>J. Colloid Interface Sci.</source>
+<year>2015</year>, <volume>439</volume>, <fpage>129</fpage>–<lpage>133</lpage>. <pub-id pub-id-type="doi">10.1016/j.jcis.2014.10.030</pub-id>.<pub-id pub-id-type="pmid">25463184</pub-id></mixed-citation></ref><ref id="ref20"><mixed-citation publication-type="journal" id="cit20"><name name-style="western"><surname>Feng</surname><given-names>X.</given-names></name>; <name name-style="western"><surname>Zhang</surname><given-names>Y.</given-names></name>
+<article-title>A Simple and Green
+Synthesis of Carbon Quantum Dots from Coke for
+White Light-Emitting Devices</article-title>. <source>RSC Adv.</source>
+<year>2019</year>, <volume>9</volume>, <fpage>33789</fpage>–<lpage>33793</lpage>. <pub-id pub-id-type="doi">10.1039/C9RA06946A</pub-id>.<pub-id pub-id-type="pmcid">PMC9073647</pub-id><pub-id pub-id-type="pmid">35528883</pub-id></mixed-citation></ref><ref id="ref21"><mixed-citation publication-type="journal" id="cit21"><name name-style="western"><surname>Bhamore</surname><given-names>J. R.</given-names></name>; <name name-style="western"><surname>Jha</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Singhal</surname><given-names>R. K.</given-names></name>; <name name-style="western"><surname>Kailasa</surname><given-names>S. K.</given-names></name>
+<article-title>Synthesis of Water Dispersible Fluorescent
+Carbon Nanocrystals from <italic toggle="yes">Syzygium cumini</italic> Fruits for the Detection of Fe Ion in Water and Biological Samples
+and Imaging of <italic toggle="yes">Fusarium avenaceum</italic> Cells</article-title>. <source>J. Fluoresc.</source>
+<year>2017</year>, <volume>27</volume>, <fpage>125</fpage>–<lpage>134</lpage>. <pub-id pub-id-type="doi">10.1007/s10895-016-1940-y</pub-id>.<pub-id pub-id-type="pmid">27688066</pub-id></mixed-citation></ref><ref id="ref22"><mixed-citation publication-type="journal" id="cit22"><name name-style="western"><surname>Atchudan</surname><given-names>R.</given-names></name>; <name name-style="western"><surname>Nesakumar Jebakumar</surname><given-names>T.</given-names></name>; <name name-style="western"><surname>Chakradhar</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Perumal</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Shim</surname><given-names>J.-J.</given-names></name>; <name name-style="western"><surname>Lee</surname><given-names>Y. R.</given-names></name>
+<article-title>Facile
+Green Synthesis of Nitrogen-Doped Carbon Dots
+Using <italic toggle="yes">Chionanthus retusus</italic> Fruit Extract
+and Investigation of Their Suitability for Metal Ion Sensing and Biological
+Applications</article-title>. <source>Sens. Actuators, B</source>
+<year>2017</year>, <volume>246</volume>, <fpage>497</fpage>–<lpage>509</lpage>. <pub-id pub-id-type="doi">10.1016/j.snb.2017.02.119</pub-id>.</mixed-citation></ref><ref id="ref23"><mixed-citation publication-type="journal" id="cit23"><name name-style="western"><surname>Dager</surname><given-names>A.</given-names></name>; <name name-style="western"><surname>Uchida</surname><given-names>T.</given-names></name>; <name name-style="western"><surname>Maekawa</surname><given-names>T.</given-names></name>; <name name-style="western"><surname>Tachibana</surname><given-names>M.</given-names></name>
+<article-title>Synthesis
+and Characterization of Mono-Disperse Carbon Quantum Dots from Fennel
+Seeds: Photoluminescence Analysis Using Machine Learning</article-title>. <source>Sci. Rep.</source>
+<year>2019</year>, <volume>9</volume>, <elocation-id>14004</elocation-id><pub-id pub-id-type="doi">10.1038/s41598-019-50397-5</pub-id>.<pub-id pub-id-type="pmid">31570739</pub-id><pub-id pub-id-type="pmcid">PMC6769153</pub-id></mixed-citation></ref><ref id="ref24"><mixed-citation publication-type="journal" id="cit24"><name name-style="western"><surname>Meng</surname><given-names>W.</given-names></name>; <name name-style="western"><surname>Bai</surname><given-names>X.</given-names></name>; <name name-style="western"><surname>Wang</surname><given-names>B.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Lu</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>B.</given-names></name>
+<article-title>Biomass-Derived
+Carbon Dots and Their Applications</article-title>. <source>Energy Environ.
+Mater.</source>
+<year>2019</year>, <volume>2</volume>, <fpage>172</fpage>–<lpage>192</lpage>. <pub-id pub-id-type="doi">10.1002/eem2.12038</pub-id>.</mixed-citation></ref><ref id="ref25"><mixed-citation publication-type="journal" id="cit25"><name name-style="western"><surname>Chatzimitakos</surname><given-names>T.</given-names></name>; <name name-style="western"><surname>Stalikas</surname><given-names>C.</given-names></name>
+<article-title>Recent Advances in
+Carbon Dots</article-title>. <source>J. Carbon Res.</source>
+<year>2019</year>, <volume>5</volume>, <elocation-id>41</elocation-id><pub-id pub-id-type="doi">10.3390/c5030041</pub-id>.</mixed-citation></ref><ref id="ref26"><mixed-citation publication-type="journal" id="cit26"><name name-style="western"><surname>Penniston</surname><given-names>K. L.</given-names></name>; <name name-style="western"><surname>Nakada</surname><given-names>S. Y.</given-names></name>; <name name-style="western"><surname>Holmes</surname><given-names>R. P.</given-names></name>; <name name-style="western"><surname>Assimos</surname><given-names>D. G.</given-names></name>
+<article-title>Quantitative Assessment
+of Citric Acid in Lemon Juice, Lime Juice, and Commercially-Available
+Fruit Juice Products</article-title>. <source>J. Endourol.</source>
+<year>2008</year>, <volume>22</volume>, <fpage>567</fpage>–<lpage>570</lpage>. <pub-id pub-id-type="doi">10.1089/end.2007.0304</pub-id>.<pub-id pub-id-type="pmid">18290732</pub-id><pub-id pub-id-type="pmcid">PMC2637791</pub-id></mixed-citation></ref><ref id="ref27"><mixed-citation publication-type="journal" id="cit27"><name name-style="western"><surname>Magde</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Rojas</surname><given-names>G. E.</given-names></name>; <name name-style="western"><surname>Seybold</surname><given-names>P. G.</given-names></name>
+<article-title>Solvent Dependence of the Fluorescence
+Lifetimes of Xanthene Dyes</article-title>. <source>Photochem. Photobiol.</source>
+<year>1999</year>, <volume>70</volume>, <elocation-id>737</elocation-id><pub-id pub-id-type="doi">10.1111/j.1751-1097.1999.tb08277.x</pub-id>.</mixed-citation></ref><ref id="ref28"><mixed-citation publication-type="journal" id="cit28"><name name-style="western"><surname>Bourlinos</surname><given-names>A. B.</given-names></name>; <name name-style="western"><surname>Stassinopoulos</surname><given-names>A.</given-names></name>; <name name-style="western"><surname>Anglos</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Zboril</surname><given-names>R.</given-names></name>; <name name-style="western"><surname>Karakassides</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Giannelis</surname><given-names>E. P.</given-names></name>
+<article-title>Surface Functionalized Carbogenic Quantum Dots</article-title>. <source>Small</source>
+<year>2008</year>, <volume>4</volume>, <fpage>455</fpage>–<lpage>458</lpage>. <pub-id pub-id-type="doi">10.1002/smll.200700578</pub-id>.<pub-id pub-id-type="pmid">18350555</pub-id></mixed-citation></ref><ref id="ref29"><mixed-citation publication-type="journal" id="cit29"><name name-style="western"><surname>Dimos</surname><given-names>K.</given-names></name>
+<article-title>Carbon Quantum
+Dots: Surface Passivation and Functionalization</article-title>. <source>Curr. Org. Chem.</source>
+<year>2016</year>, <volume>20</volume>, <fpage>682</fpage>–<lpage>695</lpage>. <pub-id pub-id-type="doi">10.2174/1385272819666150730220948</pub-id>.</mixed-citation></ref><ref id="ref30"><mixed-citation publication-type="journal" id="cit30"><name name-style="western"><surname>Vieira</surname><given-names>K. O.</given-names></name>; <name name-style="western"><surname>Bettini</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>de Oliveira</surname><given-names>L. F. C.</given-names></name>; <name name-style="western"><surname>Ferrari</surname><given-names>J. L.</given-names></name>; <name name-style="western"><surname>Schiavon</surname><given-names>M. A.</given-names></name>
+<article-title>Synthesis
+of Multicolor Photoluminescent Carbon Quantum Dots Functionalized
+with Hydrocarbons of Different Chain Lengths</article-title>. <source>Carbon</source>
+<year>2017</year>, <volume>124</volume>, <elocation-id>729</elocation-id><pub-id pub-id-type="doi">10.1016/j.carbon.2017.08.052</pub-id>.</mixed-citation></ref><ref id="ref31"><mixed-citation publication-type="journal" id="cit31"><name name-style="western"><surname>Huang</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Liao</surname><given-names>W.</given-names></name>
+<article-title>Hierarchical Carbon
+Material of N-Doped Carbon Quantum Dots in-Situ
+Formed on N-Doped Carbon Nanotube for Efficient Oxygen Reduction</article-title>. <source>Appl. Surf. Sci.</source>
+<year>2019</year>, <volume>495</volume>, <elocation-id>143597</elocation-id><pub-id pub-id-type="doi">10.1016/j.apsusc.2019.143597</pub-id>.</mixed-citation></ref><ref id="ref32"><mixed-citation publication-type="conf-proc" id="cit32"><person-group person-group-type="allauthors"><name name-style="western"><surname>Perez-Guzman</surname><given-names>M. A.</given-names></name>; <name name-style="western"><surname>Ortega-Amaya</surname><given-names>R.</given-names></name>; <name name-style="western"><surname>Ortega Lopez</surname><given-names>M.</given-names></name></person-group> In <source>Advances
+on Synthesis of Highly Luminescent Carbon Quantum Dots by Citric Acid
+Carbonization</source>, 2017 14th International Conference on Electrical
+Engineering, Computing Science and Automatic Control (CCE). <publisher-name>IEEE</publisher-name>: <publisher-loc>Mexico City, Mexico</publisher-loc>, <year>2017</year>.</mixed-citation></ref><ref id="ref33"><mixed-citation publication-type="journal" id="cit33"><name name-style="western"><surname>Kumar</surname><given-names>V. B.</given-names></name>; <name name-style="western"><surname>Sheinberger</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Porat</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Shav-Tal</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Gedanken</surname><given-names>A.</given-names></name>
+<article-title>A Hydrothermal
+Reaction of an Aqueous Solution of BSA Yields Highly Fluorescent N
+Doped C-Dots Used for Imaging of Live Mammalian Cells</article-title>. <source>J. Mater. Chem. B</source>
+<year>2016</year>, <volume>4</volume>, <fpage>2913</fpage>–<lpage>2920</lpage>. <pub-id pub-id-type="doi">10.1039/C6TB00519E</pub-id>.<pub-id pub-id-type="pmid">32262969</pub-id></mixed-citation></ref><ref id="ref34"><mixed-citation publication-type="journal" id="cit34"><name name-style="western"><surname>Ren</surname><given-names>G.</given-names></name>; <name name-style="western"><surname>Zhang</surname><given-names>Q.</given-names></name>; <name name-style="western"><surname>Li</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Fu</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Chai</surname><given-names>F.</given-names></name>; <name name-style="western"><surname>Wang</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Qu</surname><given-names>F.</given-names></name>
+<article-title>One Pot Synthesis of
+Highly Fluorescent
+N Doped C-Dots and Used as Fluorescent Probe Detection for Hg2 and
+Ag in Aqueous Solution</article-title>. <source>Sens. Actuators, B</source>
+<year>2017</year>, <volume>243</volume>, <fpage>244</fpage>–<lpage>253</lpage>. <pub-id pub-id-type="doi">10.1016/j.snb.2016.11.149</pub-id>.</mixed-citation></ref><ref id="ref35"><mixed-citation publication-type="journal" id="cit35"><name name-style="western"><surname>Atchudan</surname><given-names>R.</given-names></name>; <name name-style="western"><surname>Nesakumar Jebakumar</surname><given-names>T.</given-names></name>; <name name-style="western"><surname>Aseer</surname><given-names>K. R.</given-names></name>; <name name-style="western"><surname>Perumal</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Karthik</surname><given-names>N.</given-names></name>; <name name-style="western"><surname>Lee</surname><given-names>Y. R.</given-names></name>
+<article-title>Highly
+Fluorescent Nitrogen-Doped Carbon Dots Derived
+from <italic toggle="yes">Phyllanthus acidus</italic> Utilized as
+a Fluorescent Probe for Label-Free Selective Detection of Fe3 Ions,
+Live Cell Imaging and Fluorescent Ink</article-title>. <source>Biosens.
+Bioelectron.</source>
+<year>2018</year>, <volume>99</volume>, <fpage>303</fpage>–<lpage>311</lpage>. <pub-id pub-id-type="doi">10.1016/j.bios.2017.07.076</pub-id>.<pub-id pub-id-type="pmid">28780346</pub-id></mixed-citation></ref><ref id="ref36"><mixed-citation publication-type="journal" id="cit36"><name name-style="western"><surname>Fernando</surname><given-names>K. A.</given-names></name>; <name name-style="western"><surname>Sahu</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Lewis</surname><given-names>W. K.</given-names></name>; <name name-style="western"><surname>Guliants</surname><given-names>E. A.</given-names></name>; <name name-style="western"><surname>Jafariyan</surname><given-names>A.</given-names></name>; <name name-style="western"><surname>Wang</surname><given-names>P.</given-names></name>; <name name-style="western"><surname>Bunker</surname><given-names>C. E.</given-names></name>; <name name-style="western"><surname>Sun</surname><given-names>Y.-P.</given-names></name>
+<article-title>Carbon
+Quantum Dots and Applications in Photocatalytic Energy Conversion</article-title>. <source>ACS Appl. Mater. Interfaces</source>
+<year>2015</year>, <volume>7</volume>, <fpage>8363</fpage>–<lpage>8376</lpage>. <pub-id pub-id-type="doi">10.1021/acsami.5b00448</pub-id>.<pub-id pub-id-type="pmid">25845394</pub-id></mixed-citation></ref><ref id="ref37"><mixed-citation publication-type="journal" id="cit37"><name name-style="western"><surname>Baker</surname><given-names>S. N.</given-names></name>; <name name-style="western"><surname>Baker</surname><given-names>G. A.</given-names></name>
+<article-title>Luminescent Carbon Nanodots: Emergent Nanolights</article-title>. <source>Angew. Chem., Int. Ed.</source>
+<year>2010</year>, <volume>49</volume>, <fpage>6726</fpage>–<lpage>6744</lpage>. <pub-id pub-id-type="doi">10.1002/anie.200906623</pub-id>.<pub-id pub-id-type="pmid">20687055</pub-id></mixed-citation></ref><ref id="ref38"><mixed-citation publication-type="journal" id="cit38"><name name-style="western"><surname>Shan</surname><given-names>X.</given-names></name>; <name name-style="western"><surname>Chai</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>Ma</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Qian</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Chen</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Feng</surname><given-names>H.</given-names></name>
+<article-title>B-Doped Carbon Quantum Dots as a Sensitive Fluorescence Probe for
+Hydrogen Peroxide and Glucose Detection</article-title>. <source>Analyst</source>
+<year>2014</year>, <volume>139</volume>, <fpage>2322</fpage>–<lpage>2325</lpage>. <pub-id pub-id-type="doi">10.1039/C3AN02222F</pub-id>.<pub-id pub-id-type="pmid">24695439</pub-id></mixed-citation></ref><ref id="ref39"><mixed-citation publication-type="journal" id="cit39"><name name-style="western"><surname>Wang</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Kim</surname><given-names>S.-H.</given-names></name>; <name name-style="western"><surname>Feng</surname><given-names>L.</given-names></name>
+<article-title>Highly Luminescent N, S- Co-Doped
+Carbon Dots and Their Direct Use as mercury(II) Sensor</article-title>. <source>Anal. Chim. Acta.</source>
+<year>2015</year>, <volume>890</volume>, <fpage>134</fpage>–<lpage>142</lpage>. <pub-id pub-id-type="doi">10.1016/j.aca.2015.07.051</pub-id>.<pub-id pub-id-type="pmid">26347175</pub-id></mixed-citation></ref><ref id="ref40"><mixed-citation publication-type="journal" id="cit40"><name name-style="western"><surname>Gu</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Hong</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>Zhang</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Shang</surname><given-names>S.</given-names></name>
+<article-title>Nitrogen and
+Sulfur Co-Doped Highly Luminescent Carbon Dots for Sensitive Detection
+of Cd (II) Ions and Living Cell Imaging Applications</article-title>. <source>J. Photochem. Photobiol., B</source>
+<year>2018</year>, <volume>186</volume>, <fpage>144</fpage>–<lpage>151</lpage>. <pub-id pub-id-type="doi">10.1016/j.jphotobiol.2018.07.012</pub-id>.<pub-id pub-id-type="pmid">30041094</pub-id></mixed-citation></ref><ref id="ref41"><mixed-citation publication-type="journal" id="cit41"><name name-style="western"><surname>Ramezani</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Qorbanpour</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Rahbar</surname><given-names>N.</given-names></name>
+<article-title>Green Synthesis of Carbon Quantum
+Dots Using Quince Fruit (<italic toggle="yes">Cydonia oblonga</italic>) Powder as Carbon Precursor: Application in Cell Imaging and As3
+Determination</article-title>. <source>Colloids Surf., A</source>
+<year>2018</year>, <volume>549</volume>, <fpage>58</fpage>–<lpage>66</lpage>. <pub-id pub-id-type="doi">10.1016/j.colsurfa.2018.04.006</pub-id>.</mixed-citation></ref><ref id="ref42"><mixed-citation publication-type="journal" id="cit42"><name name-style="western"><surname>Zhang</surname><given-names>W.</given-names></name>; <name name-style="western"><surname>Jia</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>Guo</surname><given-names>X.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>R.</given-names></name>; <name name-style="western"><surname>Zhang</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Zhao</surname><given-names>Z.</given-names></name>
+<article-title>Green Synthesis
+of up- and down-Conversion Photoluminescent Carbon Dots from Coffee
+Beans for Fe3 Detection and Cell Imaging</article-title>. <source>Analyst</source>
+<year>2019</year>, <volume>144</volume>, <elocation-id>7421</elocation-id><pub-id pub-id-type="doi">10.1039/C9AN01953G</pub-id>.<pub-id pub-id-type="pmid">31686073</pub-id></mixed-citation></ref><ref id="ref43"><mixed-citation publication-type="journal" id="cit43"><name name-style="western"><surname>Gu</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Shang</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Yu</surname><given-names>Q.</given-names></name>; <name name-style="western"><surname>Shen</surname><given-names>J.</given-names></name>
+<article-title>Green Synthesis of
+Nitrogen-Doped Carbon Dots from Lotus Root for Hg(II) Ions Detection
+and Cell Imaging</article-title>. <source>Appl. Surf. Sci.</source>
+<year>2016</year>, <volume>390</volume>, <fpage>38</fpage>–<lpage>42</lpage>. <pub-id pub-id-type="doi">10.1016/j.apsusc.2016.08.012</pub-id>.</mixed-citation></ref><ref id="ref44"><mixed-citation publication-type="journal" id="cit44"><name name-style="western"><surname>Li</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>Li</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>Chen</surname><given-names>C.-P.</given-names></name>; <name name-style="western"><surname>Cui</surname><given-names>F.</given-names></name>
+<article-title>Green Synthesis of
+Nitrogen-Doped
+Carbon Dots from Ginkgo Fruits and the Application in Cell Imaging</article-title>. <source>Inorg. Chem. Commun.</source>
+<year>2017</year>, <volume>86</volume>, <fpage>227</fpage>–<lpage>231</lpage>. <pub-id pub-id-type="doi">10.1016/j.inoche.2017.10.006</pub-id>.</mixed-citation></ref><ref id="ref45"><mixed-citation publication-type="journal" id="cit45"><name name-style="western"><surname>Liu</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Park</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Park</surname><given-names>S.-J.</given-names></name>; <name name-style="western"><surname>Zhang</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Akanda</surname><given-names>M. R.</given-names></name>; <name name-style="western"><surname>Park</surname><given-names>B.-Y.</given-names></name>; <name name-style="western"><surname>Kim</surname><given-names>H. Y.</given-names></name>
+<article-title>Green Synthesis of Fluorescent Carbon
+Dots from Carrot Juice for in Vitro Cellular Imaging</article-title>. <source>Carbon Lett.</source>
+<year>2017</year>, <volume>21</volume>, <fpage>61</fpage>–<lpage>67</lpage>. <pub-id pub-id-type="doi">10.5714/CL.2017.21.061</pub-id>.</mixed-citation></ref><ref id="ref46"><mixed-citation publication-type="journal" id="cit46"><name name-style="western"><surname>Carvalho</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Santos</surname><given-names>L. R.</given-names></name>; <name name-style="western"><surname>Germino</surname><given-names>J. C.</given-names></name>; <name name-style="western"><surname>Terezo</surname><given-names>A. J.</given-names></name>; <name name-style="western"><surname>Moreto</surname><given-names>J. A.</given-names></name>; <name name-style="western"><surname>Quites</surname><given-names>F. J.</given-names></name>; <name name-style="western"><surname>Freitas</surname><given-names>R. G.</given-names></name>
+<article-title>Hydrothermal
+Synthesis to Water-Stable
+Luminescent Carbon Dots from Acerola Fruit for Photoluminescent Composites
+Preparation and Its Application as Sensors</article-title>. <source>Mater. Res.</source>
+<year>2019</year>, <volume>22</volume>, <elocation-id>12736</elocation-id><pub-id pub-id-type="doi">10.1590/1980-5373-mr-2018-0920</pub-id>.</mixed-citation></ref><ref id="ref47"><mixed-citation publication-type="journal" id="cit47"><name name-style="western"><surname>Atchudan</surname><given-names>R.</given-names></name>; <name name-style="western"><surname>Nesakumar Jebakumar</surname><given-names>T.</given-names></name>; <name name-style="western"><surname>Sethuraman</surname><given-names>M. G.</given-names></name>; <name name-style="western"><surname>Lee</surname><given-names>Y. R.</given-names></name>
+<article-title>Efficient Synthesis
+of Highly Fluorescent Nitrogen-Doped Carbon Dots for Cell Imaging
+Using Unripe Fruit Extract of Prunus Mume</article-title>. <source>Appl.
+Surf. Sci.</source>
+<year>2016</year>, <volume>384</volume>, <fpage>432</fpage>–<lpage>441</lpage>. <pub-id pub-id-type="doi">10.1016/j.apsusc.2016.05.054</pub-id>.</mixed-citation></ref><ref id="ref48"><mixed-citation publication-type="journal" id="cit48"><name name-style="western"><surname>Fatahi</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Esfandiari</surname><given-names>N.</given-names></name>; <name name-style="western"><surname>Ehtesabi</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Bagheri</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Tavana</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Ranjbar</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Latifi</surname><given-names>H.</given-names></name>
+<article-title>Physicochemical and Cytotoxicity
+Analysis of Green Synthesis Carbon Dots for Cell Imaging</article-title>. <source>EXCLI J.</source>
+<year>2019</year>, <volume>18</volume>, <fpage>454</fpage>–<lpage>466</lpage>. <pub-id pub-id-type="doi">10.17179/excli2019-1465</pub-id>.<pub-id pub-id-type="pmid">31423124</pub-id><pub-id pub-id-type="pmcid">PMC6694706</pub-id></mixed-citation></ref><ref id="ref49"><mixed-citation publication-type="journal" id="cit49"><name name-style="western"><surname>Dong</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Pang</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>H. B.</given-names></name>; <name name-style="western"><surname>Guo</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Shao</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Chi</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Li</surname><given-names>C. M.</given-names></name>; <name name-style="western"><surname>Yu</surname><given-names>T.</given-names></name>
+<article-title>Carbon-Based
+Dots Co-Doped with Nitrogen
+and Sulfur for High Quantum Yield and Excitation-Independent Emission</article-title>. <source>Angew. Chem.</source>
+<year>2013</year>, <volume>125</volume>, <fpage>7954</fpage>–<lpage>7958</lpage>. <pub-id pub-id-type="doi">10.1002/ange.201301114</pub-id>.<pub-id pub-id-type="pmid">23761198</pub-id></mixed-citation></ref><ref id="ref50"><mixed-citation publication-type="journal" id="cit50"><name name-style="western"><surname>Hao</surname><given-names>A.</given-names></name>; <name name-style="western"><surname>Guo</surname><given-names>X.</given-names></name>; <name name-style="western"><surname>Wu</surname><given-names>Q.</given-names></name>; <name name-style="western"><surname>Sun</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Cong</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>W.</given-names></name>
+<article-title>Exploring
+the Interactions between Polyethyleneimine Modified Fluorescent Carbon
+Dots and Bovine Serum Albumin by Spectroscopic Methods</article-title>. <source>J. Lumin.</source>
+<year>2016</year>, <volume>170</volume>, <fpage>90</fpage>–<lpage>96</lpage>. <pub-id pub-id-type="doi">10.1016/j.jlumin.2015.10.002</pub-id>.</mixed-citation></ref><ref id="ref51"><mixed-citation publication-type="journal" id="cit51"><name name-style="western"><surname>Yan</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Shu</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Yu</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Zhang</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Chen</surname><given-names>J.</given-names></name>
+<article-title>Preparation
+of Carbon Quantum Dots Based on Starch and Their Spectral Properties</article-title>. <source>Luminescence</source>
+<year>2015</year>, <volume>30</volume>, <fpage>388</fpage>–<lpage>392</lpage>. <pub-id pub-id-type="doi">10.1002/bio.2744</pub-id>.<pub-id pub-id-type="pmid">25044549</pub-id></mixed-citation></ref><ref id="ref52"><mixed-citation publication-type="journal" id="cit52"><name name-style="western"><surname>Liu</surname><given-names>X.</given-names></name>; <name name-style="western"><surname>Zheng</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Chen</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Liu</surname><given-names>X.</given-names></name>
+<article-title>Preparation
+of N-Doped Carbon Dots Based on Starch and Their Application in White
+LED</article-title>. <source>Opt. Mater.</source>
+<year>2018</year>, <volume>86</volume>, <fpage>530</fpage>–<lpage>536</lpage>. <pub-id pub-id-type="doi">10.1016/j.optmat.2018.10.057</pub-id>.</mixed-citation></ref><ref id="ref53"><mixed-citation publication-type="journal" id="cit53"><name name-style="western"><surname>Wang</surname><given-names>Z.-X.</given-names></name>; <name name-style="western"><surname>Ding</surname><given-names>S.-N.</given-names></name>
+<article-title>One-Pot Green Synthesis of High Quantum
+Yield Oxygen-Doped,
+Nitrogen-Rich, Photoluminescent Polymer Carbon Nanoribbons as an Effective
+Fluorescent Sensing Platform for Sensitive and Selective Detection
+of silver(I) and mercury(II) Ions</article-title>. <source>Anal. Chem.</source>
+<year>2014</year>, <volume>86</volume>, <fpage>7436</fpage>–<lpage>7445</lpage>. <pub-id pub-id-type="doi">10.1021/ac501085d</pub-id>.<pub-id pub-id-type="pmid">24979236</pub-id></mixed-citation></ref><ref id="ref54"><mixed-citation publication-type="journal" id="cit54"><name name-style="western"><surname>Abdullah
+Issa</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Z Abidin</surname><given-names>Z.</given-names></name>; <name name-style="western"><surname>Sobri</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Rashid</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Adzir Mahdi</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Azowa Ibrahim</surname><given-names>N.</given-names></name>; <name name-style="western"><surname>Y Pudza</surname><given-names>M.</given-names></name>
+<article-title>Facile Synthesis of Nitrogen-Doped
+Carbon Dots from Lignocellulosic Waste</article-title>. <source>Nanomaterials</source>
+<year>2019</year>, <volume>9</volume>, <elocation-id>1500</elocation-id><pub-id pub-id-type="doi">10.3390/nano9101500</pub-id>.<pub-id pub-id-type="pmcid">PMC6835739</pub-id><pub-id pub-id-type="pmid">31652527</pub-id></mixed-citation></ref><ref id="ref55"><mixed-citation publication-type="journal" id="cit55"><name name-style="western"><surname>Jeong</surname><given-names>C. J.</given-names></name>; <name name-style="western"><surname>Roy</surname><given-names>A. K.</given-names></name>; <name name-style="western"><surname>Kim</surname><given-names>S. H.</given-names></name>; <name name-style="western"><surname>Lee</surname><given-names>J.-E.</given-names></name>; <name name-style="western"><surname>Jeong</surname><given-names>J. H.</given-names></name>; <name name-style="western"><surname>In</surname><given-names>I.</given-names></name>; <name name-style="western"><surname>Park</surname><given-names>S. Y.</given-names></name>
+<article-title>Fluorescent Carbon
+Nanoparticles Derived from Natural
+Materials of Mango Fruit for Bio-Imaging Probes</article-title>. <source>Nanoscale</source>
+<year>2014</year>, <volume>6</volume>, <fpage>15196</fpage>–<lpage>15202</lpage>. <pub-id pub-id-type="doi">10.1039/C4NR04805A</pub-id>.<pub-id pub-id-type="pmid">25375199</pub-id></mixed-citation></ref><ref id="ref56"><mixed-citation publication-type="journal" id="cit56"><name name-style="western"><surname>Mewada</surname><given-names>A.</given-names></name>; <name name-style="western"><surname>Pandey</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Shinde</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Mishra</surname><given-names>N.</given-names></name>; <name name-style="western"><surname>Oza</surname><given-names>G.</given-names></name>; <name name-style="western"><surname>Thakur</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Sharon</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Sharon</surname><given-names>M.</given-names></name>
+<article-title>Green Synthesis of
+Biocompatible Carbon Dots Using Aqueous Extract of <italic toggle="yes">Trapa bispinosa</italic> Peel</article-title>. <source>Mater.
+Sci. Eng., C</source>
+<year>2013</year>, <volume>33</volume>, <fpage>2914</fpage>–<lpage>2917</lpage>. <pub-id pub-id-type="doi">10.1016/j.msec.2013.03.018</pub-id>.<pub-id pub-id-type="pmid">23623114</pub-id></mixed-citation></ref><ref id="ref57"><mixed-citation publication-type="journal" id="cit57"><name name-style="western"><surname>Wang</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Sun</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Chen</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Zhuo</surname><given-names>K.</given-names></name>
+<article-title>A Hydrothermal Route for Synthesizing
+Highly Luminescent Sulfur- and Nitrogen-Co-Doped Carbon Dots as Nanosensors
+for Hg2</article-title>. <source>RSC Adv.</source>
+<year>2016</year>, <volume>6</volume>, <fpage>86436</fpage>–<lpage>86442</lpage>. <pub-id pub-id-type="doi">10.1039/C6RA16357B</pub-id>.</mixed-citation></ref><ref id="ref58"><mixed-citation publication-type="journal" id="cit58"><name name-style="western"><surname>Sachdev</surname><given-names>A.</given-names></name>; <name name-style="western"><surname>Gopinath</surname><given-names>P.</given-names></name>
+<article-title>Green Synthesis of Multifunctional Carbon Dots from
+Coriander Leaves and Their Potential Application as Antioxidants,
+Sensors and Bioimaging Agents</article-title>. <source>Analyst</source>
+<year>2015</year>, <volume>140</volume>, <fpage>4260</fpage>–<lpage>4269</lpage>. <pub-id pub-id-type="doi">10.1039/C5AN00454C</pub-id>.<pub-id pub-id-type="pmid">25927267</pub-id></mixed-citation></ref></ref-list></back></article>

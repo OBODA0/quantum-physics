@@ -1,0 +1,584 @@
+               CHEMSUKA                                                        ISSN 3124-1336 (paper)
+               Journal of Chemical Science and Applica ons                  e-ISSN 3124-1344 (online)
+               Vol. 2 No. 1 June 2026, pp. 1-16                     doi.org/10.14421/chemsuka.6140
+
+
+Research Ar cle
+
+Op miza on of Nitrogen-Doped Carbon Dots from Tea Waste (Camellia
+sinensis) and Its Applica on for Metal Ion Sensing
+Andini Eka Putri1*, Mohammad Alauhdin1
+1
+ Department of Chemistry, Universitas Negeri Semarang, Semarang, Indonesia
+* Corresponding author, email: andiniekaputri@students.unnes.ac.id
+
+
+ABSTRACT
+Carbon dots (CDs) were synthesized from tea waste extract (Camellia sinensis) as a carbon
+source via microwave irradia on, with the addi on of urea as a nitrogen-doping agent. This
+study aimed to evaluate the eﬀects of synthesis me and urea mass on the op cal proper es
+of CDs and their poten al for metal ion sensing. CDs were synthesized with varying irradia on
+  mes and urea concentra ons. CDs were characterized using a UV-Vis spectrophotometer, a
+photoluminescent spectrophotometer, and Fourier Transform Infrared (FTIR) spectroscopy to
+evaluate their op cal proper es and func onal groups. The results showed that the op mal
+reac on condi ons for tea waste extract-based CDs were 10 minutes of irradia on and 0.5 g
+of urea, yielding the highest ﬂuorescence intensity. The FTIR spectra conﬁrmed the presence
+of the main func onal groups of hydroxyl (–OH) and carbonyl (C=O), which contribute to the
+stability and forma on of CDs. Metal-ion sensing tests with CDs showed selec vity for Fe(III)
+with a detec on limit of 5.91 mM.
+
+Keywords: Carbon Dots, Tea Waste, Metal Ion Sensing
+
+
+1. INTRODUCTION
+     Heavy metal pollu on is a major environmental concern. Several metal ions, such as lead
+(Pb2+), cadmium (Cd2+), mercury (Hg2+), chromium (Cr6+), and iron (Fe3+), are recognized as
+toxic and pose a threat to aqua c ecosystems and human health [1–2]. The detec on of metal
+ions is important to control their presence in polluted environments. Various analy cal
+methods, such as atomic absorp on spectroscopy (AAS), induc vely coupled plasma op cal
+emission spectrometry (ICP OES), and ﬂow injec on analysis (FIA), have been widely used [3].
+Although they have good sensi vity, these methods have several drawbacks, including high
+costs, complex sample prepara on, and the need for special equipment and exper se.
+Therefore, ﬂuorescence sensors have become one of the alterna ve methods widely
+developed in the detec on of heavy metals. These sensors oﬀer several advantages, such as
+
+
+
+
+    Submi ed: 2026-02-26; Accepted: 2026-04-04; Published: 2026-04-09                            1
+CHEMSUKA: Journal of Chemical Science and Applica ons                      ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                  e-ISSN 3124-1344 (online)
+
+
+simplicity and high sensi vity, enabling them to detect analytes at very low nanomolar
+concentra ons [4].
+   Carbon dots (CDs) are one of the materials that can be applied as ﬂuorescence sensors.
+Some of the interes ng proper es of CDs include their nano-scale size and good light
+resistance, which allows them to maintain a stable ﬂuorescence signal. CDs are also known
+for their good compa bility, making them suitable for use in biological environments without
+causing harmful reac ons [5–7]. In the synthesis of CDs, photoluminescence (PL) is an
+important aspect that can generally be controlled by par cle size and surface condi ons. The
+quality and op cal proper es of CDs are aﬀected by various synthesis parameters, such as
+reac on media, carbon precursors, and dopant types [8].
+   There are two common methods used in CDs synthesis, which are the top-down and
+bo om-up approaches. The top-down approach involves breaking down larger carbon
+structures through several processes, such as chemical and electrochemical oxida on.
+Meanwhile, the bo om-up approach involves transforming carbon structures into CDs of the
+required size, typically via mul ple treatments such as hydrothermal, solvothermal,
+ultrasonic, pyrolysis, and microwave irradia on [9]. The bo om-up approach is generally
+easier and allows the produc on of CDs with well-deﬁned sizes and shapes. In the bo om-up
+approach, microwave irradia on is considered a suitable alterna ve for synthesis because it
+can provide suﬃcient energy to break chemical bonds in the precursor, achieve homogeneous
+hea ng in a shorter me, and produce CDs with a uniform par cle-size distribu on [8]. The
+use of natural materials rich in func onal groups is expected to yield CDs with a high
+heteroatom content, thereby improving their op cal proper es [10].
+   One of the natural materials with poten al as a precursor in CDs synthesis is tea waste. Tea
+(Camellia sinensis) is one of the most abundant agricultural products in Indonesia [11]. The
+high levels of tea produc on and consump on result in signiﬁcant tea waste, most of which
+is not u lized. Tea waste is an abundant source of carbon, making it a poten al precursor for
+CDs synthesis. The presence of natural phenolic compounds in tea, such as polyphenols with
+aroma c rings and phenolic hydroxyl groups, can enhance the op cal proper es of CDs. In tea
+waste, the total phenolic content has been reported to reach 172.42 mg GAE/g [12–13].
+   The usefulness of tea-based CDs is further demonstrated by their use in various
+applica ons, including as a heavy-metal ion sensor [14]. In addi on to encouraging the
+
+
+  2                      Submi ed: 2026-02-26; Accepted: 2026-04-04; Published: 2026-04-09
+CHEMSUKA: Journal of Chemical Science and Applica ons                       ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                   e-ISSN 3124-1344 (online)
+
+
+u liza on of waste, the use of tea waste for CDs synthesis is also expected to make it a
+poten al material for nanotechnology and environmental applica ons. In contrast to previous
+studies, this work focuses on the systema c op miza on of synthesis parameters, par cularly
+microwave irradia on me and nitrogen doping level, and their inﬂuence on the op cal
+proper es and sensing performance of carbon dots derived from tea waste. This approach
+provides a deeper understanding of the rela onship between synthesis condi ons and
+func onal performance, which is essen al for the ra onal design of eﬃcient and sustainable
+ﬂuorescence sensors.
+
+
+2. EXPERIMENTAL SECTION
+2.1. Materials
+    The materials used include tea waste (Camellia sinensis), urea (CH4N2O), cadmium (II)
+chloride (Cd(Cl)2), silver nitrate (AgNO3), cobalt (II) nitrate (Co(NO3)2), copper (II) nitrate
+(Cu(NO3)2), iron (III) nitrate (Fe(NO3)3), manganese (II) nitrate (Mn(NO3)2), nickel (II) nitrate
+(Ni(NO3)2), lead (II) nitrate (Pb(NO3)2), and aquades.
+2.2. Instrumenta on
+    Synthesis    of    carbon    dots    was    performed   using   a   microwave     (SAMSUNG
+MS20A3010AL/SE). The resul ng carbon dots were characterized using a UV lamp, a UV-Vis
+spectrophotometer (PG Instruments), a Photoluminescence (Go Direct Fluorescence/UV-Vis
+Spectrophotometer), and an FTIR (Perkin Elmer Spotlight 200).
+2.3. Procedure
+2.3.1. Prepara on and Extrac on of Tea Waste
+        Tea waste was dried in an oven at 60 ℃ for 5 hours, then 5 g was extracted in 150 mL
+of water. Extrac on was carried out on a hotplate at 70 ℃ for 30 minutes, then ﬁltered using
+ﬁlter paper to obtain tea waste extract.
+2.3.2. Synthesis of Carbon Dots (CDs)
+        A total of 10 mL of tea waste extract and urea at various masses (0, 0.5, 1.0, 1.5, and
+2.0 g) were irradiated in a microwave (380 W) for 5, 10, 15, 20, 25, and 30 minutes. The black
+solid obtained from the reac on weighed 0.02 grams and was added to 20 mL of water. The
+mixture was s rred, then centrifuged to remove insoluble par cles. The supernatant obtained
+was ﬁltered using a 0.22 μm syringe ﬁlter [15–16]. The obtained CDs were then characterized.
+
+
+ Submi ed: 2026-04-22; Accepted: 2026-06-01; Published: 2026-06-03                           3
+CHEMSUKA: Journal of Chemical Science and Applica ons                      ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                  e-ISSN 3124-1344 (online)
+
+
+2.3.3. Characteriza on of Carbon Dots (CDs)
+        The forma on of CDs was conﬁrmed visually by ﬂuorescence under a 365 nm UV lamp.
+Characteriza on was performed using a UV-Vis and Photoluminescence spectrophotometer
+to analyze the op cal proper es of CDs. An FTIR spectrophotometer was used to iden fy the
+func onal groups of CDs.
+2.3.4. Metal Ion Sensing
+        Metal ion solu ons (Ag+, Cd2+, Co2+, Cu2+, Fe3+, Mn2+, Ni2+, and Pb2+) were prepared at
+a concentra on of 10 mM each. Then, 0.5 mL of CDs was added to 0.5 mL of each metal ion
+solu on. The change in ﬂuorescence intensity was monitored under a 365 nm UV lamp and a
+PL spectrophotometer to assess the quenching eﬀect of CDs upon the addi on of metal ions.
+The selec vity and sensi vity of CDs were determined based on the results of observing the
+quenching eﬀect and the most signiﬁcant change in PL intensity compared to the control
+(aquades) [17].
+
+
+3. RESULTS AND DISCUSSION
+3.1. Eﬀect of Irradia on Time
+      Irradia on me varia ons were performed to determine the op mal reac on me for
+the synthesis of CDs from a tea waste extract. Each synthesized sample was named based on
+the reac on me used: CDs-5, CDs-10, CDs-15, CDs-20, CDs-25, and CDs-30 for reac on mes
+of 5, 10, 15, 20, 25, and 30 minutes, respec vely. Each sample was synthesized by adding 1 g
+of urea as a nitrogen-doping source. The tea waste extract showed a brownish color, while the
+microwave-irradiated sample appeared nearly transparent under daylight (Figure 1a) and
+exhibited a color change, emi ng bluish-green light under UV light (Figure 1b). When photons
+excite electrons in the CDs, the electrons transi on to a higher energy level and subsequently
+return to the ground state, releasing excess energy as light through a process known as
+photoluminescence (PL) [18].
+      An ini al evalua on was conducted by observing the ﬂuorescence intensity of the
+synthesized CDs. Based on Figure 2, the PL spectrum shows that tea waste extract does not
+ﬂuoresce. Fluorescence appeared in the CDs and its intensity gradually increased with
+irradia on me, reaching its peak at 10 minutes of irradia on. This indicates that a hea ng
+dura on of 10 minutes through irradia on is the most eﬀec ve reac on me to facilitate
+
+
+  4                      Submi ed: 2026-02-26; Accepted: 2026-04-04; Published: 2026-04-09
+CHEMSUKA: Journal of Chemical Science and Applica ons                     ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                 e-ISSN 3124-1344 (online)
+
+
+carboniza on and the forma on of the CDs luminescent centers. In the early stages of
+synthesis (CDs-5), the thermal energy generated by microwave irradia on is insuﬃcient to
+form stable aroma c carbon cores.
+
+
+
+
+    Figure 1. Samples of tea waste extract (E) and CDs under (a) daylight and (b) UV light.
+    The tea waste extract precursors exist as molecular fragments lacking a conjugated sp2
+structure, thus failing to form eﬀec ve emission centers. This condi on is characterized by low
+ﬂuorescence intensity. Meanwhile, a signiﬁcant increase in ﬂuorescence intensity was
+obtained in CDs-10, indica ng that the op mum synthesis condi ons had been achieved. At
+this dura on, the forma on of carbon cores and surface passiva on occurred in a balanced
+way. The microwave energy was suﬃcient to promote the aroma za on and carboniza on of
+organic fragments into sp2 domains. This enabled eﬃcient radia ve electron-hole
+recombina on, resul ng in maximum ﬂuorescence emission. The op mal synthesis me
+increases the frequency of emission trap forma on due to changes in carbon core
+hybridiza on and π domains on the CDs surface [19].
+
+
+
+
+                Figure 2. Emission spectra of CDs with various synthesis mes.
+    However, a synthesis        me of more than 10 minutes led to a gradual decrease in
+ﬂuorescence intensity. This phenomenon is associated with excessive carboniza on and
+
+ Submi ed: 2026-04-22; Accepted: 2026-06-01; Published: 2026-06-03                         5
+CHEMSUKA: Journal of Chemical Science and Applica ons                      ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                  e-ISSN 3124-1344 (online)
+
+
+par cle growth, which tend to form larger aggregates, thereby quenching ﬂuorescence. In
+addi on, excessive hea ng can damage the surface passiva on layer, leading to degrada on
+of surface func onal groups that are supposed to produce light emission. The loss of these
+ac ve groups reduces the number of emission centers, thereby decreasing ﬂuorescence
+intensity [20].
+      The op cal proper es of the CDs were also assessed by absorbance measurements at
+200–500 nm. CDs generally have one or more absorp on bands between 220–270 nm and
+280–350 nm, which vary signiﬁcantly depending on the synthesis process and the precursors
+used [21]. Based on the UV-Vis spectrum (Figure 3), all samples showed spectra similar to one
+another, with sharp absorp on peaks at 220 nm and weak absorp ons at 260–290 nm and
+~337 nm. The sharp peak at ~220 nm indicates the presence of π→π* electronic transi ons
+from C=C bonds represen ng sp2 aroma c domains. Weak absorp on around 260–290 nm
+and ~337 nm is related to n→π* transi ons from carboxyl C=O bonds on the CDs surface
+[18,22].
+
+
+
+
+               Figure 3. Absorbance spectra of CDs with various synthesis mes.
+      The results of the FTIR analysis for the tea waste extract sample and the CDs-10 are shown
+in Figure 4. The FTIR spectrum of tea waste shows main absorp on bands at 3327 cm-1,
+2916–2851 cm-1, 1734 cm-1, 1619 cm-1, 1456 cm-1, 1034 cm-1, which are associated with O–
+H/N–H, C–H, C=O, C=C, N–H/C–N, and C–O stretching vibra ons, respec vely. In the CDs
+sample, some of these absorp on bands are s ll observed but have shi ed and increased in
+intensity, par cularly at 3282 cm-1 associated with O–H/N–H stretching vibra ons, and at 1724
+cm-1 and 1644 cm-1 associated with C=O and C=C stretching, respec vely. In addi on, in the
+CDs sample, clearer bands appear at 1566 cm-1 and 1413 cm-1, which are related to N–H
+  6                      Submi ed: 2026-02-26; Accepted: 2026-04-04; Published: 2026-04-09
+CHEMSUKA: Journal of Chemical Science and Applica ons                      ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                  e-ISSN 3124-1344 (online)
+
+
+vibra ons and C–N stretching. Other bands at 982 cm-1 to 655 cm-1 are associated with C–O
+strain vibra on [14]. This is consistent with other studies on tea waste-based CD synthesis,
+which also exhibit these absorp on bands [23].
+
+
+
+
+                      Figure 4. IR spectra of tea waste extract and CDs-10.
+3.2. Eﬀect of Urea Mass
+    Urea is used as a nitrogen-doping source in CDs. Therefore, the amount of urea used in
+the reac on aﬀects the op cal proper es of the CDs formed. In this study, the urea doping
+mass was varied to analyze its eﬀect on changes in the op cal proper es of CDs. CDs were
+synthesized without urea and with urea at 0.5, 1.0, and 2.0 g. The CDs obtained were then
+named CDs-U0, CDs-U0.5, CDs-U1.0, and CDs-U2.0. The CDs sample without urea addi on
+showed a yellowish-brown color similar to the color of the ini al extract. Meanwhile, the CDs
+samples with urea addi on tended to appear colorless under daylight and emi ed a blue-
+green color under UV irradia on (Figure 5).
+
+
+
+
+     Figure 5. CD samples with urea mass varia ons under (a) daylight and (b) UV light.
+    Urea contains two amine groups (-NH2) connected by a carbonyl func onal group (-C=O).
+In addi on to being a source of nitrogen, urea can act as a passiva on agent, thereby
+
+ Submi ed: 2026-04-22; Accepted: 2026-06-01; Published: 2026-06-03                          7
+CHEMSUKA: Journal of Chemical Science and Applica ons                      ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                  e-ISSN 3124-1344 (online)
+
+
+increasing CDs ﬂuorescence. During microwave hea ng, urea decomposes, and its nitrogen
+atoms par cipate in condensa on and carboniza on reac ons, forming nitrogen-containing
+func onal groups, such as amines and amides, on the surface of CDs [24]. Figure 6 shows the
+eﬀect of urea addi on on ﬂuorescence intensity. Samples without urea addi on (CDs-U0)
+showed the lowest PL intensity. The CDs samples then experienced an increase in PL intensity
+as the urea mass increased, reaching a peak at a urea mass of 0.5 grams (CDs-U0.5), which
+then decreased as the added urea mass increased. This is similar to other studies that
+observed a decrease in PL intensity with excessive urea doping, which is assumed to result
+from aggrega on or self-quenching [25]. Urea can interact with epoxy and carboxyl groups to
+form amides and alcohols, crea ng double emission traps between π→π* transi ons on the
+carbon core, thereby increasing ﬂuorescence intensity. However, excess urea mass can also
+oxidize sp2 domains, thereby increasing non-radia ve recombina on and decreasing
+ﬂuorescence intensity [26].
+
+
+
+
+                   Figure 6. Emission spectra of CDs with varying urea mass.
+      The changes in the op cal proper es of CDs due to the addi on of urea were also
+conﬁrmed by the absorbance spectra shown in Figure 7. All samples exhibit a sharp peak at
+220 nm, associated with the π→π* transi on of the C=C bond. Meanwhile, the peak at around
+275 nm indicates the n→π* transi on of the C=O bond. There is a signiﬁcant diﬀerence in the
+wave number, which shows that CDs samples without urea have a higher absorp on peak
+than CDs samples with urea addi on. This peak then decreases as the urea mass increases.
+This may occur because excess urea can interfere with the polymeriza on and carboniza on
+processes of the carbon precursor, inhibi ng sp2 aroma c domain growth and leading to
+diﬀerences in the absorp on peak. Excessively high urea concentra ons can cause
+
+  8                      Submi ed: 2026-02-26; Accepted: 2026-04-04; Published: 2026-04-09
+CHEMSUKA: Journal of Chemical Science and Applica ons                    ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                e-ISSN 3124-1344 (online)
+
+
+aggrega on or surface defect forma on, thereby reducing eﬀec ve op cal absorp on and
+resul ng in decreased absorbance [25].
+
+
+
+
+           Figure 7. Absorbance spectrum of CDs with various urea mass varia ons.
+    Func onal group analysis by FTIR of CD samples without urea showed main absorp on
+bands at 3232 cm-1, 2946 cm-1, 1690–1606 cm-1, 1538 cm-1, 1448 cm-1, 1340 cm-1, 1230 cm-1,
+1174 cm-1, 1033 cm-1, 762 cm-1, and 605 cm-1. Meanwhile, the CDs sample with urea addi on
+showed absorp on bands at 3279 cm-1, 2804 cm-1, 1724 cm-1, 1649 cm-1, 1570 cm-1,
+1411 cm-1, 1178 cm-1, 773 cm-1, 655 cm-1, and 547 cm-1. In both samples (Figure 8), the broad
+bands in the 3200–3400 cm-1 region are associated with O–H and N–H stretching vibra ons,
+indica ng the presence of carboxyl and amine groups on the CDs surface. The bands at 2946
+cm-1 and 2804 cm-1 are related to C–H stretching vibra ons, while the absorp ons at
+1724 cm-1 and 1690–1606 cm-1 are associated with C=O stretching vibra ons, indica ng the
+presence of carbonyl groups and conjugated structures in the carbon framework.
+    Furthermore, the bands at 1570–1538 cm⁻¹ and 1411–1448 cm⁻¹ are associated with C=C
+and C–N vibra ons, indica ng the presence of nitrogen-containing groups, especially in CDs-
+U0.5, which underwent urea addi on. The bands in the 1230–1033 cm⁻¹ and 1178 cm⁻¹
+regions are a ributed to C–O–C, C–OH, and C–N stretching vibra ons, while the bands at
+773–547 cm⁻¹ are related to C–H and C–O in accordance with the characteris cs of carbon
+dots rich in oxygen and nitrogen groups [3,27]. Overall, the spectra of the CDs-U0.5 and CDs-
+U0 samples show several signiﬁcant diﬀerences, indica ng that the addi on of urea
+successfully alters the nitrogen content on the CDs surface, as reported in other nitrogen-
+doped CDs studies [28].
+
+
+ Submi ed: 2026-04-22; Accepted: 2026-06-01; Published: 2026-06-03                        9
+CHEMSUKA: Journal of Chemical Science and Applica ons                      ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                  e-ISSN 3124-1344 (online)
+
+
+      Based on the op miza on results obtained, a urea doping mass of 0.5 g and a synthesis
+ me of 10 minutes were selected as the op mal parameters for the synthesis of tea waste-
+based CDs and for further studies on their applica on in metal ion sensing.
+
+
+
+
+             Figure 8. IR spectra of CDs without doping and with nitrogen doping.
+      Although the op cal and spectroscopic analyses conﬁrm the successful forma on of
+carbon dots, it is acknowledged that further structural characteriza on, such as Transmission
+Electron Microscopy (TEM) and X-ray Diﬀrac on (XRD), would provide more detailed
+informa on on par cle size distribu on, morphology, and crystallinity. Future work will focus
+on employing these techniques to obtain a more comprehensive understanding of the
+structural proper es of the synthesized CDs.
+
+
+3.3. Metal Ion Sensing
+      The poten al of tea waste extract-based CDs as metal-ion sensors was tested against
+various metal ions, including Ag+, Cd2+, Co2+, Cu2+, Fe3+, Mn2+, Ni2+, and Pb2+, each at 10 mM.
+This test was conducted to evaluate the ﬂuorescence intensity response of the CDs toward
+each metal ion. The selec vity of CDs toward various metal ions was evaluated by visual
+observa on and analysis of the quenching response ra o (Figure 9).
+      Visually, each metal ion had a diﬀerent eﬀect on changes in CDs ﬂuorescence intensity
+(Figure 9a). The strongest quenching response was observed in the CDs sample with the
+addi on of Fe3+ ions. This observa on was conﬁrmed by the quenching ra o (F0/F) diagram in
+Figure 9b, where F0 and F represent the ﬂuorescence intensi es of the CDs in the absence and
+presence of metal ions, respec vely. Based on the diagram, the F0/F ra o for Fe3+ ions was the
+highest, indica ng the strongest quenching response among the metal ions.
+
+ 10                      Submi ed: 2026-02-26; Accepted: 2026-04-04; Published: 2026-04-09
+CHEMSUKA: Journal of Chemical Science and Applica ons                      ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                  e-ISSN 3124-1344 (online)
+
+
+
+
+ Figure 9. CDs selec vity test via (a) observa on under UV light and (b) quenching ra o F0/F
+      against the addi on of Ag+, Cd2+, Co2+, Cu2+, Fe3+, Mn2+, Ni2+, and Pb2+ metal ions.
+    The PL intensity measurement results in Figure 10 show that the CDs with the addi on of
+aquades (control) exhibited the highest ﬂuorescence intensity. Meanwhile, the addi on of
+Fe3+ ions produced the strongest quenching eﬀect on the CD ﬂuorescence, resul ng in the
+greatest decrease in intensity. In contrast, the addi on of Cd2+ ions resulted in a rela vely
+small decrease in ﬂuorescence intensity, so that the CDs con nued to ﬂuoresce at an intensity
+close to that of the control. The other metal ions showed decreases in intensity that were not
+signiﬁcantly diﬀerent from each other. These insigniﬁcant changes in intensity indicate that
+the CDs do not show strong selec vity for these metal ions, but rather are selec ve for Fe3+.
+
+
+
+
+   Figure 10. Emission spectra of CDs before and a er the addi on of various metal ions.
+    The quenching eﬀect occurs when CDs electrons return to their ground state without
+emission. Metal ion detec on by CDs involves major quenching mechanisms, such as complex
+forma on or coordina on, the Inner Filter Eﬀect (IFE), Light-Induced Electron Transfer (LET),
+ion binding, and aggrega on [29]. The surfaces of CDs contain func onal groups containing
+oxygen (–OH and C=O) and nitrogen (–NH2 and –CN) that can donate lone pairs of electrons
+
+ Submi ed: 2026-04-22; Accepted: 2026-06-01; Published: 2026-06-03                           11
+CHEMSUKA: Journal of Chemical Science and Applica ons                        ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                    e-ISSN 3124-1344 (online)
+
+
+to form coordina on complexes with metal ions. More speciﬁcally, in tea waste-based CDs,
+quenching by Fe3+ metal ions is associated with LET interac ons between func onal groups
+on the CDs' surfaces and the metal ions. The hydroxyl (–OH) func onal groups on the surface
+of CDs that interact with Fe3+ facilitate non-radia ve electron transfer from the excited state,
+thereby quenching ﬂuorescence [14]. The presence of hydroxyl (–OH) groups on the surface
+of CDs has been conﬁrmed by FTIR spectra.
+      Furthermore, the sensi vity of CDs toward Fe3+ ions was evaluated by determining the
+limit of detec on (LOD). Based on the measurement results (Figure 11), the rela onship
+between ﬂuorescence intensity and Fe3+ concentra on produced a linear equa on, y =
+0.04082x−0.01929, with a correla on coeﬃcient R2 = 0.9622, where y represents (F0-F)/F0 and
+x is the Fe3+ concentra on. From this linear rela onship, the LOD was 5.91 mM. This indicates
+that the synthesized CDs sensor can detect the presence of Fe3+ ions in water at a minimum
+concentra on of 5.91 mM.
+
+
+
+
+ Figure 11. (a) CDs emission spectra with the addi on of Fe3+ ions at various concentra ons
+                   and (b) linearity of (F0-F)/F0 against Fe3+ ion concentra on.
+      The obtained limit of detec on (LOD) of 5.91 mM for Fe³⁺ is higher than those reported
+in many recent studies on carbon dots, where LOD values are commonly in the µM or even
+nM range. For instance, several biomass-derived nitrogen-doped carbon dots have
+demonstrated detec on limits in the micromolar range, owing to op mized surface
+passiva on and enhanced electron-transfer eﬃciency [30-32]. This diﬀerence in sensi vity
+can be a ributed to varia ons in precursor composi on, synthesis condi ons, and the
+absence of further surface engineering or signal ampliﬁca on strategies in the present study.
+      It is important to emphasize that the CDs developed in this work were synthesized via a
+simple, rapid, and environmentally friendly microwave-assisted method using tea waste as a
+
+ 12                      Submi ed: 2026-02-26; Accepted: 2026-04-04; Published: 2026-04-09
+CHEMSUKA: Journal of Chemical Science and Applica ons                        ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                    e-ISSN 3124-1344 (online)
+
+
+renewable carbon source, without addi onal chemical modiﬁca on or complex post-
+treatment. While this approach may yield lower sensi vity than more advanced systems, it
+oﬀers signiﬁcant advantages in sustainability, cost-eﬀec veness, and ease of prepara on.
+Moreover, the synthesized CDs exhibit clear selec vity toward Fe³⁺ ions, indica ng their
+poten al applicability for preliminary or qualita ve detec on in aqueous systems.
+
+
+4. CONCLUSION
+      The op mum condi ons for the synthesis of CDs from tea waste extract using the
+microwave method were determined to be 10 minutes of irradia on and the addi on of 0.5
+g of urea, which produced CDs with the highest ﬂuorescence intensity. The resul ng CDs have
+high selec vity towards Fe3+ ions. This is indicated by the largest decrease in ﬂuorescence
+intensity among other tested metal ions. Although the detec on limit is rela vely moderate,
+this study highlights a simple, rapid, and environmentally friendly approach for producing
+nitrogen-doped carbon dots from biomass waste with good selec vity toward Fe³⁺ ions.
+Further improvements in sensi vity and valida on in real sample matrices, such as
+environmental water samples, will be explored in future studies to enhance prac cal
+applicability.
+
+
+AUTHOR CONTRIBUTIONS
+      AEP and MA collaborated on the design and implementa on of the experiment. AEP
+carried out the experimental work and dra ed the manuscript, while MA supervised and
+reviewed the manuscript and edited the ﬁnal version. All authors have reviewed and approved
+the ﬁnal version of the manuscript.
+
+
+CONFLICT OF INTEREST
+      The authors have no compe ng interests to declare relevant to this ar cle's content.
+
+
+REFERENCES
+[1]     Wu, D., Sedgwick, A. C., Gunnlaugsson, T., Akkaya, E. U., Yoon, J., & James, T. D. (2017).
+        Fluorescent chemosensors: the past, present and future. Chemical Society Reviews,
+        46(23), 7105–7123.
+[2]     Aziz, K. H. H, Mustafa, F. S., Omer, K. M., Hama, S., Hamarawf, R. F., & Rahman, K. O.
+        (2023). Heavy metal pollu on in the aqua c environment: eﬃcient and low-cost
+ Submi ed: 2026-04-22; Accepted: 2026-06-01; Published: 2026-06-03                            13
+CHEMSUKA: Journal of Chemical Science and Applica ons                        ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                    e-ISSN 3124-1344 (online)
+
+
+       removal approaches to eliminate their toxicity: a review. RSC Advances, 13(26), 17595–
+       17610.
+[3]    Krishnaiah, P., Atchudan, R., Perumal, S., Salama, E.-S., Lee, Y. R., & Jeon, B.-H. (2022).
+       U liza on of waste biomass of Poa pratensis for green synthesis of n-doped carbon dots
+       and its applica on in detec on of Mn2+ and Fe3+. Chemosphere, 286, 131764.
+[4]    Yadav, R., Lahariya, V., Vikas, Singh, A. K., Das, A., Yadav, A., & Gupta, G. (2024).
+       Fluorometric sensing and nanomolar level detec on of heavy metal ions using nitrogen
+       doped carbon dots. Emergent Materials.
+[5]    Omar, N. A. S., Fen, Y. W., Irmawa , R., Hashim, H. S., Ramdzan, N. S. M., & Fauzi, N. I.
+       M. (2022). A Review on Carbon Dots: Synthesis, Characteriza on and Its Applica on in
+       Op cal Sensor for Environmental Monitoring. Nanomaterials, 12(14), 2365.
+[6]    Emam, A. N., Lou y, S. A., Mostafa, A. A., Awad, H., & Mohamed, M. B. (2017). Cyto-
+       toxicity, biocompa bility and cellular response of carbon dots–plasmonic based nano-
+       hybrids for bioimaging. RSC Advances, 7(38), 23502–23514.
+[7]    Li, Z., Wang, L., Li, Y., Feng, Y., & Feng, W. (2019). Fron ers in carbon dots: design,
+       proper es and applica ons. Materials Chemistry Fron ers, 3(12), 2571–2601.
+[8]    Bressi, V., Balu, A. M., Iannazzo, D., & Espro, C. (2023). Recent advances in the synthesis
+       of carbon dots from renewable biomass by high-eﬃcient hydrothermal and microwave
+       green approaches. Current Opinion in Green and Sustainable Chemistry, 40, 100742.
+[9]    Sharma, A., & Das, J. (2019). Small molecules derived carbon dots: synthesis and
+       applica ons in sensing, catalysis, imaging, and biomedicine. Journal of
+       Nanobiotechnology, 17(1), 92.
+[10]   Atchudan, R., Edison, T. N. J. I., Perumal, S., Vinodh, R., Sundramoorthy, A. K., Babu, R.
+       S., & Lee, Y. R. (2021). Le over Kiwi Fruit Peel-Derived Carbon Dots as a Highly Selec ve
+       Fluorescent Sensor for Detec on of Ferric Ion. Chemosensors, 9(7), 166.
+[11]   Shaﬁyya, J. V. A., Kusumasari, H. S., Praharsiwi, I. M., & Mujiburohman, M. (2022).
+       Pengaruh Kondisi Operasi dan Jenis Perekat Terhadap Karakteris k Briket Ampas Teh.
+       Jurnal Energi Baru Dan Terbarukan, 3(3), 249–258.
+[12]   Chen, M., Liu, C., Sun, H., Yang, F., Hou, D., Zheng, Y., Shi, R., He, X., & Lin, X. (2024).
+       Applica on of Mul color Fluorescent Carbon Dots Based on Tea Polyphenols in a White
+       Light-Emi ng Diode and Room-Temperature Phosphorescence. ACS Applied Materials
+       & Interfaces, 16(7), 9182–9189.
+[13]   Nadiah, N. I., & U. Uthumporn. (2015). Determina on of Phenolic and An oxidant
+       Proper es in Tea and Spent Tea Under Various Extrac on Method and Determina on of
+       Catechins, Caﬀeine and Gallic Acid by HPLC. Interna onal Journal on Advanced Science,
+       Engineering and Informa on Technology, 5(3), 158.
+[14]   Chen, K., Qing, W., Hu, W., Lu, M., Wang, Y., & Liu, X. (2019). On-oﬀ-on ﬂuorescent
+       carbon dots from waste tea: Their proper es, an oxidant and selec ve detec on of
+       CrO42−, Fe3+, ascorbic acid and L-cysteine in real samples. Spectrochimica Acta Part A:
+       Molecular and Biomolecular Spectroscopy, 213, 228–234.
+[15]   Jeong, G., Park, C. H., Yi, D., & Yang, H. (2023). Green synthesis of carbon dots from spent
+       coﬀee grounds via ball-milling: Applica on in ﬂuorescent chemosensors. Journal of
+       Cleaner Produc on, 392, 136250.
+[16]   Nazar, M., Hasan, M., Wirjosentono, B., Gani, B. A., & Nada, C. E. (2024). Microwave
+       Synthesis of Carbon Quantum Dots from Arabica Coﬀee Ground for Fluorescence
+       Detec on of Fe3+, Pb2+, and Cr3+. ACS Omega, 9(18), 20571–20581.
+
+
+ 14                      Submi ed: 2026-02-26; Accepted: 2026-04-04; Published: 2026-04-09
+CHEMSUKA: Journal of Chemical Science and Applica ons                           ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                       e-ISSN 3124-1344 (online)
+
+
+[17] Atchudan, R., Edison, T. N. J. I., Chakradhar, D., Perumal, S., Shim, J. J., & Lee, Y. R. (2017).
+     Facile green synthesis of nitrogen-doped carbon dots using Chionanthus retusus fruit
+     extract and inves ga on of their suitability for metal ion sensing and biological
+     applica ons. Sensors and Actuators B: Chemical, 246, 497-509.
+[18] Hasan, M., Baheerathan, B., Sutradhar, S., Shahbandinejad, R., Rakshit, S., Kozinski, J.,
+     Li, D., Hu, Y., & Kang, K. (2025). Microwave-assisted synthesis of biomass-derived N-
+     doped carbon dots for metal ion sensing. Carbon Research, 4(1), 49.
+[19] Balakrishnan, T., Ang, W. L., Mahmoudi, E., Mohammad, A. W., & Sambudi, N. S. (2022).
+     Forma on mechanism and applica on poten al of carbon dots synthesized from palm
+     kernel shell via microwave assisted method. Carbon Resources Conversion, 5(2), 150–
+     166.
+[20] Jusuf, B. N., Sambudi, N. S., Isnaeni, & Samsuri, S. (2018). Microwave-assisted synthesis
+     of carbon dots from eggshell membrane ashes by using sodium hydroxide and their
+     usage for degrada on of methylene blue. Journal of Environmental Chemical
+     Engineering, 6(6), 7426–7433.
+[21] Mancini, F., Meniche , A., Degli Espos , L., Montesi, M., Panseri, S., Bassi, G., Montal ,
+     M., Lazzarini, L., Adamiano, A., & Iaﬁsco, M. (2023). Fluorescent Carbon Dots from Food
+     Industry By-Products for Cell Imaging. Journal of Func onal Biomaterials, 14(2), 90.
+[22] Ozyurt, D., Kobaisi, M. Al, Hocking, R. K., & Fox, B. (2023). Proper es, synthesis, and
+     applica ons of carbon dots: A review. Carbon Trends, 12, 100276.
+[23] He, Y., Liu, S., Xie, F., Zhou, Y., & Yang, X. (2024). Applica on of green tea residue-derived
+     carbon dots in the detec on of Fe3+ ions and imaging of Caco-2 cells. Journal of Food
+     Composi on and Analysis, 132, 106332.
+[24] Jeesna, M. S., Nambiar, A., & Sobha A. (2023). Modula ng the ﬂuorescence proper es
+     of carbon dots by varying the stoichiometric ra os of citric acid and urea during the
+     synthesis. Materials Today Communica ons, 37, 107199.
+[25] Eranikkal, N., Riyamol, K. R., Shafaf, H., Nawshad, M., Maurya, M. R., Hasan, A., Das, P.,
+     & Sadasivuni, K. K. (2025). Microwave-Assisted Synthesis of Nitrogen-Doped Carbon
+     Dots for Sensi ve Fluorescence-Based Urea Detec on in Soil. Journal of Fluorescence.
+[26] Issa, M. A., Zentou, H., Jabbar, Z. H., Abidin, Z. Z., Harun, H., Halim, N. A. A., Alkhabet,
+     M. M., & Pudza, M. Y. (2022). Ecofriendly adsorp on and sensi ve detec on of Hg (II)
+     by biomass-derived nitrogen-doped carbon dots: process modelling using central
+     composite design. Environmental Science and Pollu on Research, 29(57), 86859–86872.
+[27] Pintoy, Ma. S. S., Dabalus, F. J., Voluntad, J., Eguico, C., Soriano, A. N., Dugos, N. P., &
+     Rubi, R. V. (2025). Nitrogen-Doped Carbon Dots Derived from Onion Peel (Allium cepa)
+     for Fluorescence-Based Detec on of Microplas cs. ECP 2025, 9.
+[28] Kaﬀash M, Bakhtparvar A, Rezvani-Noghani A, Hosseini S, Mokaberi P, & Chamani J.
+     (2022). Nanosensors of Fluorescent Carbon Quantum Dots Derived from Banana Peel:
+     Applica on in Sr2+ and Co2+ Detec on. Aus n J Biosens & Bioelectron, 7(1), 1041.
+[29] Batool, M., Junaid, H. M., Tabassum, S., Kanwal, F., Abid, K., Fa ma, Z., & Shah, A. T.
+     (2022). Metal Ion Detec on by Carbon Dots—A Review. Cri cal Reviews in Analy cal
+     Chemistry, 52(4), 756–767.
+[30] Klongklaw, K., Phiromkaew, B., Kiatsuksri, P., Kankit, B., Anantachaisilp, S., & Wechakorn,
+     K. (2023). Green one-step synthesis of mushroom-derived carbon dots as ﬂuorescent
+     sensors for Fe3+ detec on. RSC Advances, 13(44), 30869–30875.
+
+
+
+ Submi ed: 2026-04-22; Accepted: 2026-06-01; Published: 2026-06-03                               15
+CHEMSUKA: Journal of Chemical Science and Applica ons                      ISSN 3124-1336 (paper)
+Vol. 2 No. 1 June 2026                                                  e-ISSN 3124-1344 (online)
+
+
+[31] Seesuea, C., Sangtawesin, T., Thangsunan, P., & Wechakorn, K. (2024). Facile Green
+     Gamma Irradia on of Water Hyacinth Derived-Fluorescent Carbon Dots Func onalized
+     Thiol Moiety for Metal Ion Detec on. Journal of Fluorescence, 34(4), 1761–1773
+[32] Watcharamongkol, T., Khaopueak, P., Seesuea, C., & Wechakorn, K. (2024). Green
+     hydrothermal synthesis of mul func onal carbon dots from cassava pulps for metal
+     sensing, an oxidant, and mercury detoxiﬁca on in plants. Carbon Resources Conversion,
+     7(2), 100206.
+
+
+
+
+ 16                      Submi ed: 2026-02-26; Accepted: 2026-04-04; Published: 2026-04-09
+
