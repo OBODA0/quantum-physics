@@ -9,11 +9,23 @@ Nothing here is measured. Citations are the audited sources in `literature/AUDIT
 The screening ticket decides this. Until it closes, every protocol below is written for **the chosen
 precursor**, and the numbers in the "why" section are evidence for the candidates, not a decision.
 
-| Candidate | Evidence | Status |
+| Candidate | Verified route and number | The catch |
 |---|---|---|
-| Green tea leaves | microwave pyrolysis in water, ~2 nm, quantum yield ~45 %, excitation-dependent (10.1002/cnma.202500140, abstract read; not yet in the bib) | leading, thin literature, conditions still unread |
-| Lemon juice | microwave carbonisation of lemon and onion juice, quantum yield 23.6 %, mean size 6.15 nm [montefilho2019lemon]; hydrothermal lemon at 14.9-24.9 % depending on temperature [he2018lemon] | fallback, best documented |
-| Milk | microwave cooking gives fluorescent dots, but the reported details are paywalled | screened only, no usable number |
+| Lemon juice, no additive | domestic microwave, one step: quantum yield **0.74 %** (Mozioğlu 2022, 10.47495/okufbed.1024008) | honest household, but dim |
+| Lemon + onion juice + ammonium hydroxide | domestic microwave 1450 W, 6 min: quantum yield **23.6 %**, 6.15 nm (Monte-Filho 2019, 10.1016/j.jpha.2019.02.003) | needs 10 mL of 25 % ammonia |
+| Lemon peel | furnace 200 °C for 2 h, then microwave 300 W / 150 °C / 5 min: **49.5 %**, 4.46 nm (Kundu 2023, 10.1021/acsomega.3c05424) | needs a muffle furnace |
+| Tea waste + urea | domestic microwave 380 W, optimum **10 min + 0.5 g urea** (Putri 2025, 10.14421/chemsuka.6140); yield not stated | needs urea, and the yield is unverified |
+| Tea waste, hydrothermal | 180 °C for 9 h: quantum yield **40.9 %** (Sharma 2024, 10.1016/j.fochx.2024.102043) | needs an autoclave, not a kitchen |
+| Green tea leaves, microwave | ~45 %, ~2 nm (10.1002/cnma.202500140) | **abstract only; the paper is unreachable, so there is no protocol** |
+
+The pattern is uncomfortable and it decides the meeting: every high-yield route needs either lab
+equipment or one added reagent. The only strictly-household, one-step microwave recipe found yields
+about 1 %.
+
+Each row was checked against the full text in the pack. None of the five is in `paper/references.bib`
+or `literature/AUDIT.md` yet; the survey ticket adds them before they are cited in the paper.
+
+Pack: `literature/research/2026-12-02-article-pack/`.
 
 ## Question
 
@@ -26,9 +38,9 @@ observed colour a property of the particles rather than of concentration?
 
 ## Why this route
 
-- **A household precursor**, because the brief says so, and both candidates have a documented
-  microwave route: lemon at 23.6 % quantum yield and 6.15 nm mean size [montefilho2019lemon], green
-  tea leaves at ~45 % and ~2 nm. Lemon has the thicker literature; green tea the stronger numbers.
+- **A household precursor**, because the brief says so. The microwave route is real for both, but the
+  yield depends on what else goes in the vessel: see the table above. This is the first question for
+  the instructor.
 - **Lemon juice**, if the screening picks it, also has hydrothermal particles of about 3 nm whose
   emission is attributed to oxygen-containing surface groups [he2018lemon].
 - **Microwave** needs no autoclave: minutes instead of hours, a domestic appliance, one vessel. The
@@ -109,14 +121,17 @@ vial before it is hot.
 
 ## Questions for the instructor
 
-1. Is lemon juice and a domestic microwave acceptable as "items you can find at home", or do you
+1. **Does the synthesis have to be entirely from household items, or may we add one reagent**
+   (urea or a few mL of ammonia) that is cheap and obtainable? Without an additive the only documented
+   one-step microwave yield is 0.74 %; with ammonia it is 23.6 %.
+2. Is a lemon-juice or tea-leaf precursor with a domestic microwave acceptable at all, or do you
    expect a laboratory route?
-2. Is one varied parameter, heating time with an unheated control, enough, or should the precursor
+3. Is one varied parameter, heating time with an unheated control, enough, or should the precursor
    concentration be varied too?
-3. Which techniques will the TA support inside two sessions: UV-Vis, PL, DLS? Is XRD possible on a
+4. Which techniques will the TA support inside two sessions: UV-Vis, PL, DLS? Is XRD possible on a
    dried powder?
-4. Do you expect a quantum yield value, or is relative intensity normalised to absorbance enough?
-5. What safety documentation do you want for a synthesis done at home?
+5. Do you expect a quantum yield value, or is relative intensity normalised to absorbance enough?
+6. What safety documentation do you want for a synthesis done at home?
 
 ## Decisions log
 
