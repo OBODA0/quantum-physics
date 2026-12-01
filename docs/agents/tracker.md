@@ -81,6 +81,24 @@ It takes about half a minute: one API call per open ticket.
 
 `wayfinder:map` and `wayfinder:phase` issues are never frontier tickets.
 
+## The board
+
+<https://github.com/users/OBODA0/projects/5> — **Project I: green tea carbon dots**, linked to the
+repository.
+
+It is a **mirror**, not a source of truth. Columns: `Todo`, `Blocked`, `In Progress`, `Done`. The 26
+work tickets are items; the map and the five phases are not.
+
+The board decides nothing: the frontier query above decides what is takeable. Keep the board honest
+anyway, because a teammate reads it before reading 26 issues:
+
+- claim a ticket -> move it to `In Progress`
+- close it -> move it to `Done`
+- a new blocker appears -> `Blocked`; when its blockers close -> back to `Todo`
+
+GitHub's built-in `item closed -> Done` workflow does the second automatically once enabled in the
+project's settings; do not rely on it without checking.
+
 ## Claiming
 
 Two locks with different scopes, both needed:

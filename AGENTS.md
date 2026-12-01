@@ -59,7 +59,8 @@ System Design/`. The brief is `unfiled/EE 4005 Project I.pdf`. The quantum half 
   submission](https://github.com/OBODA0/quantum-physics/issues/3) holds the destination, the fog and
   the decisions. Five phase tickets hang under it, and each phase carries its own work tickets. Read
   `skills/wayfinder/SKILL.md` and `docs/agents/tracker.md` before working one; claim the ticket by
-  assigning it to yourself.
+  assigning it to yourself. The kanban mirror is
+  [Project I: green tea carbon dots](https://github.com/users/OBODA0/projects/5).
 - **The instructor meeting was missed.** The slot was 2026-12-01 09:50, five minutes, one member.
   A make-up has to be requested; `docs/instructor-meeting.md` holds the email draft and the
   five-minute brief. Nothing is agreed with the instructor yet.
