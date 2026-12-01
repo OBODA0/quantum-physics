@@ -21,6 +21,9 @@ A ticket is a child issue of the map, or of a phase issue that is itself a child
 ticket carries exactly one `wayfinder:<type>` label: `research`, `prototype`, `grilling` or `task`.
 Nothing else. No triage labels.
 
+A **phase** issue is a container, labelled `wayfinder:phase`. It is never worked as a ticket; its
+children are. Phases exist so a long effort reads as four or five groups in the GitHub UI.
+
 Create a ticket:
 
 ```bash
@@ -63,13 +66,16 @@ Wiring is always a **second pass**: issues need ids before they can reference ea
 Unblocked, open, unclaimed tickets. There is no repo-wide query, so loop over the open ones:
 
 ```bash
-for n in $(gh issue list --label wayfinder:task --state open --limit 100 --json number --jq '.[].number'); do
+for n in $(gh issue list --state open --limit 200 --json number,labels \
+  --jq '.[] | select([.labels[].name] | index("wayfinder:task") or index("wayfinder:research") or index("wayfinder:prototype") or index("wayfinder:grilling")) | .number'); do
   open_blocks=$(gh api repos/OBODA0/quantum-physics/issues/$n/dependencies/blocked_by \
     --jq '[.[] | select(.state=="open")] | length')
-  assignee=$(gh issue view $n --json assignees --jq '.assignees | length')
-  [ "$open_blocks" = "0" ] && [ "$assignee" = "0" ] && gh issue view $n --json number,title --jq '"\(.number)\t\(.title)"'
+  assignee=$(gh issue view "$n" --json assignees --jq '.assignees | length')
+  [ "$open_blocks" = "0" ] && [ "$assignee" = "0" ] && gh issue view "$n" --json number,title --jq '"\(.number)\t\(.title)"'
 done
 ```
+
+`wayfinder:map` and `wayfinder:phase` issues are never frontier tickets.
 
 ## Claiming
 
