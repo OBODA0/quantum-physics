@@ -31,6 +31,7 @@ AGENTS.md                    the rules (this file)
 CLAUDE.md                    one line, imports this file
 skills/                      the team's procedures, one folder per skill
 claims/                      one file per open claim, the write lock
+docs/agents/tracker.md       how the GitHub issues work: map, tickets, blocking, claims
 project-carbon-dots/
   README.md                  folder map
   VERIFICATION.md            what was run, what it proves, what is not verified
@@ -54,6 +55,11 @@ System Design/`. The brief is `unfiled/EE 4005 Project I.pdf`. The quantum half 
 
 ## State on 2026-12-02
 
+- **The work is tracked as a wayfinder map.** [Map: Project I green-tea carbon dots, route to
+  submission](https://github.com/OBODA0/quantum-physics/issues/3) holds the destination, the fog and
+  the decisions. Five phase tickets hang under it, and each phase carries its own work tickets. Read
+  `skills/wayfinder/SKILL.md` and `docs/agents/tracker.md` before working one; claim the ticket by
+  assigning it to yourself.
 - **The instructor meeting was missed.** The slot was 2026-12-01 09:50, five minutes, one member.
   A make-up has to be requested; `docs/instructor-meeting.md` holds the email draft and the
   five-minute brief. Nothing is agreed with the instructor yet.
@@ -203,6 +209,7 @@ a measurement.
 | Deciding when to check in with the human | `skills/checkpoints/SKILL.md` |
 | Ending a session mid-thought | `skills/handoff/SKILL.md` |
 | A fact that lives outside this repo | `skills/research/SKILL.md` |
+| Planning the whole project, or working one ticket from it | `skills/wayfinder/SKILL.md` |
 | Prose that reads like a machine wrote it | `skills/unslop/SKILL.md` |
 
 A skill is added only when a task has already repeated without it.

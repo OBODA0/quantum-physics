@@ -1,0 +1,101 @@
+# The tracker
+
+GitHub Issues on `OBODA0/quantum-physics`. Every piece of work starts as a ticket here, and the
+authority for how a ticket is shaped is `skills/wayfinder/SKILL.md`.
+
+`gh` is authenticated as OBODA0 on the outpost and on Alfred. All commands below take
+`--repo OBODA0/quantum-physics`; it is omitted here only for width.
+
+## The map
+
+One open issue labelled `wayfinder:map`, titled `Map: ...`. It carries the destination, the notes,
+the decisions made, the fog, and what is out of scope. There is one map per effort; this repo has one:
+
+```bash
+gh issue list --label wayfinder:map --state open
+```
+
+## Tickets
+
+A ticket is a child issue of the map, or of a phase issue that is itself a child of the map. Every
+ticket carries exactly one `wayfinder:<type>` label: `research`, `prototype`, `grilling` or `task`.
+Nothing else. No triage labels.
+
+Create a ticket:
+
+```bash
+gh issue create --title "<name>" --body-file /tmp/ticket.md --label wayfinder:task
+```
+
+Link it under its parent (GitHub native sub-issue; the API wants the child's database id, not its
+number):
+
+```bash
+ID=$(gh api repos/OBODA0/quantum-physics/issues/<child> --jq .id)
+gh api -X POST repos/OBODA0/quantum-physics/issues/<parent>/sub_issues -F sub_issue_id=$ID
+```
+
+List a parent's children:
+
+```bash
+gh api repos/OBODA0/quantum-physics/issues/<parent>/sub_issues --jq '.[] | "\(.number)\t\(.state)\t\(.title)"'
+```
+
+## Blocking
+
+Native, so the frontier renders in GitHub's own UI:
+
+```bash
+BLOCKER=$(gh api repos/OBODA0/quantum-physics/issues/<blocker> --jq .id)
+gh api -X POST repos/OBODA0/quantum-physics/issues/<blocked>/dependencies/blocked_by -F issue_id=$BLOCKER
+```
+
+Read them back:
+
+```bash
+gh api repos/OBODA0/quantum-physics/issues/<n>/dependencies/blocked_by --jq '.[] | "\(.number)\t\(.state)\t\(.title)"'
+```
+
+Wiring is always a **second pass**: issues need ids before they can reference each other.
+
+## The frontier
+
+Unblocked, open, unclaimed tickets. There is no repo-wide query, so loop over the open ones:
+
+```bash
+for n in $(gh issue list --label wayfinder:task --state open --limit 100 --json number --jq '.[].number'); do
+  open_blocks=$(gh api repos/OBODA0/quantum-physics/issues/$n/dependencies/blocked_by \
+    --jq '[.[] | select(.state=="open")] | length')
+  assignee=$(gh issue view $n --json assignees --jq '.assignees | length')
+  [ "$open_blocks" = "0" ] && [ "$assignee" = "0" ] && gh issue view $n --json number,title --jq '"\(.number)\t\(.title)"'
+done
+```
+
+## Claiming
+
+Two locks with different scopes, both needed:
+
+- **The ticket**: assign yourself before any work. `gh issue edit <n> --add-assignee @me`. An open,
+  unblocked, unassigned ticket is takeable.
+- **The file**: when you are about to edit a file a teammate may also edit, write
+  `claims/<initials>-<slug>.md` naming the file and the section, and push it to `main` (see
+  `AGENTS.md` § Claims). The push is the lock.
+
+Close a ticket by commenting the resolution (what was done, the numbers, the links) and closing it:
+
+```bash
+gh issue close <n> --comment "<resolution>"
+```
+
+Then append one line to the map's **Decisions so far**, linking the ticket by name.
+
+## Research tickets
+
+Resolve them in a subagent with a fresh context, on a throwaway branch `research/<slug>`: commit the
+findings there and push it. Open no PR; the branch is never merged. The ticket body gains a pointer to
+the file and a one-line summary, then closes.
+
+## Working a ticket
+
+Read `skills/wayfinder/SKILL.md` § "Work through the map". One ticket per session, except research.
+Record the resolution on the ticket, not in the map.

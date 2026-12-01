@@ -11,6 +11,7 @@ requirement, no absolute paths: "read and follow skill X" means open `skills/<na
 | `paper-rsc` | written for this project | the three-page RSC paper and the Overleaf workflow |
 | `data-provenance` | written for this project | instrument file to sentence, every hop committed |
 | `pr` | written for this project | what a reviewer needs in the body |
+| `wayfinder` | EE303 Project 1 library, after Matt Pocock | edited: `wayfinder:` labels, GitHub sub-issues and native blocking, ticket claim by assignee |
 | `change-scope` | EE303 Project 1 library | verbatim + repo header |
 | `checkpoints` | EE303 Project 1 library | verbatim + repo header |
 | `handoff` | EE303 Project 1 library | verbatim + repo header |
