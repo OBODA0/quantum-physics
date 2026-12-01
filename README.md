@@ -1,10 +1,27 @@
 # Quantum physics - nano capsule assignments
 
-Simulators written for the quantum physics section of the nano capsule class
-(EE4005, Nanotechnology & Quantum Physics).
+Work for the quantum physics section of the nano capsule class (EE4005, Nanotechnology & Quantum
+Physics), plus Project I.
 
-Each assignment is self-contained: its own Python package, tests, data pack and report
-generator. Assignments 1 and 2 are submitted; assignment 3 (DLS) is in progress.
+**Agents start at [`AGENTS.md`](AGENTS.md).** It carries the rules, the deadlines and the gate. The
+procedures live in [`skills/`](skills/README.md).
+
+## Project I: carbon dots (in progress)
+
+Synthesis of carbon dots from household materials with one or more parameters varied, characterised
+and written up as a three-page RSC paper. Everything is in [`project-carbon-dots/`](project-carbon-dots/).
+
+| Step | Due | Weight |
+|---|---|---|
+| Literature survey and experiment design, discussed with the instructor | week of Nov 30 | 3/20 |
+| Synthesis and characterisation with the TA, at most two sessions | week of Dec 7 | 7/20 |
+| Paper, RSC template, max 3 pages plus supporting information | end of week of Dec 21 | 10/20 |
+
+## Assignments 1-3 (submitted, different convention)
+
+Each assignment is self-contained: its own Python package, tests, data pack and report generator.
+The report builders are reportlab; the PDF is the graded artefact. These are finished; they are not
+a template for Project I.
 
 | # | assignment | simulator | report |
 | --- | --- | --- | --- |
@@ -15,6 +32,10 @@ generator. Assignments 1 and 2 are submitted; assignment 3 (DLS) is in progress.
 ## Layout
 
 ```
+AGENTS.md                    the rules every agent reads first
+skills/                      the team's procedures
+claims/                      one file per open write lock
+project-carbon-dots/         Project I: experiment, data, paper
 assignments/
   01-pl-spectrometer/        assignment 1: package, tests, data pack, report
   02-xrd-diffractometer/     assignment 2: XRD diffractometer simulator
