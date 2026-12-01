@@ -4,6 +4,28 @@ A research subagent built this pack from Crossref, OpenAlex, Europe PMC, Semanti
 Unpaywall. `manifest.csv` lists all 24 sources with their route, reported numbers and the file that
 was downloaded. `REPORT.md` is the narrative, `facts.md` the hard numbers with DOIs.
 
+## One file per route
+
+Paths are relative to this file; the files themselves are in [`../../pdfs/`](../../pdfs/).
+
+Read these first; everything else in the folder supports them.
+
+| Route | Read this | Why this one |
+|---|---|---|
+| Lemon juice, microwave, **no additive** | [`lemon/moziolu2022_Microwave-Based-Synthesis-of.pdf`](../../pdfs/lemon/moziolu2022_Microwave-Based-Synthesis-of.pdf) | the only additive-free one-step microwave recipe in the pack; QY 0.74 %, so it sets the floor |
+| Lemon + onion + ammonia, microwave | [`lemon/montefilho2019_Synthesis-of-highly-fluoresc.xml`](../../pdfs/lemon/montefilho2019_Synthesis-of-highly-fluoresc.xml) (no PDF; read the `.txt`) | the published protocol: 1450 W, 6 min, 23.6 %, 6.15 nm |
+| Lemon peel, furnace then microwave | [`lemon/kundu2023_Upcycling-Waste-Citrus-limon.xml`](../../pdfs/lemon/kundu2023_Upcycling-Waste-Citrus-limon.xml) | the highest number found, 49.5 %, and it shows why: a 200 C furnace first |
+| Tea waste + urea, microwave | [`greentea/putri2025_Optimization-of-Nitrogen-Dop.pdf`](../../pdfs/greentea/putri2025_Optimization-of-Nitrogen-Dop.pdf) | the only tea *parameter* study: time 5-30 min x urea 0-2 g, optimum 10 min + 0.5 g |
+| Tea leaves, microwave, **no additive** | [`greentea/rathee2025_Fluorescence-Based-Detection.pdf`](../../pdfs/greentea/rathee2025_Fluorescence-Based-Detection.pdf) | 700 W in five 1-min bursts, no dopant; QY not stated |
+| Tea waste, autoclave | [`greentea/sharma2024_Green-hydrothermal-approach-.xml`](../../pdfs/greentea/sharma2024_Green-hydrothermal-approach-.xml) | 180 C for 9 h, QY 40.9 %, quinine sulfate standard |
+| Green tea leaves, ~45 % microwave | **not here** | Kaur 2025 is unreachable, so no protocol exists for us |
+| Mechanism (surface states, aggregation) | [`lemon/saeed2026_Aggregation-and-surface-stat.xml`](../../pdfs/lemon/saeed2026_Aggregation-and-surface-stat.xml) | the mechanism the discussion will lean on |
+| Excitation dependence | [`greentea/zhang2024_Fluorescent-enhanced-endogen.pdf`](../../pdfs/greentea/zhang2024_Fluorescent-enhanced-endogen.pdf) | a full excitation series, 280-520 nm, six tea origins compared |
+
+The `.txt` beside each file is the extracted text, so `grep "quantum yield" lemon/*.txt` works when you
+do not want to open the PDF.
+
+
 ## Where the full texts are
 
 **In the repository:** [`../../pdfs/`](../../pdfs/) holds 21 of them (30 MB), with the licence of each
