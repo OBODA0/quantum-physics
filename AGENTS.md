@@ -55,17 +55,17 @@ System Design/`. The brief is `unfiled/EE 4005 Project I.pdf`. The quantum half 
 
 ## State on 2026-12-02
 
-- **The work is tracked as a wayfinder map.** [Map: Project I green-tea carbon dots, route to
-  submission](https://github.com/OBODA0/quantum-physics/issues/3) holds the destination, the fog and
+- **The work is tracked as a wayfinder map.** [Map: Project I carbon dots, route to submission](https://github.com/OBODA0/quantum-physics/issues/3) holds the destination, the fog and
   the decisions. Five phase tickets hang under it, and each phase carries its own work tickets. Read
   `skills/wayfinder/SKILL.md` and `docs/agents/tracker.md` before working one; claim the ticket by
   assigning it to yourself. The kanban mirror is
-  [Project I: green tea carbon dots](https://github.com/users/OBODA0/projects/5).
+  [Project I: carbon dots](https://github.com/users/OBODA0/projects/5).
 - **The instructor meeting was missed.** The slot was 2026-12-01 09:50, five minutes, one member.
   A make-up has to be requested; `docs/instructor-meeting.md` holds the email draft and the
   five-minute brief. Nothing is agreed with the instructor yet.
-- The plan in `experiment-plan.md` is drafted and ready to be checked with him: lemon juice, domestic
-  microwave, heating time varied at 0/2/4/6/8 min, UV-Vis and PL as the core measurements.
+- **The precursor is not decided.** Green tea is the leading candidate, lemon the fallback; the home
+  screening decides and the instructor confirms. The plan in `experiment-plan.md` carries both, with
+  the lemon protocol written out and the green tea conditions still missing from the paywalled paper.
 - Eleven sources are audited in `literature/AUDIT.md`, with entries in `paper/references.bib`.
 - Nothing is measured. No sample exists, `data/` is empty, and no figure or paper section does.
 - No LaTeX toolchain on Alfred. `main.tex` is built on Overleaf; the compiled PDF is downloaded into

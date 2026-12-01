@@ -83,7 +83,7 @@ It takes about half a minute: one API call per open ticket.
 
 ## The board
 
-<https://github.com/users/OBODA0/projects/5> — **Project I: green tea carbon dots**, linked to the
+<https://github.com/users/OBODA0/projects/5> — **Project I: carbon dots**, linked to the
 repository.
 
 It is a **mirror**, not a source of truth. Columns: `Todo`, `Blocked`, `In Progress`, `Done`. The 26

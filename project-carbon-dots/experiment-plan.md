@@ -1,22 +1,36 @@
 # Experiment plan (Project I)
 
-Status: **draft for the make-up meeting with Asst. Prof. Talha Erdem.** Nothing here is measured.
-Citations are the audited sources in `literature/AUDIT.md`; keys match `paper/references.bib`.
+Status: **draft for the make-up meeting with Asst. Prof. Talha Erdem. The precursor is not decided.**
+Nothing here is measured. Citations are the audited sources in `literature/AUDIT.md`; keys match
+`paper/references.bib`.
+
+## Precursor (open)
+
+The screening ticket decides this. Until it closes, every protocol below is written for **the chosen
+precursor**, and the numbers in the "why" section are evidence for the candidates, not a decision.
+
+| Candidate | Evidence | Status |
+|---|---|---|
+| Green tea leaves | microwave pyrolysis in water, ~2 nm, quantum yield ~45 %, excitation-dependent [todo: cite once the DOI is audited] | leading, thin literature, conditions still unread |
+| Lemon juice | microwave carbonisation of lemon and onion juice, quantum yield 23.6 %, mean size 6.15 nm [montefilho2019lemon]; hydrothermal lemon at 14.9-24.9 % depending on temperature [he2018lemon] | fallback, best documented |
+| Milk | microwave cooking gives fluorescent dots, but the reported details are paywalled | screened only, no usable number |
 
 ## Question
 
-Does microwave heating time change the optical properties of carbon dots made from lemon juice, and
-is the change consistent with a surface-state picture rather than with size confinement?
+Does microwave heating time change the optical properties of carbon dots made from the chosen
+household precursor, and is the change consistent with a surface-state picture rather than with size
+confinement?
 
 Second question, only if the first is answered: does the emission survive dilution, i.e. is the
 observed colour a property of the particles rather than of concentration?
 
 ## Why this route
 
-- **Lemon juice** is a household precursor with a documented carbon-dot literature: hydrothermal
-  particles of about 3 nm with blue-green emission attributed to oxygen-containing surface groups
-  [he2018lemon], and a one-step microwave route with a reported quantum yield of 23.6 % and a mean
-  size of 6.15 nm [montefilho2019lemon].
+- **A household precursor**, because the brief says so, and both candidates have a documented
+  microwave route: lemon at 23.6 % quantum yield and 6.15 nm mean size [montefilho2019lemon], green
+  tea leaves at ~45 % and ~2 nm. Lemon has the thicker literature; green tea the stronger numbers.
+- **Lemon juice**, if the screening picks it, also has hydrothermal particles of about 3 nm whose
+  emission is attributed to oxygen-containing surface groups [he2018lemon].
 - **Microwave** needs no autoclave: minutes instead of hours, a domestic appliance, one vessel. The
   same route is reported for coffee grounds at 5-10 min with a 455 nm emission [nazar2024coffee].
 - **Heating time** is the cheapest variable that should move the product monotonically, and reaction
