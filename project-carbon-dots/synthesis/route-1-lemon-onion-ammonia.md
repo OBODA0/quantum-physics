@@ -1,0 +1,81 @@
+# Route 1, step by step: lemon + onion + ammonia
+
+Source: Monte-Filho et al., *J. Pharm. Anal.* 2019, `10.1016/j.jpha.2019.02.003`. Full text in
+`literature/pdfs/lemon/montefilho2019_Synthesis-of-highly-fluoresc.txt` (section 2.3).
+Published result: 23.6 % QY, 6.15 nm average, excitation-independent emission near 470 nm.
+
+Everything below is either quoted from that section or is our own operational choice, marked **[ours]**.
+
+## 0. Before anything is bought
+
+| Question | Why it blocks | Where the answer goes |
+|---|---|---|
+| May we use one lab reagent (25 % ammonia)? | the route does not exist without it | instructor meeting, ticket #21 |
+| Is 25 % ammonia handled in a fume hood, not a kitchen? | 10 mL of it in a hot microwave releases strong vapour | instructor meeting |
+| What is our microwave's rated power? | the recipe is 1450 W for 6 min; a 800 W oven gives a different product | label on the oven |
+| Does the TA lab have 1 kDa dialysis tubing and a 6000 rpm centrifuge? | both are in the published isolation | ask at booking, ticket #23 |
+
+If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not buy the lemon yet.
+
+## 1. Shopping list
+
+| Item | Amount | Note |
+|---|---|---|
+| Lemons | 4-5 | juiced to 20 mL per batch; strain the pulp |
+| Onion | 1 | 2 mL of juice per batch |
+| Ammonium hydroxide 25 % (v/v) | 30 mL | **lab reagent, not the household cleaner** (that is 5-10 %) |
+| Deionized water | 1 L | from the lab |
+| Quinine sulfate | a few mg | QY standard, the lab should have it |
+| 0.1 mol/L H2SO4 | 50 mL | solvent for the standard |
+| Dialysis tubing, 1 kDa MWCO | 30 cm | lab |
+| Erlenmeyer flask, 250 mL | 1 | must be microwave-safe borosilicate |
+| Gloves, goggles | | ammonia |
+
+## 2. Synthesis day (TA session 1)
+
+1. Juice the lemons, strain out the pulp, measure **20.0 mL**.
+2. Juice the onion, strain, measure **2.0 mL**.
+3. In the 250 mL Erlenmeyer, mix lemon juice, onion juice, **8.0 mL deionized water** and
+   **10.0 mL of 25 % ammonia**.
+4. Microwave at **1450 W for 6 min**. The mixture foams and darkens; if our oven is weaker, extend the
+   time and record the actual power and time. **[ours]** three batches in parallel: 4, 6 and 8 min, all
+   else identical, so the varied parameter is the heating time.
+5. Let it cool to room temperature. A brownish-black solid has formed.
+6. Disperse the solid in **100 mL deionized water**.
+7. Centrifuge at **6000 rpm for 30 min**; keep the supernatant, discard the pellet.
+8. Dialyse the supernatant against deionized water through **1 kDa tubing for 24 h**, changing the
+   water two or three times. This removes the unreacted molecules; skip it and the yield number is
+   meaningless.
+9. Evaporate to dryness (rotary evaporator, or 60 C oven), weigh the powder, record the mass.
+10. Redisperse in deionized water at a known concentration, store at **4 C** in the dark.
+
+## 3. Characterisation day (TA session 2)
+
+11. UV-Vis, 200-800 nm, on a diluted aliquot; note the absorption shoulder near 270-280 nm.
+12. Fluorescence: emission spectrum at 380 nm excitation; then an excitation series (320-420 nm) to
+    show whether the emission peak moves. The paper reports excitation-independent behaviour.
+13. Quantum yield against quinine sulfate in 0.1 M H2SO4 (QY = 0.54):
+    - five dilutions of sample and five of standard,
+    - keep absorbance **below 0.05** at 380 nm,
+    - integrate each emission spectrum, plot integrated intensity against absorbance,
+    - QY = 0.54 x (slope sample / slope standard).
+14. Ask the TA for FTIR and, if the microscope is free, a TEM grid; both appear in the paper and one
+    of them lifts the paper above "we made something that glows".
+15. Photograph the three batches side by side under a 365 nm lamp.
+
+## 4. Paperwork, same week
+
+16. Every number into the lab notebook with date, batch, instrument and settings.
+17. Raw files into the repo under a dated folder; one provenance row per measurement.
+18. Compare our QY, size and emission with 23.6 %, 6.15 nm and the reported peak; state honestly
+    whether we reproduced it.
+
+## What can go wrong, and the tell
+
+| Failure | What you see | Fix |
+|---|---|---|
+| Oven too weak | pale yellow liquid, little solid | longer time, record it; do not chase 1450 W |
+| Too much ammonia | violent foaming, spill | use a flask three times the volume; add ammonia last |
+| Dialysis skipped | high yield but nearly no fluorescence | it is the purification that makes it glow; do not skip |
+| Evaporation to dryness | sticky film, hard to weigh | weigh the film in the flask, subtract the tare |
+| Inner filter effect | QY comes out absurdly high | dilute until absorbance < 0.05 |
