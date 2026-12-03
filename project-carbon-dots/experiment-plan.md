@@ -9,6 +9,30 @@ Nothing here is measured. Citations are the audited sources in `literature/AUDIT
 The screening ticket decides this. Until it closes, every protocol below is written for **the chosen
 precursor**, and the numbers in the "why" section are evidence for the candidates, not a decision.
 
+## Decision, 2026-12-02
+
+The instructor was met and the route is fixed: **lemon + onion juice + 25 % ammonia, domestic
+microwave** (Monte-Filho 2019, `10.1016/j.jpha.2019.02.003`). The full procedure, from shopping list
+to quantum yield, is in [`synthesis/route-1-lemon-onion-ammonia.md`](synthesis/route-1-lemon-onion-ammonia.md).
+
+**One deviation, taken deliberately: no dialysis.** The published 23.6 % was measured after 24 h of
+1 kDa dialysis, which removes the unreacted molecules. Without it:
+
+- the quantum yield we measure is a **crude, undialysed** number and is not comparable with 23.6 %;
+- the mass we call "yield" includes those molecules, so it is an upper bound;
+- small fluorescent by-products may contribute to the signal, so part of what glows may not be carbon
+  dots.
+
+What we do instead, so the paper can still say something true:
+
+1. A **control batch** with the 10 mL of ammonia replaced by 10 mL of water. If the control barely
+   fluoresces, the signal is ammonia chemistry; if it glows, the glow is not proof of carbon dots.
+2. Centrifuge 30 min at 6000 rpm, then a 0.22 um syringe filter, so at least the particulates are gone.
+3. Report the number as "crude, undialysed" everywhere, next to the published 23.6 % with the reason
+   they differ.
+4. If 1 kDa tubing turns out to be available on the day, dialyse one 6-minute batch as an internal
+   comparison; that costs 24 h and settles the size of the effect.
+
 | Rank | Route | Verified number | The catch |
 |---|---|---|---|
 | **1** | Lemon + onion juice + ammonia, domestic microwave | 1450 W, 6 min, **23.6 %**, 6.15 nm (Monte-Filho 2019) | needs 10 mL of 25 % ammonia |

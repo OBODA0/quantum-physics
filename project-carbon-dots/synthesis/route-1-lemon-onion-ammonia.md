@@ -4,6 +4,10 @@ Source: Monte-Filho et al., *J. Pharm. Anal.* 2019, `10.1016/j.jpha.2019.02.003`
 `literature/pdfs/lemon/montefilho2019_Synthesis-of-highly-fluoresc.txt` (section 2.3).
 Published result: 23.6 % QY, 6.15 nm average, excitation-independent emission near 470 nm.
 
+**Decided 2026-12-02: this is the route, with dialysis skipped.** The consequences are in
+`../experiment-plan.md`; the short version is that our quantum yield will be crude and undialysed and
+must never be printed next to 23.6 % without that sentence.
+
 Everything below is either quoted from that section or is our own operational choice, marked **[ours]**.
 
 ## 0. Before anything is bought
@@ -13,7 +17,7 @@ Everything below is either quoted from that section or is our own operational ch
 | May we use one lab reagent (25 % ammonia)? | the route does not exist without it | instructor meeting, ticket #21 |
 | Is 25 % ammonia handled in a fume hood, not a kitchen? | 10 mL of it in a hot microwave releases strong vapour | instructor meeting |
 | What is our microwave's rated power? | the recipe is 1450 W for 6 min; a 800 W oven gives a different product | label on the oven |
-| Does the TA lab have 1 kDa dialysis tubing and a 6000 rpm centrifuge? | both are in the published isolation | ask at booking, ticket #23 |
+| Does the TA lab have a 6000 rpm centrifuge and 0.22 um filters? | both are in our isolation; dialysis is skipped by decision | ask at booking, ticket #23 |
 
 If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not buy the lemon yet.
 
@@ -27,7 +31,7 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
 | Deionized water | 1 L | from the lab |
 | Quinine sulfate | a few mg | QY standard, the lab should have it |
 | 0.1 mol/L H2SO4 | 50 mL | solvent for the standard |
-| Dialysis tubing, 1 kDa MWCO | 30 cm | lab |
+| Syringe filter, 0.22 um | 2 | lab; replaces dialysis |
 | Erlenmeyer flask, 250 mL | 1 | must be microwave-safe borosilicate |
 | Gloves, goggles | | ammonia |
 
@@ -43,11 +47,17 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
 5. Let it cool to room temperature. A brownish-black solid has formed.
 6. Disperse the solid in **100 mL deionized water**.
 7. Centrifuge at **6000 rpm for 30 min**; keep the supernatant, discard the pellet.
-8. Dialyse the supernatant against deionized water through **1 kDa tubing for 24 h**, changing the
-   water two or three times. This removes the unreacted molecules; skip it and the yield number is
-   meaningless.
+8. **Dialysis is skipped** (decision of 2026-12-02). Pass the supernatant through a **0.22 um syringe
+   filter** instead. Particulates are gone; the unreacted molecules are not, so the number we measure
+   is crude and undialysed. The published 23.6 % was measured after dialysis and is not comparable.
+
+   Run the **control batch** on the same day: same recipe with the 10 mL of ammonia replaced by 10 mL
+   of water, microwave 6 min. It shows how much of the glow is ammonia chemistry rather than dots.
 9. Evaporate to dryness (rotary evaporator, or 60 C oven), weigh the powder, record the mass.
 10. Redisperse in deionized water at a known concentration, store at **4 C** in the dark.
+
+Batch plan for the session: three time points (4, 6, 8 min) plus the no-ammonia control at 6 min —
+four microwave runs, four flasks, one centrifuge cycle each.
 
 ## 3. Characterisation day (TA session 2)
 
@@ -76,6 +86,6 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
 |---|---|---|
 | Oven too weak | pale yellow liquid, little solid | longer time, record it; do not chase 1450 W |
 | Too much ammonia | violent foaming, spill | use a flask three times the volume; add ammonia last |
-| Dialysis skipped | high yield but nearly no fluorescence | it is the purification that makes it glow; do not skip |
+| No dialysis | signal may include molecular by-products; yield is an upper bound | say so in the paper, and lean on the control batch |
 | Evaporation to dryness | sticky film, hard to weigh | weigh the film in the flask, subtract the tare |
 | Inner filter effect | QY comes out absurdly high | dilute until absorbance < 0.05 |

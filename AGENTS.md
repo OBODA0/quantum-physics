@@ -60,12 +60,12 @@ System Design/`. The brief is `unfiled/EE 4005 Project I.pdf`. The quantum half 
   `skills/wayfinder/SKILL.md` and `docs/agents/tracker.md` before working one; claim the ticket by
   assigning it to yourself. The kanban mirror is
   [Project I: carbon dots](https://github.com/users/OBODA0/projects/5).
-- **The instructor meeting was missed.** The slot was 2026-12-01 09:50, five minutes, one member.
-  A make-up has to be requested; `docs/instructor-meeting.md` holds the email draft and the
-  five-minute brief. Nothing is agreed with the instructor yet.
-- **The precursor is not decided.** Green tea is the leading candidate, lemon the fallback; the home
-  screening decides and the instructor confirms. The plan in `experiment-plan.md` carries both, with
-  the lemon protocol written out and the green tea conditions still missing from the paywalled paper.
+- **The route is decided (2026-12-02).** We met the instructor and chose route 1: lemon + onion juice
+  + 25 % ammonia, domestic microwave, after Monte-Filho 2019 (`10.1016/j.jpha.2019.02.003`). The
+  procedure is written out in `project-carbon-dots/synthesis/route-1-lemon-onion-ammonia.md`.
+- **Dialysis is skipped, by the same decision.** The published 23.6 % was measured after 1 kDa dialysis;
+  ours will not be comparable, and the plan states what we do instead (a no-ammonia control batch, a
+  0.22 um filter, and the number reported as crude and undialysed). Do not quote 23.6 % as our result.
 - Eleven sources are audited in `literature/AUDIT.md`, with entries in `paper/references.bib`.
 - Nothing is measured. No sample exists, `data/` is empty, and no figure or paper section does.
 - No LaTeX toolchain on Alfred. `main.tex` is built on Overleaf; the compiled PDF is downloaded into
