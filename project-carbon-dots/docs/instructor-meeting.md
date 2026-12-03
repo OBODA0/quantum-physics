@@ -1,5 +1,8 @@
 # Instructor make-up meeting: one page
 
+**Held 2026-12-02. Outcome at the end of this page; the email draft and the question list below are
+kept for the record only.**
+
 Slot missed: 2026-12-01 09:50, five minutes, one member per group. This page is what to send and
 what to say when the make-up is granted. It is not a script to read aloud; it is the order of the
 answers so the five minutes carry the design.
@@ -68,3 +71,20 @@ Send it the same day, with the two slots named. A request without proposed times
 Write what he decided into `experiment-plan.md` § Decisions log and § Questions, delete the questions
 he answered, and change the status line from "draft for the make-up meeting" to the date agreed.
 If he changes the design, the plan changes before any lemon is bought.
+
+
+## Outcome, 2026-12-02
+
+Present: both members and the instructor.
+
+- **Route agreed:** lemon + onion juice + 25 % ammonia, one step in a domestic microwave, after
+  Monte-Filho 2019 (`10.1016/j.jpha.2019.02.003`). Lemon juice alone was dropped: too dim to carry a
+  three-page paper.
+- **Household reading:** the precursor and the synthesis are household items; the isolation and the
+  measurement happen in the TA lab. This is the reading the paper will state.
+- **Dialysis is skipped**, by decision. The plan records what that costs: the quantum yield will be
+  crude and undialysed, and the paper will say so next to the published 23.6 %.
+- **Varied parameter:** heating time, 4 / 6 / 8 minutes, plus a no-ammonia control batch.
+
+Open, still to confirm at the TA booking: the oven's rated power, the centrifuge, the filters, and
+which techniques the two sessions cover.
