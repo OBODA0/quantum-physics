@@ -19,6 +19,31 @@ precursor**, and the numbers in the "why" section are evidence for the candidate
 | **6** | Tea waste, autoclave | **40.9 %** (Sharma 2024) | 9 h in an autoclave |
 | — | Green tea leaves, microwave | ~45 % claimed (Kaur 2025) | paper unreachable: no protocol |
 
+## What "household" covers, step by step
+
+Checked against the four full texts, not the abstracts. Every synthesis can start on a kitchen counter.
+**No route's isolation step can.** All four need a centrifuge; two also need a 0.2 um syringe filter,
+one needs dialysis tubing, one a bath sonicator.
+
+| Route | Anything non-household going in? | Synthesis | Isolation, exactly as published | Lab tools it needs | QY |
+|---|---|---|---|---|---|
+| Lemon juice, plain (Mozioğlu 2022) | no: lemon juice only | domestic microwave | centrifuge 2 min at 17,000 g, then 0.2 um syringe filter; SpeedVac to weigh the yield | centrifuge, syringe filter, vacuum concentrator | 0.74 % |
+| Tea leaves (Rathee 2025) | 2 mL acetic acid, i.e. vinegar, plus 100 mL water | 90 C extraction 10 min, then 700 W for five 1-min bursts | bath sonicator 15-20 min, centrifuge 10 min at 10,000 rpm, filter | sonicator, centrifuge | not stated |
+| Tea waste + urea (Putri 2025) | urea | domestic microwave | centrifuge, then 0.22 um syringe filter | centrifuge, syringe filter | not stated |
+| Lemon + onion + ammonia (Monte-Filho 2019) | 25 % ammonia: a lab reagent, not the household cleaner | 1450 W, 6 min | centrifuge 30 min at 6000 rpm, dialysis 1 kDa for 24 h, evaporate | centrifuge, dialysis tubing | 23.6 % |
+
+Two consequences for the brief:
+
+- **Going in, only Mozioğlu is strictly household**, and Rathee is household if vinegar stands in for
+  acetic acid. Monte-Filho's 25 % ammonia is ten times the strength of a cleaning product.
+- **Coming out, none is.** A kitchen cannot separate carbon dots from the molecular by-products that
+  quench them; a coffee filter removes only the coarse solid. Without a centrifuge and a filter the
+  sample is a fluorescent soup, and any quantum yield measured on it is not comparable with the paper.
+
+So the defensible reading of "household items" for this project: the precursor and the synthesis are
+household, and the isolation uses the TA lab's centrifuge and filter in the booked session. That has to
+be stated in the paper, and it is a fair question for the instructor.
+
 Ranking rule: 1 is the best combination of signal, complete protocol and one session, and it costs one
 reagent. If the instructor forbids reagents, the order becomes 2, 3. Ranks 5 and 6 are better
 chemistry but the synthesis stops being a household one.
