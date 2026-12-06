@@ -27,7 +27,7 @@ The report builders are reportlab; the PDF is the graded artefact.
 | 1 | PL spectrometer | `plsim` - xenon lamp, two monochromators, dye database, photodiode | [markdown](assignments/01-pl-spectrometer/README.md) - [PDF](assignments/01-pl-spectrometer/report/Assignment_1_PL_Spectroscopy_Simulation_Report.pdf) |
 | 2 | XRD diffractometer | `xrdsim` - Bragg-Brentano scan, structure factors, K-alpha doublet, Scherrer | [markdown](assignments/02-xrd-diffractometer/README.md) - [PDF](assignments/02-xrd-diffractometer/report/Assignment_2_XRD_Diffractometer_Report.pdf) |
 | 3 | DLS nanoparticle sizer | `dlssim` - Brownian motion, Siegert autocorrelation, cumulant PDI, NNLS inversion, aggregation | [markdown](assignments/03-dls-simulator/README.md) - [PDF](assignments/03-dls-simulator/report/Assignment_3_DLS_Simulator_Report.pdf) |
-| 4 | AFM topography simulator | `afmsim` - random hard/soft surface, contact Hertzian indentation, non-contact vdW imaging, tip sharpness convolution | [markdown](assignments/04-afm-simulator/README.md) - in progress |
+| 4 | AFM topography simulator | `afmsim` - random hard/soft surface, contact Hertzian indentation, non-contact vdW imaging, tip sharpness convolution | [markdown](assignments/04-afm-simulator/README.md) - [PDF](assignments/04-afm-simulator/report/Assignment_4_AFM_Simulator_Report.pdf) |
 
 ## Layout
 

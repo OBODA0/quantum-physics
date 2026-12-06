@@ -39,11 +39,13 @@ def plot_afm_dashboard(
       (d) 1D midline cross-section overlay & quantitative diagnostics
     """
     if fig is None:
-        fig = plt.figure(figsize=(12.2, 8.6), dpi=160)
+        fig = plt.figure(figsize=(12.6, 8.6), dpi=160)
     else:
         fig.clf()
 
-    gs = fig.add_gridspec(2, 2, wspace=0.28, hspace=0.32)
+    gs = fig.add_gridspec(
+        2, 2, wspace=0.38, hspace=0.36, left=0.07, right=0.94, top=0.90, bottom=0.07
+    )
     ax1 = fig.add_subplot(gs[0, 0])
     ax2 = fig.add_subplot(gs[0, 1])
     ax3 = fig.add_subplot(gs[1, 0])
@@ -68,15 +70,15 @@ def plot_afm_dashboard(
     )
     ax1.axhline(y_mid, color="#00e5ff", ls="--", lw=1.1, alpha=0.9)
     ax1.set_title(
-        f"(a) Output 1: Real Topography (Ra = {surf.ra_nm:.2f} nm, "
-        f"Rq = {surf.rq_nm:.2f} nm)",
-        fontsize=9.6,
+        f"(a) Real Topography (Ra={surf.ra_nm:.2f}, Rq={surf.rq_nm:.2f} nm)",
+        fontsize=9.2,
         fontweight="bold",
+        pad=6,
     )
-    ax1.set_xlabel("x (nm)", fontsize=8.8)
-    ax1.set_ylabel("y (nm)", fontsize=8.8)
+    ax1.set_xlabel("x (nm)", fontsize=8.5)
+    ax1.set_ylabel("y (nm)", fontsize=8.5)
     cb1 = fig.colorbar(im1, ax=ax1, fraction=0.046, pad=0.04)
-    cb1.set_label("Height z (nm)", fontsize=8.4)
+    cb1.set_label("Height z (nm)", fontsize=8.0)
 
     # Panel (b): AFM-measured topography
     mode_tag = (
@@ -89,14 +91,15 @@ def plot_afm_dashboard(
     )
     ax2.axhline(y_mid, color="#00e5ff", ls="--", lw=1.1, alpha=0.9)
     ax2.set_title(
-        f"(b) Output 2: AFM Measured ({mode_tag}, Ra = {outputs.measured_ra_nm:.2f} nm)",
-        fontsize=9.6,
+        f"(b) AFM Measured ({mode_tag}, Ra={outputs.measured_ra_nm:.2f} nm)",
+        fontsize=9.2,
         fontweight="bold",
+        pad=6,
     )
-    ax2.set_xlabel("x (nm)", fontsize=8.8)
-    ax2.set_ylabel("y (nm)", fontsize=8.8)
+    ax2.set_xlabel("x (nm)", fontsize=8.5)
+    ax2.set_ylabel("y (nm)", fontsize=8.5)
     cb2 = fig.colorbar(im2, ax=ax2, fraction=0.046, pad=0.04)
-    cb2.set_label("Measured Height z (nm)", fontsize=8.4)
+    cb2.set_label("Measured z (nm)", fontsize=8.0)
 
     # Panel (c): Difference map (diverging colormap centered at 0)
     dmax = max(float(np.max(np.abs(diff))), 0.25)
@@ -105,26 +108,26 @@ def plot_afm_dashboard(
     )
     ax3.axhline(y_mid, color="#222222", ls="--", lw=1.0, alpha=0.8)
     ax3.set_title(
-        f"(c) Output 3: Difference Map (z_meas - z_real) | "
-        f"RMSE = {outputs.errors.rmse_nm:.2f} nm",
-        fontsize=9.6,
+        f"(c) Difference Map (meas - real) | RMSE={outputs.errors.rmse_nm:.2f} nm",
+        fontsize=9.2,
         fontweight="bold",
+        pad=6,
     )
-    ax3.set_xlabel("x (nm)", fontsize=8.8)
-    ax3.set_ylabel("y (nm)", fontsize=8.8)
+    ax3.set_xlabel("x (nm)", fontsize=8.5)
+    ax3.set_ylabel("y (nm)", fontsize=8.5)
     cb3 = fig.colorbar(im3, ax=ax3, fraction=0.046, pad=0.04)
-    cb3.set_label("Height Error Delta z (nm)", fontsize=8.4)
+    cb3.set_label("Error Delta z (nm)", fontsize=8.0)
 
     # Panel (d): 1D cross-section profile + diagnostic summary box
     x = surf.x_nm
-    ax4.plot(x, z_real[mid_row, :], color="#1b365d", lw=1.8, label="Real surface z_real")
+    ax4.plot(x, z_real[mid_row, :], color="#1b365d", lw=1.8, label="Real z_real")
     ax4.plot(
         x,
         z_meas[mid_row, :],
         color="#d62728",
         lw=1.6,
         ls="--",
-        label="AFM measured z_meas",
+        label="AFM z_meas",
     )
     ax4.fill_between(
         x,
@@ -135,61 +138,61 @@ def plot_afm_dashboard(
         label="Error Delta z",
     )
     ax4.set_title(
-        f"(d) Midline Profile (y = {y_mid:.0f} nm) & Error Summary",
-        fontsize=9.6,
+        f"(d) Midline Profile (y={y_mid:.0f} nm) & Metrics",
+        fontsize=9.2,
         fontweight="bold",
+        pad=6,
     )
-    ax4.set_xlabel("x (nm)", fontsize=8.8)
-    ax4.set_ylabel("Height z (nm)", fontsize=8.8)
+    ax4.set_xlabel("x (nm)", fontsize=8.5)
+    ax4.set_ylabel("Height z (nm)", fontsize=8.5)
     ax4.grid(True, alpha=0.3)
-    ax4.legend(loc="upper right", fontsize=8.0, framealpha=0.92)
+    ax4.legend(loc="upper right", fontsize=7.6, framealpha=0.92)
 
-    # Add headroom at bottom for compact diagnostic card
+    # Add headroom at bottom for compact diagnostic card strictly inside axes
     ylo, yhi = ax4.get_ylim()
     span = max(yhi - ylo, 1.0)
-    ax4.set_ylim(ylo - 0.34 * span, yhi + 0.08 * span)
+    ax4.set_ylim(ylo - 0.36 * span, yhi + 0.08 * span)
 
     err = outputs.errors
     if outputs.contact_diag is not None:
         cd = outputs.contact_diag
         mech_line = (
-            f"Contact: F={cd.normal_force_nn:.1f} nN, E*={cd.reduced_modulus_gpa:.3f} GPa, "
-            f"mean indent={cd.mean_indentation_nm:.2f} nm"
+            f"Contact F={cd.normal_force_nn:.1f} nN | "
+            f"indent={cd.mean_indentation_nm:.2f} nm"
         )
     else:
         nc = outputs.noncontact_diag
         assert nc is not None
         mech_line = (
-            f"Non-contact: d={nc.hover_distance_nm:.1f} nm, "
-            f"|F_vdW|={nc.vdw_force_nn:.3f} nN, d_eff={nc.lateral_scale_nm:.1f} nm"
+            f"Non-contact d={nc.hover_distance_nm:.1f} nm | "
+            f"d_eff={nc.lateral_scale_nm:.1f} nm"
         )
 
     summary = (
-        f"Surface: {outputs.surface_material.key.upper()} "
+        f"{outputs.surface_material.key.upper()} "
         f"(E={outputs.surface_material.youngs_modulus_mpa:.0f} MPa) | "
-        f"Tip R={inp.tip_radius_nm:.1f} nm ({sharpness_label(inp.tip_radius_nm)})\n"
+        f"R_tip={inp.tip_radius_nm:.1f} nm\n"
         f"{mech_line}\n"
-        f"Bias={err.mean_bias_nm:+.2f} nm | RMSE={err.rmse_nm:.2f} nm | "
-        f"MAE={err.mae_nm:.2f} nm | r={err.pearson_r:.3f} | "
-        f"Ra_meas/Ra_real={err.roughness_ratio:.2f}"
+        f"Bias={err.mean_bias_nm:+.2f} | RMSE={err.rmse_nm:.2f} nm | "
+        f"r={err.pearson_r:.3f}"
     )
     ax4.text(
         0.02,
         0.03,
         summary,
         transform=ax4.transAxes,
-        fontsize=7.6,
+        fontsize=7.0,
         family="monospace",
         va="bottom",
-        bbox=dict(boxstyle="round,pad=0.35", fc="#f4f7fb", ec="#2c5282", lw=0.9),
+        bbox=dict(boxstyle="round,pad=0.30", fc="#f4f7fb", ec="#2c5282", lw=0.8),
     )
 
     fig.suptitle(
-        f"Atomic Force Microscopy (AFM) Simulator — "
-        f"{outputs.surface_material.label} | {mode_tag} | R_tip = {inp.tip_radius_nm:.1f} nm",
-        fontsize=11.5,
+        f"AFM Simulator — {outputs.surface_material.key.upper()} Surface | "
+        f"{mode_tag} | R_tip={inp.tip_radius_nm:.1f} nm",
+        fontsize=10.8,
         fontweight="bold",
-        y=0.985,
+        y=0.975,
     )
     _save_if_requested(fig, out_path, dpi=200)
     return fig

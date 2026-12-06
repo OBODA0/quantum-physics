@@ -19,8 +19,8 @@ class AFMSimulatorGUI:
     def __init__(self, root: tk.Tk, initial: AFMInputs | None = None) -> None:
         self.root = root
         self.root.title("Atomic Force Microscopy (AFM) Simulator — Assignment 4")
-        self.root.geometry("1380x880")
-        self.root.minsize(1120, 720)
+        self.root.geometry("1460x860")
+        self.root.minsize(1180, 720)
 
         cfg = initial or AFMInputs()
 
@@ -116,7 +116,7 @@ class AFMSimulatorGUI:
         ttk.Label(
             ctrl,
             textvariable=self.status_var,
-            font=("Consolas", 8.5),
+            font=("Consolas", 9),
             justify=tk.LEFT,
             wraplength=255,
         ).pack(anchor=tk.W, pady=(6, 0))
@@ -124,7 +124,7 @@ class AFMSimulatorGUI:
         # Right plot area
         plot_frame = ttk.Frame(root)
         plot_frame.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True)
-        self.fig = Figure(figsize=(10.5, 7.6), dpi=110)
+        self.fig = Figure(figsize=(11.4, 7.6), dpi=96)
         self.canvas = FigureCanvasTkAgg(self.fig, master=plot_frame)
         self.canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True)
 
@@ -140,7 +140,7 @@ class AFMSimulatorGUI:
         to: float,
         resolution: float,
     ) -> tk.Scale:
-        ttk.Label(parent, text=label_text, font=("Segoe UI", 8.8)).pack(anchor=tk.W)
+        ttk.Label(parent, text=label_text, font=("Segoe UI", 9)).pack(anchor=tk.W)
         scale = tk.Scale(
             parent,
             variable=var,
