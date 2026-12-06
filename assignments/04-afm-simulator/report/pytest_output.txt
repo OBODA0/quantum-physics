@@ -14,4 +14,4 @@ tests/test_afmsim.py::test_contact_soft_vs_hard_and_pythagorean_rmse_decompositi
 tests/test_afmsim.py::test_monotonic_tip_force_distance_roughness_and_sensitivity PASSED [ 87%]
 tests/test_afmsim.py::test_difference_map_identity_and_cli_execution PASSED [100%]
 
-============================= 8 passed in 13.34s ==============================
+============================= 8 passed in 11.86s ==============================

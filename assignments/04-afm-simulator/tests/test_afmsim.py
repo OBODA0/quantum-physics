@@ -104,7 +104,7 @@ def test_hertz_sneddon_validity_pressure_and_power_laws():
     assert a_bench / 15.0 < 0.40
     assert "small-strain" in reg
     p0_soft = hertz_peak_pressure_mpa(2.5, a_bench)
-    assert p0_soft > SURFACES["soft"].yield_strength_mpa
+    assert p0_soft > 1.6 * SURFACES["soft"].yield_strength_mpa
 
     # Deep load above F_t transitions value-continuously to approx. Sneddon branch
     f_t = hertz_transition_force_nn(15.0, e_soft)
@@ -112,6 +112,30 @@ def test_hertz_sneddon_validity_pressure_and_power_laws():
     d_above, _, reg_hi = hertz_sneddon_indentation_nm(f_t + 1e-6, 15.0, e_soft)
     assert d_above == pytest.approx(d_below, abs=1e-2)
     assert "Sneddon" in reg_hi
+
+    # In Sneddon regime, Hertz peak pressure p0 is undefined (NaN)
+    out_sned = simulate_afm(
+        AFMInputs(surface="soft", mode="contact", force_nn=45.0, grid_n=64)
+    )
+    assert out_sned.contact_diag is not None
+    assert math.isnan(out_sned.contact_diag.peak_pressure_mpa)
+
+    # With curvature coupling disabled (kappa=0), leveled RMSE is force-invariant
+    u_lo = simulate_afm(
+        AFMInputs(
+            surface="soft", mode="contact", force_nn=2.5,
+            enable_curvature=False, grid_n=64,
+        )
+    )
+    u_hi = simulate_afm(
+        AFMInputs(
+            surface="soft", mode="contact", force_nn=20.0,
+            enable_curvature=False, grid_n=64,
+        )
+    )
+    assert u_lo.errors.leveled_rmse_nm == pytest.approx(
+        u_hi.errors.leveled_rmse_nm, rel=1e-9
+    )
 
 
 def test_hamaker_combining_rule_and_material_dependent_noncontact():

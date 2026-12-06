@@ -27,11 +27,19 @@ def format_terminal_report(outputs: AFMOutputs) -> str:
 
     if outputs.contact_diag is not None:
         cd = outputs.contact_diag
-        yield_tag = (
-            f"EXCEEDS yield ({cd.yield_strength_mpa:.0f} MPa; plastic onset neglected)"
-            if cd.exceeds_yield
-            else f"elastic (below yield {cd.yield_strength_mpa:.0f} MPa)"
-        )
+        y_thr = 1.6 * cd.yield_strength_mpa
+        if cd.peak_pressure_mpa != cd.peak_pressure_mpa:
+            p0_line = "    Peak pressure p0            : N/A (conical apex singularity)"
+        else:
+            yield_tag = (
+                f"coarse flag > 1.6*sigma_y ({y_thr:.1f} MPa; elastic model)"
+                if cd.exceeds_yield
+                else f"below 1.6*sigma_y ({y_thr:.0f} MPa)"
+            )
+            p0_line = (
+                f"    Peak pressure p0            : {cd.peak_pressure_mpa:.1f} MPa "
+                f"[{yield_tag}]"
+            )
         mode_lines = [
             "    Mode                        : Contact Mode (constant load)",
             f"    Normal force F              : {cd.normal_force_nn:.2f} nN "
@@ -40,8 +48,7 @@ def format_terminal_report(outputs: AFMOutputs) -> str:
             f"    Reduced modulus E*          : {cd.reduced_modulus_gpa:.4f} GPa",
             f"    Flat-plane indent / a0/R    : {cd.flat_indentation_nm:.3f} nm "
             f"(a0/R = {cd.a_over_r_ratio:.3f})",
-            f"    Peak pressure p0            : {cd.peak_pressure_mpa:.1f} MPa "
-            f"[{yield_tag}]",
+            p0_line,
             f"    Mean / Max indentation      : {cd.mean_indentation_nm:.3f} / "
             f"{cd.max_indentation_nm:.3f} nm",
         ]

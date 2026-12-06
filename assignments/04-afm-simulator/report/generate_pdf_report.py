@@ -578,12 +578,16 @@ def build() -> None:
         Paragraph(
             "For the silicon probe we adopt the recommended isotropic polycrystalline silicon "
             "approximation from Hopcroft, Nix, and Kenny [7] (" + IM(r"$E_t = 160.0\text{ GPa}$")
-            + ", " + IM(r"$\nu_t = 0.22$") + "). The reduced contact modulus "
-            + IM(r"$1/E^* = (1-\nu_s^2)/E_s + (1-\nu_t^2)/E_t$") + " [2, 6] evaluates to "
+            + ", " + IM(r"$\nu_t = 0.22$") + "). Although commercial AFM probes are typically "
+            "single-crystal silicon, crystallographic orientation varies across vendors and the "
+            "reduced modulus " + IM(r"$1/E^* = (1-\nu_s^2)/E_s + (1-\nu_t^2)/E_t$") + " [2, 6] "
+            "is dominated by the sample (varying " + IM(r"$E_t$") + " across Si's anisotropic "
+            "range " + IM(r"$130\text{–}188\text{ GPa}$") + " shifts LDPE " + IM(r"$E^*$")
+            + " by " + IM(r"$< 0.03\%$") + " and silica by " + IM(r"$< 5\%$") + "), yielding "
             + IM(r"$E^* = " + f"{out_hc.contact_diag.reduced_modulus_gpa:.2f}" + r"\text{ GPa}$")
             + " for fused silica and "
             + IM(r"$E^* = " + f"{out_sc.contact_diag.reduced_modulus_gpa * 1000.0:.1f}" + r"\text{ MPa}$")
-            + " for the soft LDPE polymer. To reflect higher local stress on sharp convex "
+            + " for LDPE. To reflect higher local stress on sharp convex "
             "asperities than in concave valleys, we introduce a <i>heuristic local-curvature "
             "coupling</i> " + IM(r"$1/R_\mathrm{eff} = 1/R_\mathrm{tip} + \kappa$") + " (where "
             + IM(r"$\kappa = -\frac{1}{2}\nabla^2 z_\mathrm{smooth}$") + " after tip-scale "
@@ -611,17 +615,23 @@ def build() -> None:
     )
     story.append(
         Paragraph(
-            "In addition, the simulator evaluates the peak Hertzian contact pressure "
-            + IM(r"$p_0 = \frac{3 F}{2 \pi a_0^2}$") + " against the material yield strength "
-            + IM(r"$\sigma_y$") + " (" + IM(r"$\approx 12\text{ MPa}$") + " for LDPE vs. "
-            + IM(r"$7.0\text{ GPa}$") + " for fused silica). At our small-strain benchmark "
-            "(" + IM(r"$F = 2.5\text{ nN}$") + ", " + IM(r"$R_\mathrm{tip} = 15.0\text{ nm}$")
+            "In addition, within the spherical Hertz regime (" + IM(r"$F \leq F_t$") + "), the "
+            "simulator evaluates the peak Hertzian contact pressure "
+            + IM(r"$p_0 = \frac{3 F}{2 \pi a_0^2}$") + " against Johnson's [2] initial subsurface "
+            "yielding criterion " + IM(r"$p_0 \approx 1.6\,\sigma_y$") + " ("
+            + IM(r"$19.2\text{ MPa}$") + " for bulk LDPE with " + IM(r"$\sigma_y \approx 12\text{ MPa}$")
+            + " vs. " + IM(r"$11.2\text{ GPa}$") + " for fused silica). Because effective nanoscale "
+            "indentation hardness typically exceeds macroscopic bulk " + IM(r"$\sigma_y$")
+            + " (indentation size effect), the flag " + IM(r"$p_0 > 1.6\,\sigma_y$") + " serves "
+            "strictly as a <i>conservative macroscopic indicator</i> of potential plastic onset "
+            "rather than an exact nanoscale failure threshold. At our small-strain geometric "
+            "benchmark (" + IM(r"$F = 2.5\text{ nN}$") + ", " + IM(r"$R_\mathrm{tip} = 15.0\text{ nm}$")
             + "), " + IM(r"$a_0 / R_\mathrm{tip} = " + f"{out_sc.contact_diag.a_over_r_ratio:.3f}" + r" < 0.40$")
             + " and " + IM(r"$\delta_0 = " + f"{out_sc.contact_diag.flat_indentation_nm:.2f}" + r"\text{ nm}$")
-            + ", yet " + IM(r"$p_0 = " + f"{out_sc.contact_diag.peak_pressure_mpa:.1f}" + r"\text{ MPa} > \sigma_y$")
-            + "—physically illustrating why even small nanonewton contact loads can initiate "
-            "local plastic yielding on soft polymers (flagged automatically in both CLI and GUI). "
-            "The measured topography is "
+            + ", while " + IM(r"$p_0 = " + f"{out_sc.contact_diag.peak_pressure_mpa:.1f}" + r"\text{ MPa}$")
+            + " triggers the coarse plasticity flag in both CLI and GUI; in the conical Sneddon "
+            "branch (" + IM(r"$F > F_t$") + "), Hertz " + IM(r"$p_0$") + " is omitted because a "
+            "sharp cone has a logarithmic apex pressure singularity. The measured topography is "
             + IM(r"$z_\mathrm{meas} = (z_\mathrm{real} - \delta) \oplus T$") + ".",
             s["body"],
         )
@@ -641,7 +651,10 @@ def build() -> None:
             "[6, 8]), a <b>constant force-gradient feedback setpoint</b> referenced to hard "
             "silica at nominal distance " + IM(r"$d$") + " ("
             + IM(r"$k_\mathrm{set} = A_{12,\mathrm{ref}} R_\mathrm{tip} / (3 d^3)$")
-            + ") adjusts the equilibrium separation on any sample to:",
+            + ") adjusts the equilibrium separation on any sample to (referencing "
+            + IM(r"$k_\mathrm{set}$") + " to silica at user input " + IM(r"$d$")
+            + " preserves direct compatibility with the assignment's distance parameter "
+            "while introducing material-dependent Hamaker coupling):",
             s["body"],
         )
     )
@@ -676,13 +689,12 @@ def build() -> None:
     )
     story.append(
         Paragraph(
-            "Because real AFM topographies undergo plane leveling (removing any constant "
-            "vertical offset), we decompose the difference map "
-            + IM(r"$\Delta z = z_\mathrm{meas} - z_\mathrm{real}$") + " via the exact "
-            "Pythagorean identity "
+            "Because experimental AFM images typically undergo offset removal (and first-order "
+            "tilt subtraction), we apply <b>mean-leveling</b> (" + IM(r"$\Delta z - \langle\Delta z\rangle$")
+            + ") to decompose the difference map via the exact Pythagorean identity "
             + IM(r"$\mathrm{RMSE}^2 = \langle\Delta z\rangle^2 + \mathrm{RMSE}_\mathrm{leveled}^2$")
             + ", where " + IM(r"$\mathrm{RMSE}_\mathrm{leveled} = \mathrm{std}(\Delta z)$")
-            + " isolates true shape distortion from uniform vertical indentation bias.",
+            + " isolates shape distortion from uniform vertical indentation bias.",
             s["body"],
         )
     )
@@ -697,7 +709,7 @@ def build() -> None:
             + IM(r"$R_a = 10.0\text{ nm}$") + ", " + IM(r"$F = 2.5\text{ nN}$") + ", "
             + IM(r"$R_\mathrm{tip} = 15.0\text{ nm}$") + ", " + IM(r"$256 \times 256$")
             + ", seed 42). The GUI displays live Hertz/Sneddon regime classification and a "
-            "red contact-pressure yield alert whenever " + IM(r"$p_0 > \sigma_y$") + ".",
+            "red coarse plasticity flag whenever " + IM(r"$p_0 > 1.6\,\sigma_y$") + ".",
             s["body"],
         )
     )
@@ -752,7 +764,7 @@ def build() -> None:
     )
     story.append(
         KeepTogether([
-            figure("afm_dashboard_soft_contact.png", width_mm=142),
+            figure("afm_dashboard_soft_contact.png", width_mm=132),
             Paragraph(
                 "Figure 3: Soft polymer (" + IM(r"$E_s = 120\text{ MPa}$") + ") in <b>Contact Mode</b> "
                 "(" + IM(r"$F = 2.5\text{ nN}$") + ", "
@@ -774,14 +786,14 @@ def build() -> None:
             "yielding purely positive long-range vdW/clearance smoothing. Scanning the "
             "identical topography as a <b>Hard Surface</b> in contact mode (Figure 5, "
             + f"mean indent {out_hc.contact_diag.mean_indentation_nm:.2f} nm" + ", strictly "
-            "elastic " + IM(r"$p_0 \ll \sigma_y$") + ") isolates pure positive Villarrubia "
+            "elastic " + IM(r"$p_0 \ll 1.6\,\sigma_y$") + ") isolates pure positive Villarrubia "
             "tip-broadening.",
             s["body"],
         )
     )
     story.append(
         KeepTogether([
-            figure("afm_dashboard_soft_noncontact.png", width_mm=142),
+            figure("afm_dashboard_soft_noncontact.png", width_mm=132),
             Paragraph(
                 "Figure 4: The identical soft surface in <b>Non-Contact Mode</b> ("
                 + IM(r"$d = 4.0\text{ nm}$") + ", "
@@ -796,7 +808,7 @@ def build() -> None:
     )
     story.append(
         KeepTogether([
-            figure("afm_dashboard_hard_contact.png", width_mm=142),
+            figure("afm_dashboard_hard_contact.png", width_mm=132),
             Paragraph(
                 "Figure 5: The identical topography as a <b>Hard Surface</b> ("
                 + IM(r"$E_s = 72\text{ GPa}$") + ") in <b>Contact Mode</b> ("
@@ -870,20 +882,23 @@ def build() -> None:
             table(table_material_properties(), [66, 118, 66, 48, 60, 54, 93], s),
             Paragraph(
                 "Table 1: Mechanical constants (isotropic poly-Si [7], fused silica [8, 10], "
-                "LDPE), yield strengths, and individual/combined Hamaker constants "
-                + IM(r"$A_{12} = \sqrt{A_\mathrm{tip}A_s}$") + ".",
+                "LDPE), macroscopic yield strengths, and individual/combined Hamaker constants "
+                + IM(r"$A_{12} = \sqrt{A_\mathrm{tip}A_s}$") + " (using representative bulk-Si "
+                + IM(r"$18.65 \times 10^{-20}\text{ J}$") + " within the typical "
+                + IM(r"$1.8\text{–}2.1 \times 10^{-19}\text{ J}$") + " range [6, 8]).",
                 s["caption"],
             ),
         ])
     )
     story.append(
         KeepTogether([
-            table(table_independent_validation_and_convergence(), [64, 62, 90, 82, 104, 103], s),
+            table(table_independent_validation_and_convergence(), [60, 74, 86, 78, 104, 103], s),
             Paragraph(
                 "Table 2: Independent analytical sphere-on-sphere dilation ("
                 + IM(r"$R_s = 40\text{ nm}$") + ", " + IM(r"$R_\mathrm{tip} = 20\text{ nm}$")
-                + ") and downsampled same-surface rough convergence (all on "
-                + IM(r"$500\text{ nm}$") + " domain, seed 42).",
+                + ") and downsampled same-surface rough convergence on a "
+                + IM(r"$500\text{ nm}$") + " domain (seed 42). *Parenthetical Δx denotes exact "
+                "strided master spacing (stride × 500/511 nm) vs. 500/(N−1) nm.",
                 s["caption"],
             ),
         ])
@@ -892,28 +907,31 @@ def build() -> None:
     story.append(
         Paragraph(
             "Table 3 reports <b>25-seed Monte Carlo statistics</b> (seeds 0–24) across five "
-            "operating cases, reporting Mean Bias, Raw RMSE, Leveled Shape RMSE, and "
-            "roughness recovery. Hard Contact preserves the highest roughness fidelity "
-            "(" + IM(r"$R_{a,\mathrm{meas}}/R_{a,\mathrm{real}} = 0.939 \pm 0.026$") + ") "
-            "under strictly elastic contact. On the soft polymer, increasing load to "
-            + IM(r"$12\text{ nN}$") + " shifts mean bias strongly negative ("
-            + IM(r"$-3.08\text{ nm}$") + ") and compresses exposed peaks, reducing roughness "
-            "recovery to " + IM(r"$0.870$") + " (while slightly reducing leveled variance as "
-            "peak compression partially balances valley bridging). Furthermore, constant "
-            "force-gradient feedback visibly separates Hard Non-Contact ("
-            + IM(r"$d_\mathrm{eq} = 4.00\text{ nm}$") + ") from Soft Non-Contact ("
-            + IM(r"$d_\mathrm{eq} = 3.83\text{ nm}$") + ").",
+            "operating cases, plus the <b>paired</b> difference (Hard NC − Soft NC) across "
+            "identical seeds. Hard Contact preserves the highest roughness fidelity ("
+            + IM(r"$R_{a,\mathrm{meas}}/R_{a,\mathrm{real}} = 0.939 \pm 0.026$") + ") "
+            "under strictly elastic contact. Between Hard and Soft Non-Contact, the "
+            + IM(r"$4.3\%$") + " shift in " + IM(r"$d_\mathrm{eq}$") + " produces a <i>small "
+            "but strictly systematic</i> paired difference across all 25 seeds (last row). "
+            "In Table 5, comparing heuristic curvature coupling (" + IM(r"$\kappa \neq 0$")
+            + ") against uniform flat-plane Hertz (" + IM(r"$\kappa = 0$") + ") directly "
+            "demonstrates that the slight Leveled RMSE dip near " + IM(r"$12\text{ nN}$")
+            + " (" + IM(r"$4.21\text{ nm}$") + " vs. constant " + IM(r"$4.56\text{ nm}$")
+            + " at " + IM(r"$\kappa = 0$") + ") and the excess of mean " + IM(r"$\delta$")
+            + " over flat " + IM(r"$\delta_0$") + " at high load are <b>model artifacts of "
+            "the heuristic curvature coupling</b> rather than a physical improvement in "
+            "imaging accuracy at higher forces.",
             s["body"],
         )
     )
     story.append(
         KeepTogether([
-            table(table_multiseed_benchmark(25), [114, 70, 80, 80, 82, 79], s),
+            table(table_multiseed_benchmark(25), [114, 72, 79, 79, 81, 80], s),
             Paragraph(
                 "Table 3: 25-seed statistical benchmark (mean ± std, seeds 0–24; "
                 + IM(r"$R_a = 10.0\text{ nm}$") + ", " + IM(r"$R_\mathrm{tip} = 15.0\text{ nm}$")
-                + ", " + IM(r"$\theta_c = 18^\circ$") + "), showing distinct Hard vs. Soft "
-                "Non-Contact via " + IM(r"$d_\mathrm{eq}$") + " and Leveled RMSE.",
+                + ", " + IM(r"$\theta_c = 18^\circ$") + "), including paired Hard NC − Soft NC "
+                "statistics across identical random surfaces.",
                 s["caption"],
             ),
         ])
@@ -947,12 +965,16 @@ def build() -> None:
     )
     story.append(
         KeepTogether([
-            table(table_force_sweep_soft(), [66, 62, 68, 74, 118, 117], s),
+            table(table_force_sweep_soft(), [60, 56, 94, 74, 106, 115], s),
             Paragraph(
                 "Table 5: Contact-mode normal force sweep on soft LDPE ("
                 + IM(r"$R_a = 10.0\text{ nm}$") + ", " + IM(r"$R_\mathrm{tip} = 15.0\text{ nm}$")
                 + ", " + IM(r"$F_t = " + f"{f_t_soft:.1f}" + r"\text{ nN}$")
-                + ", " + IM(r"$\sigma_y = 12\text{ MPa}$") + ", seed 42).",
+                + ", " + IM(r"$1.6\,\sigma_y = 19.2\text{ MPa}$") + ", seed 42). Flat "
+                + IM(r"$\delta_0$") + " is the analytical flat-plane value; Mean "
+                + IM(r"$\delta$") + " reflects heuristic curvature coupling ("
+                + IM(r"$\kappa \neq 0$") + "), compared directly against uniform Hertz ("
+                + IM(r"$\kappa = 0$") + "). Hertz " + IM(r"$p_0$") + " is N/A in conical contact.",
                 s["caption"],
             ),
         ])
@@ -990,14 +1012,17 @@ def build() -> None:
             "Several practical AFM phenomena lie outside this quasi-static simulator and are "
             "noted transparently:<br/>"
             "• <b>Plasticity, Adhesion & Viscoelasticity:</b> Pure elastic Hertz–Sneddon "
-            "mechanics neglects plastic yielding (flagged when " + IM(r"$p_0 > \sigma_y$")
-            + " on soft LDPE in Table 5), capillary meniscus adhesion in humid air (requiring "
-            "JKR/DMT models [6]), and polymer viscoelastic creep/lateral shear drag.<br/>"
-            "• <b>Approximate Transitions & Heuristics:</b> Both the piecewise Sneddon branch "
-            "for " + IM(r"$F > F_t$") + " (value-continuous, slope-discontinuous), the "
+            "mechanics neglects plastic yielding (coarsely flagged via Johnson's macroscopic "
+            + IM(r"$p_0 > 1.6\,\sigma_y$") + " criterion, ignoring nanoscale size strengthening), "
+            "capillary meniscus adhesion in humid air (JKR/DMT models [6]), and polymer "
+            "viscoelastic creep/lateral shear drag.<br/>"
+            "• <b>Approximate Transitions, Heuristics & Leveling:</b> The piecewise Sneddon "
+            "branch for " + IM(r"$F > F_t$") + " (value-continuous, slope-discontinuous), the "
             "local-curvature coupling " + IM(r"$1/R_\mathrm{eff} = 1/R_\mathrm{tip} + \kappa$")
-            + ", and the non-contact lateral kernel (Eq. 6) are deliberate analytical "
-            "approximations that enable interactive speed while preserving physical scaling.<br/>"
+            + " (which creates the apparent Leveled RMSE dip in Table 5 vs. force-invariant "
+            + IM(r"$\kappa = 0$") + "), and the non-contact lateral kernel (Eq. 6) are deliberate "
+            "approximations. Our Leveled RMSE applies mean-leveling (constant offset removal) "
+            "rather than full 2D linear tilt-plane subtraction.<br/>"
             "• <b>Instrument Dynamics, Noise & Drift:</b> PID Z-feedback bandwidth, trace/"
             "retrace parachuting over steep steps, thermal Brownian cantilever noise "
             "(" + IM(r"$\sqrt{k_\mathrm{B} T / k_c}$") + "), piezo creep, and gradual tip "

@@ -249,16 +249,20 @@ class AFMSimulatorGUI:
             )
             col = "#b91c1c" if is_sneddon else ("#166534" if is_small else "#b45309")
             self.regime_label.configure(foreground=col)
-            if cd.exceeds_yield:
+            y_thr = 1.6 * cd.yield_strength_mpa
+            if cd.peak_pressure_mpa != cd.peak_pressure_mpa:
+                self.yield_var.set("Conical apex: Hertz p0 N/A (plasticity likely)")
+                self.yield_label.configure(foreground="#b91c1c")
+            elif cd.exceeds_yield:
                 self.yield_var.set(
-                    f"Yield alert: p0={cd.peak_pressure_mpa:.1f} MPa > "
-                    f"sigma_y={cd.yield_strength_mpa:.0f} MPa"
+                    f"Coarse yield flag: p0={cd.peak_pressure_mpa:.1f} > "
+                    f"1.6*sigma_y={y_thr:.1f} MPa"
                 )
                 self.yield_label.configure(foreground="#b91c1c")
             else:
                 self.yield_var.set(
-                    f"Elastic: p0={cd.peak_pressure_mpa:.1f} MPa < "
-                    f"sigma_y={cd.yield_strength_mpa:.0f} MPa"
+                    f"Elastic: p0={cd.peak_pressure_mpa:.1f} < "
+                    f"1.6*sigma_y={y_thr:.0f} MPa"
                 )
                 self.yield_label.configure(foreground="#166534")
         else:

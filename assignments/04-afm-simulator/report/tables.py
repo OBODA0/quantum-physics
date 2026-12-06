@@ -132,9 +132,10 @@ def table_independent_validation_and_convergence() -> list[list[str]]:
             hc_err_str = f"{hc_err:.3f}"
             nc_err_str = f"{nc_err:.3f}"
 
+        dx_label = f"{dx:.2f}" if stride == 1 else f"{dx:.2f} ({dx_sub:.2f}*)"
         rows.append([
             f"{n} × {n}",
-            f"{dx:.2f}",
+            dx_label,
             f"{sp_rmse:.4f}",
             f"{sp_max:.4f}",
             hc_err_str,
@@ -161,6 +162,7 @@ def table_multiseed_benchmark(n_seeds: int = 25) -> list[list[str]]:
         ("Soft — Non-Contact", "soft", "noncontact", 2.5, 4.0, "d_eq = 3.83 nm"),
     ]
     rows = [header]
+    store: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = {}
     for label, surf, mode, force, dist, setting in cases:
         biases, rmses, levs, ratios = [], [], [], []
         for s in range(n_seeds):
@@ -175,14 +177,30 @@ def table_multiseed_benchmark(n_seeds: int = 25) -> list[list[str]]:
             rmses.append(out.errors.rmse_nm)
             levs.append(out.errors.leveled_rmse_nm)
             ratios.append(out.errors.roughness_ratio)
+        b_arr, r_arr, l_arr, ra_arr = (
+            np.array(biases), np.array(rmses), np.array(levs), np.array(ratios)
+        )
+        store[label] = (b_arr, r_arr, l_arr, ra_arr)
         rows.append([
             label,
             setting,
-            f"{np.mean(biases):+.2f} ± {np.std(biases):.2f}",
-            f"{np.mean(rmses):.2f} ± {np.std(rmses):.2f}",
-            f"{np.mean(levs):.2f} ± {np.std(levs):.2f}",
-            f"{np.mean(ratios):.3f} ± {np.std(ratios):.3f}",
+            f"{np.mean(b_arr):+.2f} ± {np.std(b_arr):.2f}",
+            f"{np.mean(r_arr):.2f} ± {np.std(r_arr):.2f}",
+            f"{np.mean(l_arr):.2f} ± {np.std(l_arr):.2f}",
+            f"{np.mean(ra_arr):.3f} ± {np.std(ra_arr):.3f}",
         ])
+
+    # Paired Hard NC - Soft NC difference across the exact same 25 seeds
+    hb, hr, hl, hra = store["Hard — Non-Contact"]
+    sb, sr, sl, sra = store["Soft — Non-Contact"]
+    rows.append([
+        "Paired Δ (Hard NC − Soft NC)",
+        "Δd_eq = +0.17 nm",
+        f"{np.mean(hb - sb):+.3f} ± {np.std(hb - sb):.3f}",
+        f"{np.mean(hr - sr):+.3f} ± {np.std(hr - sr):.3f}",
+        f"{np.mean(hl - sl):+.3f} ± {np.std(hl - sl):.3f}",
+        f"{np.mean(hra - sra):+.4f} ± {np.std(hra - sra):.4f}",
+    ])
     return rows
 
 
@@ -219,14 +237,14 @@ def table_tip_sharpness_sweep() -> list[list[str]]:
 
 
 def table_force_sweep_soft() -> list[list[str]]:
-    """Table 5: Contact force sweep on Soft Surface with a0/R, p0, and regimes."""
+    """Table 5: Contact force sweep on Soft Surface with flat/mean delta & kappa=0."""
     header = [
         "Force F (nN)",
         "a₀ / R_tip",
-        "Mean δ (nm)",
-        "Peak p₀ (MPa)",
+        "Flat δ₀ / Mean δ (nm)",
+        "Hertz p₀ (MPa)",
         "Contact Regime",
-        "Bias / Lev RMSE (nm)",
+        "Lev RMSE: κ≠0 / κ=0",
     ]
     rows = [header]
     for force_nn in [1.0, 2.5, 6.0, 12.0, 20.0, 35.0, 45.0]:
@@ -234,6 +252,13 @@ def table_force_sweep_soft() -> list[list[str]]:
             AFMInputs(
                 surface="soft", roughness_ra_nm=10.0, mode="contact",
                 force_nn=force_nn, tip_radius_nm=15.0, grid_n=256, seed=42,
+            )
+        )
+        out_u = simulate_afm(
+            AFMInputs(
+                surface="soft", roughness_ra_nm=10.0, mode="contact",
+                force_nn=force_nn, tip_radius_nm=15.0, enable_curvature=False,
+                grid_n=256, seed=42,
             )
         )
         cd = out.contact_diag
@@ -245,13 +270,18 @@ def table_force_sweep_soft() -> list[list[str]]:
             short_reg = "Hertz (small-strain)"
         else:
             short_reg = "Hertz (moderate)"
+        p0_str = (
+            "N/A (conical)"
+            if math.isnan(cd.peak_pressure_mpa)
+            else f"{cd.peak_pressure_mpa:.1f}"
+        )
         rows.append([
             f"{force_nn:.1f}",
             f"{cd.a_over_r_ratio:.3f}",
-            f"{cd.mean_indentation_nm:.2f}",
-            f"{cd.peak_pressure_mpa:.1f}",
+            f"{cd.flat_indentation_nm:.2f} / {cd.mean_indentation_nm:.2f}",
+            p0_str,
             short_reg,
-            f"{e.mean_bias_nm:+.2f} / {e.leveled_rmse_nm:.2f}",
+            f"{e.leveled_rmse_nm:.2f} / {out_u.errors.leveled_rmse_nm:.2f} nm",
         ])
     return rows
 

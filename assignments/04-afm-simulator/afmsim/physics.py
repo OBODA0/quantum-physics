@@ -149,7 +149,10 @@ def hertz_contact_radius_nm(
 
 
 def hertz_peak_pressure_mpa(force_nn: float, contact_radius_nm: float) -> float:
-    """Peak Hertzian contact pressure p0 = 3 F / (2 pi a^2) in MPa."""
+    """Peak Hertzian contact pressure p0 = 3 F / (2 pi a^2) in MPa.
+
+    Valid only in the spherical Hertz regime (F <= F_t).
+    """
     if force_nn <= 0.0 or contact_radius_nm <= 0.0:
         return 0.0
     f_n = float(force_nn) * 1.0e-9
@@ -189,12 +192,13 @@ def simulate_contact_mode(
     tip_radius_nm: float,
     cone_half_angle_deg: float = 18.0,
     tip: TipMaterial = SILICON_TIP,
+    enable_curvature: bool = True,
 ) -> tuple[np.ndarray, ContactDiagnostics]:
     """Simulate contact-mode AFM topography with Hertz/Sneddon + dilation.
 
-    Uses a heuristic local-curvature coupling (1/R_eff = 1/R_tip + kappa after
-    tip-scale Gaussian smoothing) so convex peaks compress slightly more than
-    concave valleys.
+    When enable_curvature is True, uses a heuristic local-curvature coupling
+    (1/R_eff = 1/R_tip + kappa after tip-scale Gaussian pre-smoothing).
+    Set enable_curvature=False for pure uniform flat-plane Hertz indentation.
     """
     if force_nn < 0.0:
         raise ValueError("force_nn must be non-negative.")
@@ -205,23 +209,30 @@ def simulate_contact_mode(
     delta_flat, a_contact, regime = hertz_sneddon_indentation_nm(
         force_nn, tip_radius_nm, e_star, cone_half_angle_deg
     )
-    p0_mpa = hertz_peak_pressure_mpa(force_nn, a_contact)
-    exceeds_yield = bool(p0_mpa > surface.yield_strength_mpa)
+    # Peak Hertz pressure p0 is undefined in conical Sneddon contact (singular)
+    if force_nn <= f_t_nn:
+        p0_mpa = hertz_peak_pressure_mpa(force_nn, a_contact)
+        # Johnson (1985) initial subsurface yield threshold: p0 ~ 1.6 * sigma_y
+        exceeds_yield = bool(p0_mpa > 1.6 * surface.yield_strength_mpa)
+    else:
+        p0_mpa = float("nan")
+        exceeds_yield = True
 
-    # Heuristic local-curvature coupling after tip-scale Gaussian pre-smoothing
-    sigma_px = max(0.8, 0.5 * tip_radius_nm / max(pixel_size_nm, 1.0e-9))
-    z_smooth = gaussian_filter(z_real, sigma=sigma_px, mode="nearest")
-    d2z_dy2 = np.gradient(
-        np.gradient(z_smooth, pixel_size_nm, axis=0), pixel_size_nm, axis=0
-    )
-    d2z_dx2 = np.gradient(
-        np.gradient(z_smooth, pixel_size_nm, axis=1), pixel_size_nm, axis=1
-    )
-    kappa_nm_inv = -0.5 * (d2z_dx2 + d2z_dy2)
-
-    inv_r_tip = 1.0 / float(tip_radius_nm)
-    inv_r_eff = np.clip(inv_r_tip + kappa_nm_inv, 0.25 * inv_r_tip, 2.5 * inv_r_tip)
-    r_eff_m = (1.0 / inv_r_eff) * 1.0e-9
+    if enable_curvature:
+        sigma_px = max(0.8, 0.5 * tip_radius_nm / max(pixel_size_nm, 1.0e-9))
+        z_smooth = gaussian_filter(z_real, sigma=sigma_px, mode="nearest")
+        d2z_dy2 = np.gradient(
+            np.gradient(z_smooth, pixel_size_nm, axis=0), pixel_size_nm, axis=0
+        )
+        d2z_dx2 = np.gradient(
+            np.gradient(z_smooth, pixel_size_nm, axis=1), pixel_size_nm, axis=1
+        )
+        kappa_nm_inv = -0.5 * (d2z_dx2 + d2z_dy2)
+        inv_r_tip = 1.0 / float(tip_radius_nm)
+        inv_r_eff = np.clip(inv_r_tip + kappa_nm_inv, 0.25 * inv_r_tip, 2.5 * inv_r_tip)
+        r_eff_m = (1.0 / inv_r_eff) * 1.0e-9
+    else:
+        r_eff_m = np.full_like(z_real, float(tip_radius_nm) * 1.0e-9)
 
     if force_nn > 0.0:
         f_n = float(force_nn) * 1.0e-9

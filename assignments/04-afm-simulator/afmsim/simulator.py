@@ -33,6 +33,7 @@ class AFMInputs:
     grid_n: int = 256                   # pixels per axis (dx = 1.96 nm)
     corr_length_nm: float = 22.0        # surface correlation length (nm)
     nc_coupling_c: float = 0.5          # phenomenological non-contact factor c
+    enable_curvature: bool = True       # heuristic contact curvature coupling
     seed: int = 42                      # RNG seed for random surface
 
 
@@ -128,6 +129,7 @@ def simulate_afm(inputs: AFMInputs) -> AFMOutputs:
             force_nn=inputs.force_nn,
             tip_radius_nm=inputs.tip_radius_nm,
             cone_half_angle_deg=inputs.cone_half_angle_deg,
+            enable_curvature=inputs.enable_curvature,
         )
     else:
         z_meas, noncontact_diag = simulate_noncontact_mode(
@@ -156,6 +158,7 @@ def simulate_afm(inputs: AFMInputs) -> AFMOutputs:
         grid_n=int(inputs.grid_n),
         corr_length_nm=float(inputs.corr_length_nm),
         nc_coupling_c=float(inputs.nc_coupling_c),
+        enable_curvature=bool(inputs.enable_curvature),
         seed=int(inputs.seed),
     )
 
