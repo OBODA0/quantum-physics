@@ -25,8 +25,8 @@ class AFMInputs:
     surface: str = "soft"               # "hard" or "soft"
     roughness_ra_nm: float = 10.0       # average surface roughness Ra (nm)
     mode: str = "contact"               # "contact" or "noncontact"
-    distance_nm: float = 4.0            # tip-surface distance (non-contact, nm)
-    force_nn: float = 12.0              # normal force on tip (contact, nN)
+    distance_nm: float = 4.0            # nominal hover distance (non-contact, nm)
+    force_nn: float = 2.5               # normal force on tip (contact, nN)
     tip_radius_nm: float = 15.0         # tip sharpness: apex radius (nm)
     cone_half_angle_deg: float = 18.0   # conical shank half-angle (deg)
     scan_size_nm: float = 500.0         # square scan area side length (nm)
@@ -38,10 +38,15 @@ class AFMInputs:
 
 @dataclass(frozen=True)
 class ErrorMetrics:
-    """Quantitative comparison between AFM-measured and real topography."""
+    """Quantitative comparison between AFM-measured and real topography.
+
+    Includes both raw RMSE (sensitive to vertical indentation offset) and
+    leveled_rmse_nm = std(z_meas - z_real) after mean-plane leveling.
+    """
 
     mean_bias_nm: float
     rmse_nm: float
+    leveled_rmse_nm: float
     mae_nm: float
     max_abs_error_nm: float
     pearson_r: float
@@ -74,6 +79,7 @@ def _compute_errors(
     diff = z_meas - z_real
     mean_bias = float(np.mean(diff))
     rmse = float(np.sqrt(np.mean(diff * diff)))
+    leveled_rmse = float(np.std(diff))
     mae = float(np.mean(np.abs(diff)))
     max_abs = float(np.max(np.abs(diff)))
 
@@ -86,6 +92,7 @@ def _compute_errors(
     return ErrorMetrics(
         mean_bias_nm=mean_bias,
         rmse_nm=rmse,
+        leveled_rmse_nm=leveled_rmse,
         mae_nm=mae,
         max_abs_error_nm=max_abs,
         pearson_r=pearson,

@@ -11,6 +11,7 @@ from matplotlib.figure import Figure
 from .materials import SURFACES, effective_hamaker_j, reduced_modulus_pa
 from .physics import (
     hertz_sneddon_indentation_nm,
+    hertz_transition_force_nn,
     vdw_sphere_plane_force_nn,
     vdw_sphere_plane_gradient_n_m,
 )
@@ -34,7 +35,7 @@ def plot_afm_dashboard(
 ) -> Figure:
     """Create the 4-panel AFM dashboard containing all 3 whiteboard outputs."""
     if fig is None:
-        fig = plt.figure(figsize=(12.6, 8.6), dpi=160)
+        fig = plt.figure(figsize=(12.6, 8.4), dpi=160)
     else:
         fig.clf()
 
@@ -58,7 +59,6 @@ def plot_afm_dashboard(
     mid_row = z_real.shape[0] // 2
     y_mid = float(surf.y_nm[mid_row])
 
-    # Panel (a): Real topography
     im1 = ax1.imshow(
         z_real, origin="lower", extent=extent, cmap="afmhot", vmin=vmin, vmax=vmax
     )
@@ -74,7 +74,6 @@ def plot_afm_dashboard(
     cb1 = fig.colorbar(im1, ax=ax1, fraction=0.046, pad=0.04)
     cb1.set_label("Height z (nm)", fontsize=8.0)
 
-    # Panel (b): AFM-measured topography
     mode_tag = (
         f"Contact, F={inp.force_nn:.1f} nN"
         if inp.mode == "contact"
@@ -95,15 +94,15 @@ def plot_afm_dashboard(
     cb2 = fig.colorbar(im2, ax=ax2, fraction=0.046, pad=0.04)
     cb2.set_label("Measured z (nm)", fontsize=8.0)
 
-    # Panel (c): Difference map (diverging colormap centered at 0)
     dmax = max(float(np.max(np.abs(diff))), 0.25)
     im3 = ax3.imshow(
         diff, origin="lower", extent=extent, cmap="RdBu_r", vmin=-dmax, vmax=dmax
     )
     ax3.axhline(y_mid, color="#222222", ls="--", lw=1.0, alpha=0.8)
     ax3.set_title(
-        f"(c) Difference Map (meas - real) | RMSE={outputs.errors.rmse_nm:.2f} nm",
-        fontsize=9.2,
+        f"(c) Difference Map | RMSE={outputs.errors.rmse_nm:.2f}, "
+        f"Lev={outputs.errors.leveled_rmse_nm:.2f} nm",
+        fontsize=9.1,
         fontweight="bold",
         pad=6,
     )
@@ -112,7 +111,6 @@ def plot_afm_dashboard(
     cb3 = fig.colorbar(im3, ax=ax3, fraction=0.046, pad=0.04)
     cb3.set_label("Error Delta z (nm)", fontsize=8.0)
 
-    # Panel (d): 1D cross-section profile + diagnostic summary box
     x = surf.x_nm
     ax4.plot(x, z_real[mid_row, :], color="#1b365d", lw=1.8, label="Real z_real")
     ax4.plot(
@@ -152,8 +150,8 @@ def plot_afm_dashboard(
         nc = outputs.noncontact_diag
         assert nc is not None
         mech_line = (
-            f"d={nc.hover_distance_nm:.1f} nm | d_eff={nc.lateral_scale_nm:.1f} nm"
-            f" | 0 indent"
+            f"d_eq={nc.equilibrium_distance_nm:.2f} nm | "
+            f"d_eff={nc.lateral_scale_nm:.1f} nm | 0 indent"
         )
 
     summary = (
@@ -161,8 +159,8 @@ def plot_afm_dashboard(
         f"(E={outputs.surface_material.youngs_modulus_mpa:.0f} MPa) | "
         f"R_tip={inp.tip_radius_nm:.1f} nm\n"
         f"{mech_line}\n"
-        f"Bias={err.mean_bias_nm:+.2f} | RMSE={err.rmse_nm:.2f} nm | "
-        f"r={err.pearson_r:.3f}"
+        f"Bias={err.mean_bias_nm:+.2f} | RMSE={err.rmse_nm:.2f} | "
+        f"Lev={err.leveled_rmse_nm:.2f} nm"
     )
     ax4.text(
         0.02,
@@ -190,18 +188,26 @@ def plot_mode_and_surface_comparison(
     out_path: str | Path | None = None,
     seed: int = 42,
 ) -> Figure:
-    """Compare Hard/Soft, Tip Sharpness, Force, Distance, and Roughness Ra."""
-    fig, axes = plt.subplots(2, 2, figsize=(12.2, 8.0), dpi=180)
+    """Compare Hard/Soft, Tip Sharpness, Force, and Roughness Ra."""
+    fig, axes = plt.subplots(2, 2, figsize=(12.2, 7.8), dpi=180)
     ax_a, ax_b, ax_c, ax_d = axes.ravel()
 
-    # (a) Cross-section: Hard vs Soft Contact vs Soft Non-Contact
+    e_soft = reduced_modulus_pa(SURFACES["soft"])
+    f_t_soft = hertz_transition_force_nn(15.0, e_soft)
+
     o_hc = simulate_afm(
         AFMInputs(
             surface="hard", roughness_ra_nm=10.0, mode="contact",
-            force_nn=12.0, tip_radius_nm=15.0, seed=seed,
+            force_nn=2.5, tip_radius_nm=15.0, seed=seed,
         )
     )
     o_sc = simulate_afm(
+        AFMInputs(
+            surface="soft", roughness_ra_nm=10.0, mode="contact",
+            force_nn=2.5, tip_radius_nm=15.0, seed=seed,
+        )
+    )
+    o_sc_hi = simulate_afm(
         AFMInputs(
             surface="soft", roughness_ra_nm=10.0, mode="contact",
             force_nn=12.0, tip_radius_nm=15.0, seed=seed,
@@ -217,26 +223,30 @@ def plot_mode_and_surface_comparison(
     x = o_hc.real_surface.x_nm
     ax_a.plot(x, o_hc.real_surface.height_nm[row], "k-", lw=2.0, label="Real surface")
     ax_a.plot(
-        x, o_hc.measured_height_nm[row], color="#1f77b4", lw=1.5,
-        label=f"Hard Contact 12 nN (RMSE={o_hc.errors.rmse_nm:.2f} nm)",
+        x, o_hc.measured_height_nm[row], color="#1f77b4", lw=1.4,
+        label=f"Hard Contact 2.5 nN (Lev={o_hc.errors.leveled_rmse_nm:.2f})",
     )
     ax_a.plot(
-        x, o_snc.measured_height_nm[row], color="#2ca02c", lw=1.5, ls="-.",
-        label=f"Soft Non-Contact d=4 nm (RMSE={o_snc.errors.rmse_nm:.2f} nm)",
+        x, o_snc.measured_height_nm[row], color="#2ca02c", lw=1.4, ls="-.",
+        label=f"Soft Non-Contact d=4 nm (Lev={o_snc.errors.leveled_rmse_nm:.2f})",
     )
     ax_a.plot(
-        x, o_sc.measured_height_nm[row], color="#d62728", lw=1.6, ls="--",
-        label=f"Soft Contact 12 nN (RMSE={o_sc.errors.rmse_nm:.2f} nm)",
+        x, o_sc.measured_height_nm[row], color="#ff7f0e", lw=1.4, ls=":",
+        label=f"Soft Contact 2.5 nN (Bias={o_sc.errors.mean_bias_nm:+.2f})",
+    )
+    ax_a.plot(
+        x, o_sc_hi.measured_height_nm[row], color="#d62728", lw=1.5, ls="--",
+        label=f"Soft Contact 12 nN (Bias={o_sc_hi.errors.mean_bias_nm:+.2f})",
     )
     ax_a.set_title(
         "(a) Hard vs Soft Surface: Contact & Non-Contact Profiles",
-        fontsize=9.4,
+        fontsize=9.3,
         fontweight="bold",
     )
-    ax_a.set_xlabel("x (nm)", fontsize=8.6)
-    ax_a.set_ylabel("Height z (nm)", fontsize=8.6)
+    ax_a.set_xlabel("x (nm)", fontsize=8.5)
+    ax_a.set_ylabel("Height z (nm)", fontsize=8.5)
     ax_a.grid(True, alpha=0.3)
-    ax_a.legend(fontsize=7.5, loc="lower left")
+    ax_a.legend(fontsize=7.0, loc="lower left")
 
     # (b) Tip sharpness sweep (R_tip = 3 to 50 nm)
     radii = [3.0, 6.0, 10.0, 15.0, 25.0, 40.0, 50.0]
@@ -245,7 +255,7 @@ def plot_mode_and_surface_comparison(
         a = simulate_afm(
             AFMInputs(
                 surface="hard", roughness_ra_nm=10.0, mode="contact",
-                force_nn=5.0, tip_radius_nm=r, seed=seed,
+                force_nn=2.5, tip_radius_nm=r, seed=seed,
             )
         )
         b = simulate_afm(
@@ -254,25 +264,27 @@ def plot_mode_and_surface_comparison(
                 distance_nm=4.0, tip_radius_nm=r, seed=seed,
             )
         )
-        rmse_hc.append(a.errors.rmse_nm)
-        rmse_snc.append(b.errors.rmse_nm)
-    ax_b.plot(radii, rmse_hc, "o-", color="#1f77b4", lw=1.8, label="Hard Contact (5 nN)")
+        rmse_hc.append(a.errors.leveled_rmse_nm)
+        rmse_snc.append(b.errors.leveled_rmse_nm)
+    ax_b.plot(
+        radii, rmse_hc, "o-", color="#1f77b4", lw=1.8, label="Hard Contact (2.5 nN)"
+    )
     ax_b.plot(
         radii, rmse_snc, "s--", color="#2ca02c", lw=1.8, label="Soft Non-Contact (4 nm)"
     )
     ax_b.set_title(
-        "(b) Effect of Tip Sharpness (Apex Radius R_tip)",
-        fontsize=9.4,
+        "(b) Effect of Tip Sharpness (Leveled RMSE vs R_tip)",
+        fontsize=9.3,
         fontweight="bold",
     )
-    ax_b.set_xlabel("Tip Radius R_tip (nm)  [smaller = sharper]", fontsize=8.6)
-    ax_b.set_ylabel("Topography RMSE (nm)", fontsize=8.6)
+    ax_b.set_xlabel("Tip Radius R_tip (nm)  [smaller = sharper]", fontsize=8.5)
+    ax_b.set_ylabel("Leveled Shape RMSE (nm)", fontsize=8.5)
     ax_b.grid(True, alpha=0.3)
-    ax_b.legend(fontsize=8.0)
+    ax_b.legend(fontsize=7.8)
 
-    # (c) Contact Force sweep: Hard vs Soft (showing F_t transition)
-    forces = [1.0, 3.0, 5.0, 10.0, 20.0, 35.0, 45.0]
-    rmse_fh, rmse_fs = [], []
+    # (c) Contact Force sweep: Raw RMSE & Mean Indentation on Soft vs Hard
+    forces = [1.0, 2.5, 6.0, 12.0, 20.0, 35.0, 45.0]
+    rmse_fh, rmse_fs, ind_fs = [], [], []
     for f in forces:
         a = simulate_afm(
             AFMInputs(
@@ -286,35 +298,43 @@ def plot_mode_and_surface_comparison(
                 force_nn=f, tip_radius_nm=15.0, seed=seed,
             )
         )
+        assert b.contact_diag is not None
         rmse_fh.append(a.errors.rmse_nm)
         rmse_fs.append(b.errors.rmse_nm)
-    ax_c.plot(forces, rmse_fh, "o-", color="#1f77b4", lw=1.8, label="Hard (72 GPa)")
-    ax_c.plot(forces, rmse_fs, "D-", color="#d62728", lw=1.8, label="Soft (120 MPa)")
-    ax_c.axvline(37.5, color="#555555", ls=":", lw=1.2, label="Hertz->Sneddon F_t")
+        ind_fs.append(b.contact_diag.mean_indentation_nm)
+    ax_c.plot(forces, rmse_fh, "o-", color="#1f77b4", lw=1.7, label="Hard Raw RMSE")
+    ax_c.plot(forces, rmse_fs, "D-", color="#d62728", lw=1.7, label="Soft Raw RMSE")
+    ax_c.plot(
+        forces, ind_fs, "^--", color="#9467bd", lw=1.6, label="Soft Mean Indentation"
+    )
+    ax_c.axvline(
+        f_t_soft, color="#555555", ls=":", lw=1.2,
+        label=f"Approx. F_t = {f_t_soft:.1f} nN",
+    )
     ax_c.set_title(
         "(c) Contact Mode: Normal Force Sweep (R_tip = 15 nm)",
-        fontsize=9.4,
+        fontsize=9.3,
         fontweight="bold",
     )
-    ax_c.set_xlabel("Normal Force F (nN)", fontsize=8.6)
-    ax_c.set_ylabel("Topography RMSE (nm)", fontsize=8.6)
+    ax_c.set_xlabel("Normal Force F (nN)", fontsize=8.5)
+    ax_c.set_ylabel("Error / Indentation (nm)", fontsize=8.5)
     ax_c.grid(True, alpha=0.3)
-    ax_c.legend(fontsize=7.8)
+    ax_c.legend(fontsize=7.3)
 
-    # (d) Average Roughness Ra sweep across Hard Contact & Soft Non-Contact
+    # (d) Average Roughness Ra sweep
     ra_vals = [2.0, 5.0, 10.0, 15.0, 25.0, 35.0]
-    rmse_ra_hc, rmse_ra_sc, rmse_ra_snc = [], [], []
+    lev_hc, lev_sc, lev_snc = [], [], []
     for ra in ra_vals:
         r1 = simulate_afm(
             AFMInputs(
                 surface="hard", roughness_ra_nm=ra, mode="contact",
-                force_nn=12.0, tip_radius_nm=15.0, seed=seed,
+                force_nn=2.5, tip_radius_nm=15.0, seed=seed,
             )
         )
         r2 = simulate_afm(
             AFMInputs(
                 surface="soft", roughness_ra_nm=ra, mode="contact",
-                force_nn=12.0, tip_radius_nm=15.0, seed=seed,
+                force_nn=2.5, tip_radius_nm=15.0, seed=seed,
             )
         )
         r3 = simulate_afm(
@@ -323,27 +343,27 @@ def plot_mode_and_surface_comparison(
                 distance_nm=4.0, tip_radius_nm=15.0, seed=seed,
             )
         )
-        rmse_ra_hc.append(r1.errors.rmse_nm)
-        rmse_ra_sc.append(r2.errors.rmse_nm)
-        rmse_ra_snc.append(r3.errors.rmse_nm)
-    ax_d.plot(ra_vals, rmse_ra_hc, "o-", color="#1f77b4", lw=1.7, label="Hard Contact")
-    ax_d.plot(ra_vals, rmse_ra_sc, "D-", color="#d62728", lw=1.7, label="Soft Contact")
+        lev_hc.append(r1.errors.leveled_rmse_nm)
+        lev_sc.append(r2.errors.leveled_rmse_nm)
+        lev_snc.append(r3.errors.leveled_rmse_nm)
+    ax_d.plot(ra_vals, lev_hc, "o-", color="#1f77b4", lw=1.7, label="Hard Contact")
+    ax_d.plot(ra_vals, lev_sc, "D-", color="#d62728", lw=1.7, label="Soft Contact")
     ax_d.plot(
-        ra_vals, rmse_ra_snc, "s--", color="#2ca02c", lw=1.7, label="Soft Non-Contact"
+        ra_vals, lev_snc, "s--", color="#2ca02c", lw=1.7, label="Soft Non-Contact"
     )
     ax_d.set_title(
-        "(d) Effect of Input Average Roughness Ra (R_tip = 15 nm)",
-        fontsize=9.4,
+        "(d) Effect of Input Average Roughness Ra (Leveled RMSE)",
+        fontsize=9.3,
         fontweight="bold",
     )
-    ax_d.set_xlabel("Input Average Roughness Ra (nm)", fontsize=8.6)
-    ax_d.set_ylabel("Topography RMSE (nm)", fontsize=8.6)
+    ax_d.set_xlabel("Input Average Roughness Ra (nm)", fontsize=8.5)
+    ax_d.set_ylabel("Leveled Shape RMSE (nm)", fontsize=8.5)
     ax_d.grid(True, alpha=0.3)
-    ax_d.legend(fontsize=8.0)
+    ax_d.legend(fontsize=7.8)
 
     fig.suptitle(
         "Parametric AFM Study: Stiffness, Mode, Tip Sharpness, Force & Roughness Ra",
-        fontsize=11.2,
+        fontsize=11.0,
         fontweight="bold",
         y=0.985,
     )
@@ -356,47 +376,50 @@ def plot_tip_and_mechanics_verification(
     out_path: str | Path | None = None,
 ) -> Figure:
     """Three-panel verification: tip geometry, Hertz-Sneddon law, and vdW curves."""
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.6, 3.8), dpi=180)
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.6, 3.7), dpi=180)
 
-    # (a) Tip profiles t(r)
     r = np.linspace(-55.0, 55.0, 400)
     for rad, col in [(3.0, "#1f77b4"), (15.0, "#2ca02c"), (35.0, "#d62728")]:
         t = tip_profile_nm(r, tip_radius_nm=rad, cone_half_angle_deg=18.0)
         ax1.plot(r, t, lw=1.8, color=col, label=f"R_tip = {rad:.0f} nm")
-    ax1.set_title("(a) AFM Tip Profiles (18 deg cone)", fontsize=9.2, fontweight="bold")
-    ax1.set_xlabel("Lateral Offset r (nm)", fontsize=8.5)
-    ax1.set_ylabel("Tip Height Above Apex t(r) (nm)", fontsize=8.5)
+    ax1.set_title("(a) AFM Tip Profiles (18 deg cone)", fontsize=9.1, fontweight="bold")
+    ax1.set_xlabel("Lateral Offset r (nm)", fontsize=8.4)
+    ax1.set_ylabel("Tip Height Above Apex t(r) (nm)", fontsize=8.4)
     ax1.set_ylim(-2.0, 85.0)
     ax1.grid(True, alpha=0.3)
-    ax1.legend(fontsize=7.8)
+    ax1.legend(fontsize=7.6)
 
-    # (b) Hertz-Sneddon indentation vs Force (R_tip = 15 nm)
     forces = np.logspace(-0.5, 2.0, 90)
     e_hard = reduced_modulus_pa(SURFACES["hard"])
     e_soft = reduced_modulus_pa(SURFACES["soft"])
+    f_t_soft = hertz_transition_force_nn(15.0, e_soft)
     d_hard = [hertz_sneddon_indentation_nm(f, 15.0, e_hard)[0] for f in forces]
     d_soft = [hertz_sneddon_indentation_nm(f, 15.0, e_soft)[0] for f in forces]
     ax2.loglog(forces, d_soft, color="#d62728", lw=2.0, label="Soft (120 MPa)")
     ax2.loglog(forces, d_hard, color="#1f77b4", lw=2.0, label="Hard (72 GPa)")
-    ax2.axvline(37.5, color="#555555", ls=":", lw=1.1, label="Soft F_t = 37.5 nN")
-    ax2.set_title("(b) Hertz-Sneddon Indentation (R=15 nm)", fontsize=9.2, fontweight="bold")
-    ax2.set_xlabel("Normal Force F (nN)", fontsize=8.5)
-    ax2.set_ylabel("Elastic Indentation delta (nm)", fontsize=8.5)
+    ax2.axvline(
+        f_t_soft, color="#555555", ls=":", lw=1.1, label=f"Soft F_t={f_t_soft:.1f} nN"
+    )
+    ax2.set_title("(b) Hertz-Sneddon Approx. (R=15 nm)", fontsize=9.1, fontweight="bold")
+    ax2.set_xlabel("Normal Force F (nN)", fontsize=8.4)
+    ax2.set_ylabel("Elastic Indentation delta (nm)", fontsize=8.4)
     ax2.grid(True, which="both", alpha=0.3)
-    ax2.legend(fontsize=7.6)
+    ax2.legend(fontsize=7.4)
 
-    # (c) van der Waals force and gradient vs distance d (combined A_12)
     dists = np.linspace(1.5, 25.0, 120)
-    a_12 = effective_hamaker_j(SURFACES["soft"])
-    f_vdw = [vdw_sphere_plane_force_nn(a_12, 15.0, d) for d in dists]
-    g_vdw = [vdw_sphere_plane_gradient_n_m(a_12, 15.0, d) for d in dists]
-    ax3.semilogy(dists, f_vdw, color="#1f77b4", lw=1.9, label="|F_vdW| (nN)")
-    ax3.semilogy(dists, g_vdw, color="#9467bd", lw=1.9, ls="--", label="|dF/dz| (N/m)")
-    ax3.set_title("(c) vdW Interaction (A_12, R=15 nm)", fontsize=9.2, fontweight="bold")
-    ax3.set_xlabel("Tip-Surface Distance d (nm)", fontsize=8.5)
-    ax3.set_ylabel("Magnitude (nN or N/m)", fontsize=8.5)
+    a_hard = effective_hamaker_j(SURFACES["hard"])
+    a_soft = effective_hamaker_j(SURFACES["soft"])
+    f_h = [vdw_sphere_plane_force_nn(a_hard, 15.0, d) for d in dists]
+    f_s = [vdw_sphere_plane_force_nn(a_soft, 15.0, d) for d in dists]
+    g_h = [vdw_sphere_plane_gradient_n_m(a_hard, 15.0, d) for d in dists]
+    ax3.semilogy(dists, f_h, color="#1f77b4", lw=1.8, label="|F_vdW| Hard (A_12)")
+    ax3.semilogy(dists, f_s, color="#d62728", lw=1.6, ls="-.", label="|F_vdW| Soft (A_12)")
+    ax3.semilogy(dists, g_h, color="#9467bd", lw=1.6, ls="--", label="|dF/dz| Hard (N/m)")
+    ax3.set_title("(c) vdW Interaction (Combined A_12)", fontsize=9.1, fontweight="bold")
+    ax3.set_xlabel("Tip-Surface Distance d (nm)", fontsize=8.4)
+    ax3.set_ylabel("Magnitude (nN or N/m)", fontsize=8.4)
     ax3.grid(True, which="both", alpha=0.3)
-    ax3.legend(fontsize=7.8)
+    ax3.legend(fontsize=7.2)
 
     fig.tight_layout()
     _save_if_requested(fig, out_path, dpi=200)

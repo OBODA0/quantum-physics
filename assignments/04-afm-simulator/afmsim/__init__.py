@@ -1,6 +1,7 @@
 """AFM Simulator package (`afmsim`) for Assignment 4."""
 
 from .materials import (
+    REFERENCE_HAMAKER_J,
     SILICON_TIP,
     SURFACES,
     SurfaceMaterial,
@@ -15,6 +16,7 @@ from .physics import (
     NonContactDiagnostics,
     hertz_contact_radius_nm,
     hertz_indentation_nm,
+    hertz_peak_pressure_mpa,
     hertz_sneddon_indentation_nm,
     hertz_transition_force_nn,
     simulate_contact_mode,
@@ -37,6 +39,7 @@ __all__ = [
     "ContactDiagnostics",
     "ErrorMetrics",
     "NonContactDiagnostics",
+    "REFERENCE_HAMAKER_J",
     "SILICON_TIP",
     "SURFACES",
     "SurfaceMap",
@@ -50,6 +53,7 @@ __all__ = [
     "get_surface_material",
     "hertz_contact_radius_nm",
     "hertz_indentation_nm",
+    "hertz_peak_pressure_mpa",
     "hertz_sneddon_indentation_nm",
     "hertz_transition_force_nn",
     "list_surfaces",

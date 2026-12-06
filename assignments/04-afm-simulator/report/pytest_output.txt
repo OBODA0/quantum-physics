@@ -8,10 +8,10 @@ collecting ... collected 8 items
 tests/test_afmsim.py::test_random_surface_exact_roughness_and_reproducibility PASSED [ 12%]
 tests/test_afmsim.py::test_tip_profile_continuity_and_tangency PASSED    [ 25%]
 tests/test_afmsim.py::test_independent_analytical_sphere_on_sphere_dilation_and_convergence PASSED [ 37%]
-tests/test_afmsim.py::test_hertz_sneddon_validity_and_power_laws PASSED  [ 50%]
-tests/test_afmsim.py::test_hamaker_combining_rule_and_vdw_power_laws PASSED [ 62%]
-tests/test_afmsim.py::test_contact_soft_vs_hard_and_noncontact_preservation PASSED [ 75%]
+tests/test_afmsim.py::test_hertz_sneddon_validity_pressure_and_power_laws PASSED [ 50%]
+tests/test_afmsim.py::test_hamaker_combining_rule_and_material_dependent_noncontact PASSED [ 62%]
+tests/test_afmsim.py::test_contact_soft_vs_hard_and_pythagorean_rmse_decomposition PASSED [ 75%]
 tests/test_afmsim.py::test_monotonic_tip_force_distance_roughness_and_sensitivity PASSED [ 87%]
 tests/test_afmsim.py::test_difference_map_identity_and_cli_execution PASSED [100%]
 
-============================= 8 passed in 20.68s ==============================
+============================= 8 passed in 13.34s ==============================

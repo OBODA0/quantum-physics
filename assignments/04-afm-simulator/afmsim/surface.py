@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
@@ -50,8 +51,7 @@ def generate_random_surface(
 
     Combines an isotropic Gaussian-correlated random rough field (correlation
     length corr_length_nm) with sharp randomly placed nanoscale bumps, narrow
-    pits, and a sharp trench so tip convolution and indentation are clearly
-    resolved.
+    pits, and a randomly oriented narrow groove/trench.
     """
     if roughness_ra_nm <= 0.0:
         raise ValueError("roughness_ra_nm must be strictly positive.")
@@ -79,7 +79,7 @@ def generate_random_surface(
     if field_std > 0.0:
         field = field / field_std
 
-    # 2. Add sharp nanoscale bumps, narrow pits, and a random narrow trench
+    # 2. Add sharp nanoscale bumps, narrow pits, and a randomly oriented trench
     xx, yy = np.meshgrid(x_nm, y_nm, indexing="xy")
     margin = 0.10 * scan_size_nm
     features = np.zeros_like(field)
@@ -92,10 +92,13 @@ def generate_random_surface(
         r2 = (xx - cx) ** 2 + (yy - cy) ** 2
         features += amp * np.exp(-0.5 * r2 / (sigma ** 2))
 
-    # Narrow groove/trench across the scan to highlight tip penetration limits
-    trench_x = rng.uniform(0.28 * scan_size_nm, 0.72 * scan_size_nm)
+    # Randomly oriented narrow trench (angle in [0, pi))
+    phi = float(rng.uniform(0.0, math.pi))
+    tx = float(rng.uniform(0.32 * scan_size_nm, 0.68 * scan_size_nm))
+    ty = float(rng.uniform(0.32 * scan_size_nm, 0.68 * scan_size_nm))
+    perp_dist = (xx - tx) * math.cos(phi) + (yy - ty) * math.sin(phi)
     trench_w = 0.018 * scan_size_nm
-    features -= 1.8 * np.exp(-0.5 * ((xx - trench_x) / trench_w) ** 2)
+    features -= 1.8 * np.exp(-0.5 * (perp_dist / trench_w) ** 2)
 
     features = features - float(np.mean(features))
     feat_std = float(np.std(features))

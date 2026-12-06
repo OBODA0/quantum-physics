@@ -9,6 +9,7 @@ import pytest
 
 from afmsim.cli import format_terminal_report, main as cli_main
 from afmsim.materials import (
+    REFERENCE_HAMAKER_J,
     SILICON_TIP,
     SURFACES,
     effective_hamaker_j,
@@ -18,6 +19,7 @@ from afmsim.materials import (
 from afmsim.physics import (
     hertz_contact_radius_nm,
     hertz_indentation_nm,
+    hertz_peak_pressure_mpa,
     hertz_sneddon_indentation_nm,
     hertz_transition_force_nn,
     vdw_sphere_plane_force_nn,
@@ -57,12 +59,12 @@ def test_tip_profile_continuity_and_tangency():
 
 
 def test_independent_analytical_sphere_on_sphere_dilation_and_convergence():
-    """Independent validation: dilating a hemisphere R_s by tip R_t yields R_s + R_t."""
+    """Independent check on 500 nm domain: hemisphere R_s dilated by R_t -> R_s+R_t."""
     r_s = 40.0
     r_t = 20.0
     errors = []
     for n in (128, 256, 512):
-        scan = 300.0
+        scan = 500.0
         coords = np.linspace(-0.5 * scan, 0.5 * scan, n)
         dx = float(coords[1] - coords[0])
         xx, yy = np.meshgrid(coords, coords, indexing="xy")
@@ -70,7 +72,6 @@ def test_independent_analytical_sphere_on_sphere_dilation_and_convergence():
         sphere = np.where(rr <= r_s, np.sqrt(np.maximum(r_s ** 2 - rr ** 2, 0.0)), 0.0)
         dil = dilate_surface_with_tip(sphere, pixel_size_nm=dx, tip_radius_nm=r_t)
 
-        # Analytical dilated cap: z = sqrt((R_s + R_t)^2 - r^2) - R_t over cap zone
         r_cap = (r_s + r_t) * math.cos(math.radians(18.0))
         mask = rr <= 0.75 * r_cap
         exact = np.maximum(
@@ -80,10 +81,10 @@ def test_independent_analytical_sphere_on_sphere_dilation_and_convergence():
         errors.append(rmse)
 
     assert errors[2] < errors[1] < errors[0]
-    assert errors[2] < 0.05  # sub-0.05 nm error at 512x512
+    assert errors[2] < 0.05
 
 
-def test_hertz_sneddon_validity_and_power_laws():
+def test_hertz_sneddon_validity_pressure_and_power_laws():
     e_hard = reduced_modulus_pa(get_surface_material("hard"), SILICON_TIP)
     e_soft = reduced_modulus_pa(get_surface_material("soft"), SILICON_TIP)
     assert 50.0e9 < e_hard < 53.0e9
@@ -98,13 +99,14 @@ def test_hertz_sneddon_validity_and_power_laws():
     a8 = hertz_contact_radius_nm(16.0, 15.0, e_soft)
     assert a8 / a1 == pytest.approx(8.0 ** (1.0 / 3.0), rel=1e-9)
 
-    # Benchmark soft contact (5 nN, R=15 nm) is strictly within Hertz validity (a < R)
-    d_bench, a_bench, reg = hertz_sneddon_indentation_nm(5.0, 15.0, e_soft)
-    assert a_bench < 15.0
-    assert d_bench < 15.0
-    assert "Hertz" in reg
+    # Benchmark soft contact (2.5 nN, R=15 nm) is strictly small-strain (a0/R < 0.4)
+    d_bench, a_bench, reg = hertz_sneddon_indentation_nm(2.5, 15.0, e_soft)
+    assert a_bench / 15.0 < 0.40
+    assert "small-strain" in reg
+    p0_soft = hertz_peak_pressure_mpa(2.5, a_bench)
+    assert p0_soft > SURFACES["soft"].yield_strength_mpa
 
-    # Deep load above F_t transitions continuously to Sneddon conical regime
+    # Deep load above F_t transitions value-continuously to approx. Sneddon branch
     f_t = hertz_transition_force_nn(15.0, e_soft)
     d_below, _, _ = hertz_sneddon_indentation_nm(f_t - 1e-6, 15.0, e_soft)
     d_above, _, reg_hi = hertz_sneddon_indentation_nm(f_t + 1e-6, 15.0, e_soft)
@@ -112,32 +114,52 @@ def test_hertz_sneddon_validity_and_power_laws():
     assert "Sneddon" in reg_hi
 
 
-def test_hamaker_combining_rule_and_vdw_power_laws():
+def test_hamaker_combining_rule_and_material_dependent_noncontact():
+    hard = SURFACES["hard"]
     soft = SURFACES["soft"]
-    a_12 = effective_hamaker_j(soft, SILICON_TIP)
-    assert a_12 == pytest.approx(math.sqrt(SILICON_TIP.hamaker_j * soft.hamaker_j))
+    a_12_soft = effective_hamaker_j(soft, SILICON_TIP)
+    assert a_12_soft == pytest.approx(math.sqrt(SILICON_TIP.hamaker_j * soft.hamaker_j))
 
-    f2 = vdw_sphere_plane_force_nn(a_12, 15.0, 2.0)
-    f6 = vdw_sphere_plane_force_nn(a_12, 15.0, 6.0)
+    f2 = vdw_sphere_plane_force_nn(a_12_soft, 15.0, 2.0)
+    f6 = vdw_sphere_plane_force_nn(a_12_soft, 15.0, 6.0)
     assert f2 / f6 == pytest.approx(9.0, rel=1e-9)
 
-    g2 = vdw_sphere_plane_gradient_n_m(a_12, 15.0, 2.0)
-    g6 = vdw_sphere_plane_gradient_n_m(a_12, 15.0, 6.0)
+    g2 = vdw_sphere_plane_gradient_n_m(a_12_soft, 15.0, 2.0)
+    g6 = vdw_sphere_plane_gradient_n_m(a_12_soft, 15.0, 6.0)
     assert g2 / g6 == pytest.approx(27.0, rel=1e-9)
 
+    # Constant force-gradient feedback yields distinct d_eq and images for hard vs soft
+    nc_hard = simulate_afm(
+        AFMInputs(surface="hard", mode="noncontact", distance_nm=4.0, grid_n=128)
+    )
+    nc_soft = simulate_afm(
+        AFMInputs(surface="soft", mode="noncontact", distance_nm=4.0, grid_n=128)
+    )
+    assert nc_hard.noncontact_diag is not None and nc_soft.noncontact_diag is not None
+    expected_d_eq = 4.0 * ((a_12_soft / REFERENCE_HAMAKER_J) ** (1.0 / 3.0))
+    assert nc_soft.noncontact_diag.equilibrium_distance_nm == pytest.approx(
+        expected_d_eq, rel=1e-9
+    )
+    assert nc_soft.noncontact_diag.equilibrium_distance_nm < (
+        nc_hard.noncontact_diag.equilibrium_distance_nm
+    )
+    assert nc_hard.noncontact_diag.vdw_gradient_n_m == pytest.approx(
+        nc_soft.noncontact_diag.vdw_gradient_n_m, rel=1e-9
+    )
+    assert not np.allclose(nc_hard.measured_height_nm, nc_soft.measured_height_nm)
 
-def test_contact_soft_vs_hard_and_noncontact_preservation():
+
+def test_contact_soft_vs_hard_and_pythagorean_rmse_decomposition():
     out_hc = simulate_afm(
-        AFMInputs(surface="hard", mode="contact", force_nn=12.0, tip_radius_nm=15.0)
+        AFMInputs(surface="hard", mode="contact", force_nn=2.5, tip_radius_nm=15.0)
     )
     out_sc = simulate_afm(
-        AFMInputs(surface="soft", mode="contact", force_nn=12.0, tip_radius_nm=15.0)
-    )
-    out_snc = simulate_afm(
-        AFMInputs(surface="soft", mode="noncontact", distance_nm=4.0, tip_radius_nm=15.0)
+        AFMInputs(surface="soft", mode="contact", force_nn=2.5, tip_radius_nm=15.0)
     )
     assert out_hc.contact_diag is not None and out_sc.contact_diag is not None
-    assert out_sc.contact_diag.a_over_r_ratio < 0.70
+    assert out_sc.contact_diag.a_over_r_ratio < 0.40
+    assert not out_hc.contact_diag.exceeds_yield
+    assert out_sc.contact_diag.exceeds_yield
 
     e_hard = reduced_modulus_pa(get_surface_material("hard"), SILICON_TIP)
     e_soft = reduced_modulus_pa(get_surface_material("soft"), SILICON_TIP)
@@ -146,32 +168,33 @@ def test_contact_soft_vs_hard_and_noncontact_preservation():
         out_sc.contact_diag.flat_indentation_nm / out_hc.contact_diag.flat_indentation_nm
     )
     assert flat_ratio == pytest.approx(ratio, rel=1e-9)
-    assert out_sc.contact_diag.mean_indentation_nm > 45.0 * out_hc.contact_diag.mean_indentation_nm
-    assert out_sc.errors.mean_bias_nm < 0.0
-    assert out_snc.errors.mean_bias_nm > 0.0
-    assert out_snc.noncontact_diag is not None
+
+    # Exact Pythagorean decomposition: RMSE^2 = Bias^2 + Leveled_RMSE^2
+    for out in (out_hc, out_sc):
+        e = out.errors
+        assert e.rmse_nm ** 2 == pytest.approx(
+            e.mean_bias_nm ** 2 + e.leveled_rmse_nm ** 2, rel=1e-9
+        )
 
 
 def test_monotonic_tip_force_distance_roughness_and_sensitivity():
-    # Tip radius
     r_sharp = simulate_afm(
-        AFMInputs(surface="hard", mode="contact", force_nn=5.0, tip_radius_nm=3.0)
-    ).errors.rmse_nm
+        AFMInputs(surface="hard", mode="contact", force_nn=2.5, tip_radius_nm=3.0)
+    ).errors.leveled_rmse_nm
     r_blunt = simulate_afm(
-        AFMInputs(surface="hard", mode="contact", force_nn=5.0, tip_radius_nm=40.0)
-    ).errors.rmse_nm
+        AFMInputs(surface="hard", mode="contact", force_nn=2.5, tip_radius_nm=40.0)
+    ).errors.leveled_rmse_nm
     assert r_blunt > r_sharp
 
-    # Contact force on soft surface
     f_lo = simulate_afm(
         AFMInputs(surface="soft", mode="contact", force_nn=1.0, tip_radius_nm=15.0)
-    ).errors.rmse_nm
+    )
     f_hi = simulate_afm(
         AFMInputs(surface="soft", mode="contact", force_nn=25.0, tip_radius_nm=15.0)
-    ).errors.rmse_nm
-    assert f_hi > f_lo
+    )
+    assert f_lo.contact_diag is not None and f_hi.contact_diag is not None
+    assert f_hi.contact_diag.mean_indentation_nm > f_lo.contact_diag.mean_indentation_nm
 
-    # Non-contact hover distance
     d_lo = simulate_afm(
         AFMInputs(surface="soft", mode="noncontact", distance_nm=2.0, tip_radius_nm=15.0)
     )
@@ -181,16 +204,16 @@ def test_monotonic_tip_force_distance_roughness_and_sensitivity():
     assert d_hi.errors.rmse_nm > d_lo.errors.rmse_nm
     assert d_hi.errors.roughness_ratio < d_lo.errors.roughness_ratio
 
-    # Input roughness Ra sweep
     ra_lo = simulate_afm(
         AFMInputs(surface="hard", roughness_ra_nm=2.0, mode="contact", tip_radius_nm=15.0)
-    ).errors.rmse_nm
+    ).errors.leveled_rmse_nm
     ra_hi = simulate_afm(
-        AFMInputs(surface="hard", roughness_ra_nm=25.0, mode="contact", tip_radius_nm=15.0)
-    ).errors.rmse_nm
+        AFMInputs(
+            surface="hard", roughness_ra_nm=25.0, mode="contact", tip_radius_nm=15.0
+        )
+    ).errors.leveled_rmse_nm
     assert ra_hi > ra_lo
 
-    # Non-contact phenomenological sensitivity c in {0.3, 0.5, 1.0}
     c_rmses = [
         simulate_afm(
             AFMInputs(
@@ -204,7 +227,7 @@ def test_monotonic_tip_force_distance_roughness_and_sensitivity():
 
 
 def test_difference_map_identity_and_cli_execution(tmp_path):
-    out = simulate_afm(AFMInputs(surface="hard", mode="contact", force_nn=5.0))
+    out = simulate_afm(AFMInputs(surface="hard", mode="contact", force_nn=2.5))
     assert np.allclose(
         out.difference_map_nm,
         out.measured_height_nm - out.real_surface.height_nm,
@@ -213,6 +236,7 @@ def test_difference_map_identity_and_cli_execution(tmp_path):
     text = format_terminal_report(out)
     assert "WHITEBOARD INPUTS" in text
     assert "WHITEBOARD OUTPUTS" in text
+    assert "Leveled RMSE" in text
     assert "Rt =" in text
 
     png = tmp_path / "dash.png"

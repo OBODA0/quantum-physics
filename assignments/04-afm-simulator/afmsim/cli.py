@@ -27,14 +27,21 @@ def format_terminal_report(outputs: AFMOutputs) -> str:
 
     if outputs.contact_diag is not None:
         cd = outputs.contact_diag
+        yield_tag = (
+            f"EXCEEDS yield ({cd.yield_strength_mpa:.0f} MPa; plastic onset neglected)"
+            if cd.exceeds_yield
+            else f"elastic (below yield {cd.yield_strength_mpa:.0f} MPa)"
+        )
         mode_lines = [
             "    Mode                        : Contact Mode (constant load)",
             f"    Normal force F              : {cd.normal_force_nn:.2f} nN "
             f"(F_t = {cd.transition_force_nn:.1f} nN)",
             f"    Contact regime              : {cd.regime_label}",
             f"    Reduced modulus E*          : {cd.reduced_modulus_gpa:.4f} GPa",
-            f"    Flat-plane indentation d0   : {cd.flat_indentation_nm:.3f} nm "
+            f"    Flat-plane indent / a0/R    : {cd.flat_indentation_nm:.3f} nm "
             f"(a0/R = {cd.a_over_r_ratio:.3f})",
+            f"    Peak pressure p0            : {cd.peak_pressure_mpa:.1f} MPa "
+            f"[{yield_tag}]",
             f"    Mean / Max indentation      : {cd.mean_indentation_nm:.3f} / "
             f"{cd.max_indentation_nm:.3f} nm",
         ]
@@ -42,8 +49,9 @@ def format_terminal_report(outputs: AFMOutputs) -> str:
         nc = outputs.noncontact_diag
         assert nc is not None
         mode_lines = [
-            "    Mode                        : Non-Contact Mode (vdW gradient)",
-            f"    Tip-surface distance d      : {nc.hover_distance_nm:.2f} nm",
+            "    Mode                        : Non-Contact (const dF/dz feedback)",
+            f"    Nominal / eq. distance d_eq : {nc.nominal_distance_nm:.2f} / "
+            f"{nc.equilibrium_distance_nm:.2f} nm",
             f"    Combined Hamaker A_12       : "
             f"{nc.effective_hamaker_j * 1e20:.2f} x 10^-20 J",
             f"    Attractive vdW force |F|    : {nc.vdw_force_nn:.4f} nN",
@@ -75,9 +83,9 @@ def format_terminal_report(outputs: AFMOutputs) -> str:
         f"Rq = {surf.rq_nm:.2f} nm, Rt = {surf.rt_nm:.2f} nm",
         f"    2. AFM-Measured Topography  : Ra = {outputs.measured_ra_nm:.2f} nm, "
         f"Rq = {outputs.measured_rq_nm:.2f} nm, Rt = {outputs.measured_rt_nm:.2f} nm",
-        f"    3. Difference Map (meas-in) : Mean bias = {err.mean_bias_nm:+.2f} nm, "
+        f"    3. Difference Map (meas-in) : Bias = {err.mean_bias_nm:+.2f} nm, "
         f"RMSE = {err.rmse_nm:.2f} nm",
-        f"                                  MAE = {err.mae_nm:.2f} nm, "
+        f"                                  Leveled RMSE = {err.leveled_rmse_nm:.2f} nm, "
         f"Max |err| = {err.max_abs_error_nm:.2f} nm",
         f"                                  Pearson r = {err.pearson_r:.4f}, "
         f"Ra_meas/Ra_real = {err.roughness_ratio:.3f}",
@@ -119,13 +127,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--distance-nm",
         type=float,
         default=4.0,
-        help="Tip-surface distance in nm for non-contact mode (default: 4.0).",
+        help="Nominal hover distance in nm for non-contact mode (default: 4.0).",
     )
     parser.add_argument(
         "--force-nn",
         type=float,
-        default=12.0,
-        help="Normal force acting on the tip in nN for contact mode (default: 12.0).",
+        default=2.5,
+        help="Normal force acting on the tip in nN for contact mode (default: 2.5).",
     )
     parser.add_argument(
         "--tip-radius-nm",

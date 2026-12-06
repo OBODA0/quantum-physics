@@ -78,13 +78,13 @@ def capture_real_powershell_cli() -> None:
     title = "Windows PowerShell - afmsim CLI"
     ps_script = (
         f"$Host.UI.RawUI.WindowTitle = '{title}'; "
-        "$Host.UI.RawUI.BufferSize = New-Object Management.Automation.Host.Size(116, 36); "
-        "$Host.UI.RawUI.WindowSize = New-Object Management.Automation.Host.Size(116, 36); "
+        "$Host.UI.RawUI.BufferSize = New-Object Management.Automation.Host.Size(118, 38); "
+        "$Host.UI.RawUI.WindowSize = New-Object Management.Automation.Host.Size(118, 38); "
         "Clear-Host; "
         "Write-Host 'PS> py -m afmsim --surface soft --roughness-nm 10 "
-        "--mode contact --force-nn 12 --tip-radius-nm 15 --seed 42' -ForegroundColor Yellow; "
+        "--mode contact --force-nn 2.5 --tip-radius-nm 15 --seed 42' -ForegroundColor Yellow; "
         "py -m afmsim --surface soft --roughness-nm 10 --mode contact "
-        "--force-nn 12 --tip-radius-nm 15 --seed 42 --out out/afm_dashboard.png"
+        "--force-nn 2.5 --tip-radius-nm 15 --seed 42 --out out/afm_dashboard.png"
     )
     proc = subprocess.Popen(
         ["powershell.exe", "-NoLogo", "-NoExit", "-Command", ps_script],
@@ -100,7 +100,7 @@ def capture_real_powershell_cli() -> None:
             if hwnd:
                 break
         if hwnd:
-            time.sleep(3.2)  # Wait for afmsim execution to finish printing
+            time.sleep(3.5)
             img = _print_window_rgb(hwnd)
     finally:
         proc.terminate()
@@ -112,9 +112,8 @@ def capture_real_powershell_cli() -> None:
     if img is None:
         raise RuntimeError("Real PowerShell PrintWindow capture failed.")
 
-    # Trim empty bottom rows below the final printed line while keeping crisp border
     w, h = img.size
-    cropped = img.crop((0, 0, w, min(h, 625)))
+    cropped = img.crop((0, 0, w, min(h, 660)))
     cropped.save(FIG / "terminal_screenshot.png")
     print(f"Captured REAL Windows PowerShell CLI ({cropped.size}) -> terminal_screenshot.png")
 
@@ -147,25 +146,28 @@ def capture_live_gui(initial: AFMInputs) -> None:
 def main() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
 
+    # Benchmark 1: Soft surface in small-strain Hertz contact mode (F = 2.5 nN, a0/R = 0.386 < 0.4)
     bench_soft_contact = AFMInputs(
         surface="soft", roughness_ra_nm=10.0, mode="contact",
-        force_nn=12.0, distance_nm=4.0, tip_radius_nm=15.0, grid_n=256, seed=42,
+        force_nn=2.5, distance_nm=4.0, tip_radius_nm=15.0, grid_n=256, seed=42,
     )
     out_sc = simulate_afm(bench_soft_contact)
     plot_afm_dashboard(out_sc, out_path=FIG / "afm_dashboard_soft_contact.png")
     plt.close("all")
 
+    # Benchmark 2: Same soft surface in constant force-gradient non-contact mode
     bench_soft_nc = AFMInputs(
         surface="soft", roughness_ra_nm=10.0, mode="noncontact",
-        force_nn=12.0, distance_nm=4.0, tip_radius_nm=15.0, grid_n=256, seed=42,
+        force_nn=2.5, distance_nm=4.0, tip_radius_nm=15.0, grid_n=256, seed=42,
     )
     out_snc = simulate_afm(bench_soft_nc)
     plot_afm_dashboard(out_snc, out_path=FIG / "afm_dashboard_soft_noncontact.png")
     plt.close("all")
 
+    # Benchmark 3: Same topography as hard surface in contact mode
     bench_hard_contact = AFMInputs(
         surface="hard", roughness_ra_nm=10.0, mode="contact",
-        force_nn=12.0, distance_nm=4.0, tip_radius_nm=15.0, grid_n=256, seed=42,
+        force_nn=2.5, distance_nm=4.0, tip_radius_nm=15.0, grid_n=256, seed=42,
     )
     out_hc = simulate_afm(bench_hard_contact)
     plot_afm_dashboard(out_hc, out_path=FIG / "afm_dashboard_hard_contact.png")

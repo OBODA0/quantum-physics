@@ -69,14 +69,14 @@ class AFMSimulatorGUI:
         # Random surface seed + button
         self.seed_var = tk.IntVar(value=cfg.seed)
         seed_row = ttk.Frame(ctrl)
-        seed_row.pack(fill=tk.X, pady=(0, 10))
+        seed_row.pack(fill=tk.X, pady=(0, 8))
         self.seed_label = ttk.Label(seed_row, text=f"Random Seed: {cfg.seed}")
         self.seed_label.pack(side=tk.LEFT)
         ttk.Button(
             seed_row, text="New Random Surface", command=self.randomize_surface
         ).pack(side=tk.RIGHT)
 
-        ttk.Separator(ctrl, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=6)
+        ttk.Separator(ctrl, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=5)
 
         # 3. Imaging Mode (contact / noncontact)
         ttk.Label(ctrl, text="3. AFM Operating Mode:", font=("Segoe UI", 9, "bold")).pack(
@@ -84,7 +84,7 @@ class AFMSimulatorGUI:
         )
         self.mode_var = tk.StringVar(value=cfg.mode)
         mode_frame = ttk.Frame(ctrl)
-        mode_frame.pack(fill=tk.X, pady=(2, 8))
+        mode_frame.pack(fill=tk.X, pady=(2, 6))
         ttk.Radiobutton(
             mode_frame,
             text="Contact",
@@ -100,7 +100,7 @@ class AFMSimulatorGUI:
             command=self._on_mode_change,
         ).pack(side=tk.LEFT)
 
-        ttk.Separator(ctrl, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=6)
+        ttk.Separator(ctrl, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=5)
 
         # 4. Tip Distance (non-contact mode)
         self.dist_var = tk.DoubleVar(value=cfg.distance_nm)
@@ -136,7 +136,7 @@ class AFMSimulatorGUI:
         )
 
         ttk.Button(ctrl, text="Re-run Simulation", command=self.run_simulation).pack(
-            fill=tk.X, pady=(10, 8)
+            fill=tk.X, pady=(8, 6)
         )
 
         self.status_var = tk.StringVar(value="")
@@ -146,7 +146,7 @@ class AFMSimulatorGUI:
             font=("Consolas", 9),
             justify=tk.LEFT,
             wraplength=260,
-        ).pack(anchor=tk.W, pady=(6, 0))
+        ).pack(anchor=tk.W, pady=(4, 0))
 
         self.regime_var = tk.StringVar(value="")
         self.regime_label = ttk.Label(
@@ -156,7 +156,17 @@ class AFMSimulatorGUI:
             justify=tk.LEFT,
             wraplength=260,
         )
-        self.regime_label.pack(anchor=tk.W, pady=(6, 0))
+        self.regime_label.pack(anchor=tk.W, pady=(5, 0))
+
+        self.yield_var = tk.StringVar(value="")
+        self.yield_label = ttk.Label(
+            ctrl,
+            textvariable=self.yield_var,
+            font=("Segoe UI", 8, "bold"),
+            justify=tk.LEFT,
+            wraplength=260,
+        )
+        self.yield_label.pack(anchor=tk.W, pady=(2, 0))
 
         plot_frame = ttk.Frame(root)
         plot_frame.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True)
@@ -187,7 +197,7 @@ class AFMSimulatorGUI:
             length=245,
             command=lambda _v: self.run_simulation(),
         )
-        scale.pack(fill=tk.X, pady=(0, 8))
+        scale.pack(fill=tk.X, pady=(0, 6))
         return scale
 
     def _sync_mode_controls(self) -> None:
@@ -222,31 +232,46 @@ class AFMSimulatorGUI:
         err = outputs.errors
         self.status_var.set(
             f"Tip: {sharpness_label(inputs.tip_radius_nm)}\n"
-            f"Real Ra   : {outputs.real_surface.ra_nm:.2f} nm\n"
-            f"Meas Ra   : {outputs.measured_ra_nm:.2f} nm\n"
-            f"Mean Bias : {err.mean_bias_nm:+.2f} nm\n"
-            f"RMSE      : {err.rmse_nm:.2f} nm\n"
-            f"Max |Err| : {err.max_abs_error_nm:.2f} nm\n"
-            f"Pearson r : {err.pearson_r:.4f}"
+            f"Real Ra      : {outputs.real_surface.ra_nm:.2f} nm\n"
+            f"Meas Ra      : {outputs.measured_ra_nm:.2f} nm\n"
+            f"Mean Bias    : {err.mean_bias_nm:+.2f} nm\n"
+            f"Raw RMSE     : {err.rmse_nm:.2f} nm\n"
+            f"Leveled RMSE : {err.leveled_rmse_nm:.2f} nm\n"
+            f"Pearson r    : {err.pearson_r:.4f}"
         )
         if outputs.contact_diag is not None:
             cd = outputs.contact_diag
             is_sneddon = "Sneddon" in cd.regime_label
+            is_small = "small-strain" in cd.regime_label
             self.regime_var.set(
-                f"Regime: {cd.regime_label}\n"
-                f"(a0/R = {cd.a_over_r_ratio:.2f}, F_t = {cd.transition_force_nn:.1f} nN)"
+                f"{cd.regime_label}\n"
+                f"a0/R = {cd.a_over_r_ratio:.3f}, F_t = {cd.transition_force_nn:.1f} nN"
             )
-            self.regime_label.configure(
-                foreground="#b91c1c" if is_sneddon else "#166534"
-            )
+            col = "#b91c1c" if is_sneddon else ("#166534" if is_small else "#b45309")
+            self.regime_label.configure(foreground=col)
+            if cd.exceeds_yield:
+                self.yield_var.set(
+                    f"Yield alert: p0={cd.peak_pressure_mpa:.1f} MPa > "
+                    f"sigma_y={cd.yield_strength_mpa:.0f} MPa"
+                )
+                self.yield_label.configure(foreground="#b91c1c")
+            else:
+                self.yield_var.set(
+                    f"Elastic: p0={cd.peak_pressure_mpa:.1f} MPa < "
+                    f"sigma_y={cd.yield_strength_mpa:.0f} MPa"
+                )
+                self.yield_label.configure(foreground="#166534")
         else:
             nc = outputs.noncontact_diag
             assert nc is not None
             self.regime_var.set(
-                f"Non-contact vdW (0 indent)\n"
+                f"Non-contact const dF/dz\n"
+                f"d_eq = {nc.equilibrium_distance_nm:.2f} nm, "
                 f"d_eff = {nc.lateral_scale_nm:.1f} nm"
             )
             self.regime_label.configure(foreground="#1d4ed8")
+            self.yield_var.set("Zero contact indentation (non-destructive)")
+            self.yield_label.configure(foreground="#166534")
 
 
 def launch_gui(initial: AFMInputs | None = None) -> None:
