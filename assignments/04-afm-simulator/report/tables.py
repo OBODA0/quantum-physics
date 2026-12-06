@@ -4,36 +4,41 @@ from __future__ import annotations
 
 import math
 
-from afmsim.materials import SILICON_TIP, SURFACES, get_surface_material, reduced_modulus_pa
-from afmsim.physics import (
-    hertz_contact_radius_nm,
-    simulate_contact_mode,
+import numpy as np
+
+from afmsim.materials import (
+    SILICON_TIP,
+    SURFACES,
+    effective_hamaker_j,
+    reduced_modulus_pa,
 )
 from afmsim.simulator import AFMInputs, simulate_afm
+from afmsim.tip import dilate_surface_with_tip, sharpness_label
 
 
 def table_material_properties() -> list[list[str]]:
-    """Table 1: Mechanical and van der Waals parameters for tip and surfaces."""
+    """Table 1: Mechanical and van der Waals parameters with combining rule."""
     header = [
         "Component",
         "Reference Material",
-        "Young's Modulus E",
-        "Poisson nu",
-        "Reduced E* (GPa)",
-        "Hamaker A_H (10^-20 J)",
+        "Modulus E",
+        "Poisson ν",
+        "E* (GPa)",
+        "Aᵢᵢ / A₁₂ (10⁻²⁰ J)",
     ]
     rows = [header]
     rows.append([
         "AFM Tip",
-        "Single-crystal Si <110>",
-        "169.0 GPa",
+        "Silicon (isotropic) [7]",
+        "160.0 GPa",
         f"{SILICON_TIP.poissons_ratio:.2f}",
-        "--",
-        "--",
+        "—",
+        f"{SILICON_TIP.hamaker_j * 1e20:.2f} / —",
     ])
     for key in ["hard", "soft"]:
         mat = SURFACES[key]
         e_star = reduced_modulus_pa(mat, SILICON_TIP) * 1.0e-9
+        a_12 = effective_hamaker_j(mat, SILICON_TIP) * 1.0e20
         e_str = (
             f"{mat.youngs_modulus_gpa:.1f} GPa"
             if mat.youngs_modulus_gpa >= 1.0
@@ -45,122 +50,126 @@ def table_material_properties() -> list[list[str]]:
             e_str,
             f"{mat.poissons_ratio:.2f}",
             f"{e_star:.4f}",
-            f"{mat.hamaker_j * 1.0e20:.1f}",
+            f"{mat.hamaker_j * 1e20:.1f} / {a_12:.2f}",
         ])
     return rows
 
 
-def table_hertz_validation() -> list[list[str]]:
-    """Table 2: End-to-end 2D flat-plane contact simulator vs. analytical Hertz law."""
-    import numpy as np
-
+def table_independent_validation_and_convergence() -> list[list[str]]:
+    """Table 2: Independent sphere-on-sphere dilation & 128/256/512 convergence."""
     header = [
-        "Surface",
-        "Force F (nN)",
-        "Theory delta_0 (nm)",
-        "2D Sim -mean(z) (nm)",
-        "Contact Radius a_0 (nm)",
-        "Relative Error (%)",
+        "Grid (N × N)",
+        "Pixel Δx (nm)",
+        "Sphere Dilation RMSE (nm)",
+        "Sphere Max |Err| (nm)",
+        "Rough Hard Contact RMSE (nm)",
+        "Rough Soft Non-Contact RMSE (nm)",
     ]
     rows = [header]
-    r_tip = 10.0
-    flat_grid = np.zeros((32, 32), dtype=float)
-    for surface_key in ["hard", "soft"]:
-        mat = get_surface_material(surface_key)
-        e_star = reduced_modulus_pa(mat, SILICON_TIP)
-        for force_nn in [1.0, 5.0, 15.0, 40.0]:
-            f_n = force_nn * 1.0e-9
-            r_m = r_tip * 1.0e-9
-            theory_delta = (
-                ((9.0 * f_n * f_n) / (16.0 * r_m * e_star * e_star)) ** (1.0 / 3.0)
-            ) * 1.0e9
-            z_meas, _ = simulate_contact_mode(
-                height_nm=flat_grid,
-                pixel_size_nm=4.0,
-                surface=mat,
-                force_nn=force_nn,
-                tip_radius_nm=r_tip,
+    r_s, r_t = 40.0, 20.0
+    r_cap = (r_s + r_t) * math.cos(math.radians(18.0))
+    for n in (128, 256, 512):
+        # Independent analytical sphere-on-sphere test (300 nm domain)
+        coords = np.linspace(-150.0, 150.0, n)
+        dx_s = float(coords[1] - coords[0])
+        xx, yy = np.meshgrid(coords, coords, indexing="xy")
+        rr = np.hypot(xx, yy)
+        sphere = np.where(rr <= r_s, np.sqrt(np.maximum(r_s ** 2 - rr ** 2, 0.0)), 0.0)
+        dil = dilate_surface_with_tip(sphere, pixel_size_nm=dx_s, tip_radius_nm=r_t)
+        mask = rr <= 0.75 * r_cap
+        exact = np.maximum(
+            0.0, np.sqrt(np.maximum((r_s + r_t) ** 2 - rr ** 2, 0.0)) - r_t
+        )
+        diff = dil[mask] - exact[mask]
+        sp_rmse = float(np.sqrt(np.mean(diff ** 2)))
+        sp_max = float(np.max(np.abs(diff)))
+
+        # Rough surface convergence on 500 nm scan (seed=42, R_tip=15 nm)
+        o_hc = simulate_afm(
+            AFMInputs(
+                surface="hard", roughness_ra_nm=10.0, mode="contact",
+                force_nn=5.0, tip_radius_nm=15.0, grid_n=n, seed=42,
             )
-            sim_delta = float(-np.mean(z_meas))
-            a0 = hertz_contact_radius_nm(force_nn, r_tip, e_star)
-            rel_err = abs(sim_delta - theory_delta) / max(theory_delta, 1.0e-15) * 100.0
-            rows.append([
-                surface_key.capitalize(),
-                f"{force_nn:.1f}",
-                f"{theory_delta:.4f}",
-                f"{sim_delta:.4f}",
-                f"{a0:.3f}",
-                f"{rel_err:.4f} %",
-            ])
+        )
+        o_snc = simulate_afm(
+            AFMInputs(
+                surface="soft", roughness_ra_nm=10.0, mode="noncontact",
+                distance_nm=4.0, tip_radius_nm=15.0, grid_n=n, seed=42,
+            )
+        )
+        rows.append([
+            f"{n} × {n}",
+            f"{o_hc.real_surface.pixel_size_nm:.2f}",
+            f"{sp_rmse:.4f}",
+            f"{sp_max:.4f}",
+            f"{o_hc.errors.rmse_nm:.3f}",
+            f"{o_snc.errors.rmse_nm:.3f}",
+        ])
     return rows
 
 
-def table_mode_surface_benchmark() -> list[list[str]]:
-    """Table 3: 2x2 benchmark across Hard/Soft and Contact/Non-Contact (seed=42)."""
+def table_multiseed_benchmark(n_seeds: int = 25) -> list[list[str]]:
+    """Table 3: 25-seed mean ± std benchmark across all 4 surface/mode pairs."""
     header = [
-        "Case (Ra=12 nm, R=10 nm)",
+        "Case (Rₐ = 10 nm, R_tip = 15 nm)",
         "Setting",
-        "Meas Ra (nm)",
+        "Meas Rₐ (nm)",
         "Mean Bias (nm)",
         "RMSE (nm)",
         "Pearson r",
-        "Ra_meas / Ra_real",
+        "Rₐ,meas / Rₐ,real",
     ]
     cases = [
-        ("Hard - Contact", "hard", "contact", 15.0, 4.0, "F = 15.0 nN"),
-        ("Hard - Non-Contact", "hard", "noncontact", 15.0, 4.0, "d = 4.0 nm"),
-        ("Soft - Contact", "soft", "contact", 15.0, 4.0, "F = 15.0 nN"),
-        ("Soft - Non-Contact", "soft", "noncontact", 15.0, 4.0, "d = 4.0 nm"),
+        ("Hard — Contact", "hard", "contact", 12.0, 4.0, "F = 12.0 nN"),
+        ("Hard — Non-Contact", "hard", "noncontact", 12.0, 4.0, "d = 4.0 nm"),
+        ("Soft — Contact", "soft", "contact", 12.0, 4.0, "F = 12.0 nN"),
+        ("Soft — Non-Contact", "soft", "noncontact", 12.0, 4.0, "d = 4.0 nm"),
     ]
     rows = [header]
     for label, surf, mode, force, dist, setting in cases:
-        out = simulate_afm(
-            AFMInputs(
-                surface=surf,
-                roughness_ra_nm=12.0,
-                mode=mode,
-                force_nn=force,
-                distance_nm=dist,
-                tip_radius_nm=10.0,
-                seed=42,
+        ras, biases, rmses, rs, ratios = [], [], [], [], []
+        for s in range(n_seeds):
+            out = simulate_afm(
+                AFMInputs(
+                    surface=surf, roughness_ra_nm=10.0, mode=mode,
+                    force_nn=force, distance_nm=dist, tip_radius_nm=15.0,
+                    grid_n=128, seed=s,
+                )
             )
-        )
-        e = out.errors
+            ras.append(out.measured_ra_nm)
+            biases.append(out.errors.mean_bias_nm)
+            rmses.append(out.errors.rmse_nm)
+            rs.append(out.errors.pearson_r)
+            ratios.append(out.errors.roughness_ratio)
         rows.append([
             label,
             setting,
-            f"{out.measured_ra_nm:.2f}",
-            f"{e.mean_bias_nm:+.2f}",
-            f"{e.rmse_nm:.2f}",
-            f"{e.pearson_r:.4f}",
-            f"{e.roughness_ratio:.3f}",
+            f"{np.mean(ras):.2f} ± {np.std(ras):.2f}",
+            f"{np.mean(biases):+.2f} ± {np.std(biases):.2f}",
+            f"{np.mean(rmses):.2f} ± {np.std(rmses):.2f}",
+            f"{np.mean(rs):.4f} ± {np.std(rs):.4f}",
+            f"{np.mean(ratios):.3f} ± {np.std(ratios):.3f}",
         ])
     return rows
 
 
 def table_tip_sharpness_sweep() -> list[list[str]]:
-    """Table 4: Effect of tip radius R_tip on Hard Contact (F=10 nN, Ra=12 nm)."""
+    """Table 4: Effect of tip radius R_tip on Hard Contact (F=5 nN, 256x256)."""
     header = [
-        "Tip Radius R_tip (nm)",
+        "R_tip (nm)",
         "Sharpness Class",
-        "Meas Ra (nm)",
+        "Meas Rₐ (nm)",
         "Mean Bias (nm)",
         "RMSE (nm)",
         "Max |Err| (nm)",
         "Pearson r",
     ]
     rows = [header]
-    from afmsim.tip import sharpness_label
-
-    for r_tip in [2.0, 5.0, 10.0, 20.0, 35.0, 50.0]:
+    for r_tip in [3.0, 6.0, 10.0, 15.0, 25.0, 40.0, 50.0]:
         out = simulate_afm(
             AFMInputs(
-                surface="hard",
-                roughness_ra_nm=12.0,
-                mode="contact",
-                force_nn=10.0,
-                tip_radius_nm=r_tip,
-                seed=42,
+                surface="hard", roughness_ra_nm=10.0, mode="contact",
+                force_nn=5.0, tip_radius_nm=r_tip, grid_n=256, seed=42,
             )
         )
         e = out.errors
@@ -177,69 +186,117 @@ def table_tip_sharpness_sweep() -> list[list[str]]:
 
 
 def table_force_sweep_soft() -> list[list[str]]:
-    """Table 5: Contact force sweep on Soft Surface (Ra=12 nm, R_tip=10 nm)."""
+    """Table 5: Contact force sweep on Soft Surface showing Hertz->Sneddon."""
     header = [
-        "Normal Force F (nN)",
-        "Mean Indent (nm)",
-        "Max Indent (nm)",
-        "Meas Ra (nm)",
+        "Force F (nN)",
+        "a₀ / R_tip",
+        "Mean δ (nm)",
+        "Contact Regime",
         "Mean Bias (nm)",
         "RMSE (nm)",
     ]
     rows = [header]
-    for force_nn in [1.0, 5.0, 10.0, 15.0, 25.0, 40.0]:
+    for force_nn in [1.0, 3.0, 6.0, 12.0, 20.0, 35.0, 45.0]:
         out = simulate_afm(
             AFMInputs(
-                surface="soft",
-                roughness_ra_nm=12.0,
-                mode="contact",
-                force_nn=force_nn,
-                tip_radius_nm=10.0,
-                seed=42,
+                surface="soft", roughness_ra_nm=10.0, mode="contact",
+                force_nn=force_nn, tip_radius_nm=15.0, grid_n=256, seed=42,
             )
         )
         cd = out.contact_diag
         assert cd is not None
         e = out.errors
+        short_reg = "Sneddon conical" if "Sneddon" in cd.regime_label else "Hertz spherical"
         rows.append([
             f"{force_nn:.1f}",
+            f"{cd.a_over_r_ratio:.3f}",
             f"{cd.mean_indentation_nm:.2f}",
-            f"{cd.max_indentation_nm:.2f}",
-            f"{out.measured_ra_nm:.2f}",
+            short_reg,
             f"{e.mean_bias_nm:+.2f}",
             f"{e.rmse_nm:.2f}",
         ])
     return rows
 
 
-def table_noncontact_distance_sweep() -> list[list[str]]:
-    """Table 6: Non-contact hover distance sweep on Soft Surface (Ra=12 nm, R=10 nm)."""
+def table_roughness_sweep() -> list[list[str]]:
+    """Table 6: Parametric sweep of whiteboard input average roughness Rₐ."""
     header = [
-        "Distance d (nm)",
-        "|F_vdW| (nN)",
-        "|dF/dz| (N/m)",
-        "d_eff (nm)",
-        "Meas Ra (nm)",
-        "RMSE (nm)",
-        "Ra_meas / Ra_real",
+        "Input Rₐ (nm)",
+        "Hard Contact RMSE (nm)",
+        "Soft Contact RMSE (nm)",
+        "Soft Non-Contact RMSE (nm)",
+        "Hard Contact Rₐ,meas/Rₐ",
+        "Soft Non-Contact Rₐ,meas/Rₐ",
     ]
     rows = [header]
-    for dist_nm in [2.0, 4.0, 8.0, 12.0, 18.0, 25.0]:
+    for ra in [2.0, 5.0, 10.0, 15.0, 25.0, 35.0]:
+        hc = simulate_afm(
+            AFMInputs(
+                surface="hard", roughness_ra_nm=ra, mode="contact",
+                force_nn=12.0, tip_radius_nm=15.0, grid_n=256, seed=42,
+            )
+        )
+        sc = simulate_afm(
+            AFMInputs(
+                surface="soft", roughness_ra_nm=ra, mode="contact",
+                force_nn=12.0, tip_radius_nm=15.0, grid_n=256, seed=42,
+            )
+        )
+        snc = simulate_afm(
+            AFMInputs(
+                surface="soft", roughness_ra_nm=ra, mode="noncontact",
+                distance_nm=4.0, tip_radius_nm=15.0, grid_n=256, seed=42,
+            )
+        )
+        rows.append([
+            f"{ra:.1f}",
+            f"{hc.errors.rmse_nm:.2f}",
+            f"{sc.errors.rmse_nm:.2f}",
+            f"{snc.errors.rmse_nm:.2f}",
+            f"{hc.errors.roughness_ratio:.3f}",
+            f"{snc.errors.roughness_ratio:.3f}",
+        ])
+    return rows
+
+
+def table_noncontact_distance_and_sensitivity() -> list[list[str]]:
+    """Table 7: Non-contact distance sweep + phenomenological c sensitivity."""
+    header = [
+        "d (nm) / c",
+        "|F_vdW| (nN)",
+        "|∂F/∂z| (N/m)",
+        "d_eff (nm)",
+        "Meas Rₐ (nm)",
+        "RMSE (nm)",
+        "Rₐ,meas / Rₐ",
+    ]
+    rows = [header]
+    configs = [
+        (2.0, 0.5),
+        (4.0, 0.5),
+        (8.0, 0.5),
+        (12.0, 0.5),
+        (18.0, 0.5),
+        (25.0, 0.5),
+        (4.0, 0.3),
+        (4.0, 1.0),
+        (12.0, 0.3),
+        (12.0, 1.0),
+    ]
+    for dist_nm, c_val in configs:
         out = simulate_afm(
             AFMInputs(
-                surface="soft",
-                roughness_ra_nm=12.0,
-                mode="noncontact",
-                distance_nm=dist_nm,
-                tip_radius_nm=10.0,
-                seed=42,
+                surface="soft", roughness_ra_nm=10.0, mode="noncontact",
+                distance_nm=dist_nm, tip_radius_nm=15.0, nc_coupling_c=c_val,
+                grid_n=256, seed=42,
             )
         )
         nc = out.noncontact_diag
         assert nc is not None
         e = out.errors
+        tag = f"{dist_nm:.1f} (c={c_val:.1f})"
         rows.append([
-            f"{dist_nm:.1f}",
+            tag,
             f"{nc.vdw_force_nn:.4f}",
             f"{nc.vdw_gradient_n_m:.2e}",
             f"{nc.lateral_scale_nm:.2f}",

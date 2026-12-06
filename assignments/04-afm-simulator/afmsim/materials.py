@@ -1,22 +1,25 @@
 """Material mechanical and van der Waals models for the AFM simulator.
 
-Defines the AFM silicon probe and the two classroom surface classes
-(``hard`` and ``soft``) with literature-backed Young's moduli, Poisson's
-ratios, and Hamaker constants.
+Defines an isotropic silicon AFM probe (Hopcroft et al., 2010) and two
+classroom surface presets (``hard`` fused silica and ``soft`` LDPE-like
+thermoplastic polymer), along with the Lifshitz/Israelachvili Hamaker
+combining rule A_12 = sqrt(A_11 * A_22).
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
 class TipMaterial:
-    """Elastic properties of the AFM cantilever tip."""
+    """Elastic and van der Waals properties of the AFM cantilever tip."""
 
     name: str
     youngs_modulus_pa: float
     poissons_ratio: float
+    hamaker_j: float
 
 
 @dataclass(frozen=True)
@@ -41,11 +44,13 @@ class SurfaceMaterial:
         return self.youngs_modulus_pa * 1.0e-6
 
 
-# Standard single-crystal silicon AFM tip (Hopcroft et al., JMEMS 2010)
+# Isotropic silicon approximation (Hopcroft et al., JMEMS 2010: E=160 GPa, nu=0.22)
+# Bulk silicon Hamaker constant across vacuum: ~18.65e-20 J (Israelachvili 2011)
 SILICON_TIP = TipMaterial(
-    name="Silicon (Si)",
-    youngs_modulus_pa=169.0e9,
+    name="Silicon (Si, isotropic)",
+    youngs_modulus_pa=160.0e9,
     poissons_ratio=0.22,
+    hamaker_j=18.65e-20,
 )
 
 
@@ -54,17 +59,17 @@ SURFACES: dict[str, SurfaceMaterial] = {
         key="hard",
         label="Hard Surface (Fused Silica / SiO2)",
         reference_material="Fused Silica (SiO2)",
-        youngs_modulus_pa=72.0e9,   # 72 GPa (CRC / Israelachvili)
+        youngs_modulus_pa=72.0e9,   # 72 GPa
         poissons_ratio=0.17,
-        hamaker_j=6.5e-20,          # 6.5e-20 J across air/vacuum
+        hamaker_j=6.5e-20,          # Israelachvili (2011) across vacuum
     ),
     "soft": SurfaceMaterial(
         key="soft",
-        label="Soft Surface (Elastomer / Soft Polymer)",
-        reference_material="Soft Elastomer / Polymer Film",
-        youngs_modulus_pa=50.0e6,   # 50 MPa representative soft polymer
-        poissons_ratio=0.45,
-        hamaker_j=4.4e-20,          # 4.4e-20 J across air/vacuum
+        label="Soft Surface (Soft Thermoplastic / LDPE)",
+        reference_material="Soft Thermoplastic Polymer (LDPE)",
+        youngs_modulus_pa=120.0e6,  # 120 MPa realistic LDPE/soft polymer
+        poissons_ratio=0.42,
+        hamaker_j=5.0e-20,          # Hydrocarbon polymer across vacuum
     ),
 }
 
@@ -96,3 +101,14 @@ def reduced_modulus_pa(
         + (1.0 - tip.poissons_ratio ** 2) / tip.youngs_modulus_pa
     )
     return 1.0 / inv_e_star
+
+
+def effective_hamaker_j(
+    surface: SurfaceMaterial,
+    tip: TipMaterial = SILICON_TIP,
+) -> float:
+    """Compute effective tip-sample Hamaker constant via combining rule.
+
+    A_12 = sqrt(A_tip * A_surface) across vacuum/air (Israelachvili 2011).
+    """
+    return math.sqrt(float(tip.hamaker_j) * float(surface.hamaker_j))

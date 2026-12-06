@@ -9,7 +9,13 @@ import numpy as np
 
 @dataclass(frozen=True)
 class SurfaceMap:
-    """Generated real surface topography and standard roughness metrics."""
+    """Generated real surface topography and standard ISO roughness metrics.
+
+    Metrics:
+      - ra_nm: arithmetic mean deviation Ra
+      - rq_nm: root-mean-square roughness Rq
+      - rt_nm: total peak-to-valley height Rt = max(z) - min(z)
+    """
 
     x_nm: np.ndarray
     y_nm: np.ndarray
@@ -18,33 +24,34 @@ class SurfaceMap:
     pixel_size_nm: float
     ra_nm: float
     rq_nm: float
-    rz_nm: float
+    rt_nm: float
     seed: int
 
 
 def compute_roughness_metrics(height_nm: np.ndarray) -> tuple[float, float, float]:
-    """Compute arithmetic average Ra, RMS Rq, and peak-to-valley Rz (nm)."""
+    """Compute arithmetic mean Ra, RMS Rq, and total height Rt (nm)."""
     z = np.asarray(height_nm, dtype=float)
     z_centered = z - float(np.mean(z))
     ra = float(np.mean(np.abs(z_centered)))
     rq = float(np.sqrt(np.mean(z_centered ** 2)))
-    rz = float(np.max(z) - np.min(z))
-    return ra, rq, rz
+    rt = float(np.max(z) - np.min(z))
+    return ra, rq, rt
 
 
 def generate_random_surface(
-    roughness_ra_nm: float = 12.0,
+    roughness_ra_nm: float = 10.0,
     scan_size_nm: float = 500.0,
-    grid_n: int = 128,
-    corr_length_nm: float = 28.0,
+    grid_n: int = 256,
+    corr_length_nm: float = 22.0,
     seed: int = 42,
-    n_features: int = 10,
+    n_features: int = 12,
 ) -> SurfaceMap:
     """Generate a random nanoscale surface normalized to exact target Ra.
 
-    Combines an isotropic Gaussian-correlated random rough field synthesized
-    in Fourier space with randomly placed nanoscale bumps and pits so that
-    both smooth roughness and sharp local features challenge the AFM tip.
+    Combines an isotropic Gaussian-correlated random rough field (correlation
+    length corr_length_nm) with sharp randomly placed nanoscale bumps, narrow
+    pits, and a sharp trench so tip convolution and indentation are clearly
+    resolved.
     """
     if roughness_ra_nm <= 0.0:
         raise ValueError("roughness_ra_nm must be strictly positive.")
@@ -65,7 +72,6 @@ def generate_random_surface(
     kx_grid, ky_grid = np.meshgrid(kx, ky, indexing="xy")
     k2 = kx_grid ** 2 + ky_grid ** 2
 
-    # Gaussian PSD filter: exp(-k^2 * corr_length^2 / 4)
     psd_filter = np.exp(-0.25 * k2 * (corr_length_nm ** 2))
     field = np.real(np.fft.ifft2(np.fft.fft2(white) * psd_filter))
     field = field - float(np.mean(field))
@@ -73,25 +79,30 @@ def generate_random_surface(
     if field_std > 0.0:
         field = field / field_std
 
-    # 2. Add random localized nanoscale asperities (peaks) and narrow pits
+    # 2. Add sharp nanoscale bumps, narrow pits, and a random narrow trench
     xx, yy = np.meshgrid(x_nm, y_nm, indexing="xy")
     margin = 0.10 * scan_size_nm
     features = np.zeros_like(field)
     for idx in range(int(n_features)):
         cx = rng.uniform(margin, scan_size_nm - margin)
         cy = rng.uniform(margin, scan_size_nm - margin)
-        sigma = rng.uniform(0.025 * scan_size_nm, 0.055 * scan_size_nm)
+        sigma = rng.uniform(0.015 * scan_size_nm, 0.036 * scan_size_nm)
         sign = 1.0 if (idx % 3 != 0) else -1.0
-        amp = sign * rng.uniform(1.0, 2.0)
+        amp = sign * rng.uniform(1.2, 2.4)
         r2 = (xx - cx) ** 2 + (yy - cy) ** 2
         features += amp * np.exp(-0.5 * r2 / (sigma ** 2))
+
+    # Narrow groove/trench across the scan to highlight tip penetration limits
+    trench_x = rng.uniform(0.28 * scan_size_nm, 0.72 * scan_size_nm)
+    trench_w = 0.018 * scan_size_nm
+    features -= 1.8 * np.exp(-0.5 * ((xx - trench_x) / trench_w) ** 2)
 
     features = features - float(np.mean(features))
     feat_std = float(np.std(features))
     if feat_std > 0.0:
         features = features / feat_std
 
-    combined = 0.65 * field + 0.35 * features
+    combined = 0.60 * field + 0.40 * features
     combined = combined - float(np.mean(combined))
 
     # 3. Exact normalization to target average surface roughness Ra
@@ -99,7 +110,7 @@ def generate_random_surface(
     scale = float(roughness_ra_nm) / max(current_ra, 1.0e-12)
     height_nm = combined * scale
 
-    ra, rq, rz = compute_roughness_metrics(height_nm)
+    ra, rq, rt = compute_roughness_metrics(height_nm)
     return SurfaceMap(
         x_nm=x_nm,
         y_nm=y_nm,
@@ -108,6 +119,6 @@ def generate_random_surface(
         pixel_size_nm=dx,
         ra_nm=ra,
         rq_nm=rq,
-        rz_nm=rz,
+        rt_nm=rt,
         seed=int(seed),
     )

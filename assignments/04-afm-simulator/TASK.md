@@ -32,5 +32,5 @@ Brief source: In-class whiteboard design assignment (2026-12-03).
 | Folder scaffold & GitHub visibility | done |
 | Physics engine (`afmsim/`, 10 modules) | done |
 | CLI & interactive GUI (`python -m afmsim`) | done |
-| Unit & physics verification tests (9 tests in `tests/test_afmsim.py`) | done |
+| Unit & physics verification tests (8 tests in `tests/test_afmsim.py`) | done |
 | Report pipeline (`report/Assignment_4_AFM_Simulator_Report.pdf`) | done |

@@ -8,7 +8,7 @@ from typing import Sequence
 import matplotlib.pyplot as plt
 
 from .gui import launch_gui
-from .materials import SURFACES, list_surfaces
+from .materials import SURFACES, effective_hamaker_j, list_surfaces
 from .plot import (
     plot_afm_dashboard,
     plot_mode_and_surface_comparison,
@@ -28,24 +28,28 @@ def format_terminal_report(outputs: AFMOutputs) -> str:
     if outputs.contact_diag is not None:
         cd = outputs.contact_diag
         mode_lines = [
-            f"    Mode                        : Contact Mode (constant normal force)",
-            f"    Normal force F              : {cd.normal_force_nn:.2f} nN",
+            "    Mode                        : Contact Mode (constant load)",
+            f"    Normal force F              : {cd.normal_force_nn:.2f} nN "
+            f"(F_t = {cd.transition_force_nn:.1f} nN)",
+            f"    Contact regime              : {cd.regime_label}",
             f"    Reduced modulus E*          : {cd.reduced_modulus_gpa:.4f} GPa",
-            f"    Flat-plane indentation d0   : {cd.flat_indentation_nm:.3f} nm",
+            f"    Flat-plane indentation d0   : {cd.flat_indentation_nm:.3f} nm "
+            f"(a0/R = {cd.a_over_r_ratio:.3f})",
             f"    Mean / Max indentation      : {cd.mean_indentation_nm:.3f} / "
             f"{cd.max_indentation_nm:.3f} nm",
-            f"    Hertz contact radius a0     : {cd.contact_radius_nm:.3f} nm",
         ]
     else:
         nc = outputs.noncontact_diag
         assert nc is not None
         mode_lines = [
-            f"    Mode                        : Non-Contact Mode (vdW force gradient)",
+            "    Mode                        : Non-Contact Mode (vdW gradient)",
             f"    Tip-surface distance d      : {nc.hover_distance_nm:.2f} nm",
+            f"    Combined Hamaker A_12       : "
+            f"{nc.effective_hamaker_j * 1e20:.2f} x 10^-20 J",
             f"    Attractive vdW force |F|    : {nc.vdw_force_nn:.4f} nN",
             f"    vdW force gradient |dF/dz|  : {nc.vdw_gradient_n_m:.4e} N/m",
-            f"    Lateral sensing scale d_eff : {nc.lateral_scale_nm:.2f} nm",
-            f"    Attractive elastic pull-up  : {nc.vdw_pullup_nm:.4f} nm",
+            f"    Lateral footprint d_eff     : {nc.lateral_scale_nm:.2f} nm "
+            f"(c = {nc.nc_coupling_c:.1f})",
         ]
 
     lines = [
@@ -57,21 +61,20 @@ def format_terminal_report(outputs: AFMOutputs) -> str:
         f"       - Young's modulus E_s    : {mat.youngs_modulus_mpa:.1f} MPa "
         f"(nu = {mat.poissons_ratio:.2f})",
         f"       - Random surface seed    : {surf.seed} "
-        f"({surf.scan_size_nm:.0f} x {surf.scan_size_nm:.0f} nm, "
-        f"{inp.grid_n}x{inp.grid_n} px)",
+        f"({surf.scan_size_nm:.0f}x{surf.scan_size_nm:.0f} nm, "
+        f"{inp.grid_n}x{inp.grid_n} px, dx={surf.pixel_size_nm:.2f} nm)",
         f"       - Target avg roughness   : Ra = {inp.roughness_ra_nm:.2f} nm",
         f"    2. Tip sharpness            : R_tip = {inp.tip_radius_nm:.2f} nm "
-        f"({sharpness_label(inp.tip_radius_nm)}, "
-        f"cone = {inp.cone_half_angle_deg:.1f} deg)",
+        f"({sharpness_label(inp.tip_radius_nm)}, cone={inp.cone_half_angle_deg:.0f} deg)",
         "----------------------------------------------------------------------",
         "  OPERATING MODE & TIP-SAMPLE PHYSICS:",
         *mode_lines,
         "----------------------------------------------------------------------",
         "  WHITEBOARD OUTPUTS:",
         f"    1. Real Topography (input)  : Ra = {surf.ra_nm:.2f} nm, "
-        f"Rq = {surf.rq_nm:.2f} nm, Rz = {surf.rz_nm:.2f} nm",
+        f"Rq = {surf.rq_nm:.2f} nm, Rt = {surf.rt_nm:.2f} nm",
         f"    2. AFM-Measured Topography  : Ra = {outputs.measured_ra_nm:.2f} nm, "
-        f"Rq = {outputs.measured_rq_nm:.2f} nm, Rz = {outputs.measured_rz_nm:.2f} nm",
+        f"Rq = {outputs.measured_rq_nm:.2f} nm, Rt = {outputs.measured_rt_nm:.2f} nm",
         f"    3. Difference Map (meas-in) : Mean bias = {err.mean_bias_nm:+.2f} nm, "
         f"RMSE = {err.rmse_nm:.2f} nm",
         f"                                  MAE = {err.mae_nm:.2f} nm, "
@@ -102,8 +105,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--roughness-nm",
         type=float,
-        default=12.0,
-        help="Target average surface roughness Ra in nm (default: 12.0).",
+        default=10.0,
+        help="Target average surface roughness Ra in nm (default: 10.0).",
     )
     parser.add_argument(
         "--mode",
@@ -115,20 +118,20 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--distance-nm",
         type=float,
-        default=5.0,
-        help="Tip-surface hover distance in nm for non-contact mode (default: 5.0).",
+        default=4.0,
+        help="Tip-surface distance in nm for non-contact mode (default: 4.0).",
     )
     parser.add_argument(
         "--force-nn",
         type=float,
-        default=15.0,
-        help="Normal force acting on the tip in nN for contact mode (default: 15.0).",
+        default=12.0,
+        help="Normal force acting on the tip in nN for contact mode (default: 12.0).",
     )
     parser.add_argument(
         "--tip-radius-nm",
         type=float,
-        default=10.0,
-        help="Tip sharpness given as apex radius in nm (default: 10.0).",
+        default=15.0,
+        help="Tip sharpness given as apex radius in nm (default: 15.0).",
     )
     parser.add_argument(
         "--cone-angle-deg",
@@ -145,8 +148,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--grid-n",
         type=int,
-        default=128,
-        help="Number of grid pixels per axis (default: 128).",
+        default=256,
+        help="Number of grid pixels per axis (default: 256).",
     )
     parser.add_argument(
         "--seed",
@@ -164,7 +167,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--compare-out",
         type=str,
         default="",
-        help="Optional PNG path for the 4-panel parametric comparison figure.",
+        help="Optional PNG path for the parametric comparison figure.",
     )
     parser.add_argument(
         "--mechanics-out",
@@ -193,10 +196,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.list_surfaces:
         print("Available AFM Surface Presets:")
         for key, mat in SURFACES.items():
+            a_12 = effective_hamaker_j(mat)
             print(
                 f"  - {key:<6s}: {mat.label:<42s} "
                 f"E={mat.youngs_modulus_mpa:.1f} MPa, nu={mat.poissons_ratio:.2f}, "
-                f"A_H={mat.hamaker_j:.1e} J"
+                f"A_12={a_12 * 1e20:.2f}e-20 J"
             )
         return 0
 
@@ -226,7 +230,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Saved AFM dashboard figure -> {args.out}")
 
     if args.compare_out:
-        fig_cmp = plot_mode_and_surface_comparison(out_path=args.compare_out, seed=args.seed)
+        fig_cmp = plot_mode_and_surface_comparison(
+            out_path=args.compare_out, seed=args.seed
+        )
         plt.close(fig_cmp)
         print(f"Saved parametric comparison figure -> {args.compare_out}")
 

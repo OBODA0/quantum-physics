@@ -49,16 +49,15 @@ def build_tip_kernel(
     tip_radius_nm: float,
     cone_half_angle_deg: float = 18.0,
     max_height_span_nm: float = 150.0,
-    max_half_pixels: int = 32,
+    max_half_pixels: int = 64,
 ) -> np.ndarray:
     """Construct a 2D discrete structuring kernel t(u, v) >= 0 in nm."""
     theta = math.radians(float(cone_half_angle_deg))
     r_tan = float(tip_radius_nm) * math.cos(theta)
     t_tan = float(tip_radius_nm) * (1.0 - math.sin(theta))
     if max_height_span_nm <= t_tan:
-        r_max = math.sqrt(
-            max(2.0 * tip_radius_nm * max_height_span_nm - max_height_span_nm ** 2, 0.0)
-        )
+        rad_term = 2.0 * tip_radius_nm * max_height_span_nm - max_height_span_nm ** 2
+        r_max = math.sqrt(max(rad_term, 0.0))
     else:
         r_max = r_tan + (max_height_span_nm - t_tan) * math.tan(theta)
 
@@ -68,7 +67,6 @@ def build_tip_kernel(
     ux, uy = np.meshgrid(coords, coords, indexing="xy")
     r = np.hypot(ux, uy)
     kernel = tip_profile_nm(r, tip_radius_nm, cone_half_angle_deg)
-    # Guarantee exact zero at the apex center
     kernel[half_px, half_px] = 0.0
     return kernel
 
@@ -91,8 +89,6 @@ def dilate_surface_with_tip(
         cone_half_angle_deg=cone_half_angle_deg,
         max_height_span_nm=span,
     )
-    # scipy grey_dilation computes max(z(x-u, y-v) + structure(u, v)).
-    # Because our tip kernel is symmetric, passing -kernel yields exact dilation.
     return np.asarray(
         grey_dilation(z, structure=-kernel, mode="nearest"),
         dtype=float,
@@ -103,8 +99,8 @@ def sharpness_label(tip_radius_nm: float) -> str:
     """Return a concise human-readable label for tip sharpness."""
     if tip_radius_nm <= 5.0:
         return "Ultra-sharp"
-    if tip_radius_nm <= 12.0:
+    if tip_radius_nm <= 15.0:
         return "Sharp (standard Si)"
-    if tip_radius_nm <= 25.0:
+    if tip_radius_nm <= 28.0:
         return "Moderate"
     return "Blunt / worn"

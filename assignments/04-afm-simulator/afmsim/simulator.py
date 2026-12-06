@@ -15,7 +15,6 @@ from .physics import (
 )
 from .surface import SurfaceMap, compute_roughness_metrics, generate_random_surface
 
-
 VALID_MODES = ("contact", "noncontact")
 
 
@@ -24,15 +23,16 @@ class AFMInputs:
     """Complete parameter set matching all classroom whiteboard inputs."""
 
     surface: str = "soft"               # "hard" or "soft"
-    roughness_ra_nm: float = 12.0       # average surface roughness Ra (nm)
+    roughness_ra_nm: float = 10.0       # average surface roughness Ra (nm)
     mode: str = "contact"               # "contact" or "noncontact"
-    distance_nm: float = 5.0            # tip-surface distance (non-contact, nm)
-    force_nn: float = 15.0              # normal force on tip (contact, nN)
-    tip_radius_nm: float = 10.0         # tip sharpness: apex radius (nm)
+    distance_nm: float = 4.0            # tip-surface distance (non-contact, nm)
+    force_nn: float = 12.0              # normal force on tip (contact, nN)
+    tip_radius_nm: float = 15.0         # tip sharpness: apex radius (nm)
     cone_half_angle_deg: float = 18.0   # conical shank half-angle (deg)
     scan_size_nm: float = 500.0         # square scan area side length (nm)
-    grid_n: int = 128                   # pixels per axis
-    corr_length_nm: float = 28.0        # surface correlation length (nm)
+    grid_n: int = 256                   # pixels per axis (dx = 1.96 nm)
+    corr_length_nm: float = 22.0        # surface correlation length (nm)
+    nc_coupling_c: float = 0.5          # phenomenological non-contact factor c
     seed: int = 42                      # RNG seed for random surface
 
 
@@ -59,7 +59,7 @@ class AFMOutputs:
     difference_map_nm: np.ndarray
     measured_ra_nm: float
     measured_rq_nm: float
-    measured_rz_nm: float
+    measured_rt_nm: float
     errors: ErrorMetrics
     contact_diag: ContactDiagnostics | None
     noncontact_diag: NonContactDiagnostics | None
@@ -130,10 +130,11 @@ def simulate_afm(inputs: AFMInputs) -> AFMOutputs:
             distance_nm=inputs.distance_nm,
             tip_radius_nm=inputs.tip_radius_nm,
             cone_half_angle_deg=inputs.cone_half_angle_deg,
+            nc_coupling_c=inputs.nc_coupling_c,
         )
 
     diff_map = z_meas - real_surface.height_nm
-    ra_m, rq_m, rz_m = compute_roughness_metrics(z_meas)
+    ra_m, rq_m, rt_m = compute_roughness_metrics(z_meas)
     errors = _compute_errors(real_surface.height_nm, z_meas, real_surface.ra_nm, ra_m)
 
     norm_inputs = AFMInputs(
@@ -147,6 +148,7 @@ def simulate_afm(inputs: AFMInputs) -> AFMOutputs:
         scan_size_nm=float(inputs.scan_size_nm),
         grid_n=int(inputs.grid_n),
         corr_length_nm=float(inputs.corr_length_nm),
+        nc_coupling_c=float(inputs.nc_coupling_c),
         seed=int(inputs.seed),
     )
 
@@ -158,7 +160,7 @@ def simulate_afm(inputs: AFMInputs) -> AFMOutputs:
         difference_map_nm=diff_map,
         measured_ra_nm=ra_m,
         measured_rq_nm=rq_m,
-        measured_rz_nm=rz_m,
+        measured_rt_nm=rt_m,
         errors=errors,
         contact_diag=contact_diag,
         noncontact_diag=noncontact_diag,

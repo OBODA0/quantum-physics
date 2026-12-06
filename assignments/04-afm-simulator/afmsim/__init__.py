@@ -5,6 +5,7 @@ from .materials import (
     SURFACES,
     SurfaceMaterial,
     TipMaterial,
+    effective_hamaker_j,
     get_surface_material,
     list_surfaces,
     reduced_modulus_pa,
@@ -14,6 +15,8 @@ from .physics import (
     NonContactDiagnostics,
     hertz_contact_radius_nm,
     hertz_indentation_nm,
+    hertz_sneddon_indentation_nm,
+    hertz_transition_force_nn,
     simulate_contact_mode,
     simulate_noncontact_mode,
     vdw_sphere_plane_force_nn,
@@ -21,7 +24,12 @@ from .physics import (
 )
 from .simulator import AFMInputs, AFMOutputs, ErrorMetrics, simulate_afm
 from .surface import SurfaceMap, compute_roughness_metrics, generate_random_surface
-from .tip import build_tip_kernel, dilate_surface_with_tip, sharpness_label, tip_profile_nm
+from .tip import (
+    build_tip_kernel,
+    dilate_surface_with_tip,
+    sharpness_label,
+    tip_profile_nm,
+)
 
 __all__ = [
     "AFMInputs",
@@ -37,10 +45,13 @@ __all__ = [
     "build_tip_kernel",
     "compute_roughness_metrics",
     "dilate_surface_with_tip",
+    "effective_hamaker_j",
     "generate_random_surface",
     "get_surface_material",
     "hertz_contact_radius_nm",
     "hertz_indentation_nm",
+    "hertz_sneddon_indentation_nm",
+    "hertz_transition_force_nn",
     "list_surfaces",
     "reduced_modulus_pa",
     "sharpness_label",

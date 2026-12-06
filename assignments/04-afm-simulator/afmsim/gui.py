@@ -24,7 +24,6 @@ class AFMSimulatorGUI:
 
         cfg = initial or AFMInputs()
 
-        # Left control panel
         ctrl = ttk.Frame(root, padding=10)
         ctrl.pack(side=tk.LEFT, fill=tk.Y)
 
@@ -42,19 +41,29 @@ class AFMSimulatorGUI:
         sf_frame = ttk.Frame(ctrl)
         sf_frame.pack(fill=tk.X, pady=(2, 8))
         ttk.Radiobutton(
-            sf_frame, text="Hard (72 GPa)", value="hard",
-            variable=self.surface_var, command=self.run_simulation,
+            sf_frame,
+            text="Hard (72 GPa)",
+            value="hard",
+            variable=self.surface_var,
+            command=self.run_simulation,
         ).pack(side=tk.LEFT, padx=(0, 8))
         ttk.Radiobutton(
-            sf_frame, text="Soft (50 MPa)", value="soft",
-            variable=self.surface_var, command=self.run_simulation,
+            sf_frame,
+            text="Soft (120 MPa)",
+            value="soft",
+            variable=self.surface_var,
+            command=self.run_simulation,
         ).pack(side=tk.LEFT)
 
         # 2. Average surface roughness Ra
         self.ra_var = tk.DoubleVar(value=cfg.roughness_ra_nm)
         self._add_slider(
-            ctrl, "2. Avg. Surface Roughness Ra (nm):",
-            self.ra_var, 2.0, 35.0, 0.5,
+            ctrl,
+            "2. Avg. Surface Roughness Ra (nm):",
+            self.ra_var,
+            2.0,
+            35.0,
+            0.5,
         )
 
         # Random surface seed + button
@@ -77,12 +86,18 @@ class AFMSimulatorGUI:
         mode_frame = ttk.Frame(ctrl)
         mode_frame.pack(fill=tk.X, pady=(2, 8))
         ttk.Radiobutton(
-            mode_frame, text="Contact", value="contact",
-            variable=self.mode_var, command=self._on_mode_change,
+            mode_frame,
+            text="Contact",
+            value="contact",
+            variable=self.mode_var,
+            command=self._on_mode_change,
         ).pack(side=tk.LEFT, padx=(0, 14))
         ttk.Radiobutton(
-            mode_frame, text="Non-Contact", value="noncontact",
-            variable=self.mode_var, command=self._on_mode_change,
+            mode_frame,
+            text="Non-Contact",
+            value="noncontact",
+            variable=self.mode_var,
+            command=self._on_mode_change,
         ).pack(side=tk.LEFT)
 
         ttk.Separator(ctrl, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=6)
@@ -90,27 +105,39 @@ class AFMSimulatorGUI:
         # 4. Tip Distance (non-contact mode)
         self.dist_var = tk.DoubleVar(value=cfg.distance_nm)
         self.dist_scale = self._add_slider(
-            ctrl, "4. Tip-Surface Distance d (nm, Non-Contact):",
-            self.dist_var, 1.5, 30.0, 0.5,
+            ctrl,
+            "4. Tip-Surface Distance d (nm, Non-Contact):",
+            self.dist_var,
+            1.5,
+            30.0,
+            0.5,
         )
 
         # 5. Force on Tip (contact mode)
         self.force_var = tk.DoubleVar(value=cfg.force_nn)
         self.force_scale = self._add_slider(
-            ctrl, "5. Normal Force F (nN, Contact):",
-            self.force_var, 0.5, 50.0, 0.5,
+            ctrl,
+            "5. Normal Force F (nN, Contact):",
+            self.force_var,
+            0.5,
+            50.0,
+            0.5,
         )
 
         # 6. Tip Sharpness (radius R_tip)
         self.tip_var = tk.DoubleVar(value=cfg.tip_radius_nm)
         self._add_slider(
-            ctrl, "6. Tip Sharpness — Radius R_tip (nm):",
-            self.tip_var, 2.0, 60.0, 1.0,
+            ctrl,
+            "6. Tip Sharpness — Radius R_tip (nm):",
+            self.tip_var,
+            2.0,
+            60.0,
+            1.0,
         )
 
-        ttk.Button(
-            ctrl, text="Re-run Simulation", command=self.run_simulation
-        ).pack(fill=tk.X, pady=(10, 8))
+        ttk.Button(ctrl, text="Re-run Simulation", command=self.run_simulation).pack(
+            fill=tk.X, pady=(10, 8)
+        )
 
         self.status_var = tk.StringVar(value="")
         ttk.Label(
@@ -118,10 +145,19 @@ class AFMSimulatorGUI:
             textvariable=self.status_var,
             font=("Consolas", 9),
             justify=tk.LEFT,
-            wraplength=255,
+            wraplength=260,
         ).pack(anchor=tk.W, pady=(6, 0))
 
-        # Right plot area
+        self.regime_var = tk.StringVar(value="")
+        self.regime_label = ttk.Label(
+            ctrl,
+            textvariable=self.regime_var,
+            font=("Segoe UI", 9, "bold"),
+            justify=tk.LEFT,
+            wraplength=260,
+        )
+        self.regime_label.pack(anchor=tk.W, pady=(6, 0))
+
         plot_frame = ttk.Frame(root)
         plot_frame.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True)
         self.fig = Figure(figsize=(11.4, 7.6), dpi=96)
@@ -193,6 +229,24 @@ class AFMSimulatorGUI:
             f"Max |Err| : {err.max_abs_error_nm:.2f} nm\n"
             f"Pearson r : {err.pearson_r:.4f}"
         )
+        if outputs.contact_diag is not None:
+            cd = outputs.contact_diag
+            is_sneddon = "Sneddon" in cd.regime_label
+            self.regime_var.set(
+                f"Regime: {cd.regime_label}\n"
+                f"(a0/R = {cd.a_over_r_ratio:.2f}, F_t = {cd.transition_force_nn:.1f} nN)"
+            )
+            self.regime_label.configure(
+                foreground="#b91c1c" if is_sneddon else "#166534"
+            )
+        else:
+            nc = outputs.noncontact_diag
+            assert nc is not None
+            self.regime_var.set(
+                f"Non-contact vdW (0 indent)\n"
+                f"d_eff = {nc.lateral_scale_nm:.1f} nm"
+            )
+            self.regime_label.configure(foreground="#1d4ed8")
 
 
 def launch_gui(initial: AFMInputs | None = None) -> None:
