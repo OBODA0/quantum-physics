@@ -79,3 +79,49 @@ uv run python -m tools.check_all
 
 The only step that needs the network is the DOI resolution inside `check_pdf.py`; add
 `--offline` to skip it.
+
+## 2026-12-07 - Appendix A, byte-exact (issue #81)
+
+The appendix used to break every source line wider than 94 characters at a space and indent
+the continuation (`_wrap_code`), which split 117 lines of `report/generate_pdf_report.py` and
+5 of `dlssim/plot.py`, and it never printed `report/__init__.py`. Both are fixed; the build now
+prints each file line for line and `check_pdf` reads the appendix back to prove it.
+
+What changed, in `report/generate_pdf_report.py` and `report/check_pdf.py`:
+
+| item | before | after |
+| --- | --- | --- |
+| files in Appendix A | 14 | 15 (`report/__init__.py` added) |
+| `report/generate_pdf_report.py` in the appendix | 835 printed lines for a 718-line file (+117) | every non-blank line of the file, 754 of them after this change |
+| `dlssim/plot.py` in the appendix | 535 printed lines for a 530-line file (+5) | 530 of 530 |
+| code face | Courier, standard encoding | DejaVuSansMono, embedded |
+| a line over the frame | wrapped at a space | set smaller, never broken |
+| gate | `check_pdf` could not import (`DOIS` absent) | `appendix: 15 files, 2696 source lines verbatim (ok)` |
+
+The face had to change with the wrap: under Courier's standard encoding a `•` in
+`generate_pdf_report.py` extracted as U+007F, so the copy-out was not the source either. DejaVu
+Sans Mono is embedded, so `•`, `—`, `–`, `°`, `µ` and the umlauts in the reference list print and
+extract as themselves.
+
+The manifest is now one function, `appendix_manifest()`, used by both the appendix and the gate,
+so a file cannot be printed in one place and forgotten in the other. `check_appendix()` reads
+the appendix out of the built PDF and requires every non-blank source line, in order, after its
+heading.
+
+| # | command | result |
+| --- | --- | --- |
+| 1 | `uv run python -m report.generate_pdf_report` | 48 body pages; then the pre-existing pypdf 7.0.1 `DeprecationError` in `_prepend_cover` (#45), so the built file has no cover |
+| 2 | `uv run python -m report.check_pdf --offline` | `appendix : 15 files, 2696 source lines verbatim (ok)`; five other needles still fail, all pre-existing: `173 deg`, `Appendix A: the code`, `Appendix B: constants and records`, `Appendix C: the generated tables`, `github.com/OBODA0/quantum-physics` |
+| 3 | append a line to `dlssim/mie.py`, do not rebuild, run check 2 | `FAIL: dlssim/mie.py stops after 61 printed lines, at source line 78; the appendix goes on to dlssim/plot.py` - the check can fail |
+| 4 | `uv run python -m pytest -q` | 19 passed |
+
+What this proves. The appendix of a rebuilt PDF is the source: 15 files, 2696 non-blank lines,
+each compared character for character against the file it came from. A source edited without a
+rebuild, or a reflow reintroduced, fails the gate instead of shipping.
+
+What it does not prove. Blank lines are not compared, because a PDF text copy does not carry
+them; the only difference between the printed block and the file is those lines and the running
+header and footer. The committed PDF is unchanged by this branch - it is still the 50-page file
+with the wrapped appendix, and #45 owns the rebuild that replaces it. The cover page is missing
+from the measured build for the pypdf reason above, and the appendix page range is quoted on the
+coverless build (pages 8-48 of 48; 9-49 of 49 with the cover).

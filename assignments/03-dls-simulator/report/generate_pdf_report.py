@@ -18,9 +18,9 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from reportlab.platypus import (
+    Flowable,
     Image,
     Paragraph,
-    Preformatted,
     SimpleDocTemplate,
     Table,
     TableStyle,
@@ -111,6 +111,10 @@ REFERENCE_URLS = [
     "https://doi.org/10.1063/1.555581",
     "https://doi.org/10.1364/AO.12.000555",
     "https://openlibrary.org/isbn/9781498754286",
+]
+
+DOIS = [
+    url.removeprefix("https://doi.org/") for url in REFERENCE_URLS if "doi.org/" in url
 ]
 
 
@@ -226,7 +230,7 @@ def styles() -> dict:
         "code": ParagraphStyle(
             "Code",
             parent=base["Normal"],
-            fontName="Courier",
+            fontName="DejaVuSansMono",
             fontSize=6.4,
             leading=7.8,
         ),
@@ -368,47 +372,90 @@ def linked_reference(text: str, url: str) -> str:
     return text
 
 
-def _wrap_code(text: str, width: int = 94) -> str:
-    lines = []
-    for raw in text.splitlines():
-        if len(raw) <= width:
-            lines.append(raw)
-            continue
-        indent = len(raw) - len(raw.lstrip(" "))
-        prefix = " " * (indent + 4)
-        line = raw
-        while len(line) > width:
-            cut = line.rfind(" ", indent + 1, width + 1)
-            if cut <= indent:
-                cut = width
-            lines.append(line[:cut].rstrip())
-            line = prefix + line[cut:].lstrip()
-        lines.append(line)
-    return "\n".join(lines)
+APPENDIX_SCRIPTS = ["__init__.py", "tables.py", "generate_pdf_report.py"]
+
+
+def appendix_manifest() -> list[tuple[str, pathlib.Path]]:
+    """Files Appendix A prints, in order, as (printed heading, source path)."""
+    entries = [
+        (f"dlssim/{path.name}", path)
+        for path in sorted((REPO_ROOT / "dlssim").glob("*.py"))
+    ]
+    entries += [(f"report/{name}", HERE / name) for name in APPENDIX_SCRIPTS]
+    return entries
+
+
+class CodeBlock(Flowable):
+    """One source file, printed line for line, with no line ever re-wrapped.
+
+    A line wider than the frame is set in a smaller monospace size instead of
+    being broken, so the printed block extracts back to the source it came from.
+    """
+
+    def __init__(self, lines: list[str], style) -> None:
+        super().__init__()
+        self.lines = list(lines)
+        self.style = style
+
+    def wrap(self, availWidth: float, availHeight: float) -> tuple[float, float]:
+        self.width = availWidth
+        self.height = self.style.leading * len(self.lines)
+        return self.width, self.height
+
+    def _size(self, line: str) -> float:
+        base = self.style.fontSize
+        if not line:
+            return base
+        width = pdfmetrics.stringWidth(line, self.style.fontName, base)
+        if width <= self.width:
+            return base
+        return base * self.width / width
+
+    def split(self, availWidth: float, availheight: float) -> list:
+        keep = int(availheight / self.style.leading)
+        if keep < 1:
+            return []
+        return [
+            CodeBlock(self.lines[:keep], self.style),
+            CodeBlock(self.lines[keep:], self.style),
+        ]
+
+    def draw(self) -> None:
+        style = self.style
+        text = self.canv.beginText(style.leftIndent, self.height - style.fontSize)
+        for line in self.lines:
+            text.setFont(style.fontName, self._size(line), style.leading)
+            text.textLine(line)
+        self.canv.drawText(text)
 
 
 def code_appendix(story, s) -> None:
     story.append(Paragraph("Appendix A: the complete Python source code", s["h1"]))
     story.append(
         Paragraph(
-            "This appendix embeds all 12 Python source modules comprising the "
-            "<font face=\"Courier\">dlssim/</font> simulation package (including "
-            "Stokes-Einstein diffusion, Siegert autocorrelation, Rayleigh-Gans-Debye "
-            "optical weighting, ISO 22412 cumulants, NNLS size inversion, CLI, and GUI) "
-            "followed by the report table and PDF build scripts (tables.py and "
-            "generate_pdf_report.py). Every source line is formatted strictly to at "
-            "most 94 characters to preserve layout and prevent breaking during copying.",
+            "This appendix prints the source of the simulator and of the two scripts "
+            "that build this document. First the <font face=\"Courier\">dlssim/</font> "
+            "package, all 12 modules (Stokes-Einstein diffusion, Siegert "
+            "autocorrelation, Rayleigh-Gans-Debye optical weighting, ISO 22412 "
+            "cumulants, NNLS size inversion, CLI, and GUI); then the three files of "
+            "the <font face=\"Courier\">report/</font> package that build this "
+            "document: <font face=\"Courier\">__init__.py</font>, "
+            "<font face=\"Courier\">tables.py</font> and "
+            "<font face=\"Courier\">generate_pdf_report.py</font>. The report "
+            "package's other modules are tooling for figures, captures and gates, "
+            "not part of what is printed here. Each file is reproduced exactly as "
+            "committed: no line is re-wrapped, shortened or stripped of its "
+            "indentation, and a line wider than the "
+            "130-column frame is set in a smaller monospace size rather than broken. "
+            "Copying a block out of the PDF returns every printed line character for "
+            "character; only blank separator lines are lost, because a PDF text copy "
+            "does not carry them.",
             s["body"],
         )
     )
-    for path in sorted((REPO_ROOT / "dlssim").glob("*.py")):
-        story.append(Paragraph(f"dlssim/{path.name}", s["h2"]))
-        story.append(Preformatted(_wrap_code(path.read_text(encoding="utf-8")), s["code"]))
-    for script_name in ["tables.py", "generate_pdf_report.py"]:
-        script_path = HERE / script_name
-        if script_path.exists():
-            story.append(Paragraph(f"report/{script_name}", s["h2"]))
-            story.append(Preformatted(_wrap_code(script_path.read_text(encoding="utf-8")), s["code"]))
+    for heading, path in appendix_manifest():
+        story.append(Paragraph(heading, s["h2"]))
+        story.append(CodeBlock(path.read_text(encoding="utf-8").splitlines(), s["code"]))
 
 
 def build() -> None:
