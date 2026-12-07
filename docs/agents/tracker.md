@@ -59,9 +59,11 @@ list, on the project board and in a session:
 
 - An issue has **exactly one parent**. GitHub refuses a second, so reparent by removing the old
   parent before adding the new one, never by creating a duplicate issue.
-- Only levels 1–3 appear on the project board. A step is not a board item and is not a frontier
-  ticket: it exists so the progress of one ticket is visible and so two sessions do not collide
-  inside it.
+- Every level appears on the project board: GitHub's auto-add workflow adds a new sub-issue to the
+  effort's project as soon as it is created, steps included. Read the board grouped by **Parent
+  issue**, or the flat list hides the tree it belongs to.
+- A step is not a frontier ticket: it exists so the progress of one ticket is visible and so two
+  sessions do not collide inside it. A ticket is claimed; its steps are worked under it.
 - Steps are created when a ticket is claimed, not for the whole map in advance: a step nobody will
   read this week is noise, and a step written before the ticket is understood is usually wrong.
 - Every level carries the effort's `effort:` label, so one filter still returns one effort.
