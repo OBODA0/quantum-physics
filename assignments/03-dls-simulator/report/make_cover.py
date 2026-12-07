@@ -9,6 +9,12 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
+# The cover is a fixed vector page, so this date is a constant and not the build date:
+# a build has to be byte-identical whenever it is run. It is the date the submission was
+# assembled, and the same date is recorded in VERIFICATION.md; change both together when
+# the PDF is rebuilt for a new submission.
+SUBMISSION_DATE = "07.12.2026"
+
 HERE = pathlib.Path(__file__).resolve().parent
 TARGET = HERE / "cover.pdf"
 LOGO_PATH = HERE / "figures" / "agu_logo.png"
@@ -45,7 +51,7 @@ def generate_cover() -> None:
 
     # Date
     c.setFont("DejaVuSans-Bold", 12)
-    c.drawCentredString(width / 2.0, 395, "Submitted on: 15.11.2026")
+    c.drawCentredString(width / 2.0, 395, f"Submitted on: {SUBMISSION_DATE}")
 
     # Student Names & IDs
     c.drawCentredString(width / 2.0, 305, "Students:")

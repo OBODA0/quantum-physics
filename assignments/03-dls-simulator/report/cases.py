@@ -18,12 +18,15 @@ INTERCEPT_BETA: float = 0.85    # coherence factor of the modelled instrument
 PDI_LIMIT: float = 0.20         # the class page's "if PDI < 0.2" criterion
 
 # ---------------------------------------------------------------- parameter sets
+# The report's base case: the case Figures 1-3 show and the captions quote (fitted PDI
+# 0.1433, exact 0.1164, D_z 59.5 nm). It is also the CLI's and the GUI's default
+# (dlssim/cli.py, dlssim/gui.py), so the captures and the prose describe one sample.
 BASE = dict(
     solvent="water",
     particle_ri=1.590,
     size_nm=50.0,
     size_std_rel=0.12,
-    aggregation=0.08,
+    aggregation=0.14,
     temperature_c=25.0,
     wavelength_nm=WAVELENGTH_NM,
     angle_deg=ANGLE_DEG,
