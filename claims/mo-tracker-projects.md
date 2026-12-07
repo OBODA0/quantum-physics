@@ -1,0 +1,4 @@
+- task:   Tracker: one Projects board per effort, so each assignment has its section
+- owner:  Oboda (started 2026-12-07 08:50)
+- files:  docs/agents/tracker.md § The board
+- release: deleted by the commit that finishes it
