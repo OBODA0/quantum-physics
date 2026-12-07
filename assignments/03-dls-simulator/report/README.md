@@ -51,7 +51,9 @@ gate both read `numbers_source.py`, so those numbers cannot drift.
 | file | shows | in the PDF | drawn by |
 | --- | --- | --- | --- |
 | `figures/fig_chain.png` | the optical bench and the signal chain | Figure 1 | `measurement_chain()` |
-| `figures/gui_screenshot.png` | the Tk interface running the base case | Figure 2 | `capture_gui.py` (a capture, checked in) |
+| `figures/gui_screenshot.png` | the Tk interface running the base case, whole window | the record the two crops come from | `capture_gui.py` (a capture, checked in) |
+| `figures/gui_inputs.png` | the input column of that window, cut in two and set side by side | Figure 2, top | `capture_gui.py`, measured crop |
+| `figures/gui_outputs.png` | the results panel of the same window | Figure 2, bottom | `capture_gui.py`, measured crop |
 | `figures/fig_cli.png` | three CLI sessions, rendered from the program's own output | Figure 3 | `cli_transcript()` |
 | `figures/fig_dashboard.png` | the four-panel dashboard, base case | Figure 4 | `base_dashboard()` |
 | `figures/fig_inversion.png` | recovered against input size, errors, truth against recovery | Figure 5 | `inversion_validation()` |
@@ -66,6 +68,15 @@ capture is a photograph of the running program, not a build product: it is check
 a screen capture is not reproducible pixel-for-pixel, and
 `uv run python -m report.capture_gui` regenerates it on a virtual X display (Xvfb + Tk +
 ImageMagick), so a capture never touches a desktop session.
+
+Figure 2 is printed as the two crops, not as the whole window: at the 174 mm the page allows,
+the window's text would land at 3 pt, which no one can read at 100 %. Each crop is placed so
+that its 6x13 px text lands at 8-9 pt, and the cut positions are measured from the capture
+(the plot canvas edge, the blank run nearest the middle of the input column, the results
+panel's own fill colour) rather than typed in, so the script survives a layout tweak. The
+window is captured at twice its interactive size on a virtual server at twice the dpi; because
+that only works if the Tk that draws the widgets has fontconfig, `capture_gui.py` refuses to
+run on a Tk that has a single, unscalable font and says so.
 
 ## Tables
 
