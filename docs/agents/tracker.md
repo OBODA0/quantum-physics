@@ -18,11 +18,32 @@ gh issue list --label wayfinder:map --state open
 ## Tickets
 
 A ticket is a child issue of the map, or of a phase issue that is itself a child of the map. Every
-ticket carries exactly one `wayfinder:<type>` label: `research`, `prototype`, `grilling` or `task`.
-Nothing else. No triage labels.
+ticket carries exactly one `wayfinder:<type>` label: `research`, `prototype`, `grilling` or `task`,
+and exactly one `effort:` label (next section). Nothing else. No triage labels.
 
-A **phase** issue is a container, labelled `wayfinder:phase`. It is never worked as a ticket; its
-children are. Phases exist so a long effort reads as four or five groups in the GitHub UI.
+## The effort tag
+
+Four efforts share this repository and more than one may be worked at the same time, by different
+people and different agents. Every map, phase and ticket carries **exactly one** `effort:` label, set
+when the map is charted, so the four never read as one queue.
+
+| Label | Effort | Map |
+|---|---|---|
+| `effort:p1-carbon-dots` | EE4005 Project I, carbon dots | #3 |
+| `effort:p2-fabrication` | EE4005 Project II, fabrication | its own map when it opens |
+| `effort:a3-dls` | Assignment 3, DLS simulator (Canvas 3125) | #38 |
+| `effort:a4-afm` | Assignment 4, AFM simulator (Canvas 3126) | its own map when it opens |
+
+- One effort label per issue, never two. A ticket carries the label of the map it hangs under.
+- A new effort gets its label in the same pass that creates its map:
+  `gh label create effort:<slug> --description "<effort>" --color <hex>`.
+- Filter before you work, and never read the whole list as your own backlog:
+  `gh issue list --state open --label effort:p1-carbon-dots`.
+- The board repeats the tag on every item and every card, so a card and its issue match by tag
+  alone. The board is still not a source of truth.
+
+A **phase** issue is a container, labelled `wayfinder:phase` and its effort's label. It is never
+worked as a ticket; its children are. Phases exist so a long effort reads as four or five groups in the GitHub UI.
 
 Create a ticket:
 
