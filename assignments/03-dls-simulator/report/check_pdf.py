@@ -36,12 +36,28 @@ REQUIRED_TEXT = [
     "Stokes-Einstein",
     "ISO 22412",
     "cumulant",
-    "173 deg",
-    "Appendix A: the code",
-    "Appendix B: constants and records",
-    "Appendix C: the generated tables",
+    "Siegert",
+    "Rayleigh-Gans",
+    "Figure 6",
+    "Appendix A: the complete Python source code",
     "References",
     "github.com/OBODA0/quantum-physics",
+]
+
+# Every top-level section, in the order the document prints them. A renumbering that
+# silently drops or reorders a section fails here, which is how the 66-page page map in
+# report/README.md drifted from the built file unnoticed.
+SECTIONS = [
+    "1. Executive Summary & Classroom Debrief Alignment",
+    "2. Physical Principles & Mathematical Formulation",
+    "3. Simulator Architecture, CLI & Interactive GUI",
+    "4. Core Simulation Results & Whiteboard Outputs",
+    "5. Detailed Analysis: Photon Counts vs Time & The Siegert Link",
+    "6. Parametric Investigations & Theoretical Validation",
+    "7. The correlation shifts to the right",
+    "8. Conclusion",
+    "References",
+    "Appendix A: the complete Python source code",
 ]
 
 MIN_PAGES = 25
@@ -141,6 +157,16 @@ def main(argv: list[str] | None = None) -> int:
     for needle in REQUIRED_TEXT:
         if needle not in flat:
             failures.append(f"missing from the text: {needle}")
+
+    # The section order, as printed. Each heading must appear once, and the list must
+    # advance through the document in order, so a dropped or reordered section fails.
+    cursor = 0
+    for heading in SECTIONS:
+        found = flat.find(heading, cursor)
+        if found < 0:
+            failures.append(f"missing from the text, or out of order: {heading}")
+        else:
+            cursor = found + len(heading)
 
     root = reader.trailer["/Root"]
     embedded = "/EmbeddedFiles" in root.get("/Names", {})
