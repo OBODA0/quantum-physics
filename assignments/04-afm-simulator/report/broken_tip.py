@@ -239,7 +239,17 @@ def main() -> None:
             ax.set_title(title, fontsize=9)
             ax.set_xlabel("x (nm)", fontsize=8)
             if c_i == 0:
-                ax.set_ylabel(f"{MODE_TITLE[mode]}\ny (nm)", fontsize=9)
+                ax.set_ylabel("y (nm)", fontsize=9)
+                ax.annotate(
+                    MODE_TITLE[mode],
+                    xy=(-0.26, 0.5),
+                    xycoords="axes fraction",
+                    rotation=90,
+                    va="center",
+                    ha="center",
+                    fontsize=10,
+                    annotation_clip=False,
+                )
             else:
                 ax.set_yticklabels([])
             fig.colorbar(im, ax=ax, shrink=0.82, label=cbar_label, pad=0.01, extend="both")
@@ -274,7 +284,17 @@ def main() -> None:
                          f"RMSE {runs[(mode, radius)].errors.rmse_nm:.2f} nm", fontsize=9)
             ax.set_xlabel("x (nm)", fontsize=8)
             if c_i == 0:
-                ax.set_ylabel(f"{MODE_TITLE[mode]}\ny (nm)", fontsize=9)
+                ax.set_ylabel("y (nm)", fontsize=9)
+                ax.annotate(
+                    MODE_TITLE[mode],
+                    xy=(-0.26, 0.5),
+                    xycoords="axes fraction",
+                    rotation=90,
+                    va="center",
+                    ha="center",
+                    fontsize=10,
+                    annotation_clip=False,
+                )
             else:
                 ax.set_yticklabels([])
             fig.colorbar(im, ax=ax, shrink=0.82, label="z_meas - z_real (nm)", pad=0.01, extend="both")
