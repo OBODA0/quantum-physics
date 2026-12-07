@@ -18,7 +18,17 @@ import urllib.request
 
 from pypdf import PdfReader
 
-from .generate_pdf_report import DOIS, PDF_PATH
+from .generate_pdf_report import DOIS, PDF_PATH, appendix_manifest
+
+APPENDIX_START = "Appendix A: the complete Python source code"
+
+FILE_HEADING = re.compile(r"^(dlssim|report)/[\w.]+\.py$")
+
+# Running header, footer and page number: printed on every page, not source.
+FURNITURE = re.compile(
+    r"^(Assignment 3: Dynamic Light Scattering \(DLS\) Simulation|"
+    r"Nanotechnology / Quantum Physics — DLS Simulator|Page \d+ of \d+)$"
+)
 
 REQUIRED_TEXT = [
     "Assignment 3",
@@ -46,6 +56,72 @@ def _resolve(doi: str, timeout: float = 20.0) -> tuple[bool, str]:
         return code == 1, f"handle responseCode {code}"
     except Exception as error:                      # noqa: BLE001 - reported, not raised
         return False, f"{type(error).__name__}: {error}"
+
+
+def check_appendix(reader) -> tuple[list[str], str]:
+    """Every file the manifest names is printed, line for line, verbatim.
+
+    The appendix is a transcription of the sources, so this reads it back: the
+    heading must be present, then each non-blank source line must appear in
+    order, character for character. A re-wrapped, re-indented or truncated line
+    fails here, which is how this drifted before. Blank lines cannot be checked,
+    because a PDF text copy does not carry them.
+    """
+    failures: list[str] = []
+    pages, started = [], False
+    for page in reader.pages:
+        text = page.extract_text() or ""
+        if APPENDIX_START in text:
+            started = True
+        if started:
+            pages.append(text)
+    if not started:
+        return ["the appendix does not start: " + APPENDIX_START], ""
+    printed = [
+        line.rstrip()
+        for line in "\n".join(pages).splitlines()
+        if line.strip() and not FURNITURE.match(line.strip())
+    ]
+
+    cursor = 0
+    verbatim = 0
+    manifest = appendix_manifest()
+    for heading, path in manifest:
+        if not path.exists():
+            failures.append(f"the manifest names {heading}, which is not on disk")
+            continue
+        while cursor < len(printed) and printed[cursor] != heading:
+            cursor += 1
+        if cursor == len(printed):
+            failures.append(f"the appendix does not print {heading}")
+            continue
+        cursor += 1
+        source = path.read_text(encoding="utf-8").splitlines()
+        printed_for_file = 0
+        for number, line in enumerate(source, start=1):
+            line = line.rstrip()
+            if not line:
+                continue
+            if cursor >= len(printed):
+                failures.append(f"{heading} stops at source line {number}")
+                break
+            if printed[cursor] != line:
+                if FILE_HEADING.match(printed[cursor]):
+                    failures.append(
+                        f"{heading} stops after {printed_for_file} printed lines, at "
+                        f"source line {number}; the appendix goes on to "
+                        f"{printed[cursor]}"
+                    )
+                else:
+                    failures.append(
+                        f"{heading} line {number}: printed {printed[cursor]!r}, "
+                        f"source {line!r}"
+                    )
+                break
+            cursor += 1
+            printed_for_file += 1
+            verbatim += 1
+    return failures, f"{len(manifest)} files, {verbatim} source lines verbatim"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -86,9 +162,14 @@ def main(argv: list[str] | None = None) -> int:
     if external_files:
         failures.append("non-URL actions: " + ", ".join(external_files))
 
+    appendix_failures, appendix_note = check_appendix(reader)
+    failures.extend(appendix_failures)
+
     print(f"file             : {PDF_PATH.name}")
     print(f"pages            : {len(reader.pages)}")
     print(f"characters       : {len(flat)}")
+    print(f"appendix         : {appendix_note or 'no appendix'}"
+          f" ({'ok' if not appendix_failures else 'FAIL'})")
     print(f"embedded files   : {'yes' if embedded else 'none'}")
     print(f"URI links        : {link_count}")
 
