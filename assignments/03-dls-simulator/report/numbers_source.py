@@ -7,9 +7,15 @@ with the model that produced it. Every value here must appear literally in the b
 
 from __future__ import annotations
 
+import functools
+from dataclasses import dataclass
+
 import numpy as np
 
-from .cases import BASE, row, run
+from dlssim.simulator import DLSOutputs
+
+from .cases import (BASE, INTERCEPT_BETA, SHIFT_AGGREGATIONS, SHIFT_SIZE_STD_REL,
+                    SHIFT_SIZES_NM, row, run)
 from .size_study import rows as size_rows
 from .tables import (aggregation_rows, angle_rows, noise_rows, noisy_inversion_rows,
                      polydispersity_rows, refractive_index_rows, solvent_rows)
@@ -114,6 +120,179 @@ def quoted_numbers() -> dict[str, str]:
     }
 
 
+# ---------------------------------------------------------------- section 6: the shift
+# The curves of Figure 6, measured once. The figure draws these outputs and prints these
+# strings; ``report/check_numbers.py`` reads the printed block back out of the PNG and
+# refuses it when it does not match the model, so a caption cannot type a value by hand.
+
+
+@dataclass(frozen=True)
+class ShiftCurve:
+    """One correlation curve of Figure 6 and the numbers printed beside it."""
+
+    key: str
+    case: dict
+    outputs: DLSOutputs        # kept so the figure plots exactly what was measured
+    label: str                 # panel label, mathtext, built from the case
+    tau_half_s: float          # measured on the plotted curve: g2 - 1 = beta / 2
+    gamma_bar_s_inv: float
+    tau_c_s: float
+    diffusion_um2_s: float
+    z_avg_nm: float
+    pdi: float
+    gamma_k: str
+    diffusion_text: str
+    pdi_text: str
+    tau_half_us_text: str
+
+
+def half_decay_s(outputs: DLSOutputs) -> float:
+    """Lag time where g2(tau) - 1 falls to beta / 2, interpolated in log tau.
+
+    beta is the intercept the run used. The crossing must lie inside the sampled grid;
+    a curve that is already below beta / 2 at its first sample would make the marker a
+    guess, so that raises instead.
+    """
+    tau = np.asarray(outputs.autocorrelation.tau_s, dtype=float)
+    y = np.asarray(outputs.autocorrelation.g2_minus_1, dtype=float)
+    target = float(outputs.inputs.intercept_beta) / 2.0
+    below = np.nonzero(y < target)[0]
+    if below.size == 0 or int(below[0]) == 0:
+        raise ValueError("g2 - 1 does not cross beta / 2 inside the lag grid")
+    i = int(below[0])
+    x0, x1 = np.log(tau[i - 1]), np.log(tau[i])
+    y0, y1 = y[i - 1], y[i]
+    return float(np.exp(x0 + (target - y0) * (x1 - x0) / (y1 - y0)))
+
+
+def _shift_specs() -> list[tuple[str, str, dict]]:
+    specs = [(f"size{int(round(size))}", f"{size:.0f} nm",
+              dict(size_nm=float(size), size_std_rel=SHIFT_SIZE_STD_REL, aggregation=0.0))
+             for size in SHIFT_SIZES_NM]
+    for alpha in SHIFT_AGGREGATIONS:
+        specs.append((f"agg{int(round(alpha * 100)):02d}", f"$\\alpha$ = {alpha:.2f}",
+                      dict(size_nm=50.0, size_std_rel=SHIFT_SIZE_STD_REL,
+                           aggregation=float(alpha))))
+    return specs
+
+
+@functools.lru_cache(maxsize=1)
+def _shift_curves() -> tuple[ShiftCurve, ...]:
+    curves = []
+    for key, label, overrides in _shift_specs():
+        case = dict(BASE)
+        case.update(overrides)
+        outputs = run(**overrides)
+        cum = outputs.cumulants
+        tau_half = half_decay_s(outputs)
+        gamma = float(cum.gamma_bar_s_inv)
+        curves.append(ShiftCurve(
+            key=key,
+            case=case,
+            outputs=outputs,
+            label=label,
+            tau_half_s=tau_half,
+            gamma_bar_s_inv=gamma,
+            tau_c_s=1.0 / max(gamma, 1.0e-12),
+            diffusion_um2_s=float(cum.z_avg_diffusion_m2_s) * 1e12,
+            z_avg_nm=float(cum.z_average_nm),
+            pdi=float(cum.pdi),
+            gamma_k=f"{gamma / 1e3:.2f}",
+            diffusion_text=f"{float(cum.z_avg_diffusion_m2_s) * 1e12:.2f}",
+            pdi_text=f"{float(cum.pdi):.3f}",
+            tau_half_us_text=f"{tau_half * 1e6:.1f}",
+        ))
+    return tuple(curves)
+
+
+def shift_curves() -> list[ShiftCurve]:
+    """The Figure 6 curves in plot order: the size sweep, then the aggregation sweep."""
+    return list(_shift_curves())
+
+
+def _curve(key: str) -> ShiftCurve:
+    return next(curve for curve in _shift_curves() if curve.key == key)
+
+
+def figure_numbers() -> dict[str, str]:
+    """The numbers Figure 6 itself prints, as strings.
+
+    These are exactly the values in ``shift_table()``: the four per-curve columns and the
+    two half-decay ratios. ``report/check_numbers.py`` looks for each of them in the block
+    the PNG carries.
+    """
+    size_20 = _curve("size20")
+    size_120 = _curve("size120")
+    agg_00 = _curve("agg00")
+    agg_25 = _curve("agg25")
+    numbers = {
+        "shift_tau_half_ratio_120_20": f"{size_120.tau_half_s / size_20.tau_half_s:.2f}",
+        "shift_tau_half_ratio_agg": f"{agg_25.tau_half_s / agg_00.tau_half_s:.2f}",
+    }
+    for curve in _shift_curves():
+        numbers[f"shift_{curve.key}_gamma_k"] = curve.gamma_k
+        numbers[f"shift_{curve.key}_diffusion"] = curve.diffusion_text
+        numbers[f"shift_{curve.key}_pdi"] = curve.pdi_text
+        numbers[f"shift_{curve.key}_tau_half_us"] = curve.tau_half_us_text
+    return numbers
+
+
+def quoted_shift_numbers() -> dict[str, str]:
+    """Every number section 6 quotes from Figure 6's cases, printed on it or not."""
+    size_20 = _curve("size20")
+    size_120 = _curve("size120")
+    agg_00 = _curve("agg00")
+    agg_25 = _curve("agg25")
+    numbers = dict(figure_numbers())
+    numbers.update({
+        "shift_q_nm_inv": f"{size_20.outputs.q_nm_inv:.5f}",
+        "shift_beta": f"{float(size_20.case['intercept_beta']):.2f}",
+        "shift_z_ratio_120_20": f"{size_120.z_avg_nm / size_20.z_avg_nm:.2f}",
+        "shift_z_ratio_agg": f"{agg_25.z_avg_nm / agg_00.z_avg_nm:.2f}",
+        "shift_pdi_ratio_agg": f"{agg_25.pdi / agg_00.pdi:.1f}",
+        "shift_z_agg25_nm": f"{agg_25.z_avg_nm:.2f}",
+        "shift_z_agg00_nm": f"{agg_00.z_avg_nm:.2f}",
+        "shift_pdi_agg25": f"{agg_25.pdi:.3f}",
+        "shift_pdi_agg00": f"{agg_00.pdi:.3f}",
+    })
+    for curve in _shift_curves():
+        numbers[f"shift_{curve.key}_tau_c_us"] = f"{curve.tau_c_s * 1e6:.1f}"
+        numbers[f"shift_{curve.key}_z_nm"] = f"{curve.z_avg_nm:.1f}"
+        numbers[f"shift_{curve.key}_clusters"] = (
+            f"{1.0 - float(curve.outputs.distribution.monomer_intensity_frac):.3f}")
+    return numbers
+
+
+def shift_table() -> list[str]:
+    """The block Figure 6 prints, as ASCII lines.
+
+    The figure embeds these exact lines in the PNG's ``ShiftNumbers`` text chunk and
+    ``report/check_numbers.py`` compares them with a fresh recomputation.
+    """
+    def plane(curve: ShiftCurve) -> str:
+        """The curve label as plain ASCII, for the PNG text chunk and the console."""
+        return curve.label.replace("$\\alpha$", "a")
+
+    header = (f"{'curve':<11}{'Gamma/1e3 s^-1':>15}{'D_z/um2 s^-1':>14}"
+              f"{'PDI':>7}{'tau_half/us':>13}")
+    lines = [header]
+    for curve in _shift_curves():
+        lines.append(f"{plane(curve):<11}{curve.gamma_k:>15}{curve.diffusion_text:>14}"
+                     f"{curve.pdi_text:>7}{curve.tau_half_us_text:>13}")
+    agg_00 = _curve("agg00")
+    agg_25 = _curve("agg25")
+    size_20 = _curve("size20")
+    size_120 = _curve("size120")
+    lines.append("")
+    lines.append(f"tau_half({plane(size_120)} / {plane(size_20)}) = "
+                 f"{size_120.tau_half_s / size_20.tau_half_s:.2f}")
+    lines.append(f"tau_half({plane(agg_25)} / {plane(agg_00)}) = "
+                 f"{agg_25.tau_half_s / agg_00.tau_half_s:.2f}")
+    return lines
+
+
 if __name__ == "__main__":
     for name, value in quoted_numbers().items():
         print(f"{name:28s} {value}")
+    print()
+    print("\n".join(shift_table()))

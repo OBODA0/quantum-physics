@@ -20,8 +20,10 @@ from reportlab.pdfgen import canvas
 from reportlab.platypus import (
     Flowable,
     Image,
+    KeepTogether,
     Paragraph,
     SimpleDocTemplate,
+    Spacer,
     Table,
     TableStyle,
 )
@@ -625,7 +627,8 @@ def build() -> None:
         Paragraph(
             "The simulator is implemented as a modular Python package (<font face=\"Courier\">dlssim</font>, comprising 12 modules). "
             "It features both a robust scriptable command-line interface and an interactive desktop graphical user "
-            "interface built with Tkinter and Matplotlib. Figures 1 and 2 display authentic operating screenshots of both interfaces.",
+            "interface built with Tkinter and Matplotlib. Figures 1 and 2 display authentic operating screenshots of both "
+            "interfaces; Figure 2 is cut into its two text panels so that its labels stay legible at 100 %.",
             s["body"],
         )
     )
@@ -638,12 +641,28 @@ def build() -> None:
             s["caption"],
         )
     )
-    story.append(figure("gui_screenshot.png", width_mm=174))
     story.append(
-        Paragraph(
-            "Figure 2: Authentic desktop capture of the interactive <font face=\"Courier\">dlssim</font> Tkinter GUI, "
-            "providing live slider controls for all 6 inputs and unclipped visualization of all 4 whiteboard outputs.",
-            s["caption"],
+        KeepTogether(
+            [
+                figure("gui_inputs.png", width_mm=174),
+                Spacer(1, 4 * mm),
+                figure("gui_outputs.png", width_mm=150),
+                Paragraph(
+                    "Figure 2: The <font face=\"Courier\">dlssim</font> Tkinter window captured on a virtual display "
+                    "(Xvfb, 1500 x 940) and cut into its two text panels so the labels stay legible at 100 %. "
+                    "Top: the input column in two halves, carrying the six whiteboard inputs (water, "
+                    + IM(r"$n_p = 1.590$") + ", " + IM(r"$d_0 = 50.0\text{ nm}$") + ", "
+                    + IM(r"$\sigma/d_0 = 0.120$") + " lognormal, " + IM(r"$\alpha_{\mathrm{agg}} = 0.140$") + ", "
+                    + IM(r"$T = 25.0\,^\circ\text{C}$") + ") and the live readout "
+                    + IM(r"$D_z = 59.5\text{ nm}$") + ", " + IM(r"$\mathrm{PDI} = 0.1433$") + ". "
+                    "Bottom: the results panel of the same window, listing all four whiteboard outputs: mean photon "
+                    "count 173.6 kcps, " + IM(r"$\bar{\Gamma} = 5743.4\text{ s}^{-1}$") + " and "
+                    + IM(r"$D_z = 8.249\,\mu\text{m}^2/\text{s}$") + ", number 49.3 nm and intensity 86.2 nm, and "
+                    + IM(r"$\mathrm{PDI} = 0.1433$") + " (exact 0.1164). Both panels are crops of one window; "
+                    "no pixel is retouched.",
+                    s["caption"],
+                ),
+            ]
         )
     )
 

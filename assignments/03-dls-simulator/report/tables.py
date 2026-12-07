@@ -1,4 +1,18 @@
-"""Generate publication-quality tables and parameter studies for Assignment 3."""
+"""The sweep tables behind the report.
+
+Two interfaces live here, both fed by the same simulator:
+
+- ``table_*()`` returns the row lists the PDF builder typesets (``generate_pdf_report.py``);
+- ``*_rows()`` returns one dict per case, the interface the figures and ``numbers_source.py``
+  read.
+
+The ``*_rows()`` half was written for the 2026-11-15 build and was dropped by the 0a7a8eb
+merge, which kept an older ``tables.py`` and left ``numbers_source.py`` unimportable. The row
+functions are restored here from 13adc9c (the commit that introduced ``numbers_source.py``);
+only that interface is back. The writer that rebuilt ``tables.md`` from them is not restored
+in this change: the committed ``tables.md`` predates the PDI = mu2 / Gamma^2 correction in
+2e7aa29, so regenerating it changes every quoted PDI and belongs with the PDF rebuild.
+"""
 
 from __future__ import annotations
 
@@ -7,6 +21,10 @@ import math
 from dlssim.autocorrelation import BOLTZMANN_K
 from dlssim.simulator import DLSInputs, simulate_dls
 from dlssim.solvents import SOLVENTS, get_solvent
+
+from .cases import (ALPHA_SWEEP, ANGLES_DEG, NOISE_SEEDS, NOISE_SWEEP, PDI_LIMIT,
+                    RI_SWEEP, SIGMA_SWEEP, SOLVENTS as CASE_SOLVENTS,
+                    TEMPERATURES_C, row, run)
 
 
 def table_solvents_properties() -> list[list[str]]:
@@ -183,3 +201,100 @@ def table_temperature_dependence() -> list[list[str]]:
             f"{tau_c:.3f}",
         ])
     return rows
+
+
+
+# ---------------------------------------------------------------- row interface
+# The same sweeps as one dict per case, for the figures and numbers_source.py.
+# Restored verbatim from 13adc9c; see the module docstring.
+
+def polydispersity_rows() -> list[dict]:
+    """100 nm primary mode, width swept, no aggregation."""
+    out = []
+    for sigma in SIGMA_SWEEP:
+        entry = row(run(size_nm=100.0, size_std_rel=sigma, aggregation=0.0))
+        entry["width_from_pdi"] = (entry["pdi"] / 2.0) ** 0.5
+        out.append(entry)
+    return out
+
+
+def aggregation_rows() -> list[dict]:
+    """100 nm primary mode, sigma/d = 0.10, intensity weight of clusters swept."""
+    out = []
+    for alpha in ALPHA_SWEEP:
+        entry = row(run(size_nm=100.0, size_std_rel=0.10, aggregation=alpha))
+        entry["aggregate_intensity_frac"] = 1.0 - entry["monomer_intensity_frac"]
+        out.append(entry)
+    return out
+
+
+def solvent_rows() -> list[dict]:
+    """100 nm primary mode, sigma/d = 0.10, no aggregation, two solvents x four temperatures."""
+    out = []
+    for solvent in CASE_SOLVENTS:
+        for temperature in TEMPERATURES_C:
+            out.append(row(run(solvent=solvent, temperature_c=temperature,
+                               size_nm=100.0, size_std_rel=0.10, aggregation=0.0)))
+    return out
+
+
+def refractive_index_rows() -> list[dict]:
+    """100 nm primary mode: what the particle refractive index changes and what it does not."""
+    out = []
+    for ri in RI_SWEEP:
+        entry = row(run(particle_ri=ri, size_nm=100.0, size_std_rel=0.10, aggregation=0.0))
+        entry["index_ratio"] = ri / entry["solvent_ri"]
+        out.append(entry)
+    return out
+
+
+def angle_rows() -> list[dict]:
+    """The detector-angle choice: q, the implied size scale, and the measured outputs."""
+    reference = None
+    out = []
+    for angle in ANGLES_DEG:
+        entry = row(run(angle_deg=angle, size_nm=100.0, size_std_rel=0.10, aggregation=0.0))
+        entry["angle_deg"] = angle
+        if reference is None:
+            reference = entry
+        entry["q_rel_pct"] = 100.0 * (entry["q_nm_inv"] / reference["q_nm_inv"] - 1.0)
+        entry["size_scale_rel_pct"] = 100.0 * (reference["q_nm_inv"] / entry["q_nm_inv"] - 1.0)
+        out.append(entry)
+    return out
+
+
+def noise_rows() -> list[dict]:
+    """PDI of a 2 % sample against the correlation noise level, five seeds each."""
+    out = []
+    for level in NOISE_SWEEP:
+        pdies = []
+        z_avgs = []
+        for seed in NOISE_SEEDS:
+            entry = row(
+                run(size_nm=100.0, size_std_rel=0.02, aggregation=0.0,
+                    noise_level=level, rng_seed=seed)
+            )
+            pdies.append(entry["pdi"])
+            z_avgs.append(entry["z_avg_nm"])
+        out.append({
+            "noise_level": level,
+            "pdi_mean": sum(pdies) / len(pdies),
+            "pdi_min": min(pdies),
+            "pdi_max": max(pdies),
+            "pdi_values": pdies,
+            "z_mean": sum(z_avgs) / len(z_avgs),
+        })
+    return out
+
+
+def noisy_inversion_rows() -> list[dict]:
+    """The same inversion, on a curve that carries 1 % correlation noise."""
+    from .size_study import SIZES_NM
+
+    out = []
+    for size in SIZES_NM:
+        entry = row(run(size_nm=size, size_std_rel=0.10, aggregation=0.0, noise_level=0.010))
+        entry["i_error_pct"] = 100.0 * (entry["recovered_i_nm"] - size) / size
+        entry["z_error_pct"] = 100.0 * (entry["z_avg_nm"] - size) / size
+        out.append(entry)
+    return out
