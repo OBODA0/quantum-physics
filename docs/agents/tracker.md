@@ -139,14 +139,29 @@ It takes about half a minute: one API call per open ticket.
 
 ## The board
 
-<https://github.com/users/OBODA0/projects/5> — **Project I: carbon dots**, linked to the
-repository.
+**One Projects board per effort**, linked to this repository and named for what it finishes. A
+teammate opens their own assignment's board and sees only their work:
 
-It is a **mirror**, not a source of truth. Columns: `Todo`, `Blocked`, `In Progress`, `Done`. The 26
-work tickets are items; the map and the five phases are not.
+| project | effort label | items |
+| --- | --- | --- |
+| [#5](https://github.com/users/OBODA0/projects/5) Project I: carbon dots | `effort:p1-carbon-dots` | tickets #10–#37 |
+| [#7](https://github.com/users/OBODA0/projects/7) Assignment 3: DLS | `effort:a3-dls` | tickets #39–#46, #73, #81 |
+
+Create one with:
+
+```bash
+gh project create --owner OBODA0 --title "<what it finishes>" --format json
+gh project link <number> --owner OBODA0 --repo OBODA0/quantum-physics
+gh project item-add <number> --owner OBODA0 --url <issue url>
+```
+
+It is a **mirror**, not a source of truth. The step tickets are items; a map and its phase or task
+containers are not — grouping is what the sub-issue tree is for, and GitHub renders it on the issue
+itself. Project I carries `Todo`, `Blocked`, `In Progress`, `Done`; a new project starts with
+`Todo`, `In Progress`, `Done`, which is enough to read.
 
 The board decides nothing: the frontier query above decides what is takeable. Keep the board honest
-anyway, because a teammate reads it before reading 26 issues:
+anyway, because a teammate reads it before reading the issues:
 
 - claim a ticket -> move it to `In Progress`
 - close it -> move it to `Done`
