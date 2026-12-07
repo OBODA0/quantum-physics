@@ -1,0 +1,4 @@
+- task:   Assignment 3: reconcile the Canvas brief (assignment 3125) with the in-class transcription
+- owner:  Oboda (started 2026-12-07 08:11)
+- files:  assignments/03-dls-simulator/docs/brief_intake.md, assignments/03-dls-simulator/TASK.md
+- release: deleted by the commit that finishes it
