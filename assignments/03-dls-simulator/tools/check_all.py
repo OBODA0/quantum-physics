@@ -15,6 +15,7 @@ STEPS = [
     ("tests", [sys.executable, "-m", "pytest", "-q"]),
     ("figures", [sys.executable, "-m", "report.make_figures"]),
     ("tables", [sys.executable, "-m", "report.tables"]),
+    ("shift", [sys.executable, "-m", "report.shift_figure"]),
     ("size", [sys.executable, "-m", "report.size_study"]),
     ("pdf", [sys.executable, "-m", "report.generate_pdf_report"]),
     ("gate", [sys.executable, "-m", "report.check_pdf"]),

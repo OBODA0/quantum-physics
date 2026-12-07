@@ -79,3 +79,60 @@ uv run python -m tools.check_all
 
 The only step that needs the network is the DOI resolution inside `check_pdf.py`; add
 `--offline` to skip it.
+
+## 2026-12-07 - Figure 6, the rightward shift (issue #43)
+
+`report/shift_figure.py` draws `report/figures/fig_shift.png` from four cases that all share
+the instrument settings in `report/cases.py` (water, 25 C, 173 deg, 632.8 nm, one q, beta
+0.85): d0 = 20, 50, 120 nm with no clusters, and alpha = 0 against 0.25 at d0 = 50 nm. The
+d0 = 50 nm, alpha = 0 curve is drawn in both panels, so the two sweeps share it. Each curve
+carries its half-decay point (g2 - 1 = beta / 2, interpolated in log tau), and the legend
+prints Gamma-bar, D_z, PDI and tau_1/2 for that curve; the same block is embedded in the PNG
+as the `ShiftNumbers` text chunk.
+
+| # | command | result |
+| --- | --- | --- |
+| 1 | `uv run python -m pytest -q` | 24 passed |
+| 2 | `uv run python -m report.shift_figure` | wrote `report/figures/fig_shift.png`; printed the block below |
+| 3 | `uv run python -m report.check_numbers` | `PASS: Figure 6 prints 22 numbers that match the model`; the PDF leg still fails 53 of 66 (below) |
+| 4 | the same gate on a PNG whose block was edited by hand (16.42 -> 16.99) | `FAIL: fig_shift.png: the printed block is stale at line 2 ...` - the check can fail |
+
+The block the gate compares:
+
+```
+curve       Gamma/1e3 s^-1  D_z/um2 s^-1    PDI  tau_half/us
+20 nm                16.42         23.58  0.010         21.1
+50 nm                 6.58          9.45  0.010         52.7
+120 nm                2.77          3.98  0.010        125.3
+a = 0.00              6.58          9.45  0.010         52.7
+a = 0.25              5.24          7.53  0.240         68.8
+
+tau_half(120 nm / 20 nm) = 5.93
+tau_half(a = 0.25 / a = 0.00) = 1.30
+```
+
+What it proves. At fixed q the half-decay moves right by 5.93x when the diameter moves by
+6x, and z-average by 5.93x (20.80 -> 123.27 nm): the shift is the inverse-diameter law acting
+on the lag axis, measured on the curve, not asserted. Turning 25 % of the scattered intensity
+into clusters at the same d0 moves the half-decay right by only 1.30x while PDI goes from
+0.010 to 0.240 and the z-average to 65.12 nm: a cluster is not a bigger particle, and the
+cumulant PDI is what separates the two.
+
+What it does not prove. tau_1/2 is interpolated between samples of a 220-point log grid, so
+it carries a grid error of about 0.1 %; it is not an instrument precision. Nothing here is
+compared with a measured correlation function. The half-decay marker is a property of the
+simulated curve as sampled, and the script raises rather than snapping the marker when the
+grid does not bracket beta / 2.
+
+Two pre-existing defects this change does not fix, both recorded in `TASK.md`:
+
+1. **`numbers_source.py` was unimportable on `main`.** The `0a7a8eb` merge kept an older
+   `report/tables.py` and dropped the `*_rows()` interface that `numbers_source.py`,
+   `make_figures.py` and `check_numbers.py` import, so the number gate could not start. The
+   row functions are restored from `13adc9c`; only that interface is back, and the writer
+   that regenerated `tables.md` from them is not, because the committed `tables.md` predates
+   the PDI = mu2 / Gamma^2 correction in `2e7aa29`.
+2. **The PDF leg of `check_numbers` fails 53 of 66 numbers on the committed PDF.** That was
+   measured before this change (the committed 50-page PDF is not the build `check_numbers`
+   was written against); this change neither causes nor worsens it. The rebuild that adds
+   section 6 also rebuilds the PDF and is where those 53 are resolved.
