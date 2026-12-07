@@ -45,6 +45,39 @@ when the map is charted, so the four never read as one queue.
 A **phase** issue is a container, labelled `wayfinder:phase` and its effort's label. It is never
 worked as a ticket; its children are. Phases exist so a long effort reads as four or five groups in the GitHub UI.
 
+## The shape of a map
+
+Four levels, each a native GitHub sub-issue of the one above it, so the same tree reads in the issue
+list, on the project board and in a session:
+
+| Level | What it is | Label | Example (#3, Project I) |
+|---|---|---|---|
+| 1 | the major issue: one per effort, named for finishing it | `wayfinder:map` | #3 |
+| 2 | the bigger groups inside it; never worked themselves | `wayfinder:phase` | #5 Phase 0 |
+| 3 | the tickets: one decision or one piece of work | `wayfinder:<type>` | #15 Buy the kit |
+| 4 | the steps inside a ticket | `wayfinder:step` | #102 Confirm the lab's items |
+
+- An issue has **exactly one parent**. GitHub refuses a second, so reparent by removing the old
+  parent before adding the new one, never by creating a duplicate issue.
+- Only levels 1–3 appear on the project board. A step is not a board item and is not a frontier
+  ticket: it exists so the progress of one ticket is visible and so two sessions do not collide
+  inside it.
+- Steps are created when a ticket is claimed, not for the whole map in advance: a step nobody will
+  read this week is noise, and a step written before the ticket is understood is usually wrong.
+- Every level carries the effort's `effort:` label, so one filter still returns one effort.
+
+Create a step and hang it under its ticket (the API wants the **child's** database id, not the
+parent's):
+
+```bash
+gh issue create --title "<step>" --body-file /tmp/step.md \
+  --label wayfinder:step --label effort:p1-carbon-dots
+CID=$(gh api repos/OBODA0/quantum-physics/issues/<step> --jq .id)
+gh api -X POST repos/OBODA0/quantum-physics/issues/<task>/sub_issues -F sub_issue_id=$CID
+```
+
+Read the tree back at any level with `gh api repos/OBODA0/quantum-physics/issues/<n>/sub_issues`.
+
 Create a ticket:
 
 ```bash

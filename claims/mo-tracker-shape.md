@@ -1,4 +1,0 @@
-- task:   Tracker: the four-level shape, and steps as sub-issues of a ticket
-- owner:  Oboda (started 2026-12-07 08:52)
-- files:  docs/agents/tracker.md § The shape of a map (new), § Tickets
-- release: deleted by the commit that finishes it
