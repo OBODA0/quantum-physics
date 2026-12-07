@@ -2,6 +2,9 @@
 
 Course: EE4005 Nano- and Micro-Scale System Design (Fall 2026).
 Brief source: In-class whiteboard design assignment (2026-12-03).
+Graded brief of record: Canvas 3126, "Assignment 4: AFM", due 2026-12-09 23:59 +03 — quoted
+verbatim, with the record and the submission state, in
+[`docs/brief_intake.md`](docs/brief_intake.md).
 
 ## Whiteboard Requirements
 

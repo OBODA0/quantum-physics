@@ -1,4 +1,0 @@
-- task:   Assignment 4: record the Canvas brief of record (Canvas 3126) as `docs/brief_intake.md`
-- owner:  Oboda (started 2026-12-07 08:23)
-- files:  assignments/04-afm-simulator/docs/brief_intake.md (new), assignments/04-afm-simulator/TASK.md (one link to it)
-- release: deleted by the commit that finishes it
