@@ -1,0 +1,4 @@
+- task:   Project II: scaffold `project-fabrication-sim/` and register it in AGENTS.md § Where things live
+- owner:  Oboda (started 2026-12-07 08:16)
+- files:  AGENTS.md § Where things live (one row), project-fabrication-sim/README.md, project-fabrication-sim/VERIFICATION.md, project-fabrication-sim/plan.md
+- release: deleted by the commit that finishes it
