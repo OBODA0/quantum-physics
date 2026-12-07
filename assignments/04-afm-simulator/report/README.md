@@ -75,6 +75,12 @@ uv sync --frozen                                    # numpy 2.5.5, scipy 1.18.1,
 `uv sync --frozen` installs exactly the versions in the lock and fails rather than resolve a
 different set, so the venv is reproducible from the commit alone.
 
+**tkinter is not a pip package, and the suite needs it.** `uv` cannot install it: Debian and Ubuntu
+need `python3-tk`, Arch needs `tk`, and a uv-managed CPython does not ship it. `afmsim/cli.py`
+imports `gui` at module level, and `tests/test_afmsim.py` imports `afmsim.cli`, so pytest fails to
+collect on a host without tkinter (`ModuleNotFoundError: No module named 'tkinter'`, measured on a
+Debian container). Install the OS package before `pytest`; the report build itself does not use it.
+
 Or from the repository root, with the assignment's `.venv` already built:
 
 ```bash
