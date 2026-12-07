@@ -203,6 +203,10 @@ After the whole run, `git status --porcelain` in the clone names one file: the 3
 `generate_pdf_report.py` writes at its own path, because this record ran it. Nothing else in the
 tree moved — not the figures, not the submitted PDF, not `cover.pdf`.
 
+A third clone of `35644ab` — the commit that first carried this section — was run the same way:
+`RESULT: PASS (3 steps) in 313.5s`, and `submission.py verify` again rebuilt `3783fa…`. The commit
+that carries the paragraph you are reading differs from it only in this file.
+
 ### The two things that stopped it
 
 1. **pypdf 7 removed the call the generator made.** `_prepend_cover` called `merge_page` on a page
