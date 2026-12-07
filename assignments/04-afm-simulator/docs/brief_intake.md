@@ -16,8 +16,9 @@ Two sources, in the order they arrived.
    <https://canvas.agu.edu.tr/courses/741/assignments/3126>. Read 2026-12-07; the response carries
    no `posted_at` key, so the posting time quoted for it is its `created_at`.
 
-The Canvas item is the graded brief: its two clauses are what the marker scores. The whiteboard page
-is where the interface those clauses point at is written down, and it grades nothing.
+The Canvas item is the graded brief: it carries `points_possible` 10.0 and the two clauses carry
+`-(5p)` each. The whiteboard page is where the interface those clauses point at is written down; it
+states no grading and no points.
 
 ## Canvas brief, verbatim
 
@@ -30,9 +31,8 @@ is where the interface those clauses point at is written down, and it grades not
 The description is three `<p>` paragraphs and nothing else — no image, no attachment, no link. The
 quote above is character-identical to the API string except the two trailing `&nbsp;` entities on
 the clause paragraphs, which are dropped here and kept in the raw HTML at the end of this file. The
-leading hyphen and the missing space in `-(5p)` are the source's. The second clause repeats "to"
-from the intro line, which is how the three paragraphs were typed into Canvas; both clauses are
-fragments of the single sentence in line 1.
+leading hyphen, the missing space in `-(5p)` and the "to" repeated from the intro line are the
+source's typography, quoted as they stand.
 
 ## The record
 
@@ -113,12 +113,14 @@ What the repository holds instead:
 
 | # | ask as the graded text words it | artifact in this repository | status on 2026-12-07 |
 | --- | --- | --- | --- |
-| C1a | "present your AFM simulator … include … your code" | PDF Appendix A, "Complete Runnable afmsim Package & Verification Suite", stated there as all 10 `afmsim/` modules plus the test suite | text present in the compiled PDF; that a grader accepts a code listing over a repository link is unproven — ticket #55 |
-| C1b | "the user interface photos" | PDF Figures 1 and 2, captioned "Authentic live Windows PowerShell capture" and "Authentic live Windows desktop capture"; two rasters of 1478×907 and 1455×660 px sit on PDF pages 4-5 (`pdfimages -list`) | present as screen captures. The brief says "photos"; whether a screen capture satisfies the word is not stated by the brief *(inference)* — ticket #55 |
-| C2 | "The AFM tip gets broken during imaging … how the image would look like before and after … how sharpness of the tip changes" | none | absent. The 39 pages mention tip damage twice: "gradual tip blunting are omitted from the equilibrium scan model" (§6) and the label `Blunt / worn`, which `sharpness_label` returns for `tip_radius_nm <= 28.0` (Appendix A) and which the sweep table applies at 40 and 50 nm. That is 5 of the 10 marks — issues #50, #51, #52 |
+| C1a | "present your AFM simulator … include … your code" | PDF Appendix A, "Complete Runnable afmsim Package & Verification Suite", stated there as all 10 `afmsim/` modules plus `tests/test_afmsim.py`, 11 Python files | text present in the compiled PDF; that a grader accepts a code listing over a repository link is unproven — ticket #55 |
+| C1b | "the user interface photos" | PDF Figures 1 and 2, captioned "Authentic live Windows PowerShell capture" and "Authentic live Windows desktop capture"; two rasters of 1478×907 and 1455×660 px sit on PDF page 4, under those captions (`pdfimages -list`) | present as screen captures. The brief says "photos"; whether a screen capture satisfies the word is not stated by the brief *(inference)* — ticket #55 |
+| C2 | "The AFM tip gets broken during imaging … how the image would look like before and after … how sharpness of the tip changes" | none | absent. The 39 pages mention tip damage in two places: "gradual tip blunting are omitted from the equilibrium scan model" (§6) and the label `Blunt / worn`, which `sharpness_label` returns for `tip_radius_nm <= 28.0` (Appendix A) and which the sweep table applies at 40 and 50 nm. That is 5 of the 10 marks — issues #50, #51, #52 |
 
-C1a and C1b are the same clause; a marker scoring it reads the appendix and the two capture pages.
-C2 is a second, independent 5 points, and no artifact in the repository addresses it.
+C1a and C1b are one clause worth 5 points; the artifacts that answer it are the appendix and the two
+capture figures. C2 is the other 5 points, and no artifact in the repository addresses it: `grep` for
+"tip gets broken" and for "broken tip" find nothing, and the only tip-damage text in the 39 pages is
+the two mentions above.
 
 ## Inference index
 
