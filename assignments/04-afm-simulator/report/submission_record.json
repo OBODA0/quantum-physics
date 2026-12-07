@@ -1,0 +1,196 @@
+{
+  "artifact": {
+    "path": "report/Assignment_4_AFM_Simulator_Report_Submitted.pdf",
+    "pages": 42,
+    "pdfinfo_pages": 42,
+    "pdfinfo_pages_line": "Pages:           42",
+    "page_size": "612 x 792 pts (letter)",
+    "bytes": 9756602,
+    "md5": "3783fa1541f37ac013fed31fce9eafc1",
+    "md5sum_line": "3783fa1541f37ac013fed31fce9eafc1  report/Assignment_4_AFM_Simulator_Report_Submitted.pdf"
+  },
+  "numbering": {
+    "rule": "Page n of N on every page, N = the merged document's total",
+    "cover_page": "Page 1 of 42",
+    "last_page": "Page 42 of 42",
+    "appendix_pages": "Page 40 of 42 .. Page 42 of 42"
+  },
+  "parts": {
+    "cover": {
+      "path": "report/cover.pdf",
+      "pages": 1,
+      "md5": "ce11787cda063e27f05a7b37897d35a8"
+    },
+    "base": {
+      "source": "report/generate_pdf_report.py",
+      "pages": 39,
+      "body_pages": 38,
+      "footer_total": 42,
+      "md5_of_build": "ec0016ff8e76652709b28cf1947435a6",
+      "note": "rebuilt into a staging directory; his committed file is not written to"
+    },
+    "base_reference": {
+      "path": "report/Assignment_4_AFM_Simulator_Report.pdf",
+      "pages": 39,
+      "md5": "19061341315b175a6adcaf218d66a9f7",
+      "text_identical_pages": "39/39",
+      "convention": "page text compared with the footer total normalised"
+    },
+    "appendix": {
+      "source": "report/broken_tip_section.py",
+      "first_page": 40,
+      "pages": 3,
+      "headings": [
+        "Appendix B: Broken Tip During Imaging, Before and After",
+        "B.1 The clause, as the brief words it",
+        "B.2 The short answer",
+        "B.3 What is held fixed",
+        "B.4 The six runs the answer rests on",
+        "B.5 Sharpness: one number, and what moves with it",
+        "B.6 Model output and literature expectation, kept apart",
+        "B.7 What this appendix does not model",
+        "B.8 Status of the decision"
+      ]
+    }
+  },
+  "sections": [
+    {
+      "order": 1,
+      "heading": "1. Executive Summary & Design Assignment Alignment",
+      "first_page": 2,
+      "source": "report/generate_pdf_report.py (rebuilt base)",
+      "last_page": 2
+    },
+    {
+      "order": 2,
+      "heading": "2. Physical Principles & Mathematical Formulation",
+      "first_page": 2,
+      "source": "report/generate_pdf_report.py (rebuilt base)",
+      "last_page": 2
+    },
+    {
+      "order": 3,
+      "heading": "3. Simulator Interfaces: Live PowerShell CLI & Tkinter GUI",
+      "first_page": 3,
+      "source": "report/generate_pdf_report.py (rebuilt base)",
+      "last_page": 3
+    },
+    {
+      "order": 4,
+      "heading": "4. Core Simulation Outputs: Real, Measured & Difference Maps",
+      "first_page": 4,
+      "source": "report/generate_pdf_report.py (rebuilt base)",
+      "last_page": 5
+    },
+    {
+      "order": 5,
+      "heading": "5. Independent Verification, Convergence & Parametric Studies",
+      "first_page": 6,
+      "source": "report/generate_pdf_report.py (rebuilt base)",
+      "last_page": 8
+    },
+    {
+      "order": 6,
+      "heading": "6. Limitations, Scope & Practical AFM Considerations",
+      "first_page": 9,
+      "source": "report/generate_pdf_report.py (rebuilt base)",
+      "last_page": 9
+    },
+    {
+      "order": 7,
+      "heading": "7. Conclusion",
+      "first_page": 9,
+      "source": "report/generate_pdf_report.py (rebuilt base)",
+      "last_page": 9
+    },
+    {
+      "order": 8,
+      "heading": "References",
+      "first_page": 9,
+      "source": "report/generate_pdf_report.py (rebuilt base)",
+      "last_page": 9
+    },
+    {
+      "order": 9,
+      "heading": "Appendix A: Complete Runnable afmsim Package & Verification Suite",
+      "first_page": 10,
+      "source": "report/generate_pdf_report.py (rebuilt base)",
+      "last_page": 39
+    },
+    {
+      "heading": "Appendix B: Broken Tip During Imaging, Before and After",
+      "first_page": 40,
+      "source": "report/broken_tip_section.py",
+      "last_page": 40,
+      "order": 10
+    },
+    {
+      "order": 11,
+      "heading": "B.1 The clause, as the brief words it",
+      "first_page": 40,
+      "source": "report/broken_tip_section.py",
+      "last_page": 40
+    },
+    {
+      "order": 12,
+      "heading": "B.2 The short answer",
+      "first_page": 40,
+      "source": "report/broken_tip_section.py",
+      "last_page": 40
+    },
+    {
+      "order": 13,
+      "heading": "B.3 What is held fixed",
+      "first_page": 40,
+      "source": "report/broken_tip_section.py",
+      "last_page": 40
+    },
+    {
+      "order": 14,
+      "heading": "B.4 The six runs the answer rests on",
+      "first_page": 40,
+      "source": "report/broken_tip_section.py",
+      "last_page": 40
+    },
+    {
+      "order": 15,
+      "heading": "B.5 Sharpness: one number, and what moves with it",
+      "first_page": 41,
+      "source": "report/broken_tip_section.py",
+      "last_page": 41
+    },
+    {
+      "order": 16,
+      "heading": "B.6 Model output and literature expectation, kept apart",
+      "first_page": 42,
+      "source": "report/broken_tip_section.py",
+      "last_page": 42
+    },
+    {
+      "order": 17,
+      "heading": "B.7 What this appendix does not model",
+      "first_page": 42,
+      "source": "report/broken_tip_section.py",
+      "last_page": 42
+    },
+    {
+      "order": 18,
+      "heading": "B.8 Status of the decision",
+      "first_page": 42,
+      "source": "report/broken_tip_section.py",
+      "last_page": 42
+    }
+  ],
+  "environment": {
+    "python": "3.14.9",
+    "reportlab": "5.1.3",
+    "pypdf": "7.3.0",
+    "pdfinfo": "pdfinfo",
+    "deterministic": "reportlab.rl_config.invariant = 1, set by generate_pdf_report on import"
+  },
+  "commands": {
+    "build": "uv run python report/submission.py build",
+    "check": "uv run python report/submission.py check",
+    "verify": "uv run python report/submission.py verify"
+  }
+}
