@@ -1,0 +1,4 @@
+- task:   Tracker: one `effort:` tag on every map, phase and ticket
+- owner:  Oboda (started 2026-12-07 08:15)
+- files:  docs/agents/tracker.md § Tickets, § Efforts (new)
+- release: deleted by the commit that finishes it
