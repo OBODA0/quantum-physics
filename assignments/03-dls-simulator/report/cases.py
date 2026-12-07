@@ -44,6 +44,13 @@ ANGLES_DEG = (173.0, 178.0, 90.0)
 NOISE_SWEEP = (0.0, 0.005, 0.010, 0.020)
 NOISE_SEEDS = (1, 2, 3, 4, 5)
 
+# The rightward-shift figure (Figure 6). The size sweep carries no clusters, so a change
+# in d0 is not read through a second mode; the aggregation sweep reuses that d0 = 50 nm
+# curve as its alpha = 0 case, so one curve appears in both panels.
+SHIFT_SIZES_NM = (20.0, 50.0, 120.0)
+SHIFT_AGGREGATIONS = (0.0, 0.25)
+SHIFT_SIZE_STD_REL = 0.10       # the width the report's other sweeps use
+
 
 def run(**overrides) -> DLSOutputs:
     """Simulate one case: the base case with the given overrides."""
