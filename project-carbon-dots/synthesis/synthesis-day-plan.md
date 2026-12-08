@@ -109,7 +109,7 @@ the liquid is 800 W — a 67 % efficiency, normal for a domestic magnetron. The 
 |---|---|
 | Published dose | 1450 W × 6 min = **522 kJ** for 40 mL, i.e. **13.05 kJ per mL** |
 | Our output power | **800 W** |
-| Published dose for the 4.0 mL charge | 13.05 × 4.0 = **52.2 kJ**, which 800 W delivers in 65 s |
+| Published dose for the 4.0 mL charge | 13.05 × 4.0 = **52.2 kJ** |
 | 64 % rung | 0.64 × 52.2 = 33.4 kJ = **42 s** |
 | 101 % rung, the middle | 1.01 × 52.2 = 52.7 kJ = **66 s** |
 | 138 % rung | 1.38 × 52.2 = 72.0 kJ = **90 s** |
