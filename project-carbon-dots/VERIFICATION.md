@@ -33,10 +33,13 @@ What was run, what it proves, what is not verified. One entry per close-out, new
   missing` x2), the same baseline as every commit since `043e4d1`.
 - Ran: `python3 tools/check_tracker_tags.py` -> `ok 123 issues and 15 pull requests, every one names its
   project`.
-- Ran: `grep -rn '2.00 mL\|1.50 mL\|21 / 33 / 45\|0.403' project-carbon-dots/` -> the surviving hits are
-  the **lemon-juice volume of the new charge** (2.00 mL of the 4.00 mL), the **superseded 10:30-16:00
-  table** and the history rows that are marked superseded, and the 400 W/g comparison; no live row
-  carries the old charge.
+- Ran: `grep -rn '2.00 mL\|1.50 mL\|21 / 33 / 45\|0.403' project-carbon-dots/` -> every hit falls into one
+  of four classes, none of them a live charge: the **lemon-juice volume of the new charge** (2.00 mL
+  of the 4.00 mL); the **superseded 10:30-16:00 table** and the history rows that are marked superseded
+  where they stand, including this entry's own sentence that the tube version is superseded; the
+  **400 W/g comparison** that explains the cup's 200 W/g; and the **older dated entries below**, which
+  record the tube design, the 21 / 33 / 45 s default and the 0.403 mL dose as they stood that evening and
+  are deliberately not rewritten. No live row carries the old charge.
 - Changed: `experiment-steps.md` rewritten; `synthesis-day-plan.md` header, §1, §3, §4, §4a, §5, §5a,
   §6, §7, §8, §9, §10, §11, §12, §13 and §14; `route-1-lemon-onion-ammonia.md` §0-§2 and the batch plan;
   `experiment-plan.md` the superseded § Design line and eight decisions rows; `tools/ammonia_match.py`
