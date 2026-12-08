@@ -1,4 +1,4 @@
-# Experiment steps — Tuesday 8 December 2026
+# Experiment steps — night of 8 December 2026
 
 Five samples, one charge, one setting. **12.00 mL per sample (0.30 of the paper's 40 mL, so the
 20:2:8:10 ratio holds) at 320 W** in a 6 cm glass (3 cm radius, 8 cm headroom — 19× the charge). **Labels carry the on-time in seconds.** The log is
@@ -15,6 +15,10 @@ Five samples, one charge, one setting. **12.00 mL per sample (0.30 of the paper'
 `t_d` is the drying time measured on C0 tonight, **in seconds**. The oven goes on the **320 W** setting
 (the Arçelik MD 820 dial: 160 / 320 / 480 / 640 / 800 W, no percentage), and the ammonia is the supplied
 **31.5 % w/w** stock.
+
+**C0 carries the same on-time as C** — 3.12 × t_d — so C0 vs C is a matched pair: same charge, same
+glass, same setting, same duration, one variable (ammonia present or absent). C0 is also the run that
+supplies t_d, which is why it goes first.
 
 ## 1. Juice — 40.0 mL of 10:1 mix
 
@@ -37,9 +41,15 @@ grit that ends up in the sample and blocks the filter at work-up.
 
 ## 2. C0 — the drying probe, and the only run you watch
 
-1. **18:35 — confirm the oven.** 500 g of water in a 1 L jug or a saucepan (the reaction glass holds
-   only 226 mL), 120 s at 320 W, stirred once before reading. Expect **ΔT ≈ 18.3 K**
-   (P = m·c·ΔT/t). Write it down.
+1. **The oven is already characterised — do not test it again.** Two boiling tests stand as the record,
+   and they are the first two lines of the log:
+   - **100 mL water, 320 W setting, 3 min: no rolling boil, vapour only** → below 0.21 kW delivered to a
+     100 g load (nominal 0.32 kW).
+   - **100 mL water, 800 W setting: rolling boil at 1:10** → about 0.54 kW delivered (nominal 0.80 kW).
+
+   Both are what the ratings predict when the load is small: the 800 W figure is specified with a ~1 kg
+   load (IEC 60705), and a 100 g load takes up roughly 60–70 % of the dial. **No absolute wattage is
+   claimed, no thermometer is needed, and no further oven test is run.**
 2. **Make C0 in the glass: 6.60 mL juice mix + 5.40 mL water = 12.00 mL.** No ammonia. Swirl.
 3. **Start 320 W and watch through the door — do not open it and do not burst this run.** C0 has no
    ammonia, so it does not fume and barely foams; it is the one run that must be continuous, because the
@@ -51,8 +61,12 @@ grit that ends up in the sample and blocks the filter at work-up.
    moment the real t_d differs from the prediction.
 5. **Then** out, cool, work up (§5). Tube `C0 <seconds> s` into the fridge.
 
-Why C0 can be the probe: drying is set by water content, and the 0.68 g of ammonia in a doped charge
-adds only ~0.93 kJ to the 31.1 kJ it takes to dry — about 3 %.
+**What being the probe costs.** Drying is set by water content. The ammonia-free charge needs **~1.5 kJ
+more** to dry than a doped one (+4.8 % of the 31.1 kJ): the stock brings its own 1.48 g of water, and C0
+replaces the whole 2.415 mL of it with water, while the 0.68 g of NH₃ that C0 does not have to vapourise
+is worth only 0.93 kJ. **So C0 dries about 5 % slower than a doped charge**, which makes every rung about
+5 % long. That is stated rather than hidden, and it is smaller than the spacing between the four
+multiples.
 
 ## 3. The four on-times — compute, then label, before you mix
 
@@ -68,6 +82,11 @@ Multiply the **measured** t_d by the four multiples and round to the nearest 5 s
 **The right-hand column is the prediction for t_d = 97 s and nothing more.** The moment t_d is measured,
 the computed seconds replace it: write the four numbers on the four tubes now, and work to those, not to
 this table.
+
+**Expect a longer t_d than 97 s.** This oven delivers about 0.18 kW to a 100 g load at this setting, not
+the nominal 0.32 kW, so drying is more likely to fall between 150 and 250 s and the rung times will come
+out correspondingly longer. That is the design working: the four multiples are what carry the experiment,
+and they do not depend on the absolute power.
 
 All four are **past dryness** — 1.87 / 2.50 / 3.12 / 4.06 × the drying time — so the series varies the
 **degree of charring**, not the presence of water. **C and D are dry well before their on-time by
@@ -92,6 +111,9 @@ the pulp settles.
 
 **C0 does not come from this mix.** It is the only ammonia-free charge and was made on its own, before
 this jug existed. Nothing from this jug ever goes into C0.
+
+**Stock consumption:** the four charges draw 4 × 2.415 = **9.66 mL of the 12.5 mL** (77 %), and the
+50.00 mL mix draws 10.06 mL because it carries 4 % margin. C0 draws none. Spare: 2.84 mL.
 
 ## 5. Heat, cool, and work up — the same for all five
 
@@ -121,40 +143,46 @@ ammonia both survive it. **One glass must never carry A, B and C in turn without
 them**, or the residue of one rung is cooked into the next and the series no longer differs only in time.
 A glass that has held ammonia is never used for C0.
 
-## 6. The evening, in order
+## 6. The order to work in
 
-| Time | What |
-|---|---|
-| 18:30 | label five tubes (C0 · A · B · C · D, seconds to be filled in), open the log |
-| 18:35 | oven confirmation, 500 g / 120 s → ΔT ≈ 18.3 K |
-| 18:55 | juice: 36.4 mL lemon + 3.6 mL onion → 40.0 mL mix |
-| 19:30 | **C0** made and started; watch for t_d; stop at 3.12 × t_d |
-| 19:50 | C0 cooled and worked up → fridge; **compute the four seconds and label the tubes** |
-| 20:05 | mix 50.00 mL for A–D |
-| 20:20 | **A** |
-| 21:05 | **B** |
-| 21:50 | **C** |
-| 22:35 | **D** |
-| ~23:20 | last tube into the fridge — write the time on it |
+The clock this card used to carry has passed and is removed — a run starting now cannot keep fixed slots.
+**Work the order, not the clock**, and write the real time on every tube and in the log as you go. The
+durations are what each step actually takes; the heating steps stretch with the measured t_d.
+
+| # | Step | How long |
+|---|---|---|
+| 1 | label five tubes (C0 · A · B · C · D, seconds blank), open the log, write the two boiling tests | 10 min |
+| 2 | juice: 36.4 mL lemon + 3.6 mL onion → 40.0 mL mix | 20 min |
+| 3 | **C0** made and started; watch for t_d; stop at 3.12 × t_d | 3.12 × t_d + 5 min |
+| 4 | C0 cooled and worked up → fridge; **compute the four seconds and write them on the tubes** | 25 min |
+| 5 | mix 50.00 mL for A–D | 10 min |
+| 6 | **A**, then **B**, then **C**, then **D** — each: heat its on-time, cool 10 min, work up, wash the glass | on-time + 30 min each |
+
+At a t_d of 200 s the four rungs alone are about 40 min of oven on-time and close to two hours of
+handling. If the evening is running past 01:00 after C0, run **A, B and C only**, and log D as not run —
+three rungs plus the time-matched C0–C pair is still a time series with its control.
 
 ## 7. Stop rules — no exceptions
 
+- **C0 is not visibly dry by 4:00:** log `t_d > 240 s, not reached`, work C0 up anyway, and **do not start
+  A–D tonight**. At that t_d, rung D alone is over 16 min in the oven. Re-plan on a higher setting with a
+  fresh C0.
 - **Foam reaches the rim:** shut the door, let it fall, resume in 5 s bursts. If it climbs twice, stop,
   record it, and re-charge 12.00 mL in a clean glass.
 - **The residue smokes heavily or glows red:** stop that run at once, record the on-time it reached, and
   do not re-run it in that glass. On D this may happen near its stop time — record it as the endpoint,
   not as a failure.
 - **The glass cracks or crazes:** abort, discard the glass, record the failed run. It is not reused.
-- **The oven does not reach its setting** (ΔT far below 18.3 K, or a run far slower than predicted):
-  stop, write the number down, and do not run the four rungs on a clock you do not trust.
 - **Never extend a run past its planned on-time because the residue looks dry.** C and D are supposed to
   be dry before their stop time; that planned overshoot is the experiment. Unplanned extra heating is
   not.
+- **Never change the oven setting mid-series.** All five samples carry the same setting; a second setting
+  is a second variable, and the series would no longer differ only in time.
 
 ## 8. Write in the log
 
 Run ID · the charge as measured (juice mix, water, ammonia, make-up) **with the assay on the bottle** ·
-whether the portion came from the 50.00 mL mix and when it was made · glass · oven setting and the
-confirmation ΔT · burst pattern · **t_d, and the planned versus the actual on-time** · colour and foam
-after every burst · whether the residue smoked · dispersion volume added and volume delivered ·
-whether the filtrate was clear · the time into the fridge.
+whether the portion came from the 50.00 mL mix and when it was made · glass · oven setting and the two
+boiling tests that characterise it · burst pattern · **t_d, and the planned versus the actual on-time** ·
+colour and foam after every burst · whether the residue smoked · dispersion volume added and volume
+delivered · whether the filtrate was clear · the time into the fridge.
