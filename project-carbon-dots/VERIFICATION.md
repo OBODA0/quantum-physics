@@ -4,7 +4,7 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 
 ## 2026-12-08 - day plan: ammonia basis, procedure of record, batch labels
 
-- Commit: this branch (`mo/day-plan-review-fixes`), review of `0b154bf8` as the trigger.
+- Commit: this branch (`mo/day-plan-review-fixes`), review of `0b154bf8` as the trigger. Follow-up commit on the same branch aligns the prose with the tool's output (5.42 mL, not 5.4) so the document and `ammonia_match.py` cannot disagree.
 - Ran: `python3 project-carbon-dots/tools/ammonia_match.py` -> reference 3.328 M on the w/w reading, 2.239 M on the literal (v/v) reading; matched stock volumes 8.46 / 8.05 / 7.69 mL at 30 / 31.5 / 33 %; 5.42 mL if the label is by volume.
 - Ran: `python3 project-carbon-dots/tools/build_day_plan.py` -> `synthesis-day-plan.pdf`, 9 pages, WeasyPrint 70.0; `--check` reports fresh.
 - Ran: `python3 project-carbon-dots/tools/check_paper.py` -> `2 check(s) failed` (`paper/main.tex missing` x2), identical to the base commit and pre-existing per the 2026-12-02 entry.
