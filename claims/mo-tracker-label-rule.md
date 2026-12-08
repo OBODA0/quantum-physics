@@ -1,4 +1,0 @@
-- task:   Encode the tracker-label rule: every issue and PR carries an effort: label
-- owner:  Oboda (started 2026-12-08 12:45)
-- files:  AGENTS.md § Non-negotiables and § Gates, tools/check_tracker_tags.py, .github/workflows/tracker-labels.yml
-- release: deleted by the commit that finishes it

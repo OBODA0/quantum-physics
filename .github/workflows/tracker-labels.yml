@@ -1,0 +1,33 @@
+name: tracker labels
+
+# An issue or a PR with no effort: label is invisible in the project views. This fails the item
+# instead of letting it drift, so the rule is enforced by the repository rather than remembered.
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled, unlabeled]
+  pull_request:
+    types: [opened, edited, reopened, labeled, unlabeled, ready_for_review]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  effort-label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const payload = context.payload.issue || context.payload.pull_request;
+            const names = (payload.labels || []).map((label) => label.name);
+            if (!names.some((name) => name.startsWith('effort:'))) {
+              core.setFailed(
+                `${context.issue.number} carries no effort: label. Every issue and every pull request ` +
+                `names its project or assignment: effort:p1-carbon-dots, effort:p2-fabrication, ` +
+                `effort:a3-dls or effort:a4-afm. Add one with ` +
+                `gh pr edit ${context.issue.number} --add-label effort:<name>`
+              );
+            }

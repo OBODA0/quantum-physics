@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Every issue and pull request names its project or assignment.
+
+The rule, from AGENTS.md: exactly one of the effort: labels below, set when the item is created.
+Nothing infers it later, because an inferred label is a guess and an untagged item disappears from
+the project views, which is how work gets lost.
+
+    python3 tools/check_tracker_tags.py      # exits 1 and lists every offender
+
+Needs the gh CLI, authenticated, run from the repository root.
+"""
+import json
+import subprocess
+import sys
+
+EFFORTS = (
+    "effort:p1-carbon-dots",
+    "effort:p2-fabrication",
+    "effort:a3-dls",
+    "effort:a4-afm",
+)
+
+
+def gh_json(args):
+    p = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if p.returncode != 0:
+        sys.exit("gh failed: " + (p.stderr or "").strip())
+    return json.loads(p.stdout)
+
+
+def rows():
+    issues = gh_json(["issue", "list", "--state", "all", "--limit", "1000",
+                      "--json", "number,title,labels,state"])
+    prs = gh_json(["pr", "list", "--state", "all", "--limit", "1000",
+                   "--json", "number,title,labels,state"])
+    return issues, prs
+
+
+def main():
+    issues, prs = rows()
+    bad = []
+    for kind, batch in (("issue", issues), ("pull request", prs)):
+        for item in batch:
+            names = [label["name"] for label in item["labels"]]
+            if not any(name in EFFORTS for name in names):
+                bad.append((kind, item["number"], item["state"], item["title"]))
+    if not bad:
+        print(f"tracker labels   ok    {len(issues)} issues and {len(prs)} pull requests, "
+              f"every one names its project")
+        return 0
+    for kind, number, state, title in bad:
+        print(f"{kind} {number} ({state}): no effort: label - {title[:70]}")
+    print(f"{len(bad)} tracker item(s) with no effort: label; "
+          f"every issue and PR names its project or assignment")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
