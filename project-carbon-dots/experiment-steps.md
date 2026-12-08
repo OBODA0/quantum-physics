@@ -16,7 +16,7 @@ read. Every UV-Vis and PL number comes from the TA's session, with the TA's cuve
 6. **19:45** — **Short tube**: the 2.00 mL charge, then **21 s** of heating (16 s on the fallback), in 10 s bursts.
 7. **20:00** — **Middle tube**: the same charge, **33 s** (25 s).
 8. **20:15** — **Long tube**: the same charge, **45 s** (34 s).
-9. **20:45** — Disperse each cooled solid to **3.5 mL total** in **the same 4 mL tube** — no second container: the tube settles, receives the filtrate and is what is handed over. Write the volume actually used in the log.
+9. **20:45** — Disperse each cooled solid to **3.5 mL total** in its own 4 mL tube, then **filter the whole tube through the paper back into that same rinsed tube** — this is the filtration step drawn in Fig. 1 of the paper, before the centrifuge. Charred grit and pulp stay on the paper. Use a **small** filter: a full-size coffee filter holds back about 0.5–1 mL of the 3.5 mL. **Cool first** — never filter hot ammonia solution. Write the volume recovered in the log.
 10. **21:05** — Three tubes into the fridge, 4 °C, dark. Last one in by **21:20**. Write the exact time in the log.
 
 Every run: **10 s on, open the door and vent, 10 s off** — at 2 mL a 20 s burst is most of the run.
@@ -29,8 +29,8 @@ which charge the three tubes take.
 
 ## Wednesday 9 December
 
-11. **13:15** — **Filter the whole tube**, sediment included, through the paper and back into the same rinsed tube. The paper retains the settled aggregates. Decanting the top two thirds first was only ever to protect the paper from clogging, and at 3.5 mL that risk is negligible, so it is not needed.
-12. **13:45** — Hold the filtrate up to the light. Cloudy means the paper was too coarse: let it settle again in the same tube and hand over the top liquid. Write which happened in the log.
+11. **13:15** — Pour off the top liquid into the handover tube, leaving the last few millimetres of sediment behind. **No second filtration** — it was done on Tuesday, and the paper takes liquid with it.
+12. **13:45** — Hold the liquid up to the light. Cloudy means settling was incomplete: settle it again and hand over only the top part. Write which happened in the log.
 13. **14:15** — Photograph the three tubes under **white light**, one frame, same distance and exposure. Write each colour in the log. There is no 365 nm source, so no UV photograph exists.
 14. **14:45** — Print the log and one page: what varied, what was fixed, 800 W, the charge, the isolation actually used, and the two sentences that **no 365 nm photograph was taken** and that **nothing was measured at home**.
 15. **15:30** — Leave. Three tubes + the page + the log at the door by **15:45**.
