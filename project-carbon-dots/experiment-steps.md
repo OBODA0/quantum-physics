@@ -11,7 +11,7 @@
 7. **20:00** — **Middle tube**: same charge. Heat for the middle on-time.
 8. **20:15** — **Long tube**: same charge. Heat for the long on-time.
 9. **20:45** — Disperse each cooled solid to **10 mL** in its own tube. Write the volume actually used in the log.
-10. **21:05** — Three tubes into the fridge, 4 °C, dark. Write the exact time in the log.
+10. **21:05** — Three tubes into the fridge, 4 °C, dark. Last one in by **21:20**. Write the exact time in the log.
 
 Every run: 20 s on, vent, 20 s off. Tube stands in a mug of water, never capped. Abort on a bulge or a soft wall. Vessel is a 10 mL tube charged to 4.00 mL.
 
