@@ -115,13 +115,15 @@ The conversion carries the decision, so it is written out rather than implied: r
 **mass** fraction, 10.0 mL × 0.907 g/mL × 0.25 = 2.27 g NH₃ = 0.133 mol, which in 40 mL is 3.33 M.
 Reading it literally as **volume of liquid ammonia** — 25 % of the volume as NH₃ at ≈ 0.61 g/mL —
 gives 2.5 mL × 0.61 = 1.53 g = 0.090 mol, i.e. **2.24 M**, and the dose-matched volume from our
-31.5 % stock would then be **5.42 mL, not 8.1 mL**. The two readings differ by ×1.49, and the paper does
+31.5 % stock would then be **5.42 mL of the stock plus 4.58 mL of extra water** — again to 40.0 mL —
+not 8.1 mL. The two readings differ by ×1.49, and the paper does
 not say which it means.
 
 This plan takes the **w/w reading**, because that is the basis printed on the bottle in hand, and
 records the choice in the log in these words. Do not silently "correct" it on the bench: if the label
-turns out to state NH₃ by volume, gate 1 has failed and the dose goes to 5.42 mL with the reason
-written down.
+turns out to state NH₃ by volume, gate 1 has failed and the dose goes to **5.42 mL of stock plus
+4.58 mL of extra water**, again to 40.0 mL, with the reason written down. The make-up water is not
+optional: 5.42 mL alone leaves 35.4 mL carrying that ammonia, which is 2.53 M, +13 % over the target.
 
 So the batch takes **8.1 mL of the stock plus 1.9 mL extra water**: 20.0 mL lemon + 2.0 mL onion +
 8.0 mL water + 8.1 mL ammonia + 1.9 mL water = 40.0 mL total, carrying the 3.33 M target. At 30 %

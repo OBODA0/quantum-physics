@@ -43,7 +43,8 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
    **8.1 mL of the supplied 30–33 % ammonium hydroxide plus 1.9 mL extra water**. That is the dose
    matched to the reference's 25 % (v/v); the arithmetic and the basis it assumes are in
    `synthesis-day-plan.md` §5a. If the bottle's label states NH₃ by volume rather than by mass, the
-   matched volume is 5.42 mL — record which one was used.
+   matched volume is 5.42 mL of stock plus 4.58 mL extra water, again to 40.0 mL — record which one
+   was used.
 4. Microwave at **1450 W for 6 min**. The mixture foams and darkens; if our oven is weaker, extend the
    time and record the actual power and time. **[ours]** three batches in parallel: 4, 6 and 8 min, all
    else identical, so the varied parameter is the heating time.

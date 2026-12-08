@@ -7,6 +7,11 @@ reviewer can check that a PDF is fresh rather than stale: the build prints the p
 
     python3 project-carbon-dots/tools/build_day_plan.py            # rebuild the PDF
     python3 project-carbon-dots/tools/build_day_plan.py --check    # fail if the PDF is stale
+
+Requires: the `markdown` package, the `weasyprint` executable and `pdfinfo` (poppler). The staleness
+check is content-based, not mtime-based: the build stamps the markdown's sha256 into the PDF's Subject
+metadata, and --check compares that stamp with the markdown on disk. mtimes are useless here - a fresh
+checkout gives every file the same timestamp, so an mtime check passes vacuously.
 """
 from __future__ import annotations
 
@@ -39,18 +44,36 @@ blockquote { margin: 2mm 0 2mm 4mm; padding-left: 3mm; border-left: 1.2pt solid 
 """
 
 
-def to_html(md_text: str) -> str:
+def to_html(md_text: str, stamp: str) -> str:
     import markdown  # requires the `markdown` package: pip install markdown
 
     body = markdown.markdown(
         md_text,
         extensions=["tables", "sane_lists", "fenced_code", "attr_list"],
     )
-    return f"<!doctype html><meta charset='utf-8'><style>{CSS}</style>{body}"
+    return ("<!doctype html><meta charset='utf-8'>"
+            f"<meta name='description' content='md-sha256={stamp}'>"
+            f"<style>{CSS}</style>{body}")
+
+
+def md_sha() -> str:
+    """sha256 of the markdown, the value stamped into the PDF and compared by --check."""
+    return hashlib.sha256(MD.read_bytes()).hexdigest()
+
+
+def stamped_sha() -> str:
+    """Read the md sha256 back out of the PDF's Subject metadata; empty when absent."""
+    proc = subprocess.run(["pdfinfo", str(PDF)], capture_output=True, text=True)
+    for line in proc.stdout.splitlines():
+        if line.startswith("Subject:"):
+            value = line.split(":", 1)[1].strip()
+            if value.startswith("md-sha256="):
+                return value.split("=", 1)[1]
+    return ""
 
 
 def build() -> int:
-    html = to_html(MD.read_text(encoding="utf-8"))
+    html = to_html(MD.read_text(encoding="utf-8"), md_sha())
     with tempfile.TemporaryDirectory() as tmp:
         html_path = pathlib.Path(tmp) / "day-plan.html"
         html_path.write_text(html, encoding="utf-8")
@@ -70,15 +93,23 @@ def build() -> int:
 
 
 def check() -> int:
-    """Fail when the committed PDF is older than the markdown it claims to be generated from."""
+    """Fail when the committed PDF was not built from the markdown now on disk.
+
+    Content, not mtime: the sha256 of the markdown is stamped into the PDF at build time and compared
+    here, so the answer survives a fresh checkout, a rebase or a touch.
+    """
     if not PDF.exists():
         print("stale: the PDF does not exist")
         return 1
-    if PDF.stat().st_mtime < MD.stat().st_mtime:
-        print("stale: the PDF is older than the markdown")
+    want, have = md_sha(), stamped_sha()
+    if not have:
+        print("stale: the PDF carries no md-sha256 stamp (rebuild it)")
+        return 1
+    if have != want:
+        print(f"stale: PDF was built from md sha256 {have[:16]}, the markdown is now {want[:16]}")
         return 1
     print(f"fresh: pdf {PDF.stat().st_size} bytes, md {len(MD.read_text(encoding='utf-8'))} chars, "
-          f"md sha256 {hashlib.sha256(MD.read_bytes()).hexdigest()[:16]}")
+          f"md sha256 {want[:16]} stamped in the PDF")
     return 0
 
 
