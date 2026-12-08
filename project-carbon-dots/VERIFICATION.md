@@ -2,20 +2,56 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-08 21:10 - the review of head 16c09855 is reconciled: one foam rule, one clock, one vessel, one filtration order
+
+- Commit: the commit that deletes `claims/mo-review-fixes.md` and releases the two stale claims.
+- What was wrong: the foam rule read a 0.50 mL trial's peak as a quarter of the 2.00 mL foam, which is out
+  by 2x - a peak at half the tube is a 4x expansion, so a 2.00 mL charge foams to 8 mL in a 4 mL tube, not
+  to the brim. The day plan filtered on Wednesday after the 16 h settle while the bench card filtered on
+  Tuesday; the card poured the top liquid into a "handover tube" that the one-vessel design does not have;
+  the day plan ran a 10:30-16:00 clock with a 16:00 settle beside a card that runs 18:30-21:20; the card
+  printed 0.405 mL of ammonia stock against the tool's 0.403 mL, and the water budget charged 3 x 3.5 mL
+  for a dispersion that is 3.5 mL in total.
+- What it is now: the foam rule is an expansion ratio *r* = peak / 0.50 mL with the charge bounded by
+  *r* x charge <= 3.5 mL, so a peak of about 0.9 mL (*r* = 1.75) sends the tubes to the 1.50 mL fallback,
+  and above *r* = 2 the 10 s burst protocol is the only safeguard; one filtration, on Tuesday after
+  cooling, into the spare receiver and straight back into the sample's own tube; the filtrate settles
+  overnight in that tube and is handed over in it, with no decant and no second filtration; the evening
+  card is the run of record and the 10:30-16:00 block is kept as superseded history; the dose is 0.403 +
+  0.097 mL at 31.5 % w/w, with the 30 % and 33 % pairs printed beside it.
+- Ran: `python3 project-carbon-dots/tools/ammonia_match.py --charge 2.0` -> 0.423 / 0.403 / 0.384 mL of
+  stock at 30 / 31.5 / 33 %, target **3.328 M**; `--charge 1.5` -> 0.317 / 0.302 / 0.288; `--charge 0.5` ->
+  0.106 / 0.101 / 0.096.
+- Ran: `python3 project-carbon-dots/tools/build_day_plan.py` -> `built synthesis-day-plan.pdf: 15 pages`; then
+  `--check` -> `fresh: pdf 92779 bytes, md 45291 chars, md sha256 3515131d1902eabc stamped in the PDF`, rc 0;
+  `pdfinfo` -> `Pages: 15`.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> `2 check(s) failed` (`paper/main.tex missing`
+  x2), the same baseline as every commit since `043e4d1`.
+- Ran: `python3 tools/check_tracker_tags.py` -> `ok 123 issues and 15 pull requests, every one names its project`.
+- Changed: `experiment-steps.md`; the day plan's header, §3, §4a, §5, §5a, §6, §7, §8, §12 and §13 plus its
+  PDF; `route-1-lemon-onion-ammonia.md` §0-2; `experiment-plan.md` § Timeline and the three dated decision
+  rows; this file, whose 20:55 entry carried the same water over-count and the same rounded ammonia dose.
+- Not fixed here: `AGENTS.md:67` still names a no-ammonia control batch and a 0.22 um filter. The edit was
+  refused by the write guard on agent-instruction files, so it needs a human or an approved session; the
+  claim `claims/mo-review-fixes.md` names it, so the authorisation exists and the edit does not.
+- Not verified: no sample exists and nothing has been measured. 21 / 33 / 45 s are still energy lower
+  bounds that only the middle run's colour can correct, and which charge the tubes take depends on a trial
+  that has not been run.
+
 ## 2026-12-08 20:55 - the vessels are 4 mL tubes, the charge is 2.00 mL, and the run measures nothing
 
 - Commit: the commit that deletes `claims/mo-rescale-4ml.md`.
-- Fact 1, the vessel: the reaction vessels are **4 mL polypropylene sample tubes**, not 10 mL, so every charge is **2.00 mL** - 0.05 of the published 20:2:8:10 recipe, **2x headroom**: lemon 1.00 / onion 0.10 / water 0.40 / 30-33 % NH3 stock 0.405 / make-up water 0.095 mL. The fallback, used only if the 0.50 mL trial foams past half the tube, is **1.50 mL** (0.0375 of the published charge): 0.75 / 0.075 / 0.30 / 0.304 / 0.071 mL. All three tubes take the same charge, whichever it is, or the series is not comparable.
+- Fact 1, the vessel: the reaction vessels are **4 mL polypropylene sample tubes**, not 10 mL, so every charge is **2.00 mL** - 0.05 of the published 20:2:8:10 recipe, **2x headroom**: lemon 1.00 / onion 0.10 / water 0.40 / 30-33 % NH3 stock 0.403 / make-up water 0.097 mL (0.423 + 0.077 at 30 %, 0.384 + 0.116 at 33 %). The fallback, used only if the trial's foam peak reaches about 0.9 mL, is **1.50 mL** (0.0375 of the published charge): 0.75 / 0.075 / 0.30 / 0.302 / 0.073 mL. All three tubes take the same charge, whichever it is, or the series is not comparable.
 - Fact 2, no instrument: there is **no cuvette and no UV lamp** available to the student, so the home part makes **no measurement of any kind**. Every sentence that justified the dispersion by a cuvette needing a liquid has been deleted: the dispersion exists so the sample can be settled, filtered and handed over as a liquid, and all UV-Vis and PL numbers come from the TA's session with the TA's cuvette and the TA's instruments. That is what the brief's 7/20 step asks for.
 - Fact 3, one vessel: the isolation needs no second container. After the 16 h settle the whole tube is poured through the paper filter, sediment included, and back into the same rinsed tube; the paper retains the settled aggregates. Decanting the top two thirds first is kept as the **alternative** with its cost - one extra receiving container per sample - because it only ever protected the paper from clogging, and at 3.5 mL that risk is negligible. Fallback: a cloudy filtrate means the paper was too coarse, so it settles again in the same tube and the top liquid is handed over. The dispersion is **3.5 mL in the same 4 mL tube**.
-- Arithmetic, all from 522 kJ / 40 mL = **13.05 kJ per mL**: 13.05 x 2.00 = **26.1 kJ**; at 800 W that is 33 s, and 64 / 101 / 138 % of it is 16.7 / 26.4 / 36.0 kJ = **21 / 33 / 45 s** (2 x 10 s bursts + 1 s; three + 3 s; four + 5 s). On the 1.50 mL fallback, 19.6 kJ = 25 s, ladder **16 / 25 / 34 s**. Ammonia: 3 x 0.405 + 0.101 (trial) = **1.32 mL** of the 12.5 mL in hand. Water: 3 x (0.40 + 0.095) + 3 x 3.5 + 0.12 = **12.1 mL**, about 14 mL with rinsing.
+- Arithmetic, all from 522 kJ / 40 mL = **13.05 kJ per mL**: 13.05 x 2.00 = **26.1 kJ**; at 800 W that is 33 s, and 64 / 101 / 138 % of it is 16.7 / 26.4 / 36.0 kJ = **21 / 33 / 45 s** (2 x 10 s bursts + 1 s; three + 3 s; four + 5 s). On the 1.50 mL fallback, 19.6 kJ = 25 s, ladder **16 / 25 / 34 s**. Ammonia: 3 x 0.403 + 0.101 (trial) = **1.31 mL** of the 12.5 mL in hand. Water: 3 x (0.40 + 0.097) + 3 x **1.5** + 0.12 = **6.1 mL**, about 8 mL with rinsing - the dispersion is 3.5 mL *total* per tube, so it adds 1.5 mL to a 2.00 mL charge, not 3.5 mL.
 - Ran: `python3 project-carbon-dots/tools/ammonia_match.py --charge 2.0` -> target **3.328 M** in 2.00 mL; matched stock 0.423 / 0.403 / 0.384 mL at 30 / 31.5 / 33 %; 0.271 mL of stock plus 0.229 mL extra water on the literal (v/v) reading, and 2.53 M if the make-up water is left out.
 - Ran: `python3 project-carbon-dots/tools/build_day_plan.py` -> `synthesis-day-plan.pdf`, **13 pages**.
 - Ran: `python3 project-carbon-dots/tools/build_day_plan.py --check` -> `fresh: pdf 82987 bytes, md 39068 chars, md sha256 23552b9c13822389 stamped in the PDF`, rc 0.
 - Ran: `python3 project-carbon-dots/tools/check_paper.py` -> `2 check(s) failed` (`paper/main.tex missing` x2), the same baseline as every commit since `043e4d1`.
 - Ran: `python3 tools/check_tracker_tags.py` -> `ok 123 issues and 15 pull requests, every one names its project`.
 - Changed: `experiment-steps.md` rewritten at 2.00 mL with the 10 s burst pattern, the mug of water, the one-vessel filter and the two statements that nothing is measured at home; day plan sections 1, 3, 4a, 5, 5a, 6, 7, 8, 9, 10, 11, 12, 13 and 14; `route-1-lemon-onion-ammonia.md` steps 1-6, the home-run note and step 11; `experiment-plan.md` five dated rows corrected and two added; `tools/ammonia_match.py` docstring; the PDF rebuilt.
-- Not verified: **no sample exists and nothing has been measured**, so 21 / 33 / 45 s are energy lower bounds that the trial has not corrected, and which charge the tubes finally take depends on that trial. No page count for the paper, which is not this document's gate. The foam rule (a quarter charge foaming past half the tube means 2.00 mL would fill it) is arithmetic, not a measurement.
+- Not verified: **no sample exists and nothing has been measured**, so 21 / 33 / 45 s are energy lower bounds that the trial has not corrected, and which charge the tubes finally take depends on that trial. No page count for the paper, which is not this document's gate. The foam rule is arithmetic, not a measurement, and it was corrected on 2026-12-08 21:10: the trial's peak divided by its 0.50 mL charge is the expansion ratio, and a charge is safe while that ratio times the charge stays under 3.5 mL.
 
 ## 2026-12-08 - the no-ammonia control batch is dropped and the run is rescaled to 4.0 mL tubes
 

@@ -1,6 +1,10 @@
 # Synthesis day plan: route 1, carbon dots from lemon and onion juice
 
 Project I, EE4005 Fall 2026. Team: Mohamed Oboda (2111011090), Mert Solmaz (2311011039).
+**Run of record for 8-9 December 2026: the evening card, [`../experiment-steps.md`](../experiment-steps.md),
+18:30 Tuesday to 15:30 Wednesday.** The 10:30-16:00 clock in section 7 was the plan written at 10:20; it
+is superseded for this run and kept below as history, not as something to run.
+
 Written 2026-12-08 10:20 for the run that starts today and is handed over on **Wednesday 2026-12-09
 before 16:00**. Revised 10:50 the same morning, when the supplied ammonia bottle was read: it is
 30–33 %, not the published 25 %, and section 5a carries the substitution. Revised again 12:35, when the
@@ -15,7 +19,11 @@ there is no cuvette and no UV lamp at home, so the dispersion is a handover form
 read, and the run makes no measurement of any kind. Revised 20:50, when the isolation was made
 **one-vessel** — 3.5 mL dispersed in the same tube, the whole tube through paper and back, because the
 student has the five tubes and should buy nothing else. Sections 1, 3, 4a, 5, 5a, 6, 7, 8, 9, 10, 11,
-12, 13 and 14 carry all three.** The handover is not negotiable: the TA's announcement of 2026-12-07 says "I will not
+12, 13 and 14 carry all three.** Revised 21:10, when the review of head `16c09855` and a numerical audit
+were reconciled: the filtration moved to Tuesday, because the paper's Fig. 1 puts it before
+centrifugation; the foam rule became an expansion ratio instead of a quadrupled height; the printed
+ammonia dose became the tool's 0.403 mL; and the evening card was named the run of record. Sections 3,
+4a, 5, 5a, 6, 7, 8, 12 and 13 carry that pass. The handover is not negotiable: the TA's announcement of 2026-12-07 says "I will not
 take anything after 4 pm and there will be no excuses for that".
 
 This document is the operational plan for one day. It is not the plan of record; that is
@@ -67,12 +75,12 @@ QY 23.6 %, mean size 6.15 nm, size range 4.23–8.22 nm, measured after 1 kDa di
 | Lemon juice | 20.0 mL, pulp-free | 1.00 mL, pulp-free | unchanged at 0.05 scale |
 | Onion juice | 2.0 mL, pulp-free | 0.10 mL, pulp-free | unchanged at 0.05 scale |
 | Water in the vessel | 8.0 mL deionised | 0.40 mL ultra pure | unchanged at 0.05 scale |
-| Ammonium hydroxide | 10.0 mL of 25 % (v/v) | **0.405 mL of the supplied 30–33 % stock + 0.095 mL extra water** | the supplied bottle is stronger than the reference; section 5a does the arithmetic. The charge then carries the same 3.33 M NH₃ target, which is a concentration and does not scale: 2.27 g of NH₃ in 40 mL is the same 3.33 M as 0.113 g in 2.00 mL |
+| Ammonium hydroxide | 10.0 mL of 25 % (v/v) | **0.403 mL of the supplied 30–33 % stock + 0.097 mL extra water** | the supplied bottle is stronger than the reference; section 5a does the arithmetic. The charge then carries the same 3.33 M NH₃ target, which is a concentration and does not scale: 2.27 g of NH₃ in 40 mL is the same 3.33 M as 0.113 g in 2.00 mL |
 | Vessel | 250 mL Erlenmeyer | **4 mL screw-cap polypropylene tube**, upright and uncapped in a microwave-safe mug holding about 1 cm of water, one tube in the oven at a time | 2.00 mL in a 4 mL tube is 2× headroom; the same tube is the reaction vessel, the settling vessel and the container handed over, so nothing else has to be bought |
 | Heating | 1450 W, 6 min, one shot = 522 kJ | **800 W output**, 10 s bursts with a vent between them, ladder **21 / 33 / 45 s** = 16.7 / 26.4 / 36.0 kJ = 64 / 101 / 138 % of the 26.1 kJ a 2.00 mL charge needs | the oven delivers 800 W and the charge is a twentieth of the published one, so the dose per millilitre is what is held constant and heating time stays the varied parameter. Section 4a |
 | Batches | one | **three**, labelled with the on-time in seconds (for example T21 / T33 / T45) | heating time is the varied parameter; the label carries the seconds, and the three tubes take the same charge or the series is not comparable |
-| Dispersion | the solid in 100 mL deionised | **to 3.5 mL per tube, in the same 4 mL tube** | the solid is dispersed only so it can be settled, filtered and handed over as a liquid: the tube is the settling vessel, the filter receiver and the container handed over, and 3.5 mL leaves 0.5 mL of headroom in it. Nothing is measured here — there is no cuvette — so the dispersion has no other job |
-| Cell separation | 6000 rpm, 30 min | settle 16 h at 4 °C, then pour the whole tube through paper, back into the same tube | no centrifuge. Section 8 |
+| Dispersion | the solid in 100 mL deionised | **to 3.5 mL per tube, in the same 4 mL tube** | the solid is dispersed only so it can be filtered and handed over as a liquid: the tube is the settling vessel and the container handed over, the spare tube receives the filtrate for the minute the filter runs and gives it straight back, and 3.5 mL leaves 0.5 mL of headroom. Nothing is measured here — there is no cuvette — so the dispersion has no other job |
+| Cell separation | 6000 rpm, 30 min | **filter the whole tube through paper on Tuesday after cooling, then settle the filtrate 16 h at 4 °C in the same tube** | no centrifuge. The paper does the separation while the liquid is still warm and thin; the settle only drops the fines it passed. Section 8 |
 | Dialysis | 1 kDa, 24 h | skipped | decision of 2026-12-02, already in the plan of record |
 | Drying | rotary evaporation to powder | not attempted | no evaporator, and the sample is handed over as a dispersion |
 | Storage | 4 °C, dark | 4 °C, dark | unchanged |
@@ -80,6 +88,12 @@ QY 23.6 %, mean size 6.15 nm, size range 4.23–8.22 nm, measured after 1 kDa di
 Nothing else changes. In particular the precursor ratio stays at the published 20:2, because §3.1
 shows 20:2 was the ratio that maximised QY, and a second variable would make the heating-time series
 unreadable.
+
+One deviation has no row above because it is an omission in the source, not a change of ours: **the
+published scheme figure (Fig. 1) shows a filtration between heating and centrifugation that its Methods
+section does not describe** — §2.2 says the solid was separated by centrifugation, and "filter" occurs in
+the paper only in §2.4 (inner filter effects) and §2.5 (filtering dissolved tablets). This procedure
+follows the figure, and the paper will say that it does.
 
 ## 4. Why this route at all
 
@@ -126,14 +140,21 @@ the liquid is 800 W — a 67 % efficiency, normal for a domestic magnetron. The 
 Two limits on that arithmetic, recorded here rather than discovered on a graded sample. 800 W is rated
 with a ~1 kg water load (IEC 60705), and a 2 mL charge couples far less efficiently still, so
 **21 / 33 / 45 s are lower bounds** on the on-time that lands that energy in the liquid: the tube may
-need longer, and the trial measures how much longer. The trial does not set the seconds, because it is
-a 0.50 mL quarter charge: at a quarter of the volume the same dose needs a quarter of the time, about
-8 s, which is less than one 10 s burst and cannot be timed in the same units. It sets the **charge**
-instead — if its foam climbs past half of the 4 mL tube, four times that foam is 2 mL and a 2.00 mL
-charge would fill the tube, so the three tubes take the **1.50 mL fallback** and the ladder above reads
-16 / 25 / 34 s. If the trial instead shows the mixture still pale after the dose-equivalent heating,
-the whole ladder is multiplied by that one factor, so the 0.64 / 1.01 / 1.38 ratios survive — and
-`data/**` is append-only, so the labels are written once, after the trial, and never corrected.
+need longer, and the middle run's colour says whether it did. The trial does not set the seconds,
+because it is a 0.50 mL quarter charge: at a quarter of the volume the same dose needs a quarter of the
+time, about 8 s, which is less than one 10 s burst and cannot be timed in the same units. It sets the
+**charge**. Read its foam peak against the tube's graduations and divide by the 0.50 mL charge: that
+ratio *r* is the expansion a larger charge will repeat. A charge keeps 0.5 mL of free space while
+*r* × charge ≤ 3.5 mL, so **2.00 mL is safe only while *r* ≤ 1.75**, a peak of about 0.9 mL. At that peak
+the three tubes take the **1.50 mL fallback** (1.50 × 1.75 = 2.6 mL of foam) and the ladder above reads
+16 / 25 / 34 s. Above *r* = 2 the largest charge that still fits is 1.75 mL and nothing in this series is
+safe at that ratio, so the safeguard is the burst protocol: the door opens every 10 s, so watch the foam,
+shut the oven before it reaches the neck, let it fall, then resume. The trial also cannot predict the
+2.00 mL foam exactly, because the ullage differs — 3.5 mL of free space around 0.50 mL against 2.0 mL
+around 2.00 mL, so the small charge has proportionally more room and reads high. If the trial instead
+shows the mixture still pale after the dose-equivalent heating, the whole ladder is multiplied by that
+one factor, so the 0.64 / 1.01 / 1.38 ratios survive — and `data/**` is append-only, so the labels are
+written once, after the trial, and never corrected.
 
 The second limit: the paper states 1450 W without saying whether that is input or output. If it is
 input, as ours is, its output is nearer 970 W and every on-time above is shorter. Once the first tube
@@ -147,10 +168,10 @@ Each gate can change the recipe. Record the answer in the log before the first r
 
 | # | Check | If it fails |
 |---|---|---|
-| 1 | **Ammonium hydroxide: labelled 30–33 %, with 12.5 mL in hand** (reference is 25 % v/v) | resolved — the substitution and the 1.32 mL the day uses are in section 5a. If the label instead reads a basis other than w/w, redo it there; if the stock in hand is short of 1.32 mL, run two tubes rather than shaving a charge |
+| 1 | **Ammonium hydroxide: labelled 30–33 %, with 12.5 mL in hand** (reference is 25 % v/v) | resolved — the substitution and the 1.31 mL the day uses are in section 5a. If the label instead reads a basis other than w/w, redo it there; if the stock in hand is short of 1.31 mL, run two tubes rather than shaving a charge |
 | 2 | **Microwave rated power from the label** — resolved: Arçelik MD 820, 1200 W drawn, **800 W output**, 2450 MHz, so the ladder is 21 / 33 / 45 s at the 2.00 mL charge (section 4a) | re-read the label at the oven in front of you. If it is not this oven, redo the arithmetic of 4a before the first run, and record the power and the total on-time, never the time alone |
-| 3 | **Volume of ultra pure water** — in hand, so only the volume is checked | 3 × (0.40 + 0.095) mL in the tubes + 3 × 3.5 mL to disperse + 0.12 mL for the trial = 12.1 mL, about 14 mL with rinsing. Under that and the dispersion has to shrink to a recorded, uniform volume |
-| 4 | **Five 4 mL tubes**, and a mug or bowl deep enough to stand one in about 1 cm of water — no jar, no second vessel | four tubes are used, three production and the trial; the fifth is the spare. With four only, a tube that deforms ends the series, since a deformed tube is never reused |
+| 3 | **Volume of ultra pure water** — in hand, so only the volume is checked | 3 × (0.40 + 0.097) mL in the tubes + 3 × **1.5 mL** to bring each 2.00 mL charge up to the 3.5 mL dispersion + 0.12 mL for the trial = **6.1 mL**, about 8 mL with rinsing. The dispersion is 3.5 mL *total*, not 3.5 mL added. Under that and the dispersion has to shrink to a recorded, uniform volume |
+| 4 | **Five 4 mL tubes**, and a mug or bowl deep enough to stand one in about 1 cm of water — no jar, no second vessel | four tubes carry a sample, three production and the trial; the fifth receives Tuesday's filtrate for the minute the paper runs and gives it straight back, and holds nothing afterwards. With four only, a tube that deforms ends the series, since a deformed tube is never reused |
 | 5 | **0.22 µm syringe filter available?** | if not, the sample is paper-filtered only. That sentence goes in the log and the paper |
 | 6 | **Labels, gloves, goggles — and no UV source and no cuvette** | the 365 nm torch is not obtainable before the handover and there is no cuvette at home, so this run measures nothing: no absorbance, no emission, no UV photograph. It is judged on colour and smell alone until the TA measures it with the TA's cuvette and lamps. No label means the sample cannot be identified at handover |
 
@@ -184,13 +205,23 @@ turns out to state NH₃ by volume, gate 1 has failed and the dose goes to **0.2
 0.229 mL of extra water**, again to 2.00 mL, with the reason written down. The make-up water is not
 optional: 0.271 mL alone leaves 1.77 mL carrying that ammonia, which is 2.53 M, +13 % over the target.
 
-So the tube takes **0.405 mL of the stock plus 0.095 mL extra water**: 1.00 mL lemon + 0.10 mL onion +
-0.40 mL water + 0.405 mL ammonia + 0.095 mL water = 2.00 mL total, carrying the 3.33 M target. At 30 %
-the matched volume is 0.42 mL, at 33 % it is 0.38 mL — anything in 0.40–0.42 mL sits inside the label's
-own range.
+So the tube takes **0.403 mL of the stock plus 0.097 mL extra water**: 1.00 mL lemon + 0.10 mL onion +
+0.40 mL water + 0.403 mL ammonia + 0.097 mL water = 2.00 mL total, carrying the 3.33 M target. The
+matched volume follows the assay the label actually carries, and the make-up water closes the sum in
+each case; `tools/ammonia_match.py` prints these three:
 
-The stock budget, stated because 12.5 mL is all there is: three production tubes take 3 × 0.405 = 1.215 mL
-and the 0.50 mL trial takes 0.101 mL, so the day uses **1.32 mL of the 12.5 mL** in hand, 10.5 % of it.
+| charge | 30 % | 31.5 % | 33 % |
+|---|---|---|---|
+| 2.00 mL — 1.50 mL of juice and water | 0.423 + 0.077 | **0.403 + 0.097** | 0.384 + 0.116 |
+| 1.50 mL — 1.125 mL of juice and water | 0.317 + 0.058 | 0.302 + 0.073 | 0.288 + 0.087 |
+| 0.50 mL trial — 0.375 mL of juice and water | 0.106 + 0.019 | 0.101 + 0.024 | 0.096 + 0.029 |
+
+Each cell is stock + make-up water, and every pair sums to the charge on its left. The whole table
+assumes a **w/w** label; a label in %NH₄OH or by volume is the case in the paragraph below, and the
+volume is different.
+
+The stock budget, stated because 12.5 mL is all there is: three production tubes take 3 × 0.403 = 1.209 mL
+and the 0.50 mL trial takes 0.101 mL, so the day uses **1.31 mL of the 12.5 mL** in hand, 10.5 % of it.
 The ammonia is not the binding constraint; the four tubes the day can charge and the afternoon are.
 
 Two honest caveats:
@@ -225,41 +256,70 @@ Household, to buy or confirm:
 | Lemons | 1 (≈ 35 mL juice) | 3 tubes × 1.00 mL plus 0.25 mL for the trial; a lemon gives ~35 mL |
 | Onion | 1 (≈ 8 mL juice) | 3 tubes × 0.10 mL plus 0.025 mL for the trial |
 | Paper coffee filters | 4 | 3 samples, the trial, and one spare; this is the only filtration |
-| **4 mL** screw-cap polypropylene tubes | 5 | three production tubes, one for the trial, and one spare. The tube is the reaction vessel, the settling vessel, the filter receiver and the container handed over |
+| **4 mL** screw-cap polypropylene tubes | 5 | three production tubes, one for the trial, and one receiver that holds Tuesday's filtrate for the minute the paper runs. The tube is the reaction vessel, the settling vessel and the container handed over |
 | Microwave-safe mug or bowl, deeper than a tube | 1 | the tubes stand in it **upright and uncapped, in about 1 cm of water**, one at a time and clear of the walls, so the load couples and a boil-over runs into the mug rather than the oven floor. Already in a kitchen; nothing is bought for this |
 | Labels, marker | | run ID on the tube, and the on-time in seconds written before the first production run |
 | Gloves, goggles | | ammonia |
-| Syringe, 1 mL | 1 | the smallest volumes on the day are 0.024 mL in the trial and 0.095 mL of make-up water; a kitchen measure cannot see either |
+| Syringe, 1 mL | 1 | the smallest volumes on the day are 0.019–0.029 mL in the trial and 0.097 mL of make-up water; a kitchen measure cannot see either |
 
-Lab-supplied, already in hand: ultra pure water (about 14 mL covers the 12.1 mL the day uses),
-ammonium hydroxide (12.5 mL of the 30–33 % stock, of which the day uses 1.32 mL), and nothing else
+Lab-supplied, already in hand: ultra pure water (about 8 mL covers the 6.1 mL the day uses),
+ammonium hydroxide (12.5 mL of the 30–33 % stock, of which the day uses 1.31 mL), and nothing else
 that this procedure needs.
 
 ## 7. The run sheet
 
-Times are local. Everything after 16:00 Tuesday is settling, which needs no attention.
+**The clock of record for 8-9 December 2026 is the evening card** ([`../experiment-steps.md`](../experiment-steps.md)),
+18:30 Tuesday to 15:30 Wednesday. The 10:30-16:00 table at the end of this section is the plan as it was
+written at 10:20; it is superseded for this run, kept as history and not to be run. Times are local.
+Everything after 21:05 Tuesday is settling, which needs no attention.
 
 | Clock | Step | What exactly | Why it is in this order |
 |---|---|---|---|
+| Tue 18:30 | Labels and log | create `data/2026-12-08-synthesis/log.md`; label three production tubes and one trial tube | the log is written before the first run, never reconstructed after |
+| Tue 18:50 | Juice | strain pulp through the coffee filter; measure 6.5 mL lemon, 0.65 mL onion | pulp-free is the published condition, and pulp chars. The day takes 3.25 mL of lemon and 0.325 mL of onion; the rest is what the filter keeps back |
+| Tue 19:05 | **Trial** | 0.50 mL: 0.25 lemon + 0.025 onion + 0.10 water + 0.101 stock + 0.024 water, upright and uncapped in a mug holding about 1 cm of water | it decides the **charge**, not the seconds: 800 W into 0.5 mL is far from the rated load, and a quarter charge would need about 8 s, under one burst |
+| Tue 19:15 | Trial read | **10 s bursts, extended 5 s at a time until pale yellow**; read the foam peak against the tube's graduations and divide by the 0.50 mL charge: that ratio *r* is the expansion a larger charge repeats | a charge is safe while *r* × charge ≤ 3.5 mL, so 2.00 mL holds only while *r* ≤ 1.75, a peak of about 0.9 mL; above *r* = 2 nothing in this series is safe and the burst protocol is the safeguard. Discard the trial |
+| Tue 19:35 | Ladder | short **21 s**, middle **33 s**, long **45 s** on the 2.00 mL charge — 16 / 25 / 34 s on the 1.50 mL fallback; write the three labels now | the label is the on-time, and `data/**` is append-only, so it is written once, after the trial has fixed the charge |
+| Tue 19:45 | Run short | 1.00 + 0.10 + 0.40 + **0.403 mL of the 30–33 % stock + 0.097 mL water**, the short on-time, 10 s bursts | ascending on-time, and the hour before it is slack for a late start at the juicer |
+| Tue 20:00 | Run middle | same charge, the middle on-time | the published dose per millilitre; if the day collapses, this is the run that must exist |
+| Tue 20:15 | Run long | same charge, the long on-time | the top of the ladder |
+| Tue 20:45 | Disperse and **filter** | each cooled solid to **3.5 mL total** in its own tube; pour the whole tube through the paper into the spare tube as receiver and **straight back into the sample's own rinsed tube**; record the volume recovered | the paper takes the grit while the liquid is thin — the filtration Fig. 1 draws between heating and centrifugation. The spare only receives, and gives the filtrate back at once |
+| Tue 21:05 | Settle | three tubes into the fridge, 4 °C, dark, 16 h | the filtrate settles in the tube it will be handed over in. Section 8 |
+| Wed 13:15 | Check | hold each tube up to the light; clear liquid over a few millimetres of sediment is the sample | no decant and no second filtration: a decant needs a second container, which the day does not have, and the paper would take liquid with it |
+| Wed 13:45 | Photo | each tube under white light, same distance and exposure, one frame; record the colour of each | colour is the only emission evidence this run can make for itself; no 365 nm source was available |
+| Wed 14:45 | Paperwork | print the log and a one-page table of what varied | the TA reads a page, not a repository |
+| Wed 15:30 | Hand over | three tubes + the page + the four questions in section 13, at the door by 15:45 | 15 minutes of margin, not 5 |
+
+The runs are 21–45 s of heating plus vents, so this clock has slack at every step: what the sheet fixes
+is the order, and the **21:20 fridge-in on Tuesday** is the hard constraint. After it nothing is touched
+until Wednesday.
+
+### The first clock, 10:30-16:00, superseded for this run
+
+Kept because the repo keeps history, not because it is run. It is what the day looked like when this
+plan was written at 10:20; the lemon came home at 18:20, so the hours moved to the evening card above.
+Its Wednesday 08:00 filter is also the step that was replaced: the paper's Fig. 1 puts filtration before
+centrifugation, so the filter moved to Tuesday 20:45 and the settle now follows it. The ammonia volumes
+in the table are the corrected 0.403 + 0.097, not the 0.405 + 0.095 that stood here.
+
+| Clock | Step | What exactly | Why it was in this order |
+|---|---|---|---|
 | 10:30 | Checks | section 5, six gates, answers in the log | a wrong ammonia assay or a 700 W oven invalidates every run after it |
 | 11:00 | Shop | section 6 | juice is fresh; a day-old lemon loses yield |
-| 11:45 | Log and labels | create `data/2026-12-08-synthesis/log.md`; wire-label three tubes with the run ID and leave the on-time blank until 13:00 | the log is written before the first run, never reconstructed after; the seconds go on the tube only once the trial has fixed which charge the tubes take |
-| 12:00 | Juice | strain pulp through the coffee filter; measure 6.5 mL lemon, 0.65 mL onion | pulp-free is the published condition, and pulp chars. The day takes 3.25 mL of lemon and 0.325 mL of onion; the rest is what the filter keeps back |
-| 12:30 | **Trial** | 0.50 mL: 0.25 lemon + 0.025 onion + 0.10 water + 0.101 stock + 0.024 water, tube upright and uncapped in a mug holding about 1 cm of water, **10 s bursts, extended 5 s at a time until the liquid turns pale yellow**; write the total, the foam height and the charge it sets in the log | this is what decides the charge: 2.00 mL, or the 1.50 mL fallback if the foam climbs past half the tube. 800 W into 0.5 mL is far from the rated load, so the trial is read for behaviour, not for seconds — a quarter charge would need about 8 s, under one burst. Discard the trial |
-| 13:00 | Ladder | the dose gives short **21 s**, middle **33 s**, long **45 s** on the 2.00 mL charge — 16 / 25 / 34 s on the 1.50 mL fallback; write the three labels now | the label is the on-time, and `data/**` is append-only, so it is written once, after the trial has fixed the charge |
-| 13:30 | Run short | 1.00 + 0.10 + 0.40 + **0.405 mL of the 30–33 % stock + 0.095 mL water**, the short on-time, 10 s bursts | ascending on-time; the hour before it is slack for a late start at the juicer |
-| 14:00 | Run middle | same charge, the middle on-time | the published dose per millilitre; if the day collapses, this is the run that must exist |
+| 11:45 | Log and labels | create the log; wire-label three tubes with the run ID, on-time blank | the log is written before the first run |
+| 12:00 | Juice | strain pulp; 6.5 mL lemon, 0.65 mL onion | pulp-free is the published condition, and pulp chars |
+| 12:30 | Trial | 0.50 mL, foam height and charge recorded | it decides the charge |
+| 13:00 | Ladder | 21 / 33 / 45 s, or 16 / 25 / 34 s on the fallback | the label is the on-time, written once |
+| 13:30 | Run short | 1.00 + 0.10 + 0.40 + **0.403 mL stock + 0.097 mL water** | ascending on-time |
+| 14:00 | Run middle | same charge, the middle on-time | the published dose per millilitre |
 | 14:35 | Run long | same charge, the long on-time | the top of the ladder |
-| 15:10 | Disperse | each cooled solid to **3.5 mL** in the **same 4 mL tube**; record the volume actually used | the tube is the settling vessel, the filter receiver and what is handed over, so no second vessel is needed, and 3.5 mL leaves 0.5 mL of headroom. Nothing here is measured, so the only job of the dispersion is to settle and filter |
+| 15:10 | Disperse | each cooled solid to **3.5 mL** in the **same 4 mL tube** | 3.5 mL leaves 0.5 mL of headroom |
 | 16:00 | Settle | 4 °C, dark, 16 h | section 8 |
-| Wed 08:00 | Filter | pour the whole tube through the paper, **sediment included**, back into the same rinsed tube | one vessel: the paper retains the settled aggregates. Decanting the top two thirds first was only to protect the paper from clogging, and at 3.5 mL that risk is negligible |
-| Wed 08:30 | Check | hold the filtrate up to the light; cloudy means the paper was too coarse | let it settle again in the same tube and hand over the top liquid; a cloudy suspension put through the same paper twice only blinds it |
-| Wed 09:00 | Photo | each tube under white light, same distance and exposure, one frame; record the colour of each | colour is the only emission evidence this run can make for itself; no 365 nm source was available |
-| Wed 10:00 | Paperwork | print the log and a one-page table of what varied | the TA reads a page, not a repository |
-| Wed 15:45 | Hand over | three tubes + the page + the four questions in section 13 | 15 minutes of margin, not 5 |
-
-The runs are now 21–45 s of heating plus vents, not 10–22 min, so this clock has slack at every step:
-what the sheet fixes is the order, and the 16:00 settle is the hard constraint.
+| Wed 08:00 | Filter | pour the whole tube through the paper, **sediment included**, back into the same rinsed tube | the paper retains the settled aggregates |
+| Wed 08:30 | Check | hold the filtrate up to the light; cloudy means the paper was too coarse | let it settle again in the same tube |
+| Wed 09:00 | Photo | each tube under white light, one frame | colour is the only emission evidence this run can make |
+| Wed 10:00 | Paperwork | print the log and a one-page table of what varied | the TA reads a page |
+| Wed 15:45 | Hand over | three tubes + the page + the four questions in section 13 | 15 minutes of margin |
 
 Burst pattern for every run: **10 s on, open the door and vent, 10 s off, repeat** until that run's
 total on-time is reached — at 2 mL a 20 s burst is most of the run. **One tube in the oven at a time**,
@@ -276,28 +336,31 @@ gravity that same aggregate needs about 25 hours. **A carbon dot of 6 nm needs a
 gravity, and about 177 hours even at 4,000 × g** — the centrifuge never pellets the dots; it pellets
 what they are stuck to and leaves the dots in the supernatant.
 
-So the substitute is not "wait longer at 6000 rpm"; it is the same physical separation, slower, at 1 g:
+So the substitute is not "wait longer at 6000 rpm"; it is the same physical separation, slower, and in
+the order the published figure draws it — **filter first, then let the filtrate settle**:
 
-1. **Settle 16 h at 4 °C in the dark.** The ≥ 1 µm fraction (char, unreacted solid) reaches the bottom;
-   the colloid stays suspended. This happens in the 4 mL tube the batch was made in.
-2. **Pour the whole tube through the paper filter, sediment included, and back into the same rinsed
-   tube.** The paper retains the settled aggregates — that is the separation — and the tube is the
-   settling vessel, the filter receiver and the container handed over. Nothing else is needed.
-3. **Look at the filtrate.** Cloudy means the paper was too coarse: let it settle again in the same
-   tube and hand over the top liquid, rather than filtering the same suspension twice.
+1. **Filter on Tuesday, after cooling, at 3.5 mL.** The whole tube goes through the paper, sediment
+   included, into the spare tube as receiver and straight back into the sample's own rinsed tube. The
+   paper retains the ≥ 1 µm fraction — char, unreacted solid — while the liquid is still thin enough to
+   pass it; that is the separation, and it is the filtration Fig. 1 puts before centrifugation, which
+   the paper's Methods section does not describe (§2.2 separates the solid by centrifugation).
+2. **Settle the filtrate 16 h at 4 °C in the dark, in that same tube.** What the paper passed — the
+   few-micrometre fines — reaches the bottom; the colloid stays suspended.
+3. **Look at it on Wednesday.** Clear liquid over a few millimetres of sediment is the sample; a cloudy
+   tube means setting was incomplete, so it stands longer in the same tube and is handed over in it.
 
-Decanting the top two thirds before filtering is the **alternative**, not the requirement. It exists
-only to protect the paper from clogging, and it costs one extra receiving container per sample, which
-is a vessel the day does not have to spare. At 3.5 mL the clogging risk is negligible: the settled mass
-is a few milligrammes in a 4 mL tube, and the whole tube is about one filter's worth of liquid.
+Decanting the clear liquid off that sediment is the **alternative**, not the requirement, and it is the
+one thing the day cannot do: it costs a second container per sample, which the five tubes do not
+stretch to, and it would put the handover in a second vessel. The sediment is a few millimetres at the
+bottom of the tube that is handed over, and the TA's centrifuge is what removes it.
 
 What this does **not** do: it does not remove molecules — the unreacted citric acid, the fluorophores
 that form alongside the particles [gurel2026fluorophores], the ammonia-derived species. Dialysis was
 supposed to remove those, and dialysis is skipped by decision. Paper filtration removes particles ten
 thousand times larger than a dot, and nothing in between. The sample handed over is therefore:
 
-> crude, settled 16 h at 4 °C, filtered through paper in the same tube, **not centrifuged, not 0.22 µm
-> filtered, not dialysed**.
+> crude, filtered through paper on the day it was made, settled 16 h at 4 °C in the same tube,
+> **not centrifuged, not 0.22 µm filtered, not dialysed**.
 
 That sentence goes in the paper next to any optical number, and the published 23.6 % is quoted only
 with the reason it is not comparable.
@@ -340,7 +403,7 @@ Three runs, one variable (time), one charge. What that set cannot rule out is in
 | Too much ammonia, or a tube charged past 2.00 mL | violent foaming, foam at the neck, a bulge | stop, let it stand, re-charge 2.00 mL in a fresh tube, or the 1.50 mL fallback if the other two tubes also overflow; a lost batch is a recorded failure, not a hidden one |
 | Tube deforms | a bulge, a soft wall, a hot-plastic smell | abort, discard the tube, record it as a failed run; the tube is not reused and the batch is not re-run in it |
 | No solid at all in a run | clear liquid after cooling | keep it, label it "no solid", and let the spectrum decide whether anything formed |
-| Cloudy filtrate | the paper was too coarse | let it settle again in the same tube and hand over the top liquid; do not put the same suspension through the same paper twice, it blinds the filter |
+| Cloudy filtrate | the paper was too coarse | let it stand longer in the same tube and hand **that** tube over — no second filtration: the same suspension through the same paper twice only blinds the filter, and a decant would want a second container |
 | Only two runs possible | time lost to a failed batch | keep the middle and the short rung: the published dose plus 0.64 of it still shows a shift with heating time |
 | Filter clogs | flow stops | change the filter, note how many were used |
 
@@ -361,20 +424,23 @@ Three runs, one variable (time), one charge. What that set cannot rule out is in
   ahead of the plan of record: no centrifugation, no 0.22 µm filtration, no dialysis, no cuvette and no
   UV source, a **800 W** oven instead of 1450 W so the ladder is rescaled by energy (section 4a), the
   0.05 scale in **4 mL tubes** at a 2.00 mL charge, the **one-vessel** handover — 3.5 mL dispersed in
-  the same tube, the whole tube through paper and back — the **reagent
-  substitution** (0.405 mL of the supplied 30–33 % stock in place of 1.0 mL of 25 %, dose-matched per
-  section 5a), and the **T<seconds> labels** that replace the colliding S4/S6/S8 names.
+  the same tube, the whole tube filtered on Tuesday through the paper into the spare receiver and
+  straight back, then settled in it — the **filtration before the settle**, because the published
+  scheme figure draws one between heating and centrifugation and its Methods section does not describe
+  it, the **reagent substitution** (0.403 mL of the supplied 30–33 % stock in place of 1.0 mL of 25 %,
+  dose-matched per section 5a), and the **T<seconds> labels** that replace the colliding S4/S6/S8 names.
 - `route-1-lemon-onion-ammonia.md` is the *procedure of record*: its steps 7–9 (centrifuge, syringe
   filter, evaporate to powder) are replaced by section 8 here, and its ammonia volume is the same
-  0.405 mL dose. That document is updated in the same commit as this one, not afterwards.
+  0.403 mL dose. That document is updated in the same commit as this one, not afterwards.
 
 ## 13. Handover checklist
 
-Bring to the TA, before 16:00 Wednesday:
+Bring to the TA, before 16:00 Wednesday (the card's handover is 15:30, at the door by 15:45):
 
-1. Three labelled tubes, one per rung: the measured on-time in seconds written on the tube (for example
-   T21, T33, T45), the oven power (800 W) and the **2.00 mL charge** — and, if the fallback was used,
-   the 1.50 mL charge and the 16 / 25 / 34 s that go with it.
+1. Three labelled tubes, one per rung, each the tube it was heated, filtered and settled in: the
+   on-time in seconds written on the tube (for example T21, T33, T45), the oven power (800 W) and the
+   **2.00 mL charge** — and, if the fallback was used, the 1.50 mL charge and the 16 / 25 / 34 s that go
+   with it. The sediment is a few millimetres at the bottom of each tube, which is where it stays.
 2. One printed page: what varied, what was fixed, the oven power, the isolation actually used, and the
    two sentences that **no 365 nm photograph was taken** and that **nothing was measured at home** —
    there is no cuvette and no UV lamp here, so every number is yours to take.
