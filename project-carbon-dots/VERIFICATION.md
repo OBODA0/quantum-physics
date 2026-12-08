@@ -2,7 +2,24 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-08 20:55 - the vessels are 4 mL tubes, the charge is 2.00 mL, and the run measures nothing
+
+- Commit: the commit that deletes `claims/mo-rescale-4ml.md`.
+- Fact 1, the vessel: the reaction vessels are **4 mL polypropylene sample tubes**, not 10 mL, so every charge is **2.00 mL** - 0.05 of the published 20:2:8:10 recipe, **2x headroom**: lemon 1.00 / onion 0.10 / water 0.40 / 30-33 % NH3 stock 0.405 / make-up water 0.095 mL. The fallback, used only if the 0.50 mL trial foams past half the tube, is **1.50 mL** (0.0375 of the published charge): 0.75 / 0.075 / 0.30 / 0.304 / 0.071 mL. All three tubes take the same charge, whichever it is, or the series is not comparable.
+- Fact 2, no instrument: there is **no cuvette and no UV lamp** available to the student, so the home part makes **no measurement of any kind**. Every sentence that justified the dispersion by a cuvette needing a liquid has been deleted: the dispersion exists so the sample can be settled, filtered and handed over as a liquid, and all UV-Vis and PL numbers come from the TA's session with the TA's cuvette and the TA's instruments. That is what the brief's 7/20 step asks for.
+- Fact 3, one vessel: the isolation needs no second container. After the 16 h settle the whole tube is poured through the paper filter, sediment included, and back into the same rinsed tube; the paper retains the settled aggregates. Decanting the top two thirds first is kept as the **alternative** with its cost - one extra receiving container per sample - because it only ever protected the paper from clogging, and at 3.5 mL that risk is negligible. Fallback: a cloudy filtrate means the paper was too coarse, so it settles again in the same tube and the top liquid is handed over. The dispersion is **3.5 mL in the same 4 mL tube**.
+- Arithmetic, all from 522 kJ / 40 mL = **13.05 kJ per mL**: 13.05 x 2.00 = **26.1 kJ**; at 800 W that is 33 s, and 64 / 101 / 138 % of it is 16.7 / 26.4 / 36.0 kJ = **21 / 33 / 45 s** (2 x 10 s bursts + 1 s; three + 3 s; four + 5 s). On the 1.50 mL fallback, 19.6 kJ = 25 s, ladder **16 / 25 / 34 s**. Ammonia: 3 x 0.405 + 0.101 (trial) = **1.32 mL** of the 12.5 mL in hand. Water: 3 x (0.40 + 0.095) + 3 x 3.5 + 0.12 = **12.1 mL**, about 14 mL with rinsing.
+- Ran: `python3 project-carbon-dots/tools/ammonia_match.py --charge 2.0` -> target **3.328 M** in 2.00 mL; matched stock 0.423 / 0.403 / 0.384 mL at 30 / 31.5 / 33 %; 0.271 mL of stock plus 0.229 mL extra water on the literal (v/v) reading, and 2.53 M if the make-up water is left out.
+- Ran: `python3 project-carbon-dots/tools/build_day_plan.py` -> `synthesis-day-plan.pdf`, **13 pages**.
+- Ran: `python3 project-carbon-dots/tools/build_day_plan.py --check` -> `fresh: pdf 82987 bytes, md 39068 chars, md sha256 23552b9c13822389 stamped in the PDF`, rc 0.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> `2 check(s) failed` (`paper/main.tex missing` x2), the same baseline as every commit since `043e4d1`.
+- Ran: `python3 tools/check_tracker_tags.py` -> `ok 123 issues and 15 pull requests, every one names its project`.
+- Changed: `experiment-steps.md` rewritten at 2.00 mL with the 10 s burst pattern, the mug of water, the one-vessel filter and the two statements that nothing is measured at home; day plan sections 1, 3, 4a, 5, 5a, 6, 7, 8, 9, 10, 11, 12, 13 and 14; `route-1-lemon-onion-ammonia.md` steps 1-6, the home-run note and step 11; `experiment-plan.md` five dated rows corrected and two added; `tools/ammonia_match.py` docstring; the PDF rebuilt.
+- Not verified: **no sample exists and nothing has been measured**, so 21 / 33 / 45 s are energy lower bounds that the trial has not corrected, and which charge the tubes finally take depends on that trial. No page count for the paper, which is not this document's gate. The foam rule (a quarter charge foaming past half the tube means 2.00 mL would fill it) is arithmetic, not a measurement.
+
 ## 2026-12-08 - the no-ammonia control batch is dropped and the run is rescaled to 4.0 mL tubes
+
+- Superseded on the vessel, the scale and the isolation by the entry above: the tubes are 4 mL with a 2.00 mL charge, the dispersion is 3.5 mL in the same tube, and the run measures nothing at home. Kept as written for the record of what was decided at 19:25.
 
 - Commit: the commit that deletes `claims/mo-drop-c0.md`.
 - Decision 1: C0, the no-ammonia control batch, is removed from the route-1 run of 2026-12-08. Three production tubes remain and the quarter-scale trial stays. Recorded in `experiment-plan.md` decisions log; the reason is that the brief asks for a varied synthesis parameter, not a reagent control, and Monte-Filho 2019, the paper the route follows, runs no control (its full text names one only inside a reference title).

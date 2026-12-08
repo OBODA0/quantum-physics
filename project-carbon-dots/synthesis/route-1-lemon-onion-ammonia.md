@@ -15,7 +15,7 @@ Everything below is either quoted from that section or is our own operational ch
 | Question | Why it blocks | Where the answer goes |
 |---|---|---|
 | May we use one lab reagent (25 % ammonia)? | the route does not exist without it | instructor meeting, ticket #21 |
-| Is 25 % ammonia handled in a fume hood, not a kitchen? | 10 mL of it in a hot microwave releases strong vapour | instructor meeting |
+| Is the ammonia handled away from people, not in a kitchen without ventilation? | 0.405 mL of our 30–33 % stock per tube, in a hot microwave, releases strong vapour | instructor meeting |
 | What is our microwave's rated power? | the recipe is 1450 W for 6 min; a 800 W oven gives a different product | label on the oven |
 | Does the TA lab have a 6000 rpm centrifuge and 0.22 um filters? | both are in our isolation; dialysis is skipped by decision | ask at booking, ticket #23 |
 
@@ -25,43 +25,50 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
 
 | Item | Amount | Note |
 |---|---|---|
-| Lemons | 1 | juiced to 2.00 mL per tube plus 0.50 mL for the trial; strain the pulp |
-| Onion | 1 | 0.20 mL of juice per tube plus 0.05 mL for the trial |
-| Ammonium hydroxide, the supplied stock (**30–33 % w/w NH₃**) | 12.5 mL, in hand | the reference calls for 25 % (v/v); the dose is matched to it in `synthesis-day-plan.md` §5a — 0.81 mL per tube, not 1.0 mL, and the day uses 2.63 mL of the 12.5 mL. **Lab reagent, not household cleaner** (that is 5–10 %) |
-| Deionized water | about 35 mL | from the lab, in hand |
+| Lemons | 1 | juiced to 1.00 mL per tube plus 0.25 mL for the trial; strain the pulp |
+| Onion | 1 | 0.10 mL of juice per tube plus 0.025 mL for the trial |
+| Ammonium hydroxide, the supplied stock (**30–33 % w/w NH₃**) | 12.5 mL, in hand | the reference calls for 25 % (v/v); the dose is matched to it in `synthesis-day-plan.md` §5a — 0.405 mL per tube, not 1.0 mL, and the day uses 1.32 mL of the 12.5 mL. **Lab reagent, not household cleaner** (that is 5–10 %) |
+| Deionized water | about 14 mL | from the lab, in hand: 3 × (0.40 + 0.095) mL in the tubes + 3 × 3.5 mL to disperse |
 | Quinine sulfate | a few mg | QY standard, the lab should have it |
 | 0.1 mol/L H2SO4 | 50 mL | solvent for the standard |
 | Syringe filter, 0.22 um | 2 | lab; replaces dialysis |
-| 10 mL screw-cap polypropylene tubes | 4 | the reaction vessel and the sample bottle both; the charge is 4.00 mL |
-| Heat-resistant mug, deeper than a tube | 1 | the tubes stand in it, in water, and are never capped |
+| **4 mL** screw-cap polypropylene tubes | 5 | the reaction vessel, the settling vessel, the filter receiver and the container handed over; the charge is 2.00 mL and the dispersion 3.5 mL, both in the same tube |
+| Microwave-safe mug or bowl, deeper than a tube | 1 | the tube stands **upright and uncapped in it, in about 1 cm of water**, one tube in the oven at a time. Household; nothing is bought for this |
 | Gloves, goggles | | ammonia |
 
 ## 2. Synthesis day (TA session 1)
 
-1. Juice the lemons, strain out the pulp, measure **2.00 mL**.
-2. Juice the onion, strain, measure **0.20 mL**.
-3. In a 10 mL tube, mix lemon juice, onion juice, **0.80 mL deionized water** and
-   **0.81 mL of the supplied 30–33 % ammonium hydroxide plus 0.19 mL extra water** — **4.00 mL total**.
-   That is the dose matched to the reference's 25 % (v/v) at 0.10 scale; the arithmetic and the basis it
+1. Juice the lemons, strain out the pulp, measure **1.00 mL**.
+2. Juice the onion, strain, measure **0.10 mL**.
+3. In a **4 mL tube**, mix lemon juice, onion juice, **0.40 mL deionized water** and
+   **0.405 mL of the supplied 30–33 % ammonium hydroxide plus 0.095 mL extra water** — **2.00 mL total**.
+   That is the dose matched to the reference's 25 % (v/v) at 0.05 scale; the arithmetic and the basis it
    assumes are in `synthesis-day-plan.md` §5a. If the label states NH₃ by volume rather than by mass,
-   the matched volume is 0.542 mL of stock plus 0.458 mL extra water, again to 4.00 mL — record which
+   the matched volume is 0.271 mL of stock plus 0.229 mL extra water, again to 2.00 mL — record which
    one was used.
 4. Microwave. The reference is **1450 W for 6 min** (522 kJ for 40 mL, i.e. 13.05 kJ per mL); our oven
-   is an Arçelik MD 820 rated at **800 W of microwave output** (1200 W drawn), so a 4.0 mL charge needs
-   **52.2 kJ — 66 s of on-time** at the published dose. The tube stands in a mug of water, uncapped, and
-   is heated in **20 s bursts with a vent between them**; record the power and the total on-time, never
-   the time alone. **[ours]** three tubes at 64 / 101 / 138 % of that dose — **42 / 66 / 90 s** — all
-   else identical, so the varied parameter is the heating time. Those seconds are lower bounds, because
-   800 W is rated into a ~1 kg load; the 1.0 mL trial runs first and sets the middle on-time, and the
-   three labels are written from what it gives. The arithmetic and its caveats are in
-   `synthesis-day-plan.md` §4a.
+   is an Arçelik MD 820 rated at **800 W of microwave output** (1200 W drawn), so a 2.00 mL charge needs
+   **26.1 kJ — 33 s of on-time** at the published dose. The tube stands **upright and uncapped in a
+   microwave-safe mug or bowl holding about 1 cm of water, one tube in the oven at a time and clear of
+   the walls**, and is heated in **10 s bursts with a vent between them**; record the power and the total
+   on-time, never the time alone. **[ours]** three tubes at 64 / 101 / 138 % of that dose — **21 / 33 /
+   45 s** — all else identical, so the varied parameter is the heating time. Those seconds are lower
+   bounds, because 800 W is rated into a ~1 kg load; the 0.50 mL trial runs first and it fixes the
+   **charge** — 2.00 mL, or the 1.50 mL fallback if it foams to the neck, which reads 16 / 25 / 34 s on
+   the same three rungs. The arithmetic and its caveats are in `synthesis-day-plan.md` §4a.
 5. Let it cool to room temperature. A brownish-black solid has formed.
-6. Disperse the solid in **10 mL deionized water**, in the same tube.
+6. Disperse the solid to **3.5 mL deionized water** in the **same 4 mL tube**: the tube is the settling
+   vessel, the filter receiver and the container handed over, so no second vessel is needed, and 3.5 mL
+   leaves 0.5 mL of headroom. **[ours]** The dispersion exists so the sample can be settled, filtered
+   and handed over as a liquid; nothing is measured at home, because there is no cuvette and no UV lamp,
+   so every optical number comes from the TA's session with the TA's cuvette and instruments.
 
 > **Home run, 2026-12-08:** steps 7–9 below are replaced for this week — no centrifuge, no 0.22 µm
-> filter, no evaporation to powder. The batch settles 16 h at 4 °C, is decanted below the top two
-> thirds and paper-filtered, and is handed over as a dispersion. `synthesis-day-plan.md` §8 is the
-> procedure actually followed; steps 7–9 remain here as the procedure for a session that has the kit.
+> filter, no evaporation to powder. The batch settles 16 h at 4 °C in the same tube, the whole tube is
+> then poured through paper, sediment included, and back into the same rinsed tube, and it is handed
+> over as a dispersion. One vessel: decanting first was only to protect the paper from clogging, and at
+> 3.5 mL that risk is negligible. `synthesis-day-plan.md` §8 is the procedure actually followed; steps
+> 7–9 remain here as the procedure for a session that has the kit.
 
 7. Centrifuge at **6000 rpm for 30 min**; keep the supernatant, discard the pellet.
 8. **Dialysis is skipped** (decision of 2026-12-02). Pass the supernatant through a **0.22 um syringe
@@ -70,12 +77,18 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
 9. Evaporate to dryness (rotary evaporator, or 60 C oven), weigh the powder, record the mass.
 10. Redisperse in deionized water at a known concentration, store at **4 C** in the dark.
 
-Batch plan for the session: one 1.0 mL trial that sets the middle on-time, then three 4.0 mL tubes at
-0.64, 1.01 and 1.38 of it — three microwave runs, three tubes, one centrifuge cycle each.
+Batch plan for the session: one 0.50 mL trial that fixes the charge, then three 2.00 mL tubes at 21, 33
+and 45 s (16 / 25 / 34 s on the 1.50 mL fallback) — three microwave runs, three tubes, one centrifuge
+cycle each.
 
 ## 3. Characterisation day (TA session 2)
 
-11. UV-Vis, 200-800 nm, on a diluted aliquot; note the absorption shoulder near 270-280 nm.
+Everything in this section happens in the TA's session, with the TA's cuvette and the TA's lamps: the
+home part measures nothing, and the dispersion handed over is a liquid to be settled and filtered in
+its own tube, not a sample that was read anywhere.
+
+11. UV-Vis, 200-800 nm, on a diluted aliquot in the TA's cuvette; note the absorption shoulder near
+    270-280 nm.
 12. Fluorescence: emission spectrum at 380 nm excitation; then an excitation series (320-420 nm) to
     show whether the emission peak moves. The paper reports excitation-independent behaviour.
 13. Quantum yield against quinine sulfate in 0.1 M H2SO4 (QY = 0.54):
@@ -102,7 +115,7 @@ Batch plan for the session: one 1.0 mL trial that sets the middle on-time, then 
 | Failure | What you see | Fix |
 |---|---|---|
 | Oven too weak | pale yellow liquid, little solid | longer time, record it; do not chase 1450 W |
-| Too much ammonia | violent foaming, foam at the cap, a bulge | charge 4.00 mL in a 10 mL tube, vent at every burst, and add the ammonia last |
+| Too much ammonia | violent foaming, foam at the neck, a bulge | charge 2.00 mL in a 4 mL tube, vent at every burst, and add the ammonia last |
 | No dialysis | signal may include molecular by-products; yield is an upper bound | say so in the paper, and state that the emission is not attributable to dots over those by-products |
 | Evaporation to dryness | sticky film, hard to weigh | weigh the film in the flask, subtract the tare |
 | Inner filter effect | QY comes out absurdly high | dilute until absorbance < 0.05 |
