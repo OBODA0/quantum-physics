@@ -1,0 +1,4 @@
+- task:   Oven power read from the label: rescale the heating ladder to the published energy dose
+- owner:  Oboda (started 2026-12-08 12:35)
+- files:  synthesis/synthesis-day-plan.md (§1 table, §4, §5 gate 2, §7 run sheet, §9, §11, §12, §13), synthesis/synthesis-day-plan.pdf, synthesis/route-1-lemon-onion-ammonia.md step 4, experiment-plan.md deviations table, VERIFICATION.md
+- release: deleted by the commit that finishes it
