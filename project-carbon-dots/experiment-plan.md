@@ -133,7 +133,9 @@ Session 1 (TA, week of Dec 7), all five samples:
 - UV-Vis absorbance, 250-700 nm, 1 nm step, 1 cm quartz cuvette, deionised-water blank.
 - PL emission, 380-700 nm, excitation at 350 nm; slit and integration time recorded.
 - PL excitation scan, 300-420 nm, at the emission maximum of S2.
-- Photograph of all five vials under a 365 nm lamp, same exposure, same distance.
+- White-light photograph of the three tubes side by side, same exposure, same distance, with the colour
+  of each recorded. **Deviation, 2026-12-08:** the 365 nm photograph is dropped for this run because no
+  UV source is available, and the emission figure comes from the PL spectrum, not from a photograph.
 
 Session 2, only if granted and only if it changes the paper:
 
@@ -166,7 +168,7 @@ vial before it is hot.
 | When | What |
 |---|---|
 | Dec 2 | this plan, the email to the instructor, the make-up slot |
-| Dec 3-6 | finish the survey; buy lemons, filters, vials, 365 nm lamp; trial run with water |
+| Dec 3-6 | finish the survey; buy lemons, filters, tubes; trial run with water |
 | Dec 7-11 | synthesis of both batches; TA session 1; second session if granted |
 | Dec 12-18 | analysis, figures, paper draft, internal review |
 | Dec 19-21 | final compile on Overleaf, gate, submit the PDF |
@@ -193,12 +195,15 @@ vial before it is hot.
 | 2026-12-02 | microwave, not hydrothermal | no autoclave, minutes not hours | montefilho2019lemon, nazar2024coffee |
 | 2026-12-02 | heating time as the varied parameter | cheap, documented to control the optical properties | ren2020citric |
 | 2026-12-02 | surface states as the mechanism to test | lemon-derived emission is attributed to oxygen-containing surface groups | he2018lemon, ding2020surface |
-| 2026-12-08 | reagent substitution: **8.1 mL of the supplied 30–33 % w/w stock + 1.9 mL water** in place of 10.0 mL of 25 % | the supplied bottle carries more NH₃ per mL; the volume is matched to the reference's NH₃ content, on the w/w reading of a basis the paper states only as (v/v) | `synthesis-day-plan.md` §5a, `tools/ammonia_match.py` |
-| 2026-12-08 | oven: **800 W of microwave output** (Arçelik MD 820, 1200 W drawn, label read 12:25) in place of the published 1450 W, so the heating ladder is **7 / 11 / 15 min on-time** = 64 / 101 / 138 % of the published 522 kJ | the maker's manual gives output 800 W against 1200 W consumption, and 6 min at that power delivers only 55 % of the published energy — it would not be the published optimum at all | `synthesis-day-plan.md` §4a |
+| 2026-12-08 | reagent substitution: **8.1 mL of the supplied 30–33 % w/w stock + 1.9 mL water** in place of 10.0 mL of 25 %, at the paper's 40 mL scale — **0.81 + 0.19 mL** at our 4.0 mL charge | the supplied bottle carries more NH₃ per mL; the volume is matched to the reference's NH₃ content, on the w/w reading of a basis the paper states only as (v/v) | `synthesis-day-plan.md` §5a, `tools/ammonia_match.py` |
+| 2026-12-08 | oven: **800 W of microwave output** (Arçelik MD 820, 1200 W drawn, label read 12:25) in place of the published 1450 W, so the heating ladder became **7 / 11 / 15 min on-time** at the 40 mL scale, rescaled again at 19:25 for the 4.0 mL charge (row below) | the maker's manual gives output 800 W against 1200 W consumption, and 6 min at that power delivers only 55 % of the published energy — it would not be the published optimum at all | `synthesis-day-plan.md` §4a |
 | 2026-12-08 | home-run deviations: no centrifuge, no 0.22 µm filter, no dialysis, no evaporation — the sample is handed over as a dispersion | no lab session this week and no centrifuge or syringe filter supplied; the published isolation cannot be performed as written | `synthesis-day-plan.md` §8, route-1 note on steps 7–9 |
-| 2026-12-08 | the day plan's batches are named **T7 / T11 / T15**, not S4 / S6 / S8 / S0c | `S4` here means 8 min and in the day plan meant 4 min; the labels go onto append-only `data/**` where a wrong one survives | `synthesis-day-plan.md` §3, §7 |
-| 2026-12-08 | vessel headspace ≥ **4×** the liquid | ammonia foams violently with the stronger stock; one multiple, used in all three places it is stated | `synthesis-day-plan.md` §3, §5a, §11 |
-| 2026-12-08 | **the no-ammonia control batch (C0) is dropped**: the run is T7, T11, T15 plus the quarter-scale trial | the brief asks for a varied synthesis parameter, not a reagent control, and the paper the route follows runs none — its full text names a control once, inside a reference title; the cost is that the emission is no longer attributable to dots over molecular fluorophores | `synthesis-day-plan.md` §3, §9, §14; montefilho2019lemon |
+| 2026-12-08 | the day plan's batches carry **the on-time in the label** (T<seconds>, for example T45 / T70 / T95), not S4 / S6 / S8 / S0c and not the fixed T7 / T11 / T15 | the labels go onto append-only `data/**` where a wrong one survives, and the real on-time is not known until the trial | `synthesis-day-plan.md` §3, §7 |
+| 2026-12-08 | tube headroom **2.5×**, i.e. a 4.00 mL charge in a 10 mL tube | the tube is the only vessel, it is polypropylene rather than borosilicate, and the headroom is the margin against foam; the multiple is stated in the same words in §3, §5a and §11 | `synthesis-day-plan.md` §3, §5a, §11 |
+| 2026-12-08 | **the no-ammonia control batch (C0) is dropped**: the run is T7, T11, T15 plus the quarter-scale trial | the brief asks for a varied synthesis parameter, not a reagent control, and the paper the route follows is followed here without one — its full text names a control once, inside a reference title; the cost is that the emission is no longer attributable to dots over molecular fluorophores | `synthesis-day-plan.md` §3, §9, §14; montefilho2019lemon |
+| 2026-12-08 | the run is scaled to **4.00 mL in a 10 mL tube** — 0.10 of the published 40 mL: lemon 2.00, onion 0.20, water 0.80, stock 0.81, make-up 0.19 mL — and the solid is dispersed to **10 mL** in the same tube | the only vessels are the 10 mL sample tubes, and 12.5 mL of the stock is all there is; the published ratio and the 3.33 M dose survive the scale change, but 4 mL of precursor in 100 mL would fall below the UV-Vis absorbance range | `synthesis-day-plan.md` §3, §5a |
+| 2026-12-08 | the ladder is **42 / 66 / 90 s** at 800 W = 64 / 101 / 138 % of the 52.2 kJ a 4.0 mL charge needs, and the three labels carry the on-time measured in the trial | the published dose is 13.05 kJ per mL, so the charge rather than the old 40 mL volume sets the on-time, and 800 W into 4 mL is far below the rated load — the seconds are lower bounds that the trial corrects | `synthesis-day-plan.md` §4a, §7 |
+| 2026-12-08 | **no 365 nm source**: the photograph is white-light, the handover page states that no UV photograph was taken, and the emission figure comes from the TA's PL spectrum | no UV torch is obtainable before the handover, so this run has no emission evidence of its own and the claim rests on the TA's measurement | `synthesis-day-plan.md` §7, §14; route-1 step 15 |
 
 ## Lab log
 
