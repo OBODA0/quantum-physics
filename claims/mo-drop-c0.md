@@ -1,5 +1,5 @@
-- task:   Drop the no-ammonia control batch (C0) and rescale the route-1 run to the 10 mL tubes (4.0 mL charge)
-- owner:  Oboda (started 2026-12-08 19:02, rescoped 19:25)
-- files:  project-carbon-dots/synthesis/synthesis-day-plan.md and its generated synthesis-day-plan.pdf, project-carbon-dots/synthesis/route-1-lemon-onion-ammonia.md, project-carbon-dots/experiment-plan.md § Decision 2026-12-02 and § Decisions log, project-carbon-dots/VERIFICATION.md (one dated entry), project-carbon-dots/tools/ammonia_match.py (a charge argument, so the 4.0 mL scale prints)
+- task:   Drop the no-ammonia control batch (C0), rescale the route-1 run to the 10 mL tubes (4.0 mL charge), and rewrite the bench card at that scale
+- owner:  Oboda (started 2026-12-08 19:02, rescoped 19:25, bench card taken over 19:40)
+- files:  project-carbon-dots/synthesis/synthesis-day-plan.md and its generated synthesis-day-plan.pdf, project-carbon-dots/synthesis/route-1-lemon-onion-ammonia.md, project-carbon-dots/experiment-steps.md, project-carbon-dots/experiment-plan.md § Decision 2026-12-02, § Measurement and § Decisions log, project-carbon-dots/VERIFICATION.md (one dated entry), project-carbon-dots/tools/ammonia_match.py (a charge argument, so the 4.0 mL scale prints)
 - release: deleted by the commit that finishes it
-- note:   project-carbon-dots/experiment-steps.md is not on main and is under claims/mo-experiment-steps.md (PR #141), so this claim does not touch it
+- note:   project-carbon-dots/experiment-steps.md is taken over from claims/mo-experiment-steps.md (PR #141), which this branch supersedes; that claim file is left in place for its author to release, as are the paths it names
