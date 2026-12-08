@@ -85,6 +85,8 @@ Present: both members and the instructor.
 - **Dialysis is skipped**, by decision. The plan records what that costs: the quantum yield will be
   crude and undialysed, and the paper will say so next to the published 23.6 %.
 - **Varied parameter:** heating time, 4 / 6 / 8 minutes, plus a no-ammonia control batch.
+  *Superseded 2026-12-08:* with the oven measured at 800 W output, those times are only 37-55-74 % of
+  the published energy dose; the ladder as run is 7 / 11 / 15 min on-time (`synthesis/synthesis-day-plan.md` §4a).
 
 Open, still to confirm at the TA booking: the oven's rated power, the centrifuge, the filters, and
 which techniques the two sessions cover.

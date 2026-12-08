@@ -192,8 +192,9 @@ vial before it is hot.
 | 2026-12-02 | heating time as the varied parameter | cheap, documented to control the optical properties | ren2020citric |
 | 2026-12-02 | surface states as the mechanism to test | lemon-derived emission is attributed to oxygen-containing surface groups | he2018lemon, ding2020surface |
 | 2026-12-08 | reagent substitution: **8.1 mL of the supplied 30–33 % w/w stock + 1.9 mL water** in place of 10.0 mL of 25 % | the supplied bottle carries more NH₃ per mL; the volume is matched to the reference's NH₃ content, on the w/w reading of a basis the paper states only as (v/v) | `synthesis-day-plan.md` §5a, `tools/ammonia_match.py` |
+| 2026-12-08 | oven: **800 W of microwave output** (Arçelik MD 820, 1200 W drawn, label read 12:25) in place of the published 1450 W, so the heating ladder is **7 / 11 / 15 min on-time** = 64 / 101 / 138 % of the published 522 kJ | the maker's manual gives output 800 W against 1200 W consumption, and 6 min at that power delivers only 55 % of the published energy — it would not be the published optimum at all | `synthesis-day-plan.md` §4a |
 | 2026-12-08 | home-run deviations: no centrifuge, no 0.22 µm filter, no dialysis, no evaporation — the sample is handed over as a dispersion | no lab session this week and no centrifuge or syringe filter supplied; the published isolation cannot be performed as written | `synthesis-day-plan.md` §8, route-1 note on steps 7–9 |
-| 2026-12-08 | the day plan's batches are named **T4 / T6 / T8 / C0**, not S4 / S6 / S8 / S0c | `S4` here means 8 min and in the day plan meant 4 min; the labels go onto append-only `data/**` where a wrong one survives | `synthesis-day-plan.md` §3, §7 |
+| 2026-12-08 | the day plan's batches are named **T7 / T11 / T15 / C0**, not S4 / S6 / S8 / S0c | `S4` here means 8 min and in the day plan meant 4 min; the labels go onto append-only `data/**` where a wrong one survives | `synthesis-day-plan.md` §3, §7 |
 | 2026-12-08 | vessel headspace ≥ **4×** the liquid | ammonia foams violently with the stronger stock; one multiple, used in all three places it is stated | `synthesis-day-plan.md` §3, §5a, §11 |
 
 ## Lab log

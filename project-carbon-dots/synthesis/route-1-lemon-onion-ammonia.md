@@ -45,9 +45,12 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
    `synthesis-day-plan.md` §5a. If the bottle's label states NH₃ by volume rather than by mass, the
    matched volume is 5.42 mL of stock plus 4.58 mL extra water, again to 40.0 mL — record which one
    was used.
-4. Microwave at **1450 W for 6 min**. The mixture foams and darkens; if our oven is weaker, extend the
-   time and record the actual power and time. **[ours]** three batches in parallel: 4, 6 and 8 min, all
-   else identical, so the varied parameter is the heating time.
+4. Microwave. The reference is **1450 W for 6 min** (522 kJ). Our oven is an Arçelik MD 820 rated at
+   **800 W of microwave output** (1200 W drawn), so the same dose is **11 min of on-time**, delivered in
+   2-min bursts with 1-min pauses. The mixture foams and darkens; record the power and the total
+   on-time, never the time alone. **[ours]** three batches: 7, 11 and 15 min on-time — 64 / 101 / 138 %
+   of the reference dose — all else identical, so the varied parameter is the heating time. The
+   arithmetic and its two caveats are in `synthesis-day-plan.md` §4a.
 5. Let it cool to room temperature. A brownish-black solid has formed.
 6. Disperse the solid in **100 mL deionized water**.
 
