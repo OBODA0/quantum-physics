@@ -2,6 +2,87 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-08 22:45 - the design of record: 12.00 mL at 320 W, five samples, C0 as the drying probe
+
+- Commit: the commit that closes this pass on `mo/drop-c0` and deletes `claims/mo-12ml-five-samples.md`.
+- What changed: **the charge is 12.00 mL, the setting is 320 W, and there are five samples** - C0 (no
+  ammonia) and A / B / C / D - in a **glass of 6 cm internal diameter and 8 cm headroom** (~226 mL, 19 x
+  the charge), from **5 x 4 mL tubes that are exactly enough and have no spare** (buy a pack first).
+  **There is no trial aliquot: C0 is the drying probe.** C0 is heated continuously at 320 W with the
+  door shut and watched; the second the visible liquid disappears is **t_d**, the four doped on-times are
+  **1.87 / 2.50 / 3.12 / 4.06 x t_d** written on the tubes before the mix is made, and C0 is stopped at
+  **3.12 x t_d** so the control stays time-matched to rung C. The 3:02 / 4:03 / 5:04 / 6:35 printed
+  everywhere are the **prediction at t_d = 97 s**, not a schedule. One 10:1 juice mix of **40.0 mL**
+  (36.4 strained lemon + 3.6 strained onion) feeds every charge at **6.60 mL**; the four doped charges
+  are drawn from a **50.00 mL** mix (27.50 juice + 12.44 water + 10.06 stock) made fresh at the start,
+  and **C0 never comes from that jug**. The ammonia is always added **last, slowly, into the diluted
+  juice**; it is never added to undiluted juice.
+- Arithmetic: 12.00 = 6.00 lemon + 0.60 onion + 2.40 water + **2.415 stock (31.5 % w/w) + 0.585 make-up**
+  = 12.000 mL, i.e. 0.30 x 40 mL, so the 20:2:8:10 ratio is untouched. At 30 % the pair is 2.535 + 0.465
+  and at 33 % 2.307 + 0.693; on a literal (v/v) label, 1.626 + 1.374. The charge's NH3 is **3.328 M**,
+  our matched target on an assumed w/w basis - the paper publishes no molarity, and the literal reading
+  would be 2.239 M (2.24 M). Water: 4 x 2.985 + 5.400 = **17.34 mL into the charges**, plus 25 mL of
+  dispersion and 2.5 mL to wet the paper. Juice: 5 x 6.60 = **33.00 mL of 10:1 mix (30.00 lemon + 3.00
+  onion)** drawn from a **40.0 mL** mix (36.4 + 3.6) so pouring loss cannot short the last portion.
+  Stock: 4 x 2.415 = **9.66 mL of 12.5 (77 %)**, 2.84 mL spare, no trial spend; 10.06
+  mL as actually drawn from the 50.00 mL mix (80 %, 2.44 mL spare); worst case 10.14 mL at a 30.0 %
+  label. Power density 320 W / 12 g = **26.7 W/g** against the paper's 22.5 W/g (+19 %). Drying 12 g
+  takes 2.594 kJ/g x 12 = **31.1 kJ** = **97 s** at 320 W; the optimum is 8.10 kJ/g x 12 = 97.2 kJ =
+  **303 s**, a ratio of **3.12** - identical to the paper's 360 s / 115 s. The four rungs are therefore
+  **1.87 / 2.50 / 3.12 / 4.06 x drying: every rung is past dryness**, and D is deliberately over-heated.
+  C0 can be the probe because the 0.68 g of ammonia in a doped charge adds only ~0.93 kJ to the 31.1 kJ
+  of drying (3 %). Calorimetry: 500 g water, 120 s at 320 W -> **18.3 K** expected; 12 K would be 209 W.
+  Dispersion: 5.0 mL added (0.5 cake + 0.6 paper + 0.2 spare), **3.7 mL** drawn into the tube.
+- Ran: `python3 project-carbon-dots/tools/build_day_plan.py` -> `built synthesis-day-plan.pdf: 15 pages`,
+  rc 0; then `--check` -> `fresh: pdf 98360 bytes, md 49647 chars, md sha256 1fc19d596d4fe548 stamped in
+  the PDF`, rc 0; `pdfinfo` -> `Pages: 15`, Subject carries
+  `md-sha256=1fc19d596d4fe548fcd0526dd8f570b87ae3d761aebc4151070fa969331c3a46`; `sha256sum` of the
+  markdown `1fc19d596d4fe548fcd0526dd8f570b87ae3d761aebc4151070fa969331c3a46` (**49647 chars**, 50052
+  bytes); PDF **98360 bytes**, **15 pages**.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> `2 check(s) failed` (`abstract` and
+  `sections`: `paper/main.tex missing`), rc 1 - the same two pre-existing baseline failures as every
+  commit since `043e4d1`, not caused by this change.
+- Ran: `python3 tools/check_tracker_tags.py` -> `tracker labels   ok    123 issues and 15 pull requests,
+  every one names its project`, rc 0.
+- Ran: `python3 project-carbon-dots/tools/ammonia_match.py --charge 12.0` -> `3.328 M in 12.00 mL`,
+  matched stock `2.536 / 2.416 / 2.306 mL` at 30 / 31.5 / 33 %, `1.625 mL ... + 1.375 mL` on the v/v
+  reading, rc 0. The documents carry 2.415 / 2.535 / 2.307 and 1.626 / 1.374: the tool divides to full
+  precision and the tables carry the millilitre-third a 1 mL syringe resolves, a 1 uL difference stated
+  where the table is printed.
+- Ran: `python3 project-carbon-dots/tools/ammonia_match.py --charge 2.5` -> `3.328 M in 2.50 mL`, stock
+  `0.528 / 0.503 / 0.480 mL`, rc 0. Kept as a gate because the gate list names it; the 2.50 mL aliquot
+  is **superseded** and the design runs no trial.
+- Superseded designs, deleted from the live documents and recorded here: the **40 mL lab batch** (20.0 mL
+  lemon, 100 mL beaker), the **20 mL batch**, the **15 mL batch**, the **10 mL polypropylene tube** with
+  its 4.00 mL charge, the **2.00 mL charge in a 4 mL tube** with 2x headroom, and the **4.00 mL charge in
+  a wide-mouth cup** with the 0.65 / 1.00 / 1.35 x 4 x t_d ladder. None of their tables, rungs or tube
+  counts survives in a live row.
+- Ran: the stale-design grep over `project-carbon-dots/` for `4.00 mL`, `2.00 mL`, `0.805`, `3.019`,
+  `2.013`, `six 4 mL tubes`, `15.0 mL`, `15 mL`, `20 mL`, `40 mL`, `0.65`, `1.35`, `21 / 33 / 45` ->
+  **zero** hits for `3.019`, `2.013`, `six 4 mL tubes`, `15.0 mL` and `21 / 33 / 45`. Every other hit
+  falls into one of five classes, none of them a live charge: (1) **the new charge's own arithmetic** -
+  2.415 and 0.585, and the "2.00 mL" / "20 mL" hits are the substring inside "12.00 mL"; (2) **the
+  paper's 40 mL reference scale**, which is the source's, not a design of ours; (3) **historical
+  decisions-log rows** in `experiment-plan.md`, each now opening with a superseded marker (the 4.00 mL
+  charge rows, the 2.00 mL tube row, the 8.1 mL / 0.805 mL dose rows) and the dated entries below this
+  one, which are deliberately not rewritten; (4) `docs/instructor-meeting.md:38`, contemporaneous minutes
+  of the 2026-12-02 meeting recording what was said then, not a design row of this run; (5)
+  `tools/build_day_plan.py:33`, where `1.35` is a CSS line-height.
+- Changed: `experiment-steps.md` rewritten as a bench card (158 lines: juice method, C0 probe, the four
+  multipliers, the 50.00 mL mix, heat/cool/work-up, stop rules, log fields - no Wednesday, no TA
+  questions, no shopping list); `synthesis-day-plan.md` rewritten (599 lines) and its PDF rebuilt;
+  `synthesis/route-1-lemon-onion-ammonia.md` §0-§2, the batch plan and the failure rows (146 lines);
+  `experiment-plan.md` § Decision, § Design, § Measurement, § Timeline and the decisions log (238 lines);
+  `tools/ammonia_match.py` docstring; this entry.
+- Not fixed here: `AGENTS.md` lines 67-68 still describe the plan as using a 0.22 um filter, and the
+  proposal to remove that phrase (and the one naming a no-ammonia control) is **still unapplied pending
+  the user's literal consent**. The control half of that proposal is now moot - C0 is back in the design
+  as the drying probe - and the 0.22 um half is still wrong for this run. The file is untouched.
+- Not verified: **no sample exists and nothing has been measured.** t_d has not been read, so the four
+  on-times are 1.87 / 2.50 / 3.12 / 4.06 x a number that does not exist yet, and 3:02 / 4:03 / 5:04 /
+  6:35 are the prediction at 97 s. 26.7 W/g is the dial's 320 W over 12 g and the real coupling is
+  lower. The tube count is exactly five with no spare, so a single broken tube costs a sample.
+
 ## 2026-12-08 - the vessel and the charge are replaced: 4.00 mL in a wide-mouth cup
 
 - Commit: the commit that closes this pass on `mo/drop-c0` and deletes `claims/mo-cup-4ml.md`.

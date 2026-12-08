@@ -6,11 +6,12 @@ publishes no assay basis, no density and no molarity. Everything below that is n
 is labelled as derived, so no number here can drift into being called "published".
 
 The paper's 40 mL is the reference scale. `--charge` rescales the whole recipe to the charge
-actually run, which since 2026-12-08 is 4.00 mL in a wide-mouth cup, 0.10 of the published 40 mL;
-the molarities do not change, because they are concentrations.
+actually run, which since 2026-12-08 22:00 is 12.00 mL in a 6 cm glass, 0.30 of the published
+40 mL; the molarities do not change, because they are concentrations. There is no trial aliquot in
+the design - C0 is the ammonia-free drying probe - so `--charge 12.0` is the only charge the day uses.
 
     python3 project-carbon-dots/tools/ammonia_match.py
-    python3 project-carbon-dots/tools/ammonia_match.py --charge 4.0
+    python3 project-carbon-dots/tools/ammonia_match.py --charge 12.0
 """
 from __future__ import annotations
 

@@ -1,108 +1,160 @@
-# Experiment steps
+# Experiment steps — Tuesday 8 December 2026
 
-**Nothing here is measured.** There is no cuvette and no UV lamp at home, so the home part produces no
-measurement of any kind: the dispersion is the form the sample is handed over in, not a sample to be
-read. Every UV-Vis and PL number comes from the TA's session, with the TA's cuvette and instruments.
+Five samples, one charge, one setting. **12.00 mL per sample (0.30 of the paper's 40 mL, so the
+20:2:8:10 ratio holds) at 320 W** in a 6 cm glass (3 cm radius, 8 cm headroom — 19× the charge). **Labels carry the on-time in seconds.** The log is
+`data/2026-12-08-synthesis/log.md`, written as you go: `data/**` is append-only.
 
-**The vessel is a wide-mouth microwave-safe cup** — a cup or glass of at least 16 mL, ideally 50–100 mL —
-holding a **4.00 mL** charge, 0.10 of the published 40 mL. The wide mouth is the point: between bursts
-the door opens and the charge is stirred, which a 4 mL tube does not allow. The same 800 W over 4.0 g
-is **200 W/g** against the source's 22.5 W/g (its 900 W useful into its 40 g), so the charge is heated
-more gently than the paper's and can be watched rather than trusted.
+| Sample | Charge | On-time |
+|---|---|---|
+| **C0** | 6.60 mL juice mix + 5.40 mL water — **no ammonia** | **3.12 × t_d**, measured tonight |
+| **A** | 6.60 mL juice mix + 2.40 mL water + 2.415 mL ammonia + 0.585 mL water | **1.87 × t_d** |
+| **B** | same as A | **2.50 × t_d** |
+| **C** | same as A | **3.12 × t_d** |
+| **D** | same as A | **4.06 × t_d** |
 
-## Tuesday 8 December
+`t_d` is the drying time measured on C0 tonight, **in seconds**. The oven goes on the **320 W** setting
+(the Arçelik MD 820 dial: 160 / 320 / 480 / 640 / 800 W, no percentage), and the ammonia is the supplied
+**31.5 % w/w** stock.
 
-1. **18:30** — Label three **4 mL tubes “settle”** and three **“handover”**, one pair per run. Create `data/2026-12-08-synthesis/log.md`.
-2. **18:50** — Strain **6.5 mL lemon + 0.65 mL onion** through a coffee filter. The day needs 6.00 mL of lemon and 0.60 mL of onion in the charges plus 0.50 and 0.05 mL in the trial; the rest is what the filter keeps back.
-3. **19:05** — **Trial: 1.00 mL** — **0.500 mL lemon + 0.050 mL onion + 0.200 mL water + 0.201 mL ammonia stock + 0.049 mL make-up water**, in the cup. Cup alone in the oven, centred, clear of the walls.
-4. **19:15** — Heat the trial: **10 s on, open the door, stir, vent, 10 s off**, then 5 s at a time **until the liquid is gone and the residue turns dark brown to black**. That total on-time is **t_dry**, and it is the clock for the whole series. Write t_dry, the foam peak and the colour after each step. Wash and dry the cup. Discard the trial.
+## 1. Juice — 40.0 mL of 10:1 mix
 
-**The endpoint sets the clock.** t_dry is measured on the 1.00 mL trial; the 4.00 mL charge takes
-**t_prod ≈ 4 × t_dry**, because 4.00 mL is four times that volume at the same coupling. The three rungs
-are **0.65 / 1.00 / 1.35 × t_prod** — just past dryness, the endpoint, and well past the char. The
-clock is read at the door, so its resolution is one burst: if the liquid is already gone at the first
-10 s opening, t_dry is **10 s**, so t_prod is **40 s** and the rungs are **26 / 40 / 54 s** — taken
-from that, not from a row below.
+**Lemons: 3 (need 36.4 mL of strained juice).**
+- Roll each lemon on the counter under your palm for ~15 s to rupture the cells, then halve it across the
+  equator and squeeze by hand or with a citrus press. **Do not blend or use a food processor**: blending
+  shears the peel oils into the juice (bitter limonene) and makes a cloudy suspension that will not
+  filter.
+- Strain through a paper coffee filter set in a funnel, into a jug. Let it drain; **do not press the
+  pulp**. Target **36.4 mL** of pulp-free juice.
 
-**Read the ladder off this table, not off a calculator:**
+**Onion: 1.** Peel, quarter, and grate on the fine side of a box grater (or press through a garlic
+press) — **do not blend**. Strain the pulp through a fresh paper coffee filter; pressing gently with the
+back of a spoon is allowed here, because there is no peel oil to extract. Target **3.6 mL**.
 
-| t_dry | t_prod = 4 × t_dry | A, 0.65 × t_prod | B, 1.00 × t_prod | C, 1.35 × t_prod |
-|---|---|---|---|---|
-| 4 s | 16 s | 10 s | 16 s | 22 s |
-| 5 s | 20 s | 13 s | 20 s | 27 s |
-| 6 s | 24 s | 16 s | 24 s | 32 s |
-| 7 s | 28 s | 18 s | 28 s | 38 s |
-| 8 s | 32 s | 21 s | 32 s | 43 s |
+**Combine 36.4 mL strained lemon + 3.6 mL strained onion = 40.0 mL of juice mix.** This 10:1 mix is what
+every "6.60 mL juice mix" below refers to — it is lemon *and* onion already combined, not lemon alone.
+**Swirl it before every portion**: it separates. Pulp must never go into the oven — it chars to black
+grit that ends up in the sample and blocks the filter at work-up.
 
-Between rows, take the row above and write that: rounding up keeps the rung a lower bound rather than
-turning the endpoint into an under-heated run.
+## 2. C0 — the drying probe, and the only run you watch
 
-**Why 4.00 mL.** 4.00 mL is exactly 0.10 of the published 40 mL, so every volume is a tenth and the
-proportions are untouched: 2.00 lemon : 0.20 onion : 0.80 water : 0.805 ammonia stock, and the NH₃
-concentration is **3.33 M — the same 3.33 M as the published route's**. That is the feature: a
-concentration transfers with scale, an energy does not. The power density is 800 W / 4.0 g = **200 W/g**
-against the source's 22.5 W/g, half the 400 W/g a 2.00 mL tube charge would have taken. Drying 4.0 mL
-takes 4.0 × 4.18 × 80 J to reach 100 °C plus 4.0 × 2260 J to vaporise it = **10.4 kJ**, which is about
-**13 s** if all 800 W coupled and **26 s** at 50 %. So t_prod should land between those two numbers, and
-the table's 16–32 s sits exactly there; a t_dry far outside 4–8 s means the coupling is not what the
-label says, and the log should say so.
+1. **18:35 — confirm the oven.** 500 g of water in a 1 L jug or a saucepan (the reaction glass holds
+   only 226 mL), 120 s at 320 W, stirred once before reading. Expect **ΔT ≈ 18.3 K**
+   (P = m·c·ΔT/t). Write it down.
+2. **Make C0 in the glass: 6.60 mL juice mix + 5.40 mL water = 12.00 mL.** No ammonia. Swirl.
+3. **Start 320 W and watch through the door — do not open it and do not burst this run.** C0 has no
+   ammonia, so it does not fume and barely foams; it is the one run that must be continuous, because the
+   clock is read off it. **Note the exact second the visible liquid disappears and the residue turns
+   from wet to a dull crust. That is t_d. Write it in the log immediately, in seconds.**
+4. **Keep going. Stop C0 at 3.12 × t_d** (nearest 5 s) — the same multiple as rung C, so the control is
+   time-matched to the optimum. **Log the seconds actually delivered, not the planned ones.** A fixed
+   6:30 stop is *rung D's* multiple (4.02 × a predicted 97 s), not the optimum's, and it is wrong the
+   moment the real t_d differs from the prediction.
+5. **Then** out, cool, work up (§5). Tube `C0 <seconds> s` into the fridge.
 
-5. **19:35** — Fix the charge once, for all three runs — the same charge in each, or the series is not comparable — and write each tube's seconds on the tube now:
-   - **4.00 mL** (scale 0.10 of the published 40 mL): lemon **2.00** + onion **0.20** + vessel water **0.80** + **0.805 mL ammonia stock + 0.195 mL water**. On-times **0.65 / 1.00 / 1.35 × 4 × t_dry**, taken from the table above.
+Why C0 can be the probe: drying is set by water content, and the 0.68 g of ammonia in a doped charge
+adds only ~0.93 kJ to the 31.1 kJ it takes to dry — about 3 %.
 
-   The dose assumes the label reads NH₃ **by mass (% w/w)**; a %NH₄OH or v/v label needs a different
-   volume, and `synthesis/synthesis-day-plan.md` §5a carries that arithmetic. By assay, stock + make-up
-   water, each pair closing the charge exactly:
+## 3. The four on-times — compute, then label, before you mix
 
-   | charge | 30 % | 31.5 %, the label | 33 % |
-   |---|---|---|---|
-   | 4.00 mL | 0.845 + 0.155 | **0.805 + 0.195** | 0.769 + 0.231 |
-   | 1.00 mL trial | 0.211 + 0.039 | **0.201 + 0.049** | 0.192 + 0.058 |
+Multiply the **measured** t_d by the four multiples and round to the nearest 5 s:
 
-   **The ammonia budget:** three runs take 3 × 0.805 = 2.415 mL and the trial 0.201 mL, so the day uses
-   **2.62 mL of the 12.5 mL** in hand — 21 % of it. The ammonia is not the binding constraint.
+| Sample | Multiple | At the predicted t_d = 97 s |
+|---|---|---|
+| A | 1.87 × t_d | 3:02 (182 s) |
+| B | 2.50 × t_d | 4:03 (243 s) |
+| C | 3.12 × t_d | 5:04 (303 s) |
+| D | 4.06 × t_d | 6:35 (395 s) |
 
-   **The on-times are calibrated, not dosed.** 800 W is the oven's rated output into a ~1 kg water load
-   (IEC 60705) and this charge is 4 g, so t_prod = 4 × t_dry is the time this oven needs to reach the
-   endpoint, never a dose carried across from the paper. If rung B comes out pale — still liquid at its
-   on-time, or a brown rather than a black residue — multiply all three on-times by the same single
-   factor and run the series again, recording that factor in the log: the 0.65 / 1.00 / 1.35 spacing
-   survives, and no absolute dose is chased.
-6. **19:45** — **Rung A, short run**: the 4.00 mL charge in the cup, then 0.65 × t_prod (10 s if t_dry = 4 s, 21 s if t_dry = 8 s) in 10 s bursts. Just past dryness. Stand 10 min, then disperse and filter it into tube A “settle”.
-7. **20:15** — **Rung B, middle run**: the same charge, 1.00 × t_prod (16 s to 32 s). The published endpoint: liquid gone, residue clearly charred. Stand 10 min, then disperse and filter into tube B.
-8. **20:45** — **Rung C, long run**: the same charge, 1.35 × t_prod (22 s to 43 s). Well past the char. Stand 10 min, then disperse and filter into tube C.
-9. **21:15** — **Disperse, and filter on Tuesday — never twice.** Add water until the **cup reads 4.0 mL total**, not 4.0 mL added, because most of the charge has boiled off; then filter the **whole cup** through a **small, pre-wetted paper filter** into that sample's labelled 4 mL tube. Expect about **3.2 mL recovered**; write the reading and the recovery in the log. Charred grit and pulp stay on the paper. This is the filtration step drawn in **Fig. 1** of the paper, between heating and centrifugation — its Methods section does not describe one (§2.2 separates the solid by centrifugation), and this card follows the figure. **Cool first** — never filter hot ammonia solution.
-10. **22:30** — All three tubes in the fridge, 4 °C, dark, to settle. **22:30 to 13:30 Wednesday is 15 h**, and each tube's settle is the hours between its own fridge-in time and the pour-off, so write those hours in the log — not a nominal 16 h.
+**The right-hand column is the prediction for t_d = 97 s and nothing more.** The moment t_d is measured,
+the computed seconds replace it: write the four numbers on the four tubes now, and work to those, not to
+this table.
 
-Every run: **10 s on, open the door, stir with the cup's own spoon, vent, 10 s off** — the stir is what
-the cup buys. **If foam climbs, shut the door and let it fall**, then resume; never stir a climbing head.
-**One cup in the oven at a time**, centred on the turntable and clear of the walls. The cup is at least
-16 mL for a 4.00 mL charge, so at least 4× headroom, and a boil-over runs into the cup rather than the
-oven floor. Stop at the endpoint: never keep heating a cup that is already dry, because a dry residue
-chars on and can ignite.
+All four are **past dryness** — 1.87 / 2.50 / 3.12 / 4.06 × the drying time — so the series varies the
+**degree of charring**, not the presence of water. **C and D are dry well before their on-time by
+design**: do not stop them early, and do not "rescue" them. D in particular is deliberately over-heated.
 
-Behind schedule: drop the **long** run and keep B and A — the endpoint plus a run just past dryness still
-shows whether the char moves the emission. The trial is not droppable — it decides the clock.
+## 4. The mix for A, B, C and D
 
-## Wednesday 9 December
+Four 12.00 mL charges take 48.00 mL. **Make 50.00 mL**, so the juice left on the jug wall does not leave
+the last portion short — the composition per mL is identical, and that is all the series needs:
 
-11. **13:30** — **Pour the top off each settling tube into its labelled handover tube**: about **3 mL**, inside the 4 mL limit, with the few millimetres of sediment left behind. **No second filtration** — it was done on Tuesday, and the paper takes liquid with it.
-12. **13:45** — Hold each handover tube up to the light. Cloudy means settling was incomplete: let that one stand longer and hand it over late in the same tube. Write which happened in the log.
-13. **14:00** — Photograph the three handover tubes under **white light**, one frame, same distance and exposure. Write each colour in the log. There is no 365 nm source, so no UV photograph exists.
-14. **14:45** — Print the log and one page: what varied, what was fixed, 800 W, the 4.00 mL charge, the isolation actually used, and the two sentences that **no 365 nm photograph was taken** and that **nothing was measured at home**.
-15. **15:30** — Leave. Three tubes + the page + the log at the door by **15:45**.
+| Order | What | 50.00 mL mix | per 12.00 mL |
+|---|---|---|---|
+| 1 | Juice mix (10:1 lemon:onion) | **27.50 mL** | 6.60 |
+| 2 | Water | **12.44 mL** | 2.985 |
+| 3 | Ammonia stock, 31.5 % w/w — **last, slowly, stirring** | **10.06 mL** | 2.415 |
 
-## Ask her, in person
+**Mix 1 and 2 first, then add the ammonia last, in a thin stream down the side, stirring, window open,
+gloves and goggles on.** Never add the ammonia to the undiluted juice: the vapour spike is immediate and
+the local concentration where they meet is far above the charge's. **Make the mix now, not earlier** —
+free ammonia leaves an open vessel — and **swirl immediately before drawing every 12.00 mL**, because
+the pulp settles.
 
-1. Can these three be centrifuged at 6000 rpm this week?
-2. Are 0.22 µm syringe filters available?
-3. Which day can the UV-Vis + PL session happen, and may both sessions be used?
-4. Can you photograph the vials under the laboratory's 365 nm lamp during the measurement session?
+**C0 does not come from this mix.** It is the only ammonia-free charge and was made on its own, before
+this jug existed. Nothing from this jug ever goes into C0.
 
-## Write in the log, per run
+## 5. Heat, cool, and work up — the same for all five
 
-Run ID · the 4.00 mL charge as read at the cup, with its juice, vessel water and ammonia volumes **and
-the assay on the bottle** · cup · oven power · burst pattern · **t_dry, and the planned versus the
-actual on-time** · colour · foam · failures · the dispersion volume read at the cup and the volume
-recovered after filtration · filtration notes and whether the filtrate was clear · fridge-in time and
-settle hours · that no 365 nm photograph was taken and that nothing was measured at home.
+**Charging:** 12.00 mL into the glass, glass centred in the oven, clear of the walls, **never covered**,
+**one glass at a time**.
+
+**Heating A–D:** **20 s on, open the door, stir with the silicone spatula, vent, 10 s off**, until the
+run's on-time is reached. **If the foam climbs, shut the door and let it fall** before the next burst.
+
+**Cool:** out of the oven, **uncovered, on wood, about 10 min** — never cold water, never a cold steel
+sink; thermal shock cracks soda-lime glass.
+
+**Work up:**
+1. Add **5.0 mL of water** to the glass (cake ~0.5 mL, paper ~0.6 mL, 0.2 mL spare → 3.7 mL through).
+2. Scrape the cake with the **silicone** spatula until the glass is visibly clean of solid. **Never
+   metal.**
+3. Pour it all through **a quarter of a coffee filter, pre-wetted with 0.5 mL of water**, into a **mug**
+   — not into the tube. Drain 3–5 min. **Never press or squeeze** the filter.
+4. Draw **3.7 mL of grit-free filtrate** with the 5 mL syringe, **needle off**, from the top of the mug,
+   leaving the last millimetre behind. **The syringe never takes slurry.** Expect about 3.9 mL in the mug.
+5. Cap the labelled tube, into the fridge at 4 °C, dark. Write the volume delivered, the colour and the
+   foam in the log.
+
+**Wash the glass between every run:** hot water, a drop of washing-up liquid and a brush, until it is
+**visually clean** inside and out, then rinse twice and dry. A swill is not a wash — burnt sugar and
+ammonia both survive it. **One glass must never carry A, B and C in turn without being washed between
+them**, or the residue of one rung is cooked into the next and the series no longer differs only in time.
+A glass that has held ammonia is never used for C0.
+
+## 6. The evening, in order
+
+| Time | What |
+|---|---|
+| 18:30 | label five tubes (C0 · A · B · C · D, seconds to be filled in), open the log |
+| 18:35 | oven confirmation, 500 g / 120 s → ΔT ≈ 18.3 K |
+| 18:55 | juice: 36.4 mL lemon + 3.6 mL onion → 40.0 mL mix |
+| 19:30 | **C0** made and started; watch for t_d; stop at 3.12 × t_d |
+| 19:50 | C0 cooled and worked up → fridge; **compute the four seconds and label the tubes** |
+| 20:05 | mix 50.00 mL for A–D |
+| 20:20 | **A** |
+| 21:05 | **B** |
+| 21:50 | **C** |
+| 22:35 | **D** |
+| ~23:20 | last tube into the fridge — write the time on it |
+
+## 7. Stop rules — no exceptions
+
+- **Foam reaches the rim:** shut the door, let it fall, resume in 5 s bursts. If it climbs twice, stop,
+  record it, and re-charge 12.00 mL in a clean glass.
+- **The residue smokes heavily or glows red:** stop that run at once, record the on-time it reached, and
+  do not re-run it in that glass. On D this may happen near its stop time — record it as the endpoint,
+  not as a failure.
+- **The glass cracks or crazes:** abort, discard the glass, record the failed run. It is not reused.
+- **The oven does not reach its setting** (ΔT far below 18.3 K, or a run far slower than predicted):
+  stop, write the number down, and do not run the four rungs on a clock you do not trust.
+- **Never extend a run past its planned on-time because the residue looks dry.** C and D are supposed to
+  be dry before their stop time; that planned overshoot is the experiment. Unplanned extra heating is
+  not.
+
+## 8. Write in the log
+
+Run ID · the charge as measured (juice mix, water, ammonia, make-up) **with the assay on the bottle** ·
+whether the portion came from the 50.00 mL mix and when it was made · glass · oven setting and the
+confirmation ΔT · burst pattern · **t_d, and the planned versus the actual on-time** · colour and foam
+after every burst · whether the residue smoked · dispersion volume added and volume delivered ·
+whether the filtrate was clear · the time into the fridge.
