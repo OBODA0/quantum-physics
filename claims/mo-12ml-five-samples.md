@@ -1,0 +1,5 @@
+- task:   Replace every earlier design with the 12.00 mL / 320 W five-sample design (C0 + A/B/C/D) on PR #142
+- owner:  Oboda via agent (started 2026-12-08 22:05)
+- files:  project-carbon-dots/experiment-steps.md (whole file), project-carbon-dots/synthesis/synthesis-day-plan.md (whole file) and its generated synthesis-day-plan.pdf, project-carbon-dots/synthesis/route-1-lemon-onion-ammonia.md (§0-§2 and the batch plan), project-carbon-dots/experiment-plan.md (§ Design superseded line, § Measurement, § Decisions log), project-carbon-dots/VERIFICATION.md (one dated entry), project-carbon-dots/tools/ammonia_match.py (module docstring)
+- note:   supersedes the charge, vessel, rung and tube rows of claims/mo-cup-4ml.md, claims/mo-rescale-4ml.md and claims/mo-drop-c0.md at the same paths; does not touch AGENTS.md, data/**, paper/** or another effort's files
+- release: deleted by the commit that finishes it
