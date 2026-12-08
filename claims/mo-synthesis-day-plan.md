@@ -1,4 +1,0 @@
-- task:   Synthesis day plan: the run sheet for the 2026-12-08/09 at-home synthesis
-- owner:  Oboda (started 2026-12-08 10:25)
-- files:  project-carbon-dots/synthesis/synthesis-day-plan.md, project-carbon-dots/synthesis/synthesis-day-plan.pdf
-- release: deleted by the commit that finishes it
