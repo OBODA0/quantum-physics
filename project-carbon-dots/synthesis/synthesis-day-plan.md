@@ -5,7 +5,9 @@ Written 2026-12-08 10:20 for the run that starts today and is handed over on **W
 before 16:00**. Revised 10:50 the same morning, when the supplied ammonia bottle was read: it is
 30–33 %, not the published 25 %, and section 5a carries the substitution. Revised again 12:35, when the
 oven's rating label was read: an Arçelik MD 820, which draws 1200 W and delivers **800 W of microwave
-output**, so the heating ladder was rescaled to the published energy dose — section 4a. The handover is not negotiable: the TA's announcement of 2026-12-07 says "I will not
+output**, so the heating ladder was rescaled to the published energy dose — section 4a. Revised 19:10,
+when the no-ammonia control batch was dropped by decision of 2026-12-08: three batches plus the trial
+remain, and section 14 carries what the run can no longer claim. The handover is not negotiable: the TA's announcement of 2026-12-07 says "I will not
 take anything after 4 pm and there will be no excuses for that".
 
 This document is the operational plan for one day. It is not the plan of record; that is
@@ -56,7 +58,7 @@ QY 23.6 %, mean size 6.15 nm, size range 4.23–8.22 nm, measured after 1 kDa di
 | Ammonium hydroxide | 10.0 mL of 25 % (v/v) | 10.0 mL made up as **8.1 mL of the supplied 30–33 % stock + 1.9 mL extra water** | the supplied bottle is stronger than the reference; section 5a does the arithmetic. The mixture then carries the same 3.33 M NH₃ target, derived — not published — in that section |
 | Vessel | 250 mL Erlenmeyer | 250 mL borosilicate flask or jug, ≥ 4× the liquid | ammonia foams violently; the headspace is the safety margin |
 | Heating | 1450 W, 6 min, one shot = 522 kJ | **800 W output** — the oven's rated microwave power — in 2-min bursts with 1-min pauses, ladder **7 / 11 / 15 min on-time** = 336 / 528 / 720 kJ = 64 / 101 / 138 % of the published dose | the oven draws 1200 W and delivers 800 W, so 6 min at our power is 55 % of the published energy. The ladder is rescaled so its middle rung *is* the published dose, and heating time stays the varied parameter. Section 4a |
-| Batches | one | **four**: T7 (7 min), T11 (11 min), T15 (15 min), C0 (control, 11 min) | heating time is the varied parameter; the control is the no-ammonia batch. The `T`/`C` prefixes keep these labels apart from the `S0`–`S4` series in `experiment-plan.md`, where `S4` means 8 min |
+| Batches | one | **three**: T7 (7 min), T11 (11 min), T15 (15 min) | heating time is the varied parameter, and the `T` prefix keeps these labels apart from the `S0`–`S4` series in `experiment-plan.md`, where `S4` means 8 min |
 | Cell separation | 6000 rpm, 30 min | settle 16 h at 4 °C, decant, paper filter | no centrifuge. Section 8 |
 | Dialysis | 1 kDa, 24 h | skipped | decision of 2026-12-02, already in the plan of record |
 | Drying | rotary evaporation to powder | not attempted | no evaporator, and the sample is handed over as a dispersion |
@@ -122,8 +124,8 @@ Each gate can change the recipe. Record the answer in the log before the first r
 |---|---|---|
 | 1 | **Ammonium hydroxide: labelled 30–33 %** (reference is 25 % v/v) | resolved — the substitution is in section 5a. If the label instead reads a basis other than w/w, redo it there |
 | 2 | **Microwave rated power from the label** — resolved: Arçelik MD 820, 1200 W drawn, **800 W output**, 2450 MHz, so the ladder is 7 / 11 / 15 min on-time (section 4a) | re-read the label at the oven in front of you. If it is not this oven, redo the arithmetic of 4a before the first run, and record the power and the total on-time, never the time alone |
-| 3 | **Volume of ultra pure water** | 4 × 8 mL in the vessels + 4 × 100 mL to disperse = 432 mL, plus rinsing. Under ~600 mL and the dispersion step has to shrink to a recorded, uniform volume |
-| 4 | **Four vessels, or one plus rinsing** | with one flask the runs are strictly serial; a second borosilicate jug halves the day |
+| 3 | **Volume of ultra pure water** — in hand, so only the volume is checked | 3 × 8 mL in the vessels + 3 × 100 mL to disperse = 324 mL, plus rinsing. Under ~600 mL and the dispersion step has to shrink to a recorded, uniform volume |
+| 4 | **Three vessels, or one plus rinsing** | with one flask the runs are strictly serial; a second borosilicate jug halves the day |
 | 5 | **0.22 µm syringe filter available?** | if not, the sample is paper-filtered only. That sentence goes in the log and the paper |
 | 6 | **Vials, labels, 365 nm torch, gloves, goggles** | no photo means no qualitative emission evidence; no label means the sample cannot be identified at handover |
 
@@ -158,7 +160,7 @@ optional: 5.42 mL alone leaves 35.4 mL carrying that ammonia, which is 2.53 M, +
 So the batch takes **8.1 mL of the stock plus 1.9 mL extra water**: 20.0 mL lemon + 2.0 mL onion +
 8.0 mL water + 8.1 mL ammonia + 1.9 mL water = 40.0 mL total, carrying the 3.33 M target. At 30 %
 the matched volume is 8.5 mL, at 33 % it is 7.7 mL — anything in 8.0–8.5 mL sits inside the label's own
-range. The control is unchanged: it replaces all 10.0 mL with water, so it stays at 40 mL.
+range.
 
 Two honest caveats:
 
@@ -177,8 +179,8 @@ What it changes on the bench, beyond those two numbers:
   vessel at ≥ 4× the liquid (the 250 mL flask is right) and open the door at the first 2-min pause
   instead of waiting to hear it spill.
 - **Vapour.** No fume hood at home: window open, flask downwind, face away when the door opens.
-- **Nothing else.** Heating time is still the only varied parameter, all four batches share this
-  reagent, so the ladder and the control remain comparable with each other. Only the comparison with
+- **Nothing else.** Heating time is still the only varied parameter, and all three batches share this
+  reagent, so the ladder rungs remain comparable with each other. Only the comparison with
   the paper's 23.6 % shifts — and that comparison is refused on dialysis grounds regardless.
 
 Into the log, in these words: the assay printed on the bottle, the volume taken, and the water top-up.
@@ -189,12 +191,12 @@ Household, to buy or confirm:
 
 | Item | Amount | Note |
 |---|---|---|
-| Lemons | 6 (≈ 80 mL juice) | 4 runs × 20.0 mL; a lemon gives ~35 mL |
-| Onion | 1–2 (≈ 8 mL juice) | 4 runs × 2.0 mL |
-| Paper coffee filters | 6 | 4 samples + spares; this is the only filtration |
+| Lemons | 6 (≈ 80 mL juice) | 3 runs × 20.0 mL plus the quarter-scale trial; a lemon gives ~35 mL |
+| Onion | 1–2 (≈ 8 mL juice) | 3 runs × 2.0 mL plus the trial |
+| Paper coffee filters | 6 | 3 samples, the trial, and spares; this is the only filtration |
 | Borosilicate flask or jug | 1–2, ≥ 250 mL | must be microwave-safe; never a sealed container |
-| Amber bottles or foil-wrapped bottles | 4, ~120 mL | the dispersion lives here |
-| Labels, marker | | date, run, minutes, "control" |
+| Amber bottles or foil-wrapped bottles | 3, ~120 mL | the dispersion lives here |
+| Labels, marker | | date, run, minutes |
 | Gloves, goggles | | ammonia |
 | 365 nm torch | 1 | if available; the photo is qualitative only |
 | Syringe or measuring cylinder | 1 | volumes are the only quantitative record of the day |
@@ -210,20 +212,19 @@ Times are local. Everything after 16:00 Tuesday is settling, which needs no atte
 |---|---|---|---|
 | 10:30 | Checks | section 5, six gates, answers in the log | a wrong ammonia assay or a 700 W oven invalidates every run after it |
 | 11:00 | Shop | section 6 | juice is fresh; a day-old lemon loses yield |
-| 11:45 | Log and labels | create `data/2026-12-08-synthesis/log.md`; label four bottles T7, T11, T15, C0 | the log is written before the first run, never reconstructed after |
+| 11:45 | Log and labels | create `data/2026-12-08-synthesis/log.md`; label three bottles T7, T11, T15 | the log is written before the first run, never reconstructed after |
 | 12:00 | Juice | strain pulp through the coffee filter; measure 80 mL lemon, 8 mL onion | pulp-free is the published condition, and pulp chars |
 | 12:30 | **Trial** | quarter-scale aliquot, same power, same burst pattern, **11 min on-time** | calibrates this oven once, instead of discovering its behaviour on a graded sample; the middle rung, so it is directly comparable to T11. Discard the trial |
-| 13:00 | Run C0 (control) | 20.0 + 2.0 + 8.0 + **10.0 mL water instead of ammonia**, **11 min on-time** (≈ 16 min wall) | control first, while the flask is free of ammonia; at the middle rung, so it is dose-matched to T11 |
-| 13:30 | Run T7 | 20.0 + 2.0 + 8.0 + **8.1 mL of the 30–33 % stock + 1.9 mL water**, **7 min on-time** (≈ 10 min wall) | ascending on-time, so the flask cools in the shortest gap |
+| 13:30 | Run T7 | 20.0 + 2.0 + 8.0 + **8.1 mL of the 30–33 % stock + 1.9 mL water**, **7 min on-time** (≈ 10 min wall) | ascending on-time, so the flask cools in the shortest gap; the hour before it is slack for a late start at the juicer |
 | 14:00 | Run T11 | same, **11 min on-time** (≈ 16 min wall) | the published dose; if the day collapses, this is the run that must exist |
 | 14:35 | Run T15 | same, **15 min on-time** (≈ 22 min wall) | the top of the ladder |
 | 15:10 | Disperse | each cooled solid into 100 mL ultra pure water, into its labelled bottle | the crude stock; this is what is handed over |
 | 16:00 | Settle | 4 °C, dark, 16 h | section 8 |
 | Wed 08:00 | Decant | top two thirds, without disturbing the pellet | the pellet is the coarse char, not the product |
 | Wed 08:30 | Filter | paper filter into final labelled vials | removes the remaining coarse fraction; not a 0.22 µm filter |
-| Wed 09:00 | Photo | four vials under 365 nm, same distance and exposure, one frame | the only emission evidence that survives a lost instrument file |
+| Wed 09:00 | Photo | three vials under 365 nm, same distance and exposure, one frame | the only emission evidence that survives a lost instrument file |
 | Wed 10:00 | Paperwork | print the log and a one-page table of what varied | the TA reads a page, not a repository |
-| Wed 15:45 | Hand over | four vials + the page + the three questions in section 13 | 15 minutes of margin, not 5 |
+| Wed 15:45 | Hand over | three vials + the page + the three questions in section 13 | 15 minutes of margin, not 5 |
 
 Burst pattern for every run, at whatever power the oven has: heat 2 min, pause 1 min, stir once, repeat
 until the total time for that run is reached. The pause is there because ammonia foams hard and a
@@ -265,10 +266,8 @@ magnitude arguments for a decision, not results.
 |---|---|
 | T11 | reproduces the published energy dose, at our power |
 | T7, T15 | whether heating time moves the emission, and in which direction |
-| **C0** (no ammonia) | whether the glow is ammonia chemistry rather than carbon dots. If the control glows as brightly as T11, the emission is not evidence of dots, and the paper says so |
 
-Four runs, one variable (time), one control (reagent). That is the smallest set that can answer the
-question in `experiment-plan.md`.
+Three runs, one variable (time). What that set cannot rule out is in section 14.
 
 ## 10. Safety
 
@@ -290,7 +289,7 @@ question in `experiment-plan.md`.
 | Too much ammonia, or too small a flask | violent foaming, spill | stop, let it settle, restart with a flask ≥ 4× the volume; a lost batch is a recorded failure, not a hidden one |
 | No solid at all in a run | clear liquid after cooling | keep it, label it "no solid", and let the spectrum decide whether anything formed |
 | Pellet disturbed during decant | cloudy transfer | let it settle another hour; do not filter a cloudy suspension through paper, it blinds the filter |
-| Only two runs possible | time lost to a failed batch | keep T11 and C0: the published recipe plus the control answer more than a ladder without a control |
+| Only two runs possible | time lost to a failed batch | keep T11 and T7: the published dose plus the shortest rung still shows a shift with heating time, and T7 is the cheaper run against the 16 h settle |
 | Filter clogs | flow stops | change the filter, note how many were used |
 
 ## 12. What gets recorded, and where
@@ -306,7 +305,7 @@ question in `experiment-plan.md`.
 - `experiment-plan.md` gets the deviations, and they are now written there — this plan no longer runs
   ahead of the plan of record: no centrifugation, no 0.22 µm filtration, no dialysis, a **800 W** oven
   instead of 1450 W so the ladder is rescaled by energy (section 4a), the dispersion-not-powder handover, the **reagent substitution** (8.1 mL of the supplied
-  30–33 % stock instead of 10.0 mL of 25 %, dose-matched per section 5a), and the **T7/T11/T15/C0 batch
+  30–33 % stock instead of 10.0 mL of 25 %, dose-matched per section 5a), and the **T7/T11/T15 batch
   names** that replace the colliding S4/S6/S8 labels.
 - `route-1-lemon-onion-ammonia.md` is the *procedure of record*: its steps 7–9 (centrifuge, syringe
   filter, evaporate to powder) are replaced by section 8 here, and its ammonia volume is the same
@@ -316,11 +315,11 @@ question in `experiment-plan.md`.
 
 Bring to the TA, before 16:00 Wednesday:
 
-1. Four labelled vials: T7, T11, T15, C0 — date, on-time in minutes, oven power (800 W), and "no ammonia" on the control.
+1. Three labelled vials: T7, T11, T15 — date, on-time in minutes, oven power (800 W).
 2. One printed page: what varied, what was fixed, oven power, and the isolation actually used.
 3. The printed log.
 4. Three questions, asked in person:
-   - Can the four suspensions be centrifuged at 6000 rpm now that they are in the lab, even though the
+   - Can the three suspensions be centrifuged at 6000 rpm now that they are in the lab, even though the
      teaching lab is closed this week?
    - Are 0.22 µm syringe filters available, and can the samples be filtered through them?
    - Which day this week can the characterisation session happen, and may both permitted sessions be
@@ -333,6 +332,10 @@ Bring to the TA, before 16:00 Wednesday:
 - **No mass yield.** Without evaporation to dryness there is no powder to weigh, and the dispersion
   mass is not the product mass.
 - **No particle size.** No DLS, no TEM, no XRD this week.
+- **No reagent control.** Nothing in this run tells dot emission apart from the molecular fluorophores
+  that form alongside the particles and that only dialysis would remove (section 8)
+  [gurel2026fluorophores]. The paper states that the emission is not attributable to carbon dots over
+  those by-products.
 - **No "6000 rpm", no "dialysed", no "0.22 µm filtered".** The paper states the isolation actually used.
 - **No comparison with 23.6 %** except as the published value with the sentence that ours is crude and
   undialysed.
@@ -379,7 +382,7 @@ anyone quoting this list:
 8. Gurel A, Cheutin A, Bouaouni Y, Lau S, Bellynck S, Nowak S, Schaming D. Investigation of the
    synthesis of carbon dots from citric acid and urea: evidence of the formation of organic
    fluorophores. *Carbon Trends* 2026;22:100588. doi:10.1016/j.cartre.2025.100588 — molecular
-   fluorophores form alongside the particles, which is why the control batch matters.
+   fluorophores form alongside the particles, so the emission is not evidence of dots alone.
 9. Fery-Forgues S, Lavabre D. Are fluorescence quantum yields so tricky to measure? *J Chem Educ*
    1999;76:1260. doi:10.1021/ed076p1260 — the relative method with a standard, and the absorbance limit.
 10. Cui L, Ren X, Sun M, Liu H, Xia L. Carbon dots: synthesis, properties and applications.
