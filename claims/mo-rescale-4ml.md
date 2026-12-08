@@ -1,5 +1,0 @@
-- task:   Rescale PR #142 to the real vessels (4 mL sample tubes, 2.00 mL charge), remove every cuvette-dependent justification, and describe the water bath the tubes stand in
-- owner:  Oboda (started 2026-12-08 20:05)
-- files:  project-carbon-dots/experiment-steps.md, project-carbon-dots/experiment-plan.md § Decisions log, project-carbon-dots/VERIFICATION.md (one dated entry), project-carbon-dots/synthesis/synthesis-day-plan.md and its generated synthesis-day-plan.pdf, project-carbon-dots/synthesis/route-1-lemon-onion-ammonia.md, project-carbon-dots/tools/ammonia_match.py
-- release: deleted by the commit that finishes it
-- note:   amends the work claimed in claims/mo-drop-c0.md (PR #142), at the same paths, and supersedes the numbers in it; that claim is deleted by this branch's final commit, in which this one goes too
