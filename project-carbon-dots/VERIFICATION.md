@@ -2,6 +2,14 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-08 - bench card for the run: gates, volumes, clocks, the way to the door
+
+- Commit: this branch (`mo/experiment-steps`); claim `claims/mo-experiment-steps.md` named one path and is deleted by this commit.
+- Added: `experiment-steps.md`, the executable sheet - six gates with their fallbacks, the per-vessel volumes, the burst pattern with its dose at 800 W, a clock schedule starting 18:30, the Wednesday decant-to-handover run, the log's fields, the failure triage, and a table naming the source of every number in it. It is retimed from `synthesis-day-plan.md` §7 because that sheet's clock starts at 10:30 and the run starts in the evening; the arithmetic that sets the new clock is in the file's §0, not invented here.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> `2 check(s) failed` (`paper/main.tex missing` x2), the baseline of every commit since `043e4d1`.
+- Ran: `python3 tools/check_tracker_tags.py` -> `ok 123 issues and 13 pull requests, every one names its project`.
+- Not verified: nothing physical. At 18:20 no run has happened and `data/2026-12-08-synthesis/log.md` does not exist, so every clock in the new file is a plan, not a record. Whether the 16 h settle can finish before 13:15 Wednesday depends on the last bottle reaching the fridge by 21:20; the file states what to do and what to write if it does not.
+
 ## 2026-12-08 - oven read from the label: 800 W output, ladder rescaled by energy
 
 - Commit: the commit that deletes `claims/mo-microwave-power.md`; trigger was the photograph of the oven's rating label (Arcelik MD 820) at 12:22 and the maker's manual for the model family, whose technical data reads *power consumption 230-240 V ~ 50 Hz, 1200 W; output 800 W; operating frequency 2450 MHz*.
