@@ -2,6 +2,51 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-08 - the vessel and the charge are replaced: 4.00 mL in a wide-mouth cup
+
+- Commit: the commit that closes this pass on `mo/drop-c0` and deletes `claims/mo-cup-4ml.md`.
+- What changed: the reaction vessel is a **wide-mouth microwave-safe cup** - at least 16 mL, ideally
+  50-100 mL - and the charge is **4.00 mL**, exactly 0.10 of the published 40 mL; the trial is **1.00 mL
+  in the same cup**, and the ladder is **0.65 / 1.00 / 1.35 x 4 x t_dry**, with a readiness table in
+  `experiment-steps.md` and `synthesis-day-plan.md` §4a (t_dry 4 s -> 16 s -> 10 / 16 / 22 s;
+  5 -> 20 -> 13 / 20 / 27; 6 -> 24 -> 16 / 24 / 32; 7 -> 28 -> 18 / 28 / 38; 8 -> 32 -> 21 / 32 / 43).
+  The Wednesday clock moves to a **22:30** fridge-in and a **13:30** pour-off into a handover tube, 15 h
+  later. **The tube-based 2.00 mL version is superseded**: every live row that carried it is rewritten,
+  and the rows kept for history say so where they stand.
+- Arithmetic: **4.00 mL = 0.10 x 40 mL**, so the reagent ratio and the NH3 concentration are untouched -
+  **3.33 M, the same 3.33 M as the published route's** - because a concentration is a ratio and does
+  transfer with scale, unlike an energy. The charge is 2.00 lemon + 0.20 onion + 0.80 vessel water +
+  0.805 stock (31.5 % w/w) + 0.195 make-up = 4.000 mL; the trial is 0.500 + 0.050 + 0.200 + 0.201 +
+  0.049 = 1.000 mL. Three runs plus the trial use 3 x 0.805 + 0.201 = **2.62 mL of the 12.5 mL** stock,
+  21 % of it. Power density 800 W / 4.0 g = **200 W/g** against the source's 22.5 W/g (900 W useful into
+  its 40 g) and half the 400 W/g a 2.00 mL tube took; drying 4.0 mL is 10.4 kJ, about 13 s at full
+  coupling and 26 s at 50 %, which is the window the readiness table is built on.
+- Ran: `python3 project-carbon-dots/tools/build_day_plan.py` -> `built synthesis-day-plan.pdf: 16 pages`,
+  rc 0; then `--check` -> `fresh: pdf 100865 bytes, md 53624 chars, md sha256 88ce2a05e68ce620 stamped in
+  the PDF`, rc 0. The pdf byte count moves by a few bytes between builds because the PDF carries a
+  creation date; the stamp the check compares is the markdown's sha256, and that is what stays equal.
+- Ran: `python3 project-carbon-dots/tools/ammonia_match.py --charge 4.0` -> target **3.328 M** in
+  4.00 mL, matched stock **0.845 / 0.805 / 0.769 mL** at 30 / 31.5 / 33 %, and 0.542 + 0.458 mL on the
+  literal (v/v) reading; `--charge 1.0` -> **0.211 / 0.201 / 0.192 mL**, 0.135 + 0.115 mL. Every volume
+  printed in the day plan §5a and in the bench card is one of those two runs.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> `2 check(s) failed` (`paper/main.tex
+  missing` x2), the same baseline as every commit since `043e4d1`.
+- Ran: `python3 tools/check_tracker_tags.py` -> `ok 123 issues and 15 pull requests, every one names its
+  project`.
+- Ran: `grep -rn '2.00 mL\|1.50 mL\|21 / 33 / 45\|0.403' project-carbon-dots/` -> the surviving hits are
+  the **lemon-juice volume of the new charge** (2.00 mL of the 4.00 mL), the **superseded 10:30-16:00
+  table** and the history rows that are marked superseded, and the 400 W/g comparison; no live row
+  carries the old charge.
+- Changed: `experiment-steps.md` rewritten; `synthesis-day-plan.md` header, §1, §3, §4, §4a, §5, §5a,
+  §6, §7, §8, §9, §10, §11, §12, §13 and §14; `route-1-lemon-onion-ammonia.md` §0-§2 and the batch plan;
+  `experiment-plan.md` the superseded § Design line and eight decisions rows; `tools/ammonia_match.py`
+  docstring; the PDF rebuilt.
+- Not verified: **no sample exists and nothing has been measured**, so t_dry has not been read and the
+  readiness table is arithmetic, not a measurement. 200 W/g is the label's 800 W over 4.0 g and the real
+  coupling is lower, so every on-time is a lower bound that rung B's colour corrects by one recorded
+  factor - the endpoint calibration stands, and no joule-per-millilitre dose is reintroduced anywhere.
+
+
 ## 2026-12-08 21:20 - the kilojoule dose model is withdrawn; the heating clock is calibrated from dryness
 
 - Commit: the commit that closes the review of `ce85e52d` and deletes `claims/mo-endpoint-dose.md`.

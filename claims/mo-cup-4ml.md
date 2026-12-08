@@ -1,5 +1,0 @@
-- task:   Replace the 2.00 mL 4 mL-tube design with a 4.00 mL wide-mouth-cup charge on PR #142, keeping the t_dry endpoint calibration
-- owner:  Oboda (started 2026-12-08 21:05)
-- files:  project-carbon-dots/experiment-steps.md (whole file), project-carbon-dots/synthesis/synthesis-day-plan.md (header, §1, §3, §4, §4a, §5, §5a, §6, §7, §8, §9, §10, §11, §12, §13, §14) and its generated synthesis-day-plan.pdf, project-carbon-dots/synthesis/route-1-lemon-onion-ammonia.md (§0, §1, §2 and the batch plan), project-carbon-dots/experiment-plan.md (§ Design superseded line, § Decisions log), project-carbon-dots/VERIFICATION.md (one dated entry), project-carbon-dots/tools/ammonia_match.py (module docstring)
-- note:   supersedes the charge and vessel rows of claims/mo-rescale-4ml.md and claims/mo-drop-c0.md at the same paths; does not touch AGENTS.md, data/**, paper/** or another effort's files
-- release: deleted by the commit that finishes it
