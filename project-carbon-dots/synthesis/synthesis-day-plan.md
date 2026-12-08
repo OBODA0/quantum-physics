@@ -51,10 +51,10 @@ QY 23.6 %, mean size 6.15 nm, size range 4.23–8.22 nm, measured after 1 kDa di
 | Lemon juice | 20.0 mL, pulp-free | 20.0 mL, pulp-free | unchanged |
 | Onion juice | 2.0 mL, pulp-free | 2.0 mL, pulp-free | unchanged |
 | Water in the vessel | 8.0 mL deionised | 8.0 mL ultra pure | unchanged |
-| Ammonium hydroxide | 10.0 mL of 25 % (v/v) | 10.0 mL made up as **8.1 mL of the supplied 30–33 % stock + 1.9 mL extra water** | the supplied bottle is stronger than the reference; section 5a does the arithmetic. The mixture then carries the published 3.33 M NH₃ in the published 40 mL |
-| Vessel | 250 mL Erlenmeyer | 250 mL borosilicate flask or jug, ≥ 3× the liquid | ammonia foams violently; the headspace is the safety margin |
+| Ammonium hydroxide | 10.0 mL of 25 % (v/v) | 10.0 mL made up as **8.1 mL of the supplied 30–33 % stock + 1.9 mL extra water** | the supplied bottle is stronger than the reference; section 5a does the arithmetic. The mixture then carries the same 3.33 M NH₃ target, derived — not published — in that section |
+| Vessel | 250 mL Erlenmeyer | 250 mL borosilicate flask or jug, ≥ 4× the liquid | ammonia foams violently; the headspace is the safety margin |
 | Heating | 1450 W, 6 min, one shot | the oven's real power, in 2-min bursts with 1-min pauses, ladder 4 / 6 / 8 min | no domestic oven here is rated 1450 W, and a single 6-min shot in a weaker oven under-delivers energy. The ladder turns that limitation into the varied parameter |
-| Batches | one | **four**: S4 (4 min), S6 (6 min), S8 (8 min), S0c (control) | heating time is the varied parameter; the control is the no-ammonia batch |
+| Batches | one | **four**: T4 (4 min), T6 (6 min), T8 (8 min), C0 (control) | heating time is the varied parameter; the control is the no-ammonia batch. The `T`/`C` prefixes keep these labels apart from the `S0`–`S4` series in `experiment-plan.md`, where `S4` means 8 min |
 | Cell separation | 6000 rpm, 30 min | settle 16 h at 4 °C, decant, paper filter | no centrifuge. Section 8 |
 | Dialysis | 1 kDa, 24 h | skipped | decision of 2026-12-02, already in the plan of record |
 | Drying | rotary evaporation to powder | not attempted | no evaporator, and the sample is handed over as a dispersion |
@@ -99,17 +99,34 @@ Each gate can change the recipe. Record the answer in the log before the first r
 
 ## 5a. The reagent we actually have: 30–33 %, not 25 %
 
-The supplied bottle reads **30–33 %**; the paper's recipe is **25 % (v/v)**. Ten millilitres of ours
-carries more ammonia than ten millilitres of theirs:
+The supplied bottle reads **30–33 % w/w NH₃**; the paper's recipe is **25 % (v/v)**. The paper fixes
+only the total volume (40 mL), the time (6 min) and the power (1450 W) — it publishes no assay, no
+density and no molarity — so every molarity in this table is **ours**, computed from the bases named
+in it. `project-carbon-dots/tools/ammonia_match.py` prints the table below and the sensitivity of the
+result to the two densities.
 
-| | assay | ρ (g/mL) | NH₃ in 10.0 mL | NH₃ in the 40 mL mixture |
-|---|---|---|---|---|
-| reference | 25 % w/w | 0.907 | 2.27 g = 0.133 mol | 3.33 M |
-| ours, as written | 31.5 % w/w | 0.894 | 2.82 g = 0.165 mol | 4.13 M (**+24 %**) |
-| ours, matched | any in 30–33 % | — | 2.27 g | 3.33 M |
+| | basis | assay | ρ (g/mL) | NH₃ in 10.0 mL | NH₃ in the 40 mL mixture |
+|---|---|---|---|---|---|
+| reference, as we read it | w/w — **assumed**, the paper says (v/v) | 25 % w/w | 0.907, assumed | 2.27 g = 0.133 mol | **3.33 M — our target, not a published figure** |
+| ours, as written | w/w, from the label | 31.5 % w/w | 0.894, label-typical | 2.82 g = 0.165 mol | 4.13 M, +24 % against that target |
+| ours, matched | any in 30–33 % | — | — | 2.27 g | 3.33 M |
+
+The conversion carries the decision, so it is written out rather than implied: reading "25 %" as a
+**mass** fraction, 10.0 mL × 0.907 g/mL × 0.25 = 2.27 g NH₃ = 0.133 mol, which in 40 mL is 3.33 M.
+Reading it literally as **volume of liquid ammonia** — 25 % of the volume as NH₃ at ≈ 0.61 g/mL —
+gives 2.5 mL × 0.61 = 1.53 g = 0.090 mol, i.e. **2.24 M**, and the dose-matched volume from our
+31.5 % stock would then be **5.42 mL of the stock plus 4.58 mL of extra water** — again to 40.0 mL —
+not 8.1 mL. The two readings differ by ×1.49, and the paper does
+not say which it means.
+
+This plan takes the **w/w reading**, because that is the basis printed on the bottle in hand, and
+records the choice in the log in these words. Do not silently "correct" it on the bench: if the label
+turns out to state NH₃ by volume, gate 1 has failed and the dose goes to **5.42 mL of stock plus
+4.58 mL of extra water**, again to 40.0 mL, with the reason written down. The make-up water is not
+optional: 5.42 mL alone leaves 35.4 mL carrying that ammonia, which is 2.53 M, +13 % over the target.
 
 So the batch takes **8.1 mL of the stock plus 1.9 mL extra water**: 20.0 mL lemon + 2.0 mL onion +
-8.0 mL water + 8.1 mL ammonia + 1.9 mL water = the published 40 mL at the published 3.33 M. At 30 %
+8.0 mL water + 8.1 mL ammonia + 1.9 mL water = 40.0 mL total, carrying the 3.33 M target. At 30 %
 the matched volume is 8.5 mL, at 33 % it is 7.7 mL — anything in 8.0–8.5 mL sits inside the label's own
 range. The control is unchanged: it replaces all 10.0 mL with water, so it stays at 40 mL.
 
@@ -120,8 +137,9 @@ Two honest caveats:
   correction lands us slightly under. Either way the mixture stays inside the published envelope, and
   what matters for the record is that the log says which choice was made.
 - w/w is the usual basis for these bottles ("30–33 % w/w NH₃"). The trap is a label quoting **NH₄OH**
-  rather than **NH₃** by mass: 100 g of a 31 % NH₃ solution is 63 % NH₄OH. Do the arithmetic on the
-  NH₃ figure; if the label's basis is unclear, that is gate 1 failing and the question goes to the TA.
+  rather than **NH₃** by mass: 100 g of a 31 % NH₃ solution is 64 % NH₄OH (31 / 17.031 × 35.046 =
+  63.8 g). Do the arithmetic on the NH₃ figure; if the label's basis is unclear, that is gate 1 failing
+  and the question goes to the TA.
 
 What it changes on the bench, beyond those two numbers:
 
@@ -162,13 +180,13 @@ Times are local. Everything after 16:00 Tuesday is settling, which needs no atte
 |---|---|---|---|
 | 10:30 | Checks | section 5, six gates, answers in the log | a wrong ammonia assay or a 700 W oven invalidates every run after it |
 | 11:00 | Shop | section 6 | juice is fresh; a day-old lemon loses yield |
-| 11:45 | Log and labels | create `data/2026-12-08-synthesis/log.md`; label four bottles S4, S6, S8, S0c | the log is written before the first run, never reconstructed after |
+| 11:45 | Log and labels | create `data/2026-12-08-synthesis/log.md`; label four bottles T4, T6, T8, C0 | the log is written before the first run, never reconstructed after |
 | 12:00 | Juice | strain pulp through the coffee filter; measure 80 mL lemon, 8 mL onion | pulp-free is the published condition, and pulp chars |
 | 12:30 | **Trial** | quarter-scale aliquot, same power, same burst pattern, 6 min | calibrates this oven once, instead of discovering its behaviour on a graded sample. Discard the trial |
-| 13:00 | Run S0c (control) | 20.0 + 2.0 + 8.0 + **10.0 mL water instead of ammonia**, 6 min | control first, while the flask is free of ammonia |
-| 13:40 | Run S4 | 20.0 + 2.0 + 8.0 + **8.1 mL of the 30–33 % stock + 1.9 mL water**, 4 min total | ascending time, so the flask cools in the shortest gap |
-| 14:20 | Run S6 | same, 6 min total | the published optimum; if the day collapses, this is the run that must exist |
-| 15:00 | Run S8 | same, 8 min total | the top of the ladder |
+| 13:00 | Run C0 (control) | 20.0 + 2.0 + 8.0 + **10.0 mL water instead of ammonia**, 6 min | control first, while the flask is free of ammonia |
+| 13:40 | Run T4 | 20.0 + 2.0 + 8.0 + **8.1 mL of the 30–33 % stock + 1.9 mL water**, 4 min total | ascending time, so the flask cools in the shortest gap |
+| 14:20 | Run T6 | same, 6 min total | the published optimum; if the day collapses, this is the run that must exist |
+| 15:00 | Run T8 | same, 8 min total | the top of the ladder |
 | 15:40 | Disperse | each cooled solid into 100 mL ultra pure water, into its labelled bottle | the crude stock; this is what is handed over |
 | 16:00 | Settle | 4 °C, dark, 16 h | section 8 |
 | Wed 08:00 | Decant | top two thirds, without disturbing the pellet | the pellet is the coarse char, not the product |
@@ -215,9 +233,9 @@ magnitude arguments for a decision, not results.
 
 | Batch | Rules out |
 |---|---|
-| S6 | reproduces the published optimum, at our power |
-| S4, S8 | whether heating time moves the emission, and in which direction |
-| **S0c** (no ammonia) | whether the glow is ammonia chemistry rather than carbon dots. If the control glows as brightly as S6, the emission is not evidence of dots, and the paper says so |
+| T6 | reproduces the published optimum, at our power |
+| T4, T8 | whether heating time moves the emission, and in which direction |
+| **C0** (no ammonia) | whether the glow is ammonia chemistry rather than carbon dots. If the control glows as brightly as T6, the emission is not evidence of dots, and the paper says so |
 
 Four runs, one variable (time), one control (reagent). That is the smallest set that can answer the
 question in `experiment-plan.md`.
@@ -239,10 +257,10 @@ question in `experiment-plan.md`.
 | Failure | What you see | What to do |
 |---|---|---|
 | Oven too weak | pale yellow liquid, little or no solid after 6 min | extend total on-time in 2-min bursts, record every extra minute, and mark the batch |
-| Too much ammonia, or too small a flask | violent foaming, spill | stop, let it settle, restart with a flask ≥ 3× the volume; a lost batch is a recorded failure, not a hidden one |
+| Too much ammonia, or too small a flask | violent foaming, spill | stop, let it settle, restart with a flask ≥ 4× the volume; a lost batch is a recorded failure, not a hidden one |
 | No solid at all in a run | clear liquid after cooling | keep it, label it "no solid", and let the spectrum decide whether anything formed |
 | Pellet disturbed during decant | cloudy transfer | let it settle another hour; do not filter a cloudy suspension through paper, it blinds the filter |
-| Only two runs possible | time lost to a failed batch | keep S6 and S0c: the published recipe plus the control answer more than a ladder without a control |
+| Only two runs possible | time lost to a failed batch | keep T6 and C0: the published recipe plus the control answer more than a ladder without a control |
 | Filter clogs | flow stops | change the filter, note how many were used |
 
 ## 12. What gets recorded, and where
@@ -255,14 +273,20 @@ question in `experiment-plan.md`.
   `AGENTS.md`: a session cannot be repeated in the same week, and a deleted row is gone.
 - `VERIFICATION.md` gets a dated entry: what was run, what it proves, and — explicitly — that no
   optical measurement exists yet.
-- `experiment-plan.md` gets the deviations: no centrifugation, no 0.22 µm filtration, no dialysis, oven
-  power ≠ 1450 W, and the dispersion-not-powder handover.
+- `experiment-plan.md` gets the deviations, and they are now written there — this plan no longer runs
+  ahead of the plan of record: no centrifugation, no 0.22 µm filtration, no dialysis, oven power ≠
+  1450 W, the dispersion-not-powder handover, the **reagent substitution** (8.1 mL of the supplied
+  30–33 % stock instead of 10.0 mL of 25 %, dose-matched per section 5a), and the **T4/T6/T8/C0 batch
+  names** that replace the colliding S4/S6/S8 labels.
+- `route-1-lemon-onion-ammonia.md` is the *procedure of record*: its steps 7–9 (centrifuge, syringe
+  filter, evaporate to powder) are replaced by section 8 here, and its ammonia volume is the same
+  8.1 mL dose. That document is updated in the same commit as this one, not afterwards.
 
 ## 13. Handover checklist
 
 Bring to the TA, before 16:00 Wednesday:
 
-1. Four labelled vials: S4, S6, S8, S0c — date, heating minutes, and "no ammonia" on the control.
+1. Four labelled vials: T4, T6, T8, C0 — date, heating minutes, and "no ammonia" on the control.
 2. One printed page: what varied, what was fixed, oven power, and the isolation actually used.
 3. The printed log.
 4. Three questions, asked in person:

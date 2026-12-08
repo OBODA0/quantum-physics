@@ -27,7 +27,7 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
 |---|---|---|
 | Lemons | 4-5 | juiced to 20 mL per batch; strain the pulp |
 | Onion | 1 | 2 mL of juice per batch |
-| Ammonium hydroxide 25 % (v/v) | 30 mL | **lab reagent, not the household cleaner** (that is 5-10 %) |
+| Ammonium hydroxide, the supplied stock (**30–33 % w/w NH₃**) | 30 mL | the reference calls for 25 % (v/v); the dose is matched to it in `synthesis-day-plan.md` §5a — 8.1 mL per batch, not 10.0 mL. **Lab reagent, not household cleaner** (that is 5–10 %) |
 | Deionized water | 1 L | from the lab |
 | Quinine sulfate | a few mg | QY standard, the lab should have it |
 | 0.1 mol/L H2SO4 | 50 mL | solvent for the standard |
@@ -40,12 +40,22 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
 1. Juice the lemons, strain out the pulp, measure **20.0 mL**.
 2. Juice the onion, strain, measure **2.0 mL**.
 3. In the 250 mL Erlenmeyer, mix lemon juice, onion juice, **8.0 mL deionized water** and
-   **10.0 mL of 25 % ammonia**.
+   **8.1 mL of the supplied 30–33 % ammonium hydroxide plus 1.9 mL extra water**. That is the dose
+   matched to the reference's 25 % (v/v); the arithmetic and the basis it assumes are in
+   `synthesis-day-plan.md` §5a. If the bottle's label states NH₃ by volume rather than by mass, the
+   matched volume is 5.42 mL of stock plus 4.58 mL extra water, again to 40.0 mL — record which one
+   was used.
 4. Microwave at **1450 W for 6 min**. The mixture foams and darkens; if our oven is weaker, extend the
    time and record the actual power and time. **[ours]** three batches in parallel: 4, 6 and 8 min, all
    else identical, so the varied parameter is the heating time.
 5. Let it cool to room temperature. A brownish-black solid has formed.
 6. Disperse the solid in **100 mL deionized water**.
+
+> **Home run, 2026-12-08:** steps 7–9 below are replaced for this week — no centrifuge, no 0.22 µm
+> filter, no evaporation to powder. The batch settles 16 h at 4 °C, is decanted below the top two
+> thirds and paper-filtered, and is handed over as a dispersion. `synthesis-day-plan.md` §8 is the
+> procedure actually followed; steps 7–9 remain here as the procedure for a session that has the kit.
+
 7. Centrifuge at **6000 rpm for 30 min**; keep the supernatant, discard the pellet.
 8. **Dialysis is skipped** (decision of 2026-12-02). Pass the supernatant through a **0.22 um syringe
    filter** instead. Particulates are gone; the unreacted molecules are not, so the number we measure
