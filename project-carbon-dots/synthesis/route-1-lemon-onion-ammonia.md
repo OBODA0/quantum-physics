@@ -63,14 +63,11 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
 8. **Dialysis is skipped** (decision of 2026-12-02). Pass the supernatant through a **0.22 um syringe
    filter** instead. Particulates are gone; the unreacted molecules are not, so the number we measure
    is crude and undialysed. The published 23.6 % was measured after dialysis and is not comparable.
-
-   Run the **control batch** on the same day: same recipe with the 10 mL of ammonia replaced by 10 mL
-   of water, microwave 6 min. It shows how much of the glow is ammonia chemistry rather than dots.
 9. Evaporate to dryness (rotary evaporator, or 60 C oven), weigh the powder, record the mass.
 10. Redisperse in deionized water at a known concentration, store at **4 C** in the dark.
 
-Batch plan for the session: three time points (4, 6, 8 min) plus the no-ammonia control at 6 min —
-four microwave runs, four flasks, one centrifuge cycle each.
+Batch plan for the session: three time points, 7, 11 and 15 min on-time at 800 W — three microwave
+runs, three flasks, one centrifuge cycle each.
 
 ## 3. Characterisation day (TA session 2)
 
@@ -99,6 +96,6 @@ four microwave runs, four flasks, one centrifuge cycle each.
 |---|---|---|
 | Oven too weak | pale yellow liquid, little solid | longer time, record it; do not chase 1450 W |
 | Too much ammonia | violent foaming, spill | use a flask three times the volume; add ammonia last |
-| No dialysis | signal may include molecular by-products; yield is an upper bound | say so in the paper, and lean on the control batch |
+| No dialysis | signal may include molecular by-products; yield is an upper bound | say so in the paper, and state that the emission is not attributable to dots over those by-products |
 | Evaporation to dryness | sticky film, hard to weigh | weigh the film in the flask, subtract the tare |
 | Inner filter effect | QY comes out absurdly high | dilute until absorbance < 0.05 |
