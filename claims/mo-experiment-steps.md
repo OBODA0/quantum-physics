@@ -1,4 +1,0 @@
-- task:   Bench card for the 8-9 Dec route-1 run: the steps, from juice to handover
-- owner:  Oboda (started 2026-12-08 18:20)
-- files:  project-carbon-dots/experiment-steps.md
-- release: deleted by the commit that finishes it

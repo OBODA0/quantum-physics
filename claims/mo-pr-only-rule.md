@@ -1,4 +1,0 @@
-- task:   Every change lands through a PR; only claims/*.md go straight to main
-- owner:  Oboda (started 2026-12-08 13:05)
-- files:  AGENTS.md § Branches and review
-- release: deleted by the commit that finishes it
