@@ -1,0 +1,5 @@
+- task:   Mark the batch-label scheme in experiment-plan.md as superseded by C0 / A / B / C / D on PR #142
+- owner:  Oboda (started 2026-12-08 22:29)
+- files:  project-carbon-dots/experiment-plan.md § Decisions log (the 2026-12-08 batch-label row only)
+- release: deleted by the commit on mo/drop-c0 that makes the edit
+- note:   the label row is the only row touched; the charge, vessel, ladder and sample rows are not edited
