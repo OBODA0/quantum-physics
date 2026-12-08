@@ -48,19 +48,25 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
    assumes are in `synthesis-day-plan.md` §5a. If the label states NH₃ by volume rather than by mass,
    the matched volume is 0.271 mL of stock plus 0.229 mL extra water, again to 2.00 mL — record which
    one was used.
-4. Microwave. The reference is **1450 W for 6 min** (522 kJ for 40 mL, i.e. 13.05 kJ per mL); our oven
-   is an Arçelik MD 820 rated at **800 W of microwave output** (1200 W drawn), so a 2.00 mL charge needs
-   **26.1 kJ — 33 s of on-time** at the published dose. The tube stands **upright and uncapped in a
-   microwave-safe mug or bowl holding about 1 cm of water, one tube in the oven at a time and clear of
-   the walls**, and is heated in **10 s bursts with a vent between them**; record the power and the total
-   on-time, never the time alone. **[ours]** three tubes at 64 / 101 / 138 % of that dose — **21 / 33 /
-   45 s** — all else identical, so the varied parameter is the heating time. Those seconds are lower
-   bounds, because 800 W is rated into a ~1 kg load; the 0.50 mL trial runs first and it fixes the
-   **charge**. Read the trial's foam peak and divide by 0.50 mL: that ratio *r* is the expansion the
-   charge repeats, and a charge is safe while *r* × charge ≤ 3.5 mL. So a peak of about 0.9 mL
-   (*r* = 1.75) sends the tubes to the **1.50 mL fallback**, which reads 16 / 25 / 34 s on the same three
-   rungs; above *r* = 2 nothing in the series is safe and the 10 s burst protocol is the safeguard. The
-   arithmetic and its caveats are in `synthesis-day-plan.md` §4a.
+4. Microwave. The reference is **1450 W for 6 min**, but that wattage is the appliance's label
+   (Brastemp BMS45BBBNA, 1400 W nominal / 900 W useful) and the 6 min drives 40 mL to dryness and chars
+   the residue, so what transfers is the **endpoint**, not an energy dose: 40 g of charge takes 103.8 kJ
+   to dry, and the paper's rating × timer is 5.03× that. Our oven is an Arçelik MD 820 rated at **800 W
+   of microwave output** (1200 W drawn). The tube stands **upright and uncapped in a microwave-safe mug
+   or bowl holding about 1 cm of water, one tube in the oven at a time and clear of the walls**, and is
+   heated in **10 s bursts with a vent between them**; the run stops at the endpoint, when the liquid is
+   gone and the residue is dark brown to black. Record the power and the total on-time, never the time
+   alone. **[ours]** the 0.50 mL trial, in 10 s bursts, measures **t_dry** — the on-time at which the
+   liquid is gone and the residue turns dark brown to black — and the 2.00 mL charge needs about
+   **4 × t_dry** at the same coupling, so the three tubes take **0.65 / 1.00 / 1.35 × that**: **21 / 33 /
+   45 s only if t_dry ≈ 8 s**. All else identical, so the varied parameter is on-time past dryness. Those
+   on-times are lower bounds, because 800 W is rated into a ~1 kg load, and if rung B comes out pale all
+   three are multiplied by one recorded factor. The trial also fixes the **charge**. Read its foam peak
+   and divide by 0.50 mL: that ratio *r* is the expansion the charge repeats, and a charge is safe while
+   *r* × charge ≤ 3.5 mL. So a peak of about 0.9 mL (*r* = 1.75) sends the tubes to the **1.50 mL
+   fallback**, which takes 0.65 / 1.00 / 1.35 × 3 × t_dry (16 / 25 / 34 s if t_dry ≈ 8 s); above *r* = 2
+   nothing in the series is safe and the 10 s burst protocol is the safeguard. The arithmetic and its
+   caveats are in `synthesis-day-plan.md` §4a.
 5. Let it cool to room temperature. A brownish-black solid has formed.
 6. Disperse the solid to **3.5 mL total** in the **same 4 mL tube**, then filter the whole tube through
    paper into the spare tube as receiver and straight back into that same rinsed tube: the tube is the
@@ -85,9 +91,9 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
 9. Evaporate to dryness (rotary evaporator, or 60 C oven), weigh the powder, record the mass.
 10. Redisperse in deionized water at a known concentration, store at **4 C** in the dark.
 
-Batch plan for the session: one 0.50 mL trial that fixes the charge, then three 2.00 mL tubes at 21, 33
-and 45 s (16 / 25 / 34 s on the 1.50 mL fallback) — three microwave runs, three tubes, one centrifuge
-cycle each.
+Batch plan for the session: one 0.50 mL trial that fixes the charge and the clock, then three 2.00 mL
+tubes at 0.65 / 1.00 / 1.35 × 4 × t_dry — 21 / 33 / 45 s if t_dry ≈ 8 s, and 16 / 25 / 34 s on the
+1.50 mL fallback — three microwave runs, three tubes, one centrifuge cycle each.
 
 ## 3. Characterisation day (TA session 2)
 
@@ -122,7 +128,7 @@ its own tube, not a sample that was read anywhere.
 
 | Failure | What you see | Fix |
 |---|---|---|
-| Oven too weak | pale yellow liquid, little solid | longer time, record it; do not chase 1450 W |
+| Oven too weak | pale yellow liquid, little solid, at the on-time the trial predicted | keep heating in 5 s steps to the endpoint, record the extra time, and multiply all three on-times by that one factor; do not chase 1450 W |
 | Too much ammonia | violent foaming, foam at the neck, a bulge | charge 2.00 mL in a 4 mL tube, vent at every burst, and add the ammonia last |
 | No dialysis | signal may include molecular by-products; yield is an upper bound | say so in the paper, and state that the emission is not attributable to dots over those by-products |
 | Evaporation to dryness | sticky film, hard to weigh | weigh the film in the flask, subtract the tare |

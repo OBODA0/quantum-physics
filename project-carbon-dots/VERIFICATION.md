@@ -2,6 +2,52 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-08 21:20 - the kilojoule dose model is withdrawn; the heating clock is calibrated from dryness
+
+- Commit: the commit that closes the review of `ce85e52d` and deletes `claims/mo-endpoint-dose.md`.
+- What was wrong: the heating ladder was built on the paper's 1450 W x 6 min, divided by its 40 mL and
+  rescaled per millilitre. That quotient cannot be an energy the charge absorbs. A 40 mL
+  charge is 40 g; it takes 13.4 kJ to reach 100 C and 90.4 kJ to vaporise, so 103.8 kJ takes it to a dry
+  residue. The printed product is 5.03x that, and the ratio is the same 5.03x at 2.00 mL against 5.2 kJ,
+  because rating x timer / volume is not a property of the sample. The paper names its oven (Brastemp
+  BMS45BBBNA, 1400 W nominal / 900 W useful), so its 1450 W is a label rather than delivered power, and
+  its 6 min is the time to a dry, charred residue - the "brownish black solid" of its Methods - not a
+  dose. Four more review rows were open: the Wednesday clock ran one slot out, the filter note counted
+  five uses against four filters, `experiment-plan.md` still printed the five-sample design, and the PR
+  body named two released claims where the branch releases five.
+- What it is now: the parameter is **on-time measured from the moment the charge reaches a dry, dark
+  residue**. The 0.50 mL trial in 10 s bursts records **t_dry**, the on-time at which the liquid is gone
+  and the residue turns dark brown to black; the 2.00 mL charge takes about **4 x t_dry** at the same
+  coupling, and the rungs are **0.65 / 1.00 / 1.35 x that** - A just past dryness, B the published
+  endpoint, C well past the char. 21 / 33 / 45 s remain only as the planned default for t_dry about 8 s,
+  labelled as pending the trial and not as a dose match, with the single-burst resolution limit stated.
+  The 800 W is-rated-into-~1-kg caveat and the single-factor rescale ("if B comes out pale, multiply all
+  three on-times by one recorded factor") are kept, and a dry-out abort row was added. The day plan's
+  cannot-claim section now states that the published energy cannot be reproduced and states why. The
+  Wednesday clock matches the card slot for slot (13:15 container / 13:45 hold to the light / 14:15
+  photo / 14:45 print / 15:30 leave); the filter note reads "three samples and one spare"; the plan of
+  record's sample count is three samples plus the trial, and its section Design is marked the superseded
+  40 mL lab design with a pointer to the day plan and the card.
+- Ran: `python3 project-carbon-dots/tools/build_day_plan.py` -> `built synthesis-day-plan.pdf: 15 pages`;
+  then `--check` -> `fresh: pdf 97901 bytes, md 50879 chars, md sha256 33e8549f754c2a02 stamped in the
+  PDF`, rc 0; `pdfinfo` -> `Pages: 15`, Subject carries the same sha256.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> `2 check(s) failed` (`paper/main.tex missing`
+  x2), the same baseline as every commit since `043e4d1`.
+- Ran: `python3 tools/check_tracker_tags.py` -> `ok 123 issues and 15 pull requests, every one names its
+  project`.
+- Ran: the review-pattern grep over `project-carbon-dots/` for the four literals named in the review ->
+  three hits, all in this file, each line opening `Superseded 2026-12-08 20:45`; no live document
+  carries the model.
+- Changed: `synthesis-day-plan.md` header, §3 heating and separation rows, §4 bullets, §4a (rewritten),
+  §5 gate 2, §6 filter note, §7 run sheet and both clocks, §9, §10, §11, §12 and §14, and its PDF;
+  `experiment-steps.md` (trial endpoint, clock paragraph, labels, run steps, abort and behind-schedule
+  rules); `route-1-lemon-onion-ammonia.md` §2 step 4, the batch plan and the oven-too-weak row;
+  `experiment-plan.md` § Design, § Measurement and two decisions-log rows; this file.
+- Not fixed here: `AGENTS.md:67` still names a no-ammonia control batch and a 0.22 um filter. It is a
+  one-way door and the human is handling it; this branch does not touch it and does not claim it fixed.
+- Not verified: no sample exists and nothing has been measured, so t_dry has not been read; 21 / 33 / 45 s
+  are a default, not a result, and which charge the tubes take still depends on the foam trial.
+
 ## 2026-12-08 21:10 - the review of head 16c09855 is reconciled: one foam rule, one clock, one vessel, one filtration order
 
 - Commit: the commit that deletes `claims/mo-review-fixes.md` and releases the two stale claims.
@@ -34,9 +80,9 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 - Not fixed here: `AGENTS.md:67` still names a no-ammonia control batch and a 0.22 um filter. The edit was
   refused by the write guard on agent-instruction files, so it needs a human or an approved session; the
   claim `claims/mo-review-fixes.md` names it, so the authorisation exists and the edit does not.
-- Not verified: no sample exists and nothing has been measured. 21 / 33 / 45 s are still energy lower
-  bounds that only the middle run's colour can correct, and which charge the tubes take depends on a trial
-  that has not been run.
+- Not verified: no sample exists and nothing has been measured. 21 / 33 / 45 s were then read as energy lower
+  bounds; that reading was withdrawn at 20:45, when they became the planned default for t_dry about 8 s, and
+  which charge the tubes take still depends on a trial that has not been run.
 
 ## 2026-12-08 20:55 - the vessels are 4 mL tubes, the charge is 2.00 mL, and the run measures nothing
 
@@ -44,7 +90,7 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 - Fact 1, the vessel: the reaction vessels are **4 mL polypropylene sample tubes**, not 10 mL, so every charge is **2.00 mL** - 0.05 of the published 20:2:8:10 recipe, **2x headroom**: lemon 1.00 / onion 0.10 / water 0.40 / 30-33 % NH3 stock 0.403 / make-up water 0.097 mL (0.423 + 0.077 at 30 %, 0.384 + 0.116 at 33 %). The fallback, used only if the trial's foam peak reaches about 0.9 mL, is **1.50 mL** (0.0375 of the published charge): 0.75 / 0.075 / 0.30 / 0.302 / 0.073 mL. All three tubes take the same charge, whichever it is, or the series is not comparable.
 - Fact 2, no instrument: there is **no cuvette and no UV lamp** available to the student, so the home part makes **no measurement of any kind**. Every sentence that justified the dispersion by a cuvette needing a liquid has been deleted: the dispersion exists so the sample can be settled, filtered and handed over as a liquid, and all UV-Vis and PL numbers come from the TA's session with the TA's cuvette and the TA's instruments. That is what the brief's 7/20 step asks for.
 - Fact 3, one vessel: the isolation needs no second container. After the 16 h settle the whole tube is poured through the paper filter, sediment included, and back into the same rinsed tube; the paper retains the settled aggregates. Decanting the top two thirds first is kept as the **alternative** with its cost - one extra receiving container per sample - because it only ever protected the paper from clogging, and at 3.5 mL that risk is negligible. Fallback: a cloudy filtrate means the paper was too coarse, so it settles again in the same tube and the top liquid is handed over. The dispersion is **3.5 mL in the same 4 mL tube**.
-- Arithmetic, all from 522 kJ / 40 mL = **13.05 kJ per mL**: 13.05 x 2.00 = **26.1 kJ**; at 800 W that is 33 s, and 64 / 101 / 138 % of it is 16.7 / 26.4 / 36.0 kJ = **21 / 33 / 45 s** (2 x 10 s bursts + 1 s; three + 3 s; four + 5 s). On the 1.50 mL fallback, 19.6 kJ = 25 s, ladder **16 / 25 / 34 s**. Ammonia: 3 x 0.403 + 0.101 (trial) = **1.31 mL** of the 12.5 mL in hand. Water: 3 x (0.40 + 0.097) + 3 x **1.5** + 0.12 = **6.1 mL**, about 8 mL with rinsing - the dispersion is 3.5 mL *total* per tube, so it adds 1.5 mL to a 2.00 mL charge, not 3.5 mL.
+- **Superseded 2026-12-08 20:45, arithmetic only:** all from 522 kJ / 40 mL = **13.05 kJ per mL**: 13.05 x 2.00 = **26.1 kJ**; at 800 W that is 33 s, and 64 / 101 / 138 % of it is 16.7 / 26.4 / 36.0 kJ = **21 / 33 / 45 s** (2 x 10 s bursts + 1 s; three + 3 s; four + 5 s). On the 1.50 mL fallback, 19.6 kJ = 25 s, ladder **16 / 25 / 34 s**. The per-millilitre model is withdrawn: see the 20:45 entry. The volumes below stand. Ammonia: 3 x 0.403 + 0.101 (trial) = **1.31 mL** of the 12.5 mL in hand. Water: 3 x (0.40 + 0.097) + 3 x **1.5** + 0.12 = **6.1 mL**, about 8 mL with rinsing - the dispersion is 3.5 mL *total* per tube, so it adds 1.5 mL to a 2.00 mL charge, not 3.5 mL.
 - Ran: `python3 project-carbon-dots/tools/ammonia_match.py --charge 2.0` -> target **3.328 M** in 2.00 mL; matched stock 0.423 / 0.403 / 0.384 mL at 30 / 31.5 / 33 %; 0.271 mL of stock plus 0.229 mL extra water on the literal (v/v) reading, and 2.53 M if the make-up water is left out.
 - Ran: `python3 project-carbon-dots/tools/build_day_plan.py` -> `synthesis-day-plan.pdf`, **13 pages**.
 - Ran: `python3 project-carbon-dots/tools/build_day_plan.py --check` -> `fresh: pdf 82987 bytes, md 39068 chars, md sha256 23552b9c13822389 stamped in the PDF`, rc 0.
@@ -60,7 +106,7 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 - Commit: the commit that deletes `claims/mo-drop-c0.md`.
 - Decision 1: C0, the no-ammonia control batch, is removed from the route-1 run of 2026-12-08. Three production tubes remain and the quarter-scale trial stays. Recorded in `experiment-plan.md` decisions log; the reason is that the brief asks for a varied synthesis parameter, not a reagent control, and Monte-Filho 2019, the paper the route follows, runs no control (its full text names one only inside a reference title).
 - Decision 2: the run is scaled to **4.00 mL in a 10 mL polypropylene tube**, 0.10 of the published 40 mL - 2.00 / 0.20 / 0.80 / 0.81 / 0.19 mL - with the solid dispersed to 10 mL. The tubes are the only vessel and 12.5 mL of the 30-33 % stock is all there is; the day uses 2.63 mL of it, so the ammonia is not the binding constraint. The published ratio and the 3.33 M dose survive, because concentration does not scale.
-- Decision 3: the ladder is **42 / 66 / 90 s** at 800 W = 64 / 101 / 138 % of the 52.2 kJ a 4.0 mL charge needs, from 522 kJ / 40 mL = 13.05 kJ per mL. Those seconds are lower bounds, so the 1.0 mL trial runs first in 20 s steps and its total sets the middle rung; the labels carry the measured seconds and are written only after the trial.
+- Decision 3 (superseded 2026-12-08 20:45 on its dose basis): the ladder is **42 / 66 / 90 s** at 800 W = 64 / 101 / 138 % of the 52.2 kJ a 4.0 mL charge needs, from 522 kJ / 40 mL = 13.05 kJ per mL. Those seconds were read as lower bounds, so the 1.0 mL trial ran first in 20 s steps and its total set the middle rung; the labels carried the measured seconds and were written only after the trial.
 - Decision 4: **no 365 nm source was available**, so there is no emission photograph. The handover page carries a white-light photograph and the sentence that no UV photograph was taken, and the emission figure comes from the TA's PL spectrum. `experiment-steps.md` is rewritten at this scale and supersedes PR #141.
 - Ran: `python3 project-carbon-dots/tools/ammonia_match.py --charge 4.0` -> target 3.328 M, matched stock volumes 0.845 / 0.805 / 0.769 mL at 30 / 31.5 / 33 %, and 0.542 mL of stock plus 0.458 mL extra water on the literal (v/v) reading.
 - Ran: `python3 project-carbon-dots/tools/build_day_plan.py` -> `synthesis-day-plan.pdf`, 11 pages, 78,113 bytes.
@@ -77,7 +123,7 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 - Ran: `python3 project-carbon-dots/tools/build_day_plan.py --check` -> `fresh: pdf 73612 bytes, md 28877 chars, md sha256 e86f8c4fc612de35 stamped in the PDF`, rc 0.
 - Ran: `python3 project-carbon-dots/tools/check_paper.py` -> `2 check(s) failed` (`paper/main.tex missing` x2), the same baseline as every commit since `043e4d1`.
 - Read: page 3 of the rebuilt PDF at 100 % - the 4a table renders with no clipping and no overlap; pages 1, 3-4 re-read after the rebuild.
-- Arithmetic: published dose 1450 W x 6 min = 522 kJ; our output 800 W, so 522 kJ needs 10 min 52 s. The ladder was 4 / 6 / 8 min = 192 / 288 / 384 kJ = 37 / 55 / 74 % of that, i.e. the rung the plan called "the published optimum" was 55 % of the published energy. Rescaled to **7 / 11 / 15 min on-time** = 336 / 528 / 720 kJ = 64 / 101 / 138 %, which is 3.9 / 6.1 / 8.3 min at the paper's 1450 W and 10 / 16 / 22 min of wall clock with the 2-on/1-off pattern.
+- Arithmetic (superseded 2026-12-08 20:45; the per-millilitre model is withdrawn in the entry at the top): published dose 1450 W x 6 min = 522 kJ; our output 800 W, so 522 kJ needs 10 min 52 s. The ladder was 4 / 6 / 8 min = 192 / 288 / 384 kJ = 37 / 55 / 74 % of that, i.e. the rung the plan called "the published optimum" was 55 % of the published energy. Rescaled to **7 / 11 / 15 min on-time** = 336 / 528 / 720 kJ = 64 / 101 / 138 %, which is 3.9 / 6.1 / 8.3 min at the paper's 1450 W and 10 / 16 / 22 min of wall clock with the 2-on/1-off pattern.
 - Changed: new section 4a carries the label, the manual, the energy table and both caveats; the heating row, the batches row, the ladder bullets, gate 2, the run sheet (`C0` 13:00, `T7` 13:30, `T11` 14:00, `T15` 14:35, disperse 15:10, settle 16:00 unchanged), sections 9, 11, 12 and 13 follow it; `route-1-lemon-onion-ammonia.md` step 4 now states the dose in on-time at 800 W; `experiment-plan.md` gains a deviations row; `docs/instructor-meeting.md:87` keeps the minutes as spoken and gains one dated superseded line. The batch labels moved from T4/T6/T8 to **T7/T11/T15**, recorded in `experiment-plan.md` in the same commit, because the old labels meant minutes and the minutes changed.
 - Not verified: that 800 W actually reaches 40 mL. The rating is with a ~1 kg water load (IEC 60705) and a 40 mL load couples far less efficiently, so every figure above is an upper bound; the quarter-scale trial at 12:30 measures where this oven sits. Also not verified is whether the paper's 1450 W is input or output - if input, its output is ~970 W and the matched on-time is ~9 min. No measurement of any kind; no sample exists yet.
 
