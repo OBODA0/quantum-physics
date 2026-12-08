@@ -32,11 +32,15 @@ of the time, and dry-hot time across the series drops to about **14 minutes**. N
 before the change; the series is uniform at 800 W.
 
 **Heating is continuous, not bursted, for every run.** Two reasons. The published protocol being scaled is a
-**single continuous 6-minute ramp**, so continuous is the faithful reproduction and bursts are the
-deviation. And every door opening vents the cavity's ammonia into the room at chest height — with 15–16
-openings per run a large fraction of the charge's 0.68 g of NH₃ leaves through the door instead of staying
-in the charge, which would unpair C0 from C. **The door stays shut; you read everything through the door
-window.**
+**single continuous 6-minute ramp** — Monte-Filho et al. heat a 40 mL charge in a 250 mL Erlenmeyer for one
+uninterrupted 6 min at 1450 W, with no cycles and no door openings — so continuous is the faithful
+reproduction and bursts are the deviation. And every door opening vents vapour into the room at chest
+height: the charge holds **0.68 g of NH₃**, the vessel headspace releases **10–20 mg of it per opening**, and
+15–16 openings per run therefore push **150–320 mg — a quarter to a half of the charge's nitrogen — out
+through the door** instead of leaving it in the charge, which would unpair C0 from C. **The door stays shut;
+you read everything through the door window.** (Continuous also happens to be the lower-exposure pattern for
+you: the same total NH₃, but it exits diluted through the rear chassis vents rather than as undiluted puffs
+at your face.)
 
 ## 1. Juice — 40.0 mL of 10:1 mix
 
@@ -62,6 +66,29 @@ grit that ends up in the sample and blocks the filter at work-up.
 **Borosilicate is best; a plain thick-walled ceramic mug is acceptable; a thin soda-lime tumbler is not.**
 A tumbler already fractured tonight — 8 minutes of dry-hot residue is a thermal-stress test, and thin
 soda-lime loses it.
+
+**Why, in numbers.** Dry fired glass and dry fired ceramic are *both* nearly transparent at 2.45 GHz
+(loss tangent ~10⁻⁴–10⁻³, against ~10⁻¹ for liquid water), so neither vessel self-heats in the field —
+**the base is heated by conduction from the charring residue**. What decides whether it survives is the
+coefficient of thermal expansion, and therefore how big a temperature difference across the wall it
+tolerates before the tension face cracks:
+
+| Material | CTE (×10⁻⁶/K) | Tolerated ΔT |
+|---|---|---|
+| Soda-lime glass (tumblers, most cheap cookware) | 8.5–9.3 | **~55 K** |
+| Borosilicate 3.3 (Pyrex/DURAN-type) | 3.3 | **~120 K** (up to 183 K by some analyses) |
+| Stoneware / porcelain mug body | 4–6.5 | not measured; strength and mass carry it |
+
+A residue at 250–400 °C against a rim at ~100 °C is a 150–300 K gradient — **four to five times what
+soda-lime tolerates, and about twice what borosilicate does.** That is exactly why the tumbler failed at
+8 dry minutes, and it is why **the D rung, at 5:40 dry, is marginal even in borosilicate**. Bursting does
+not fix this: for glass, crack growth is governed by *time-at-stress*, not by cycle count, and bursting
+spends 1.5× the wall-clock time at temperature for the same on-time. **The setting change, not the heating
+pattern, is what buys you the margin.**
+
+**A hostile glaze is the other trap.** Iron-oxide pigments are genuine microwave susceptors, and a crazed
+glaze admits water into a porous body — either turns a cheap mug into something that heats itself. That is
+what the no-gold-rim rule above is really guarding against.
 
 - **No gold rim, no metallic glaze, no painted band** — metal arcs.
 - **Hold it to a lamp: any hairline crack or rim chip and it goes back in the cupboard.**
