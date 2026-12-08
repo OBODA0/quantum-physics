@@ -25,13 +25,15 @@ to quantum yield, is in [`synthesis/route-1-lemon-onion-ammonia.md`](synthesis/r
 
 What we do instead, so the paper can still say something true:
 
-1. A **control batch** with the 10 mL of ammonia replaced by 10 mL of water. If the control barely
-   fluoresces, the signal is ammonia chemistry; if it glows, the glow is not proof of carbon dots.
-2. Centrifuge 30 min at 6000 rpm, then a 0.22 um syringe filter, so at least the particulates are gone.
-3. Report the number as "crude, undialysed" everywhere, next to the published 23.6 % with the reason
+1. Centrifuge 30 min at 6000 rpm, then a 0.22 um syringe filter, so at least the particulates are gone.
+2. Report the number as "crude, undialysed" everywhere, next to the published 23.6 % with the reason
    they differ.
-4. If 1 kDa tubing turns out to be available on the day, dialyse one 6-minute batch as an internal
+3. If 1 kDa tubing turns out to be available on the day, dialyse one 6-minute batch as an internal
    comparison; that costs 24 h and settles the size of the effect.
+
+A **control batch** — the same charge with 10 mL of water in place of the ammonia — was planned here on
+2026-12-02 and **dropped on 2026-12-08** (decisions log). Without it the emission cannot be attributed
+to carbon dots over the molecular fluorophores that dialysis would have removed, and the paper says so.
 
 | Rank | Route | Verified number | The catch |
 |---|---|---|---|
@@ -97,7 +99,7 @@ observed colour a property of the particles rather than of concentration?
   same route is reported for coffee grounds at 5-10 min with a 455 nm emission [nazar2024coffee].
 - **Heating time** is the cheapest variable that should move the product monotonically, and reaction
   time is reported to control the optical properties of citric-acid dots [ren2020citric].
-- **One parameter only.** The brief allows more, but one clean series with a control is what a
+- **One parameter only.** The brief allows more, but one clean series is what a
   three-page paper can defend.
 
 ## Design
@@ -194,8 +196,9 @@ vial before it is hot.
 | 2026-12-08 | reagent substitution: **8.1 mL of the supplied 30–33 % w/w stock + 1.9 mL water** in place of 10.0 mL of 25 % | the supplied bottle carries more NH₃ per mL; the volume is matched to the reference's NH₃ content, on the w/w reading of a basis the paper states only as (v/v) | `synthesis-day-plan.md` §5a, `tools/ammonia_match.py` |
 | 2026-12-08 | oven: **800 W of microwave output** (Arçelik MD 820, 1200 W drawn, label read 12:25) in place of the published 1450 W, so the heating ladder is **7 / 11 / 15 min on-time** = 64 / 101 / 138 % of the published 522 kJ | the maker's manual gives output 800 W against 1200 W consumption, and 6 min at that power delivers only 55 % of the published energy — it would not be the published optimum at all | `synthesis-day-plan.md` §4a |
 | 2026-12-08 | home-run deviations: no centrifuge, no 0.22 µm filter, no dialysis, no evaporation — the sample is handed over as a dispersion | no lab session this week and no centrifuge or syringe filter supplied; the published isolation cannot be performed as written | `synthesis-day-plan.md` §8, route-1 note on steps 7–9 |
-| 2026-12-08 | the day plan's batches are named **T7 / T11 / T15 / C0**, not S4 / S6 / S8 / S0c | `S4` here means 8 min and in the day plan meant 4 min; the labels go onto append-only `data/**` where a wrong one survives | `synthesis-day-plan.md` §3, §7 |
+| 2026-12-08 | the day plan's batches are named **T7 / T11 / T15**, not S4 / S6 / S8 / S0c | `S4` here means 8 min and in the day plan meant 4 min; the labels go onto append-only `data/**` where a wrong one survives | `synthesis-day-plan.md` §3, §7 |
 | 2026-12-08 | vessel headspace ≥ **4×** the liquid | ammonia foams violently with the stronger stock; one multiple, used in all three places it is stated | `synthesis-day-plan.md` §3, §5a, §11 |
+| 2026-12-08 | **the no-ammonia control batch (C0) is dropped**: the run is T7, T11, T15 plus the quarter-scale trial | the brief asks for a varied synthesis parameter, not a reagent control, and the paper the route follows runs none — its full text names a control once, inside a reference title; the cost is that the emission is no longer attributable to dots over molecular fluorophores | `synthesis-day-plan.md` §3, §9, §14; montefilho2019lemon |
 
 ## Lab log
 

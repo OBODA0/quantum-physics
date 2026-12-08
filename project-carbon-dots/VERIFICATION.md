@@ -2,6 +2,17 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-08 - the no-ammonia control batch is dropped before the run
+
+- Commit: the commit that deletes `claims/mo-drop-c0.md`.
+- Decision: C0, the no-ammonia control batch, is removed from the route-1 run of 2026-12-08. Three batches remain - **T7, T11, T15** at 7 / 11 / 15 min on-time at 800 W - and the quarter-scale trial stays. Recorded in `experiment-plan.md` decisions log; the reason is that the brief asks for a varied synthesis parameter, not a reagent control, and Monte-Filho 2019, the paper the route follows, runs no control (its full text names one only inside a reference title).
+- Ran: `python3 project-carbon-dots/tools/build_day_plan.py` -> `synthesis-day-plan.pdf`, 10 pages, 73,411 bytes.
+- Ran: `python3 project-carbon-dots/tools/build_day_plan.py --check` -> `fresh: pdf 73411 bytes, md 28919 chars, md sha256 5afd823f6b49c4df stamped in the PDF`, rc 0.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> `2 check(s) failed` (`paper/main.tex missing` x2), the same baseline as every commit since `043e4d1`.
+- Ran: `python3 tools/check_tracker_tags.py` -> `ok 123 issues and 15 pull requests, every one names its project`.
+- Changed: day plan sections 3, 5 (gates 3 and 4), 5a, 6, 7, 9, 11, 12, 13 and 14 now carry three batches plus the trial; §7 loses the 13:00 C0 row and keeps every remaining clock; §14 gains the missing-control limit; `route-1-lemon-onion-ammonia.md` loses the control paragraph and the four-run batch plan; `experiment-plan.md` loses the control from the 2026-12-02 deviation list and gains the 2026-12-08 decision row.
+- Not verified: **no reagent control**. Nothing in this run separates dot emission from the molecular fluorophores that dialysis would have removed, so the emission cannot be attributed to carbon dots over those by-products, and the paper must say so. The quarter-scale trial still measures the oven, as before. No measurement of any kind; no sample exists yet.
+
 ## 2026-12-08 - oven read from the label: 800 W output, ladder rescaled by energy
 
 - Commit: the commit that deletes `claims/mo-microwave-power.md`; trigger was the photograph of the oven's rating label (Arcelik MD 820) at 12:22 and the maker's manual for the model family, whose technical data reads *power consumption 230-240 V ~ 50 Hz, 1200 W; output 800 W; operating frequency 2450 MHz*.
