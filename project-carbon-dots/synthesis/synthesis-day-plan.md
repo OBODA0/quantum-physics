@@ -2,7 +2,8 @@
 
 Project I, EE4005 Fall 2026. Team: Mohamed Oboda (2111011090), Mert Solmaz (2311011039).
 Written 2026-12-08 10:20 for the run that starts today and is handed over on **Wednesday 2026-12-09
-before 16:00**. The handover is not negotiable: the TA's announcement of 2026-12-07 says "I will not
+before 16:00**. Revised 10:50 the same morning, when the supplied ammonia bottle was read: it is
+30–33 %, not the published 25 %, and section 5a carries the substitution. The handover is not negotiable: the TA's announcement of 2026-12-07 says "I will not
 take anything after 4 pm and there will be no excuses for that".
 
 This document is the operational plan for one day. It is not the plan of record; that is
@@ -50,7 +51,7 @@ QY 23.6 %, mean size 6.15 nm, size range 4.23–8.22 nm, measured after 1 kDa di
 | Lemon juice | 20.0 mL, pulp-free | 20.0 mL, pulp-free | unchanged |
 | Onion juice | 2.0 mL, pulp-free | 2.0 mL, pulp-free | unchanged |
 | Water in the vessel | 8.0 mL deionised | 8.0 mL ultra pure | unchanged |
-| Ammonium hydroxide | 10.0 mL of 25 % (v/v) | 10.0 mL of the supplied concentration, **recorded** | the supplied bottle's assay must be read, not assumed |
+| Ammonium hydroxide | 10.0 mL of 25 % (v/v) | 10.0 mL made up as **8.1 mL of the supplied 30–33 % stock + 1.9 mL extra water** | the supplied bottle is stronger than the reference; section 5a does the arithmetic. The mixture then carries the published 3.33 M NH₃ in the published 40 mL |
 | Vessel | 250 mL Erlenmeyer | 250 mL borosilicate flask or jug, ≥ 3× the liquid | ammonia foams violently; the headspace is the safety margin |
 | Heating | 1450 W, 6 min, one shot | the oven's real power, in 2-min bursts with 1-min pauses, ladder 4 / 6 / 8 min | no domestic oven here is rated 1450 W, and a single 6-min shot in a weaker oven under-delivers energy. The ladder turns that limitation into the varied parameter |
 | Batches | one | **four**: S4 (4 min), S6 (6 min), S8 (8 min), S0c (control) | heating time is the varied parameter; the control is the no-ammonia batch |
@@ -89,12 +90,50 @@ Each gate can change the recipe. Record the answer in the log before the first r
 
 | # | Check | If it fails |
 |---|---|---|
-| 1 | **Ammonium hydroxide assay on the bottle** (25 % v/v is the reference) | scale by ammonia content: 10.0 mL of 25 % carries 2.5 mL NH₃, so a 10 % solution needs 25.0 mL. Note the new total volume (40 → 55 mL) and that the flask must still be ≥ 3× that |
+| 1 | **Ammonium hydroxide: labelled 30–33 %** (reference is 25 % v/v) | resolved — the substitution is in section 5a. If the label instead reads a basis other than w/w, redo it there |
 | 2 | **Microwave rated power from the label** | 1450 W × 6 min is the reference energy. A weaker oven needs longer total on-time; record power and total on-time, and never write "6 min as published" if it was not 1450 W |
 | 3 | **Volume of ultra pure water** | 4 × 8 mL in the vessels + 4 × 100 mL to disperse = 432 mL, plus rinsing. Under ~600 mL and the dispersion step has to shrink to a recorded, uniform volume |
 | 4 | **Four vessels, or one plus rinsing** | with one flask the runs are strictly serial; a second borosilicate jug halves the day |
 | 5 | **0.22 µm syringe filter available?** | if not, the sample is paper-filtered only. That sentence goes in the log and the paper |
 | 6 | **Vials, labels, 365 nm torch, gloves, goggles** | no photo means no qualitative emission evidence; no label means the sample cannot be identified at handover |
+
+## 5a. The reagent we actually have: 30–33 %, not 25 %
+
+The supplied bottle reads **30–33 %**; the paper's recipe is **25 % (v/v)**. Ten millilitres of ours
+carries more ammonia than ten millilitres of theirs:
+
+| | assay | ρ (g/mL) | NH₃ in 10.0 mL | NH₃ in the 40 mL mixture |
+|---|---|---|---|---|
+| reference | 25 % w/w | 0.907 | 2.27 g = 0.133 mol | 3.33 M |
+| ours, as written | 31.5 % w/w | 0.894 | 2.82 g = 0.165 mol | 4.13 M (**+24 %**) |
+| ours, matched | any in 30–33 % | — | 2.27 g | 3.33 M |
+
+So the batch takes **8.1 mL of the stock plus 1.9 mL extra water**: 20.0 mL lemon + 2.0 mL onion +
+8.0 mL water + 8.1 mL ammonia + 1.9 mL water = the published 40 mL at the published 3.33 M. At 30 %
+the matched volume is 8.5 mL, at 33 % it is 7.7 mL — anything in 8.0–8.5 mL sits inside the label's own
+range. The control is unchanged: it replaces all 10.0 mL with water, so it stays at 40 mL.
+
+Two honest caveats:
+
+- The paper writes "25 % (v/v)" and names only Sigma-Aldrich, with no assay. If their stock was Sigma's
+  standard 28–30 % NH₃ and "25 %" was a loose label, then 10.0 mL as written was close to ours and this
+  correction lands us slightly under. Either way the mixture stays inside the published envelope, and
+  what matters for the record is that the log says which choice was made.
+- w/w is the usual basis for these bottles ("30–33 % w/w NH₃"). The trap is a label quoting **NH₄OH**
+  rather than **NH₃** by mass: 100 g of a 31 % NH₃ solution is 63 % NH₄OH. Do the arithmetic on the
+  NH₃ figure; if the label's basis is unclear, that is gate 1 failing and the question goes to the TA.
+
+What it changes on the bench, beyond those two numbers:
+
+- **Foam.** A quarter more NH₃ per millilitre means the same dose foams harder and earlier. Keep the
+  vessel at ≥ 4× the liquid (the 250 mL flask is right) and open the door at the first 2-min pause
+  instead of waiting to hear it spill.
+- **Vapour.** No fume hood at home: window open, flask downwind, face away when the door opens.
+- **Nothing else.** Heating time is still the only varied parameter, all four batches share this
+  reagent, so the ladder and the control remain comparable with each other. Only the comparison with
+  the paper's 23.6 % shifts — and that comparison is refused on dialysis grounds regardless.
+
+Into the log, in these words: the assay printed on the bottle, the volume taken, and the water top-up.
 
 ## 6. Bill of materials
 
@@ -127,7 +166,7 @@ Times are local. Everything after 16:00 Tuesday is settling, which needs no atte
 | 12:00 | Juice | strain pulp through the coffee filter; measure 80 mL lemon, 8 mL onion | pulp-free is the published condition, and pulp chars |
 | 12:30 | **Trial** | quarter-scale aliquot, same power, same burst pattern, 6 min | calibrates this oven once, instead of discovering its behaviour on a graded sample. Discard the trial |
 | 13:00 | Run S0c (control) | 20.0 + 2.0 + 8.0 + **10.0 mL water instead of ammonia**, 6 min | control first, while the flask is free of ammonia |
-| 13:40 | Run S4 | 20.0 + 2.0 + 8.0 + 10.0 mL NH₄OH, 4 min total | ascending time, so the flask cools in the shortest gap |
+| 13:40 | Run S4 | 20.0 + 2.0 + 8.0 + **8.1 mL of the 30–33 % stock + 1.9 mL water**, 4 min total | ascending time, so the flask cools in the shortest gap |
 | 14:20 | Run S6 | same, 6 min total | the published optimum; if the day collapses, this is the run that must exist |
 | 15:00 | Run S8 | same, 8 min total | the top of the ladder |
 | 15:40 | Disperse | each cooled solid into 100 mL ultra pure water, into its labelled bottle | the crude stock; this is what is handed over |
@@ -186,7 +225,8 @@ question in `experiment-plan.md`.
 ## 10. Safety
 
 - 25 % ammonium hydroxide releases strong vapour: gloves and goggles on, work near an open window, add
-  the ammonia last, and never lean over the open flask.
+  the ammonia last, and never lean over the open flask. **Ours is 30–33 %, so the vapour and the foam
+  are worse than the published recipe implies** (section 5a).
 - Never a sealed container. Foam plus a closed lid is a pressure vessel.
 - Heat in bursts behind the closed microwave door; vent the flask away from the face before opening it.
 - Hot liquid and steam: heat-resistant gloves, and let each run cool 10 min before touching it.
