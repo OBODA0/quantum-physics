@@ -1,0 +1,4 @@
+- task:   Fix the reviewer's blocking findings on the synthesis day plan: name the ammonia basis and stop calling a derived 3.33 M published; bring route-1 and experiment-plan into agreement with the 8.1 mL dose; one vessel multiple; no S4 label collision
+- owner:  Oboda via Hermes (started 2026-12-08 11:10)
+- files:  project-carbon-dots/synthesis/synthesis-day-plan.md, project-carbon-dots/synthesis/synthesis-day-plan.pdf, project-carbon-dots/synthesis/route-1-lemon-onion-ammonia.md, project-carbon-dots/experiment-plan.md, project-carbon-dots/tools/build_day_plan.py, VERIFICATION.md
+- release: deleted by the commit that finishes it
