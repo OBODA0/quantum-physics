@@ -2,8 +2,9 @@
 
 **Revised 03:10 on 9 December**, after two household vessels fractured. The run that is actually
 happening is the one below: **2.00 mL of charge in a 4 mL sample tube, 800 W, in 10-second bursts.**
-The 12.00 mL / continuous / large-vessel card this file carried until 01:22 is withdrawn — it is the
-procedure that broke the glass.
+**The 12.00 mL / large-vessel design is withdrawn at every setting.** The 320 W version of it is what
+fractured both vessels; the 800 W card this file carried until 01:22 was written *after* the first
+break and still sent the same vessel through 1:35–5:40 of dry-hot residue per rung.
 
 | Sample | Charge | On-time | Status |
 |---|---|---|---|
@@ -19,21 +20,22 @@ volume, same tube, same setting, same burst pattern, same duration; the only var
 
 ## 0. Why the vessel changed, and why the setting did not
 
-Two glass vessels fractured during the heating step. The first broke at **11:50 of a 12:00 run**, after
-about **8 minutes** with the charge already dry; the replacement broke too. Both were ordinary
-soda-lime household glass. Dry glass is nearly transparent at 2.45 GHz, so the vessel does not
-self-heat — **the wall is heated by conduction from the charring residue**, and soda-lime tolerates
-only about **55 K** across itself against the 150–300 K the residue drives. It is a thermal-stress
-test, not a synthesis.
+Two glass vessels fractured during the heating step. The first broke at **11:50 of a 12:00 run** at
+**320 W** — that rung is 3.12 × 230 s — after about **8 minutes** with the charge already dry; the
+replacement broke too. Both were ordinary soda-lime household glass. Dry glass is nearly transparent
+at 2.45 GHz, so the vessel does not self-heat — **the wall is heated by conduction from the charring
+residue**, and soda-lime tolerates only about **55 K** across itself against the 150–300 K the residue
+drives. It is a thermal-stress test, not a synthesis.
 
 **The 4 mL sample tubes are the vessels that survived.** C0 went through 93 s of on-time, 63 s of it
 dry and charring, and the tube is intact. The tubes came from the TA for this purpose.
 
 **800 W, not 320 W.** The 320 W setting is the same 800 W magnetron duty-cycled, so peak power is
-identical either way and the oven picks the pulse length — roughly 12 s on at full 800 W, which at
-this charge size is about two thirds of the energy that dries the whole tube, in a pulse you cannot
+identical either way and the oven picks the pulse length — roughly 12 s on at full 800 W, which is
+**40 %** of the 30 s that dried C0 (and 60 % at the 20 s end of the bracket), in a pulse you cannot
 shorten. At 800 W you choose the pulse: 10 s, and you can stop mid-run. The 320 W setting was also
-measured slow at the larger charge (0.135 kW delivered, 41 % of the dial).
+measured slow at the larger charge — **31.1 kJ in 230 s = 0.135 kW delivered, 42 % of the dial's
+0.320 kW**.
 
 ## 1. The tubes — there are exactly four left, and no spare
 
@@ -56,8 +58,9 @@ every burst would vent the charge progressively and unpair C0 from C.
 1. Set **800 W**.
 2. Tube in, door shut, START. **Start one stopwatch.**
 3. At the end of every 10 s: **STOP**, look through the window, count 10 s, START again.
-4. The stopwatch runs **only while the magnetron does**. Wall-clock timing would report about 1.5× the
-   true on-time and make every rung wrong.
+4. **The stopwatch runs only while the magnetron does.** Wall-clock timing on a 10 s on / 10 s off
+   cycle reports about **2×** the true on-time — 93 s of on-time is about 183 s on the kitchen clock —
+   and using wall clock would make every rung wrong by half again.
 
 **The 10-second pattern is the same one C0 was run at.** Do not change it mid-series — a different
 pattern would make C0 the odd one out.
@@ -147,3 +150,8 @@ colour and foam at the end · whether it smoked · every door opening and why ·
 **volume actually recovered** · whether the filtrate was clear · time into the fridge.
 
 `data/**` is append-only. A wrong row is superseded by a later row, never edited.
+
+**The log is `project-carbon-dots/data/2026-12-08-synthesis/log.md`** — opened in **PR #143**, which
+holds the failed 320 W run and C0. It is not on this branch, which is why the card and its log arrive
+in two PRs: the card is two-way and this branch is the one under review, `data/**` is a one-way door
+and gets its own reader.
