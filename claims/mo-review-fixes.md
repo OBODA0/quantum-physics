@@ -1,5 +1,0 @@
-- task:   Fix the blocking review of head 16c09855 on PR #142 and the numerical audit behind it: the foam rule, the dose caveat, one isolation order, one clock, one vessel, and the ammonia dose at the tool's third digit
-- owner:  Oboda (started 2026-12-08 21:10)
-- files:  project-carbon-dots/experiment-steps.md (whole file), project-carbon-dots/synthesis/synthesis-day-plan.md (header, §3, §4a, §5, §5a, §6, §7, §8, §12, §13) and its PDF, project-carbon-dots/synthesis/route-1-lemon-onion-ammonia.md (§1, §2), project-carbon-dots/experiment-plan.md (§ Timeline, § Decisions log), project-carbon-dots/VERIFICATION.md, AGENTS.md § State on 2026-12-02, claims/mo-experiment-steps.md and claims/mo-pr-only-rule.md (release only)
-- note:   supersedes claims/mo-experiment-steps.md, which names the bench card this branch rewrites; both stale claims are deleted in the completing commit on mo/drop-c0
-- release: deleted by the commit that finishes it

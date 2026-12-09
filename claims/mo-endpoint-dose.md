@@ -1,5 +1,0 @@
-- task:   Withdraw the invalid kJ-per-mL dose model on PR #142 and replace it with an on-time endpoint model; fix the Wednesday clock slot, the filter-count note, the stale five-sample prose and the body's claim-release sentence
-- owner:  Oboda (started 2026-12-08 20:46)
-- files:  project-carbon-dots/synthesis/synthesis-day-plan.md (§3 heating row, §4, §4a, §7 Wednesday rows, §9, §11, §12) and its PDF, project-carbon-dots/experiment-steps.md (whole file), project-carbon-dots/synthesis/route-1-lemon-onion-ammonia.md (§2 step 4 and the batch plan), project-carbon-dots/experiment-plan.md (§ Design, § Measurement, § Decisions log), project-carbon-dots/VERIFICATION.md
-- note:   does not touch AGENTS.md, data/**, paper/** or another effort's files; AGENTS.md:67 is reserved for a human and is not claimed here
-- release: deleted by the commit that finishes it
