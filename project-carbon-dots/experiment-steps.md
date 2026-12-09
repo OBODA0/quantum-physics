@@ -125,10 +125,10 @@ never a cold steel sink. A 4 mL tube cools in a few minutes, not ten.
    pour with the residue still in it** — two goes, and cap and invert *gently*; do not shake to a froth.
 3. Pour it all through **a quarter of a coffee filter, pre-wetted with 0.5 mL of water**, into a
    **mug** — not into the tube. Drain 3–5 min. **Never press or squeeze** the filter.
-4. Draw the filtrate from the top, leaving the last millimetre, with **whatever you actually have** — a
-   1 mL syringe, a pipette, or a slow pour straight from the mug. **Record which you used.** The syringe
-   was the plan and there is no 5 mL one, so this step must not be written as if there is.
-5. Back into the cleaned, labelled tube. Cap. Fridge at 4 °C, dark. **The syringe never takes slurry.**
+4. Take the filtrate from the top, leaving the last millimetre: a 1 mL syringe, a pipette, or a slow
+   pour straight from the mug. **Never take the slurry** — if it clouds, wait, it is still draining.
+   **Record which tool you used**, because the recovery depends on it.
+5. Back into the cleaned, labelled tube. Cap. Fridge at 4 °C, dark.
 
 **Expect about 2.6–2.9 mL, not 3.7 mL.** 3.5 mL in, less roughly 0.15 mL held by the cake and 0.6 mL
 by the paper. Both of those are estimates, not measurements — **write the volume you actually
