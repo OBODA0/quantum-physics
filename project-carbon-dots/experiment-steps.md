@@ -59,8 +59,7 @@ every burst would vent the charge progressively and unpair C0 from C.
 2. Tube in, door shut, START. **Start one stopwatch.**
 3. At the end of every 10 s: **STOP**, look through the window, count 10 s, START again.
 4. **The stopwatch runs only while the magnetron does.** Wall-clock timing on a 10 s on / 10 s off
-   cycle reports about **2×** the true on-time — 93 s of on-time is about 183 s on the kitchen clock —
-   and using wall clock would make every rung wrong by half again.
+   cycle reports about **2×** the true on-time — 93 s of on-time is about 183 s on the kitchen clock.
 
 **The 10-second pattern is the same one C0 was run at.** Do not change it mid-series — a different
 pattern would make C0 the odd one out.
@@ -139,8 +138,9 @@ nothing else.
 - **Never extend a run past its on-time because the residue looks dry.** The overshoot is the
   experiment.
 - **Never change the setting mid-series.** All four carry 800 W.
-- **Do not leave the oven unattended while an ammoniated tube is in it.** Each run is under three
-  minutes of wall clock.
+- **Do not leave the oven unattended while an ammoniated tube is in it.** The runs are short: C is
+  93 s of on-time, which is **183 s of wall clock (3:03)**, and D is 122 s, which is **242 s (4:02)**.
+  Four minutes at the longest, all of it in the room, watching through the window.
 
 ## 7. Write in the log
 
