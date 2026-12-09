@@ -5,13 +5,6 @@ Two interfaces live here, both fed by the same simulator:
 - ``table_*()`` returns the row lists the PDF builder typesets (``generate_pdf_report.py``);
 - ``*_rows()`` returns one dict per case, the interface the figures and ``numbers_source.py``
   read.
-
-The ``*_rows()`` half was written for the 2026-11-15 build and was dropped by the 0a7a8eb
-merge, which kept an older ``tables.py`` and left ``numbers_source.py`` unimportable. The row
-functions are restored here from 13adc9c (the commit that introduced ``numbers_source.py``);
-only that interface is back. The writer that rebuilt ``tables.md`` from them is not restored
-in this change: the committed ``tables.md`` predates the PDI = mu2 / Gamma^2 correction in
-2e7aa29, so regenerating it changes every quoted PDI and belongs with the PDF rebuild.
 """
 
 from __future__ import annotations
@@ -206,14 +199,13 @@ def table_temperature_dependence() -> list[list[str]]:
 
 # ---------------------------------------------------------------- row interface
 # The same sweeps as one dict per case, for the figures and numbers_source.py.
-# Restored verbatim from 13adc9c; see the module docstring.
 
 def polydispersity_rows() -> list[dict]:
     """100 nm primary mode, width swept, no aggregation."""
     out = []
     for sigma in SIGMA_SWEEP:
         entry = row(run(size_nm=100.0, size_std_rel=sigma, aggregation=0.0))
-        entry["width_from_pdi"] = (entry["pdi"] / 2.0) ** 0.5
+        entry["width_from_pdi"] = entry["pdi"] ** 0.5
         out.append(entry)
     return out
 

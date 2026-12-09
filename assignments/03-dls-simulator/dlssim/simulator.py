@@ -38,7 +38,7 @@ class DLSInputs:
     particle_ri: float = 1.590
     size_nm: float = 50.0
     size_std_rel: float = 0.12
-    aggregation: float = 0.08
+    aggregation: float = 0.14
     temperature_c: float = 25.0
     dist_shape: str = "lognormal"
     wavelength_nm: float = 632.8

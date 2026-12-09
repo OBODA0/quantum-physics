@@ -108,9 +108,9 @@ def simulate_photon_trace(
     norm_intensity = (1.0 - s_frac) + s_frac * speckle
 
     counts_kcps = float(mean_kcps) * norm_intensity
-    # Photon counts per sampling gate bin: N_phot = kcps * 1e3 * dt_s
-    mean_counts_bin = counts_kcps * 1.0e3 * (gate_time_us * 1.0e-6)
-    counts_per_bin = np.maximum(mean_counts_bin, 0.0)
+    # Discrete integer photon counts per correlator gate bin with Poisson shot noise
+    mean_counts_bin = np.maximum(counts_kcps * 1.0e3 * (gate_time_us * 1.0e-6), 0.0)
+    counts_per_bin = rng.poisson(mean_counts_bin).astype(float)
     contrast = float(
         np.var(counts_kcps) / max(float(np.mean(counts_kcps)) ** 2, 1.0e-12)
     )

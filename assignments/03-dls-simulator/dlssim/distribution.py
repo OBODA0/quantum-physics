@@ -67,22 +67,20 @@ def build_size_distribution(
 
     if dist_shape.lower() == "gaussian":
         sigma_nm = s_rel * mean_size_nm
-        p_mono_n = np.exp(-0.5 * ((d - mean_size_nm) / sigma_nm) ** 2)
+        # On a log-spaced grid, bin width Delta d is proportional to d.
+        p_mono_n = d * np.exp(-0.5 * ((d - mean_size_nm) / sigma_nm) ** 2)
     else:
         sigma_ln = math.sqrt(math.log(1.0 + s_rel * s_rel))
         mu_ln = math.log(mean_size_nm) - 0.5 * sigma_ln * sigma_ln
-        p_mono_n = (1.0 / d) * np.exp(
-            -0.5 * ((np.log(d) - mu_ln) / sigma_ln) ** 2
-        )
+        # Lognormal density (1/d)*exp(...) times log-grid Jacobian (Delta d ~ d).
+        p_mono_n = np.exp(-0.5 * ((np.log(d) - mu_ln) / sigma_ln) ** 2)
 
     p_mono_n = p_mono_n / max(float(np.sum(p_mono_n)), 1e-30)
 
     d_agg = min(mean_size_nm * agg_size_factor, d_max_nm * 0.45)
     sigma_agg_ln = math.sqrt(math.log(1.0 + max(s_rel * 1.25, 0.18) ** 2))
     mu_agg_ln = math.log(d_agg) - 0.5 * sigma_agg_ln * sigma_agg_ln
-    p_agg_n = (1.0 / d) * np.exp(
-        -0.5 * ((np.log(d) - mu_agg_ln) / sigma_agg_ln) ** 2
-    )
+    p_agg_n = np.exp(-0.5 * ((np.log(d) - mu_agg_ln) / sigma_agg_ln) ** 2)
     p_agg_n = p_agg_n / max(float(np.sum(p_agg_n)), 1e-30)
 
     q_nm_inv = scattering_wavevector_nm_inv(wavelength_nm, solvent_ri, angle_deg)

@@ -70,6 +70,9 @@ def test_photon_counts_trace_and_empirical_autocorrelation() -> None:
     ac = out.autocorrelation
     assert ac.time_trace_ms.size == ac.photon_counts_kcps.size == 400
     assert ac.photon_counts_per_bin.size == 400
+    assert np.all(ac.photon_counts_per_bin == np.floor(ac.photon_counts_per_bin))
+    assert np.all(ac.photon_counts_per_bin >= 0.0)
+    assert out.distribution.number_mean_nm == pytest.approx(50.0, rel=1e-3)
     assert ac.gate_time_us > 0.0
     assert float(np.mean(ac.photon_counts_kcps)) > 10.0
 
