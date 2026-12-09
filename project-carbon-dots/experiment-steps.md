@@ -168,5 +168,6 @@ colour and foam at the end · whether it smoked · every door opening and why ·
 
 **The log is `project-carbon-dots/data/2026-12-08-synthesis/log.md`** — opened in **PR #143**, which
 holds the failed 320 W run and C0. The card and its log arrived in two PRs — the card is two-way and `data/**` is a one-way door
-that gets its own reader — and both are on `main`: the log landed as `dea1bd4` (#143) and the A–D
-rows as #144.
+that gets its own reader. The log landed on `main` as `dea1bd4` (#143); **the A–D rows are still in
+#144 and reach `main` when that merges.** Until then `main`'s log ends at `## A · B · C · D — not yet
+run`, so do not quote this card as evidence the four rows are merged.

@@ -55,7 +55,7 @@ failure is *not recorded*.
 | planned on-time | 3.12 × 30 = 93.6 s |
 | **actual on-time** | **93 s** |
 | dry-hot time | 63 s |
-| vessel outcome | **intact** — the only vessel that had survived a full run *at the time of this run*; superseded by the A–D block below |
+| vessel outcome | **intact** — the only vessel that has survived a full run |
 | foam | *not recorded* |
 | smoke | *not recorded* |
 | door openings | none |
@@ -124,6 +124,10 @@ trace.
 
 Samples were worked up and handed in on 9 December 2026. Filtration outcome, settle time, filtrate
 clarity, storage time at 4 °C and the handover clock time are *not recorded* in this file.
+
+**One row above is superseded by this block.** C0's `vessel outcome` line says it is "the only vessel
+that has survived a full run". That was true at the time of C0 and it stands as written — this block,
+not an edit to it, is what replaces it: **all four of A–D survived**, D at 122 s included.
 
 **What these four rows do not support.** With no colour, no foam, no smoke and no `t_d` on any of the
 four, this file contains **no observational evidence that charring increased from A to D**. The
