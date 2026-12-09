@@ -2,6 +2,21 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-09 04:30 - scope: one commit edited `route-1` outside the claim it held
+
+- Commit: `083c64b5`, 2026-12-08 22:21, "Design of record: 12.00 mL at 320 W, five samples, C0 as the
+  drying probe".
+- The claim: `claims/mo-12ml-five-samples.md` named `route-1-lemon-onion-ammonia.md` as "**§0-§2 and the
+  batch plan**". The commit also changed **§3**, the TA-session list: items 11-15 renumbered to 12-16,
+  "three tubes" became "five tubes", and "Five samples: C0, A, B, C, D" was added.
+- Not a data error. The edit is the consequence of the five-sample design and §3 still describes the run
+  of record, which is five tubes, C0 plus A-D. No number changed.
+- What was missing is this line. The claim is a write lock, not a description of intent, and a commit
+  that works outside its own `files:` line should say so when it lands. Nobody collided because there was
+  one writer; the record is not evidence that the rule held.
+- Ruling: if a change is needed outside the claim, widen the claim in its own push first. If it is
+  already committed, record the breach here in the commit that notices it, which is this one.
+
 ## 2026-12-09 04:05 - the vessel change reaches the documents of record
 
 - Commit: the commit that closes this pass on `mo/drop-c0` and deletes `claims/mo-design-of-record.md`.
