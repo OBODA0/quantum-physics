@@ -55,7 +55,7 @@ failure is *not recorded*.
 | planned on-time | 3.12 × 30 = 93.6 s |
 | **actual on-time** | **93 s** |
 | dry-hot time | 63 s |
-| vessel outcome | **intact** — the only vessel that has survived a full run |
+| vessel outcome | **intact** — the only vessel that had survived a full run *at the time of this run*; superseded by the A–D block below |
 | foam | *not recorded* |
 | smoke | *not recorded* |
 | door openings | none |
@@ -96,8 +96,9 @@ exists.
 
 **The assay on the bottle was never read.** The card requires it (`:113-114`), the stock is labelled
 30–33 %, and the 0.4025 mL dose assumes **31.5 %**. Dosing 0.4025 mL of a 30 % stock delivers
-**6.34 mmol NH₃ (−4.8 %)** and of a 33 % stock **6.98 mmol (+4.8 %)**. A–D differ from C0 only in
-ammonia, so the C0↔C match rests on a number this file does not contain.
+**6.34 mmol NH₃ (−4.8 %)** and of a 33 % stock **6.97 mmol (+4.8 %)**. The **charge** differs from C0 only in ammonia —
+the runs do not, since A, B and D are 56 / 75 / 122 s against C0's 93 s and only C is the matched
+pair. On that charge, the C0↔C match rests on a number this file does not contain.
 
 **On-times were as planned — the operator reports no run ran short or long.** The seconds were not
 written down independently as each run finished, so "as planned" is his statement, not a stopwatch

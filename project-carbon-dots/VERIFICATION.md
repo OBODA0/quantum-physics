@@ -19,8 +19,8 @@ What was run, what it proves, what is not verified. One entry per close-out, new
   observational evidence that charring increased from A to D**; that claim must come from UV-Vis/PL
   or not be made.
 - **The assay on the bottle was never read.** 0.4025 mL delivers **6.34 mmol NH₃ at 30 %** and
-  **6.98 mmol at 33 %**, against **6.66 mmol** assumed — **±4.8 %** on the variable that separates
-  A–D from C0.
+  **6.97 mmol at 33 %**, against **6.66 mmol** assumed — **±4.8 %** on the assay, which is the
+  charge variable separating A–D from C0. Only C shares C0's on-time; A, B and D do not.
 - **Charging method unresolved:** per-tube as the card requires, or the bulk mix the operator asked
   for before the run. If bulk, it is a deviation the card forbids. The log does not settle it.
 - **Unverified:** that ~2.25 mL was recovered per tube, that any filtrate was clear, the settle and
