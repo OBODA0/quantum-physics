@@ -4,8 +4,8 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 
 ## 2026-12-09 18:42 - A–D ran; the log now says what it cannot support
 
-- PR #144 `37f10fa`, and PR #143 `dea1bd4` which landed the same file with no entry — **this entry
-  covers both**, which is why there is one and not two.
+- PR #144 (head `4417c2ce`, first commit `37f10fa`), and PR #143 `dea1bd4` which landed the same file
+  with no entry — **this entry covers both**, which is why there is one and not two.
 - **Run:** A, B, C, D on 9 December 2026, in that order, on-times **56 / 75 / 93 / 122 s** reported as
   planned, **~3.0 mL** of ultra-pure water added after heating. Handed in the same day.
 - **Proves:** the 4 mL tubes survive the full ladder — D at 122 s completed without fracture. That was

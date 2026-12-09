@@ -125,6 +125,13 @@ trace.
 Samples were worked up and handed in on 9 December 2026. Filtration outcome, settle time, filtrate
 clarity, storage time at 4 °C and the handover clock time are *not recorded* in this file.
 
+**Decision, recorded rather than left implicit.** The section this block replaces on `main` is
+`## A · B · C · D — not yet run`, with four `not run` rows and a planned order of C, A, B, D. That
+was a **plan state, not an observation**, and every value in it is restated below, so it is replaced
+in place rather than left standing behind a supersession marker. `log.md:3` says a wrong *row* is
+superseded, never edited; no row here was wrong — the plan simply came true, in a different order,
+and that order is deviation 1. Flagging it because the strict append-only reading would have kept it.
+
 **One row above is superseded by this block.** C0's `vessel outcome` line says it is "the only vessel
 that has survived a full run". That was true at the time of C0 and it stands as written — this block,
 not an edit to it, is what replaces it: **all four of A–D survived**, D at 122 s included.
