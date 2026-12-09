@@ -250,7 +250,10 @@ def angle_rows() -> list[dict]:
         if reference is None:
             reference = entry
         entry["q_rel_pct"] = 100.0 * (entry["q_nm_inv"] / reference["q_nm_inv"] - 1.0)
-        entry["size_scale_rel_pct"] = 100.0 * (reference["q_nm_inv"] / entry["q_nm_inv"] - 1.0)
+        # Since d = k_B T q^2 / (3 pi eta Gamma), inferred diameter scales with q^2.
+        entry["size_scale_rel_pct"] = 100.0 * (
+            (reference["q_nm_inv"] / entry["q_nm_inv"]) ** 2 - 1.0
+        )
         out.append(entry)
     return out
 

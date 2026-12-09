@@ -107,7 +107,7 @@ REFERENCE_URLS = [
     "https://doi.org/10.1002/andp.19053220806",
     "https://openlibrary.org/isbn/9780486411552",
     "https://doi.org/10.1063/1.1678153",
-    "https://www.iso.org/standard/83549.html",
+    "https://www.iso.org/standard/85505.html",
     "https://doi.org/10.1063/1.1725368",
     "https://openlibrary.org/isbn/9780471057727",
     "https://doi.org/10.1016/0010-4655(82)90173-4",
@@ -623,7 +623,8 @@ def section_shift(story, s, Q: dict[str, str], S: dict[str, str]) -> None:
             + f" from {S['shift_agg00_diffusion']} to {S['shift_agg25_diffusion']} µm² s⁻¹, raises "
             + f"Z-average diameter from {S['shift_agg00_z_nm']} to {S['shift_agg25_z_nm']} nm "
             + f"({S['shift_z_ratio_agg']}×, +{S['shift_z_growth_pct']} %), and increases PDI from "
-            + f"{S['shift_pdi_agg00']} to {S['shift_pdi_agg25']} ({S['shift_pdi_ratio_agg']}×). "
+            + f"{S['shift_pdi_agg00']} to {S['shift_pdi_agg25']} ({S['shift_pdi_ratio_agg']}× from "
+            "unrounded PDI values). "
             "From position alone, a 26 % rise in Z-average cannot distinguish uniform particle growth "
             "from a bimodal cluster tail.",
             s["body"],
@@ -728,7 +729,7 @@ def build() -> None:
     story.append(
         Paragraph(
             "This report documents the design, theoretical formulation, software implementation, "
-            "and experimental verification of the <b>Dynamic Light Scattering (DLS)</b> simulator "
+            "and numerical verification of the <b>Dynamic Light Scattering (DLS)</b> simulator "
             "specified during the in-class lecture. Dynamic light scattering, also known as photon "
             "correlation spectroscopy (PCS), deduces the hydrodynamic diameter of colloidal particles "
             "by measuring the temporal fluctuations of scattered laser light driven by thermal "
@@ -886,7 +887,7 @@ def build() -> None:
             s["body"],
         )
     )
-    story.append(figure("terminal_screenshot.png", width_mm=174))
+    story.append(figure("terminal_screenshot.png", width_mm=160))
     story.append(
         Paragraph(
             "Figure 1: Authentic Windows PowerShell capture of the final <font face=\"Courier\">dlssim</font> CLI execution, "
@@ -900,9 +901,9 @@ def build() -> None:
     story.append(
         KeepTogether(
             [
-                figure("gui_inputs.png", width_mm=174),
-                Spacer(1, 4 * mm),
-                figure("gui_outputs.png", width_mm=150),
+                figure("gui_inputs.png", width_mm=158),
+                Spacer(1, 3 * mm),
+                figure("gui_outputs.png", width_mm=134),
                 Paragraph(
                     "Figure 2: Live capture of the <font face=\"Courier\">dlssim</font> Tkinter window "
                     "cropped into its input and output panels so every label stays legible at 100 %. "
@@ -989,14 +990,24 @@ def build() -> None:
     story.append(Paragraph("6.1 Tabulated Parametric Studies & Verification", s["h2"]))
     story.append(Paragraph("Table 1 summarizes standard solvent properties at 25 °C modeled via the VFT formulation.", s["body"]))
     story.append(table(table_solvents_properties(), [85, 80, 110, 105, 120], s))
-    story.append(Paragraph("Table 1: Standard solvent dispersion media properties at 25 °C.", s["caption"]))
+    story.append(
+        Paragraph(
+            "Table 1: Standard solvent dispersion media properties at 25 °C (VFT temperature curves are "
+            "simulator model fits anchored at 25 °C rather than direct [8]/[10] equations; ethanol "
+            + IM(r"$n = 1.3594$") + " is the 589 nm CRC reference value [10]).",
+            s["caption"],
+        )
+    )
 
     story.append(
         Paragraph(
             "Table 2 provides direct analytical validation of the simulator against exact theoretical Stokes-Einstein "
             "diffusion coefficients and decay rates across four benchmark particle sizes in water at 25 °C using a "
             "near-monodisperse baseline width (" + IM(r"$\sigma/d_0 = 0.04$") + ", " + IM(r"$\alpha_{\mathrm{agg}} = 0.00$")
-            + ") to isolate single-particle Stokes-Einstein hydrodynamics.",
+            + ") to isolate single-particle Stokes-Einstein hydrodynamics. The small 0.2–0.8 % positive offset "
+            "of fitted " + IM(r"$D_z$") + " above nominal " + IM(r"$d_0$") + " is not numerical error, but the "
+            "physical " + IM(r"$d^6$") + " intensity weighting of the finite " + IM(r"$\sigma/d_0 = 0.04$")
+            + " baseline width.",
             s["body"],
         )
     )
