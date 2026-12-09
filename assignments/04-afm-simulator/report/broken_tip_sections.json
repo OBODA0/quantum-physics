@@ -1,0 +1,527 @@
+{
+  "base": {
+    "path": "report/Assignment_4_AFM_Simulator_Report.pdf",
+    "pages": 39,
+    "md5": "19061341315b175a6adcaf218d66a9f7"
+  },
+  "appendix": {
+    "page_count": 3,
+    "first_page": 40,
+    "last_page": 42
+  },
+  "merged_preview": {
+    "path": "report/Assignment_4_AFM_Simulator_Report_with_appendix_B.pdf",
+    "pages": 42,
+    "md5": "35db82c74604b15166fcfd661582a48c",
+    "committed": false,
+    "note": "preview of the single file; the submitted artefact and its recorded path belong to ticket #53"
+  },
+  "sections": [
+    {
+      "order": 1,
+      "heading": "1. Executive Summary & Design Assignment Alignment",
+      "first_page": 2,
+      "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
+      "last_page": 2
+    },
+    {
+      "order": 2,
+      "heading": "2. Physical Principles & Mathematical Formulation",
+      "first_page": 2,
+      "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
+      "last_page": 3
+    },
+    {
+      "order": 3,
+      "heading": "3. Simulator Interfaces: Live PowerShell CLI & Tkinter GUI",
+      "first_page": 3,
+      "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
+      "last_page": 4
+    },
+    {
+      "order": 4,
+      "heading": "4. Core Simulation Outputs: Real, Measured & Difference Maps",
+      "first_page": 4,
+      "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
+      "last_page": 6
+    },
+    {
+      "order": 5,
+      "heading": "5. Independent Verification, Convergence & Parametric Studies",
+      "first_page": 6,
+      "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
+      "last_page": 9
+    },
+    {
+      "order": 6,
+      "heading": "6. Limitations, Scope & Practical AFM Considerations",
+      "first_page": 9,
+      "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
+      "last_page": 9
+    },
+    {
+      "order": 7,
+      "heading": "7. Conclusion",
+      "first_page": 9,
+      "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
+      "last_page": 9
+    },
+    {
+      "order": 8,
+      "heading": "References",
+      "first_page": 9,
+      "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
+      "last_page": 10
+    },
+    {
+      "order": 9,
+      "heading": "Appendix A: Complete Runnable afmsim Package & Verification Suite",
+      "first_page": 10,
+      "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
+      "last_page": 40
+    },
+    {
+      "heading": "Appendix B: Broken Tip During Imaging, Before and After",
+      "first_page": 40,
+      "source": "report/broken_tip_appendix.pdf",
+      "last_page": 40,
+      "order": 10
+    },
+    {
+      "order": 11,
+      "heading": "B.1 The clause, as the brief words it",
+      "first_page": 40,
+      "source": "report/broken_tip_appendix.pdf",
+      "last_page": 40
+    },
+    {
+      "order": 12,
+      "heading": "B.2 The short answer",
+      "first_page": 40,
+      "source": "report/broken_tip_appendix.pdf",
+      "last_page": 40
+    },
+    {
+      "order": 13,
+      "heading": "B.3 What is held fixed",
+      "first_page": 40,
+      "source": "report/broken_tip_appendix.pdf",
+      "last_page": 40
+    },
+    {
+      "order": 14,
+      "heading": "B.4 The six runs the answer rests on",
+      "first_page": 40,
+      "source": "report/broken_tip_appendix.pdf",
+      "last_page": 41
+    },
+    {
+      "order": 15,
+      "heading": "B.5 Sharpness: one number, and what moves with it",
+      "first_page": 41,
+      "source": "report/broken_tip_appendix.pdf",
+      "last_page": 42
+    },
+    {
+      "order": 16,
+      "heading": "B.6 Model output and literature expectation, kept apart",
+      "first_page": 42,
+      "source": "report/broken_tip_appendix.pdf",
+      "last_page": 42
+    },
+    {
+      "order": 17,
+      "heading": "B.7 What this appendix does not model",
+      "first_page": 42,
+      "source": "report/broken_tip_appendix.pdf",
+      "last_page": 42
+    },
+    {
+      "order": 18,
+      "heading": "B.8 Status of the decision",
+      "first_page": 42,
+      "source": "report/broken_tip_appendix.pdf",
+      "last_page": 42
+    }
+  ],
+  "numbers_registered": [
+    {
+      "claim_id": "seed",
+      "value": "42",
+      "unit": "",
+      "kind": "input",
+      "source": "report/broken_tip.py SEED"
+    },
+    {
+      "claim_id": "scan",
+      "value": "500",
+      "unit": "nm",
+      "kind": "input",
+      "source": "broken_tip.base_inputs scan_size_nm"
+    },
+    {
+      "claim_id": "grid",
+      "value": "256",
+      "unit": "",
+      "kind": "input",
+      "source": "broken_tip.base_inputs grid_n"
+    },
+    {
+      "claim_id": "nominal_ra",
+      "value": "10.0",
+      "unit": "nm",
+      "kind": "input",
+      "source": "broken_tip.base_inputs roughness_ra_nm"
+    },
+    {
+      "claim_id": "cone",
+      "value": "18",
+      "unit": "degrees",
+      "kind": "input",
+      "source": "report/broken_tip.py CONE_HALF_ANGLE_DEG"
+    },
+    {
+      "claim_id": "contrast_pct",
+      "value": "50",
+      "unit": "%",
+      "kind": "input",
+      "source": "report/broken_tip.py CONTRAST"
+    },
+    {
+      "claim_id": "boundary",
+      "value": "28.0",
+      "unit": "nm",
+      "kind": "derived",
+      "source": "bisection on afmsim.tip.sharpness_label"
+    },
+    {
+      "claim_id": "points",
+      "value": "5",
+      "unit": "points",
+      "kind": "document",
+      "source": "Canvas brief, two clauses at 5 points each (docs/brief_intake.md)"
+    },
+    {
+      "claim_id": "decision",
+      "value": "52",
+      "unit": "",
+      "kind": "document",
+      "source": "issue #52, the physics decision"
+    },
+    {
+      "claim_id": "contact/15/R",
+      "value": "15",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/15 R_tip_nm"
+    },
+    {
+      "claim_id": "contact/15/Ra",
+      "value": "8.93",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/15 Ra_meas_nm"
+    },
+    {
+      "claim_id": "contact/15/Rt",
+      "value": "73.72",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/15 Rt_meas_nm"
+    },
+    {
+      "claim_id": "contact/15/bias",
+      "value": "1.65",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/15 dz_bias_nm"
+    },
+    {
+      "claim_id": "contact/15/rmse",
+      "value": "4.76",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/15 dz_rmse_nm"
+    },
+    {
+      "claim_id": "contact/15/feature",
+      "value": "19.5",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/15 min_feature_nm"
+    },
+    {
+      "claim_id": "contact/40/R",
+      "value": "40",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/40 R_tip_nm"
+    },
+    {
+      "claim_id": "contact/40/Ra",
+      "value": "7.98",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/40 Ra_meas_nm"
+    },
+    {
+      "claim_id": "contact/40/Rt",
+      "value": "60.03",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/40 Rt_meas_nm"
+    },
+    {
+      "claim_id": "contact/40/bias",
+      "value": "7.39",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/40 dz_bias_nm"
+    },
+    {
+      "claim_id": "contact/40/rmse",
+      "value": "11.02",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/40 dz_rmse_nm"
+    },
+    {
+      "claim_id": "contact/40/feature",
+      "value": "35.2",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/40 min_feature_nm"
+    },
+    {
+      "claim_id": "contact/80/R",
+      "value": "80",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/80 R_tip_nm"
+    },
+    {
+      "claim_id": "contact/80/Ra",
+      "value": "7.00",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/80 Ra_meas_nm"
+    },
+    {
+      "claim_id": "contact/80/Rt",
+      "value": "51.67",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/80 Rt_meas_nm"
+    },
+    {
+      "claim_id": "contact/80/bias",
+      "value": "12.61",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/80 dz_bias_nm"
+    },
+    {
+      "claim_id": "contact/80/rmse",
+      "value": "16.39",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/80 dz_rmse_nm"
+    },
+    {
+      "claim_id": "contact/80/feature",
+      "value": "54.7",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv contact/80 min_feature_nm"
+    },
+    {
+      "claim_id": "noncontact/15/R",
+      "value": "15",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/15 R_tip_nm"
+    },
+    {
+      "claim_id": "noncontact/15/Ra",
+      "value": "8.49",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/15 Ra_meas_nm"
+    },
+    {
+      "claim_id": "noncontact/15/Rt",
+      "value": "64.46",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/15 Rt_meas_nm"
+    },
+    {
+      "claim_id": "noncontact/15/bias",
+      "value": "4.54",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/15 dz_bias_nm"
+    },
+    {
+      "claim_id": "noncontact/15/rmse",
+      "value": "6.78",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/15 dz_rmse_nm"
+    },
+    {
+      "claim_id": "noncontact/15/feature",
+      "value": "27.3",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/15 min_feature_nm"
+    },
+    {
+      "claim_id": "noncontact/40/R",
+      "value": "40",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/40 R_tip_nm"
+    },
+    {
+      "claim_id": "noncontact/40/Ra",
+      "value": "7.41",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/40 Ra_meas_nm"
+    },
+    {
+      "claim_id": "noncontact/40/Rt",
+      "value": "54.21",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/40 Rt_meas_nm"
+    },
+    {
+      "claim_id": "noncontact/40/bias",
+      "value": "9.44",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/40 dz_bias_nm"
+    },
+    {
+      "claim_id": "noncontact/40/rmse",
+      "value": "12.58",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/40 dz_rmse_nm"
+    },
+    {
+      "claim_id": "noncontact/40/feature",
+      "value": "46.9",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/40 min_feature_nm"
+    },
+    {
+      "claim_id": "noncontact/80/R",
+      "value": "80",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/80 R_tip_nm"
+    },
+    {
+      "claim_id": "noncontact/80/Ra",
+      "value": "6.43",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/80 Ra_meas_nm"
+    },
+    {
+      "claim_id": "noncontact/80/Rt",
+      "value": "45.10",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/80 Rt_meas_nm"
+    },
+    {
+      "claim_id": "noncontact/80/bias",
+      "value": "14.06",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/80 dz_bias_nm"
+    },
+    {
+      "claim_id": "noncontact/80/rmse",
+      "value": "17.52",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/80 dz_rmse_nm"
+    },
+    {
+      "claim_id": "noncontact/80/feature",
+      "value": "66.4",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.csv noncontact/80 min_feature_nm"
+    },
+    {
+      "claim_id": "contact/dRa",
+      "value": "1.93",
+      "unit": "nm",
+      "kind": "derived",
+      "source": "broken_tip.csv contact: 15 nm Ra minus 80 nm Ra"
+    },
+    {
+      "claim_id": "contact/dRt",
+      "value": "22.05",
+      "unit": "nm",
+      "kind": "derived",
+      "source": "broken_tip.csv contact: 15 nm Rt minus 80 nm Rt"
+    },
+    {
+      "claim_id": "contact/feature_ratio",
+      "value": "2.8",
+      "unit": "x",
+      "kind": "derived",
+      "source": "broken_tip.csv contact: 80 nm feature / 15 nm feature"
+    },
+    {
+      "claim_id": "noncontact/dRa",
+      "value": "2.06",
+      "unit": "nm",
+      "kind": "derived",
+      "source": "broken_tip.csv noncontact: 15 nm Ra minus 80 nm Ra"
+    },
+    {
+      "claim_id": "noncontact/dRt",
+      "value": "19.36",
+      "unit": "nm",
+      "kind": "derived",
+      "source": "broken_tip.csv noncontact: 15 nm Rt minus 80 nm Rt"
+    },
+    {
+      "claim_id": "noncontact/feature_ratio",
+      "value": "2.4",
+      "unit": "x",
+      "kind": "derived",
+      "source": "broken_tip.csv noncontact: 80 nm feature / 15 nm feature"
+    },
+    {
+      "claim_id": "before_R",
+      "value": "15",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.py RADII_NM[0]"
+    },
+    {
+      "claim_id": "after_R",
+      "value": "80",
+      "unit": "nm",
+      "kind": "model",
+      "source": "broken_tip.py RADII_NM[-1]"
+    },
+    {
+      "claim_id": "contact/Ra_short_pct",
+      "value": "22",
+      "unit": "%",
+      "kind": "derived",
+      "source": "broken_tip.csv contact Ra: 1 - after/before"
+    }
+  ]
+}
