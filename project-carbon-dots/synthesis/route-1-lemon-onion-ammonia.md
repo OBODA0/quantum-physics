@@ -8,12 +8,15 @@ Published result: 23.6 % QY, 6.15 nm average, excitation-independent emission ne
 `../experiment-plan.md`; the short version is that our quantum yield will be crude and undialysed and
 must never be printed next to 23.6 % without that sentence.
 
-**Run of record: 2.00 mL of charge, 800 W, in the 4 mL sample tubes — C0 (no ammonia) plus A / B /
-C / D at 56 / 75 / 93 / 122 s.** The 12.00 mL / 320 W design this file carried until 9 December is
-withdrawn: two household vessels fractured on it. The decision row is the 2026-12-09 entry in
-[`../experiment-plan.md`](../experiment-plan.md). The bench card is
-[`../experiment-steps.md`](../experiment-steps.md); the
-rationale is [`synthesis-day-plan.md`](synthesis-day-plan.md). This file is the procedure at the level
+> **Superseded 9 December 2026.** **The run of record is 2.00 mL of charge at 800 W in the TA's 4 mL
+> sample tubes** — C0 (no ammonia) plus A / B / C / D at 56 / 75 / 93 / 122 s. Two household vessels
+> fractured on the 12.00 mL / 320 W procedure described in the body of this file. **Everything below
+> is kept as the materials accounting of that withdrawn scale** — a glass vessel, a 12.00 mL charge, a
+> 50.00 mL mix, 320 W and 20 s bursts — and is internally consistent as the 12.00 mL scale, not as the
+> tube run. Do not build a tube from this file: the bench card is
+> [`../experiment-steps.md`](../experiment-steps.md), and the decision row is the 2026-12-09 entry in
+> [`../experiment-plan.md`](../experiment-plan.md). Rationale for the withdrawn scale:
+> [`synthesis-day-plan.md`](synthesis-day-plan.md). This file is the procedure at the level
 of "what goes into the vessel", not the clock.
 
 Everything below is either quoted from that section or is our own operational choice, marked **[ours]**.
@@ -35,8 +38,8 @@ If the first answer is no, this route is dead and we fall to rank 2 or 3. Do not
 |---|---|---|
 | Lemons | 3 | 30.00 mL of strained lemon juice is the requirement (5 × 6.00); the juice mix is made at 36.4 mL for the pouring margin, and three lemons give it |
 | Onion | 1 | 0.60 mL of juice per sample — 3.00 mL; the juice mix is made at 3.6 mL for the pouring margin |
-| Ammonium hydroxide, the supplied stock (**30–33 % w/w NH₃**) | 12.5 mL, in hand | the reference calls for 25 % (v/v); the dose is matched to it in `synthesis-day-plan.md` §5a — **0.4025 mL per 2.00 mL charge**, not 3.0 mL per 12.00 mL (4 × 0.4025 = 1.61 mL, 12.9 %), and the day draws **1.61 mL** of the 12.5 mL. **Lab reagent, not household cleaner** (that is 5–10 %) |
-| Deionized water | about 25 mL | from the lab, in hand: **0.900 mL in C0**, **0.4975 mL in each of the four doped charges (1.99 mL)**, **5 × 3.5 mL of dispersion (17.5 mL)**, 5 × 0.5 mL to wet the paper, and about 500 g for the calorimetry |
+| Ammonium hydroxide, the supplied stock (**30–33 % w/w NH₃**) | 12.5 mL, in hand | the reference calls for 25 % (v/v); the dose is matched to it in `synthesis-day-plan.md` §5a — **2.415 mL per 12.00 mL charge**, not 3.0 mL, and the 50.00 mL mix carries **10.06 mL** of the stock (50 × 0.2013), which is 80 % of the 12.5 mL. The 10.47 mL this row used to print was underived: 4 × 2.415 = 9.66 and 50 × 0.2013 = 10.06, and neither is 10.47. **Lab reagent, not household cleaner** (that is 5–10 %) |
+| Deionized water | about 60 mL | from the lab, in hand: 5.40 mL in C0, 12.44 mL in the 50.00 mL mix, 5 × 5.0 mL of dispersion, 5 × 0.5 mL to wet the paper, about 500 g for the calorimetry |
 | Quinine sulfate | a few mg | QY standard, the lab should have it |
 | 0.1 mol/L H2SO4 | 50 mL | solvent for the standard |
 | Syringe filter, 0.22 um | 2 | lab; replaces dialysis |

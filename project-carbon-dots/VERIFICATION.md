@@ -17,10 +17,15 @@ What was run, what it proves, what is not verified. One entry per close-out, new
   the same dry-hot condition that broke both glasses. 2.00 mL is the 12.00 mL charge divided by six
   with the ratio held: 1.100 juice + 0.4975 water + 0.4025 ammonia = 2.0000 mL, so four doped samples
   draw **1.61 mL**, 12.9 %, of the 12.5 mL of stock and the spare is real for the first time.
-- Verified: `grep -rn "Run of record: 12.00 mL" --include=*.md .` -> **0** lines;
-  `grep -rn "10.47 mL" --include=*.md .` -> **0** lines (the route table's stock draw is now 1.61 mL,
-  which is 4 x 0.4025 and was previously the un-derived 10.47);
-  `grep -c "2026-12-09 03:55" experiment-plan.md` -> **1**, the new decision row.
+- Verified: `grep -rn "Run of record: 12.00" --include=*.md . | grep -v VERIFICATION.md` -> **0**
+  lines. `grep -rn "10.47 mL" --include=*.md . | grep -v VERIFICATION.md` -> **1** line,
+  `route-1-lemon-onion-ammonia.md:41`, where the figure is named as the underived value being replaced
+  rather than asserted: the row now states 2.415 mL per 12.00 mL charge and 10.06 mL in the mix
+  (50 x 0.2013), and says neither 4 x 2.415 nor 50 x 0.2013 gives 10.47. The exclusions are necessary
+  and are the same trap as `21 / 33 / 45` below: this entry quotes the very strings it checks for, so
+  an unfiltered grep matches this file. `grep -c "2026-12-09 03:55" experiment-plan.md` -> **1**, the
+  new decision row. `python3 project-carbon-dots/tools/build_day_plan.py --check` -> fresh, after the
+  PDF was rebuilt because the supersession boxes changed the markdown.
 - **Not reconciled, and marked as such:** `synthesis-day-plan.md` still carries the retired scale in
   its body — 19 lines naming 320 W, the 97 s dry time, 31.1 kJ, 26.7 W/g, the 50.00 mL mix and the
   clock from Tuesday 18:30. It now opens with a **supersession box** saying in the first line that
