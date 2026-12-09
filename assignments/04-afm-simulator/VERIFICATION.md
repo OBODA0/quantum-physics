@@ -2,7 +2,7 @@
 
 What was run, what it proves, what it does not. One section per gate; this file is the
 record for the report's gates (#54 numbers, #55 PDF), the single command and the model
-document (#56), and grows as #57 lands.
+document (#56), and the clean-room rebuild from a fresh clone (#57).
 
 ## The numbers gate — `report/check_numbers.py`
 
@@ -81,18 +81,22 @@ python3 assignments/04-afm-simulator/tools/check_all.py     # from the repositor
 ```
 
 It runs three steps in order, one line each, and stops at the first failure: `pytest`, then
-`report/check_numbers.py`, then `report/check_pdf.py`. Measured 2026-12-07 on the branch that
-carries this file, from the repository root, with the assignment's `.venv` (pypdf 6.21.4):
+`report/check_numbers.py`, then `report/check_pdf.py`. Measured 2026-12-07 in the clean-room clone
+of the commit that carries this file, from the repository root, with the venv `uv sync --frozen`
+built (pypdf 7.3.0, 67 tests):
 
 ```
 check_all: assignments/04-afm-simulator
-python:    /home/oboda/.hermes/kanban/boards/ee4005-a4-afm/workspaces/t_4bdb0064/assignments/04-afm-simulator/.venv/bin/python
-pdf:       /home/oboda/.hermes/kanban/boards/ee4005-a4-afm/workspaces/t_4bdb0064/assignments/04-afm-simulator/report/Assignment_4_AFM_Simulator_Report.pdf
-PASS  pytest     84.8s  32 passed in 84.37s (0:01:24)
-PASS  numbers    63.0s  PASS: 276 registered numbers are printed in Assignment_4_AFM_Simulator_Report.pdf and every other number in the body is one of them
-PASS  pdf         2.8s  RESULT: PASS (7 checks)
-RESULT: PASS (3 steps) in 150.7s
+python:    /home/oboda/.hermes/cache/scratch/cleanroom-2/assignments/04-afm-simulator/.venv/bin/python
+pdf:       /home/oboda/.hermes/cache/scratch/cleanroom-2/assignments/04-afm-simulator/report/Assignment_4_AFM_Simulator_Report.pdf
+PASS  pytest    236.7s  67 passed in 236.17s (0:03:56)
+PASS  numbers    62.0s  PASS: 276 registered numbers are printed in Assignment_4_AFM_Simulator_Report.pdf and every other number in the body is one of them
+PASS  pdf         2.5s  RESULT: PASS (7 checks)
+RESULT: PASS (3 steps) in 301.2s
 ```
+
+The same command measured 150.7 s and 32 tests when #56 wrote it; the suite grew when the
+submission (#53) and numbers (#54) branches merged, and one test builds the real 39-page base.
 
 **The command was watched failing, and it failed in the first step only.** Changing one number in
 `docs/model.md` (`moves Ra by 0.10 nm` → `0.12 nm`) with the PDF and the code untouched gives:
@@ -136,37 +140,117 @@ What it cannot say: whether the model is right. It compares the document with th
 for the shipped configuration (seed 42, `R_tip` 15 nm, 2.5 nN contact / 4 nm non-contact, LDPE);
 no other preset is quoted in the document.
 
-## Rebuilding the report (#56)
+## Rebuilding the report
 
-`report/README.md` carries the page map and the commands. The rebuild was run from the same fresh
-venv (pypdf 6.21.4, reportlab 5.1.3, Matplotlib from the cache):
+`report/README.md` carries the page map and the commands. Measured 2026-12-07 in the clean-room
+clone, with the lock's reportlab 5.1.3 and pypdf 7.3.0:
 
 | Step | Command | Result |
 |---|---|---|
-| cover | `python -m report.make_cover` | `cover.pdf` regenerated; page identical, PDF ID new |
-| figures | committed | Figures 1–7 are in `report/figures/`; the two live captures need Windows |
-| build | `python -m report.generate_pdf_report` | 39 pages, 68.3 s, md5 `0c07926ed8b7dceea24760fc62da5ae2` |
-| compare | text layer against the committed PDF | 101,678 characters, identical |
+| build | `python -m report.generate_pdf_report` | 39 pages, 65.6 s, md5 `230bc1626c326d9c1b96f7769a12401a` |
+| compare | text layer against the committed PDF | 101,678 characters, identical on 39/39 pages |
 
-The committed PDF stays at md5 `19061341315b175a6adcaf218d66a9f7`: its bytes were built in an
-earlier environment, and nothing in this branch changes the text. The pypdf 7.3.0 failure recorded
-under Environment below is why the rebuild pins `pypdf<7`.
+`#56` measured the same build at `0c07926ed8b7dceea24760fc62da5ae2` on pypdf 6.21.4 — an environment
+`uv.lock` deliberately does not describe. Both differ from the committed file's
+`19061341315b175a6adcaf218d66a9f7`, which was written by an earlier environment again. The
+difference is packing, not drawing: against the committed file, all 39 page content streams are
+byte-identical, all 175 image streams decode to identical bytes, and all 8 embedded font subsets
+are identical; the files differ in object count (385 against 382) and size (7,610,087 against
+7,528,937 bytes). Which package produces those 81 KB is not isolated — reportlab's writer is the
+suspect, not a measured fact.
 
-## What #56's gates cannot reach
+**The committed 39-page PDF is never rewritten by this branch**, and neither are the figures in
+`report/figures/`.
 
-- The figures' axes, legends and pixels, and the two Windows captures, are not checked by any
-  step; `make_figures.py` cannot run its capture half on Linux (`ctypes.windll`).
-- Appendix A embeds ten `afmsim` modules and `tests/test_afmsim.py`; its printed log shows the
-  eight tests of the original suite, not the 32 that now pass, and it does not carry
-  `tests/test_numbers_gate.py` or `tests/test_model_doc.py`.
-- Nothing ties the submitted PDF's bytes to the commit that carries it.
-- `.venv` is not committed and `uv.lock` still is not (#57); the rebuild above re-created the
-  environment from the floors in `pyproject.toml` plus `pypdf<7`.
+## The clean room — a fresh clone and a frozen lock (#57)
+
+The question this answers: a fresh clone on a second host rebuilds the submitted PDF byte for byte.
+
+```bash
+git clone --depth 1 --branch mo/a4-verification https://github.com/OBODA0/quantum-physics.git cleanroom-2
+cd cleanroom-2/assignments/04-afm-simulator
+uv sync --frozen
+```
+
+`uv sync --frozen` printed `Using CPython 3.14.9`, `Installed 19 packages in 129ms`, and the exact
+versions `pypdf==7.3.0`, `reportlab==5.1.3`, `numpy==2.5.5`, `scipy==1.18.1`,
+`matplotlib==3.11.2`, `pytest==9.2.0`. It builds `.venv/` from the lock and fails rather than
+resolve anything else.
+
+Both hosts ran the same commit, `d3aef53`, cloned from GitHub — never a working tree, never a venv:
+
+| Step | Alfred — Linux 7.3.6, Python 3.14.9 | LXC 180 — Debian 13, Python 3.13.5 |
+|---|---|---|
+| `.venv/bin/python -m pytest -q` | `67 passed in 238.92s` | `67 passed in 405.55s` (inside check_all) |
+| `python3 assignments/04-afm-simulator/tools/check_all.py` | `RESULT: PASS (3 steps) in 301.2s` (pytest 236.7 s, numbers 62.0 s, pdf 2.5 s) | `RESULT: PASS (3 steps) in 516.5s` (pytest 406.2 s, numbers 107.4 s, pdf 2.9 s) |
+| `.venv/bin/python report/submission.py verify` | `rebuilt md5 3783fa1541f37ac013fed31fce9eafc1`, `RESULT: PASS (same bytes, 42 pages, 18 sections)` | same md5, same result |
+| `.venv/bin/python -m report.generate_pdf_report` | 39 pages, md5 `230bc1626c326d9c1b96f7769a12401a` | same md5 |
+
+The hosts differ in kernel, distribution, Python minor and uv cache — the container's cache was
+cold and it downloaded every wheel. Every PDF byte matched anyway:
+
+```
+19061341315b175a6adcaf218d66a9f7  committed 39-page file, unchanged
+230bc1626c326d9c1b96f7769a12401a  rebuilt 39-page base, both hosts
+3783fa1541f37ac013fed31fce9eafc1  submitted 42-page file, rebuild = submission_record.json
+```
+
+`pdfinfo` on the rebuilt submitted file reports `Pages: 42`, its footers run `Page 1 of 42` … `Page
+42 of 42`, and the 18 sections are the record's. That md5 is the file #53 recorded; the rebuild
+reproduces the bytes, not just the page count.
+
+After the whole run, `git status --porcelain` in the clone names one file: the 39-page PDF that
+`generate_pdf_report.py` writes at its own path, because this record ran it. Nothing else in the
+tree moved — not the figures, not the submitted PDF, not `cover.pdf`.
+
+A third clone of `35644ab` — the commit that first carried this section — was run the same way:
+`RESULT: PASS (3 steps) in 313.5s`, and `submission.py verify` again rebuilt `3783fa…`. The commit
+that carries the paragraph you are reading differs from it only in this file.
+
+### The two things that stopped it
+
+1. **pypdf 7 removed the call the generator made.** `_prepend_cover` called `merge_page` on a page
+   no writer owned, which pypdf 7.0.0 rejects. `report/generate_pdf_report.py` now attaches the
+   cover with `PdfWriter.add_page` first and merges the footer into that page, so the lock pins
+   pypdf 7.3.0 with no ceiling. `tests/test_submission.py` pinned the old failure by name; it now
+   pins the working merge, and registers DejaVuSans itself so the file runs alone (it only ever
+   passed when another module in the suite had registered the font).
+2. **tkinter.** On the Debian container `check_all.py` failed at step 1 before any test ran:
+   `ModuleNotFoundError: No module named 'tkinter'`, 1 error during collection, exit 2, because
+   `afmsim/cli.py` imports `gui` at module level and `tests/test_afmsim.py` imports `afmsim.cli`.
+   tkinter is an OS package — `uv` cannot install it and a uv-managed CPython does not ship it.
+   `apt-get install python3-tk` on that container, then `67 passed`. `report/README.md` now states
+   the prerequisite instead of implying `uv sync` is enough.
+
+   Not fixed in the source, deliberately: `afmsim/cli.py` is printed verbatim in Appendix A, so
+   changing its imports would make the committed 39-page PDF show code the repository no longer
+   contains, and rebuilding that PDF is a change to a graded record this ticket does not own.
+
+## What is not verified
+
+- **The two Windows captures.** `report/make_figures.py` calls `ctypes.windll` and `PrintWindow` for
+  `terminal_screenshot.png` and `gui_screenshot.png`, so neither can be regenerated on Linux or
+  macOS. The committed PNGs are the record of a run on Windows and this branch did not touch them:
+  every check here reads figures whose making is unverified on these hosts.
+- **No instrument data exists.** This is a simulator. Every number comes from `afmsim` and the
+  report's builder, and no measurement validates the model. `check_numbers.py` and
+  `tests/test_model_doc.py` prove the PDF agrees with the code; `tests/test_afmsim.py` proves the
+  code matches closed-form values; nothing compares either with an AFM. `docs/model.md` lists the
+  seven approximations that stand between the code and the physics.
+- **The committed 39-page PDF's bytes are not reproduced by any committed environment.** Its text
+  layer and its page content streams are, its md5 is not; see Rebuilding above.
+- **Appendix A is stale by one environment.** Its printed log shows the eight tests of the original
+  suite, not the 67 that now pass, and it does not carry the newer test files.
+- **The lock's other interpreter branch.** `uv.lock` resolves `python_full_version < 3.12` and
+  `>= 3.12` separately; only the latter was run (3.13.5 and 3.14.9). Windows and macOS were not run.
+- **The DOI check needs the network.** Step 3 of `check_all.py` resolves 9 DOIs through doi.org
+  unless `--offline` is passed. Both runs above had network access and passed.
+- **The upload.** Canvas 3126 is #59 and is not part of this record.
 
 ## Environment
 
-`report/generate_pdf_report.py` fails on pypdf 7.3.0, the version in the assignment's
-`.venv`: `DeprecationError: Calling PageObject.replace_contents() for pages not assigned
-to a writer ... removed in pypdf 7.0.0` in `_prepend_cover`. The rebuild above ran with
-pypdf 6.21.4 installed outside the venv. `uv.lock` is not committed yet (#57); until it
-is, a fresh checkout does not reproduce this build.
+`assignments/04-afm-simulator/uv.lock` is the environment of record: uv 0.13.13 generated it and
+`uv sync --frozen` builds exactly it. The earlier notes in this file about a hand-built venv,
+`pypdf<7` and a fresh checkout not reproducing the build are obsolete; they remain in the file's
+git history. Two facts stay outside the lock — tkinter, an OS package the suite imports, and the
+interpreter itself, since the lock's marker branches are selected by the Python minor.

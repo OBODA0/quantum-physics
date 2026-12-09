@@ -319,11 +319,11 @@ def _prepend_cover(report_path: pathlib.Path, cover_path: pathlib.Path, total: i
     overlay.save()
     buffer.seek(0)
 
-    front = PdfReader(str(cover_path)).pages[0]
-    front.merge_page(PdfReader(buffer).pages[0])
-
     writer = PdfWriter()
-    writer.add_page(front)
+    # pypdf 7.0.0 removed merge_page/replace_contents on a page that is not attached to a
+    # writer, which is what the older builds above did. Attach the cover first, then merge.
+    writer.add_page(PdfReader(str(cover_path)).pages[0])
+    writer.pages[0].merge_page(PdfReader(buffer).pages[0])
     for page in PdfReader(str(report_path)).pages:
         writer.add_page(page)
     temporary = report_path.with_suffix(".with-cover.pdf")

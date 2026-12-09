@@ -7,9 +7,11 @@ document's total. Each of those is a small, fast test here; the full 42-page
 rebuild and its md5 are the builder's own ``verify`` command, because a
 two-and-a-half-minute build has no place in the unit suite.
 
-The pypdf behaviour that stopped Assignment 3's rebuild is pinned by name: the
-generator's own ``_prepend_cover`` must still raise ``DeprecationError`` on the
-same copies, or the reason this module exists has gone away.
+The pypdf behaviour that stopped Assignment 3's rebuild is pinned by name too:
+``_prepend_cover`` merges the cover on these copies without the pypdf 7
+``DeprecationError`` since #57 attached the page to a writer first, and this
+module's replacement must keep doing the same job with the whole document's
+total.
 """
 
 from __future__ import annotations
@@ -49,6 +51,12 @@ def footer_lines(path: pathlib.Path) -> list[str]:
             for page in pypdf.PdfReader(str(path)).pages]
 
 
+@pytest.fixture(autouse=True)
+def dejavu() -> None:
+    """The overlay's font. Another module in the suite registered it; a file run alone did not."""
+    base_report._register_fonts()
+
+
 @pytest.fixture()
 def copies(tmp_path: pathlib.Path) -> tuple[pathlib.Path, pathlib.Path]:
     """A body and a cover to merge, in a temporary directory not this tree."""
@@ -82,13 +90,19 @@ def test_assign_cover_does_not_touch_the_inputs_it_was_handed(copies, tmp_path):
     assert builder.md5(body) != before_body, "the body is replaced by the merged file"
 
 
-@pytest.mark.skipif(int(pypdf.__version__.split(".")[0]) < 7, reason="pypdf < 7 allows it")
-def test_the_generators_own_cover_merge_still_raises(copies):
-    """The failure this module replaces: merge_page on an unattached page."""
+def test_the_generators_own_cover_merge_works_on_the_locked_pypdf(copies, tmp_path):
+    """#57 attached the cover to a writer first, so the generator merges by itself now.
+
+    On pypdf 7.3.0 before that change this call raised ``DeprecationError``
+    (``merge_page`` on a page no writer owned), which is the failure this module
+    was written around.
+    """
     body, cover = copies
-    with pytest.raises(pypdf.errors.DeprecationError):
-        base_report._prepend_cover(body, cover, 4)
-    # and the replacement does the same job without the deprecation
+    scratch = tmp_path / "generator.pdf"
+    scratch.write_bytes(body.read_bytes())
+    base_report._prepend_cover(scratch, cover, 4)
+    assert len(pypdf.PdfReader(str(scratch)).pages) == 4
+    # and the replacement this module uses does the same job, with its own total
     builder.assign_cover(body, cover, total=4)
     assert len(pypdf.PdfReader(str(body)).pages) == 4
 

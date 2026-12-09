@@ -60,17 +60,26 @@ lines, which is what catches a reflow that moves a section.
 
 ## Rebuild
 
-From the repository root, on Linux or macOS:
+`uv.lock` (#57) pins every dependency. From the repository root, on Linux or macOS:
 
 ```bash
 cd assignments/04-afm-simulator
+uv sync --frozen                                    # numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2,
+                                                    # reportlab 5.1.3, pypdf 7.3.0, pytest 9.2.0
 
-uv venv .venv
-uv pip install numpy scipy matplotlib reportlab "pypdf<7" pytest
-
-.venv/bin/python -m report.generate_pdf_report     # 39 pages, 68 s
-.venv/bin/python tools/check_all.py                # the three gates, 151 s
+.venv/bin/python -m report.generate_pdf_report      # 39 pages, 66 s
+.venv/bin/python report/submission.py verify        # the 42-page file, md5 against its record, 140 s
+.venv/bin/python tools/check_all.py                 # the three gates, 302 s
 ```
+
+`uv sync --frozen` installs exactly the versions in the lock and fails rather than resolve a
+different set, so the venv is reproducible from the commit alone.
+
+**tkinter is not a pip package, and the suite needs it.** `uv` cannot install it: Debian and Ubuntu
+need `python3-tk`, Arch needs `tk`, and a uv-managed CPython does not ship it. `afmsim/cli.py`
+imports `gui` at module level, and `tests/test_afmsim.py` imports `afmsim.cli`, so pytest fails to
+collect on a host without tkinter (`ModuleNotFoundError: No module named 'tkinter'`, measured on a
+Debian container). Install the OS package before `pytest`; the report build itself does not use it.
 
 Or from the repository root, with the assignment's `.venv` already built:
 
@@ -81,22 +90,25 @@ python3 assignments/04-afm-simulator/tools/check_all.py
 `check_all.py` uses `assignments/04-afm-simulator/.venv/bin/python` when it exists and otherwise
 the interpreter running it; `--python` names another.
 
-`pypdf<7` is not optional until #57 commits `uv.lock`: on pypdf 7.3.0 the build fails in
-`_prepend_cover` with `DeprecationError: Calling PageObject.replace_contents() for pages not
-assigned to a writer ... removed in pypdf 7.0.0`. pypdf 6.21.4 builds the same pages.
+`pypdf` is locked at 7.3.0, and 7.0.0 is the version that removed `merge_page` on a page no writer
+owns: `_prepend_cover` called it on a bare `PdfReader` page and died with
+`DeprecationError: Calling PageObject.replace_contents() for pages not assigned to a writer`. The
+function now attaches the cover with `PdfWriter.add_page` first and merges the footer into that
+page, so the locked version builds the file without a ceiling on the dependency.
 
 | Command | Writes | Time, measured 2026-12-07 |
 |---|---|---|
-| `.venv/bin/python -m report.generate_pdf_report` | `Assignment_4_AFM_Simulator_Report.pdf`, 39 pages | 68.3 s |
+| `.venv/bin/python -m report.generate_pdf_report` | `Assignment_4_AFM_Simulator_Report.pdf`, 39 pages | 65.6 s |
 | `.venv/bin/python -m report.make_cover` | `cover.pdf` (new PDF ID, same page) | 1.3 s |
 | `.venv/bin/python -m report.make_figures` | the seven figures | five plots, then Windows only |
-| `.venv/bin/python -m pytest -q` | nothing | 84.4 s, 32 tests |
+| `.venv/bin/python -m pytest -q` | nothing | 233.5 s, 67 tests |
 
-**A rebuild is not byte-identical.** The text layer is: 101,678 characters, compared in full
-against the committed PDF. The bytes are not: a rebuild md5 is `0c07926ed8b7dceea24760fc62da5ae2`
-against the committed `19061341315b175a6adcaf218d66a9f7`, because the committed file was built in
-an earlier environment. Replace the PDF only when the text has changed, and then update the md5
-here.
+**A rebuild is not byte-identical to the committed file.** The text layer is: 101,678 characters,
+compared in full, page for page. The bytes are not: this environment builds the 39 pages at md5
+`230bc1626c326d9c1b96f7769a12401a` against the committed `19061341315b175a6adcaf218d66a9f7`,
+because the committed file was built in an earlier reportlab. The rebuild is repeatable: the same
+lock builds the same md5 on any host running the interpreter the lock resolved for (see
+`../VERIFICATION.md`). Replace the PDF only when the text has changed, and then update the md5 here.
 
 **Two of the seven figures need Windows.** `make_figures.py` writes the five Matplotlib plots with
 any interpreter, then calls `capture_real_powershell_cli()` and `capture_live_gui()`, which use
@@ -115,9 +127,9 @@ change needs `generate_pdf_report.py` alone: the builder reads them, it does not
 
 | Step | Command | What passing means | Time |
 |---|---|---|---|
-| 1 | `pytest -q` | 32 tests: physics, CLI, and `tests/test_model_doc.py`, which holds `docs/model.md` to the code | 84.4 s |
-| 2 | `report/check_numbers.py` | 276 registered values are printed in the body and no other numeral is | 63.0 s |
-| 3 | `report/check_pdf.py` | 39 pages with a text layer, 9/9 headings, 9/9 DOIs resolving 200 at doi.org, no embedded files, 175 image objects | 2.8 s |
+| 1 | `pytest -q` | 67 tests: physics, CLI, the numbers gate, the submission assembly, and `tests/test_model_doc.py`, which holds `docs/model.md` to the code | 233.5 s |
+| 2 | `report/check_numbers.py` | 276 registered values are printed in the body and no other numeral is | 64.4 s |
+| 3 | `report/check_pdf.py` | 39 pages with a text layer, 9/9 headings, 9/9 DOIs resolving 200 at doi.org, no embedded files, 175 image objects | 2.7 s |
 
 The times are one run on 2026-12-07; the first two steps move by about 20% with machine load.
 
@@ -133,7 +145,8 @@ figures' pixels, the cover, the reference metadata, Appendix A, units, sub-preci
 physical correctness. Two more limits belong to this directory:
 
 - Appendix A embeds the ten `afmsim` modules and `tests/test_afmsim.py` only. It does not carry
-  `tests/test_model_doc.py` or `tests/test_numbers_gate.py`, and its printed log shows the eight
-  tests of the original suite, not the 32 that now exist.
+  `tests/test_model_doc.py`, `tests/test_numbers_gate.py`, `tests/test_submission.py` or
+  `tests/test_broken_tip_section.py`, and its printed log shows the eight tests of the original
+  suite, not the 67 that now exist.
 - Nothing ties the PDF's bytes to a commit. The md5 above and the commit that carries this file are
   the only link.
