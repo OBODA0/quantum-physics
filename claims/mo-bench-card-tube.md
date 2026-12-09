@@ -1,0 +1,5 @@
+- task:   Bench card for the run that is actually happening: 2.00 mL in the 4 mL sample tubes at 800 W, timed from the measured t_d
+- owner:  Oboda (started 2026-12-09 03:10)
+- files:  project-carbon-dots/experiment-steps.md (whole file)
+- note:   supersedes the 12.00 mL / continuous / large-vessel card at 6fa8a45, which is unbuildable — two household vessels fractured on 2026-12-09, at 11:50 of a 12:00 run and again on the replacement. Does not touch AGENTS.md, data/**, paper/** or another effort's files.
+- release: deleted by the commit that finishes it
