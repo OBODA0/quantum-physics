@@ -1,10 +1,12 @@
 # Experiment steps — the 4 mL tube run, night of 8–9 December 2026
 
-**Revised 03:10 on 9 December**, after two household vessels fractured. The run that is actually
+**Revised 9 December, after two household vessels fractured.** The run that is actually
 happening is the one below: **2.00 mL of charge in a 4 mL sample tube, 800 W, in 10-second bursts.**
-**The 12.00 mL / large-vessel design is withdrawn at every setting.** The 320 W version of it is what
-fractured both vessels; the 800 W card this file carried until 01:22 was written *after* the first
-break and still sent the same vessel through 1:35–5:40 of dry-hot residue per rung.
+**The 12.00 mL / large-vessel design is withdrawn at every setting.** The 320 W version of it fractured
+the first vessel, at 11:50 of a run planned for 12:00; the second fracture's setting is not recorded.
+The 800 W card written after that break — `1cbdc97` at 01:22 — banned the tumbler by name but kept the
+12.00 mL charge, so it still sent a large vessel through **1:35–5:40 of dry-hot residue per rung**, and
+it was the card of record until 03:26.
 
 | Sample | Charge | On-time | Status |
 |---|---|---|---|
@@ -20,9 +22,10 @@ volume, same tube, same setting, same burst pattern, same duration; the only var
 
 ## 0. Why the vessel changed, and why the setting did not
 
-Two glass vessels fractured during the heating step. The first broke at **11:50 of a 12:00 run** at
-**320 W** — that rung is 3.12 × 230 s — after about **8 minutes** with the charge already dry; the
-replacement broke too. Both were ordinary soda-lime household glass. Dry glass is nearly transparent
+Two glass vessels fractured during the heating step. The first broke at **11:50 of a run planned for
+12:00** at **320 W** — that rung is 3.12 × 230 s = **717.6 s, i.e. 11:58**, which the log rounds to
+12:00 — after about **8 minutes** with the charge already dry. The replacement broke too; its setting is
+**not recorded**. Both were ordinary soda-lime household glass. Dry glass is nearly transparent
 at 2.45 GHz, so the vessel does not self-heat — **the wall is heated by conduction from the charring
 residue**, and soda-lime tolerates only about **55 K** across itself against the 150–300 K the residue
 drives. It is a thermal-stress test, not a synthesis.
