@@ -19,7 +19,10 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 
 ## 2026-12-09 04:05 - the vessel change reaches the documents of record
 
-- Commit: the commit that closes this pass on `mo/drop-c0` and deletes `claims/mo-design-of-record.md`.
+- Commit: the pass closes on `mo/drop-c0`. The claim `claims/mo-design-of-record.md` was deleted by
+  `34f3fa7` on `main`, **not by a commit on the branch**: `git log --diff-filter=D origin/main..HEAD --
+  claims/mo-design-of-record.md` is empty, and the deletion reaches the branch through a merge. Earlier
+  wording here said the closing commit deleted it, which the history does not support.
 - What changed: **the design of record is 2.00 mL at 800 W in the TA's 4 mL sample tubes**, one tube at
   a time and uncapped, in 10 s on / 10 s off bursts with the door shut and paused with STOP, on-times
   **56 / 75 / 93 / 122 s** at the **measured `t_d` = 30 s**, C0 being the ammonia-free probe already
