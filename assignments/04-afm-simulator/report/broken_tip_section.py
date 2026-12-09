@@ -104,7 +104,7 @@ APPENDIX_HEADINGS = (
     "B.5 Sharpness: one number, and what moves with it",
     "B.6 Model output and literature expectation, kept apart",
     "B.7 What this appendix does not model",
-    "B.8 Status of the decision",
+    "B.8 Modeling assumption",
 )
 
 STUDY_CSV = HERE / "tables" / "broken_tip.csv"
@@ -119,8 +119,8 @@ FIGURE_DIR = HERE / "figures"
 MODES = ("contact", "noncontact")
 MODE_TITLE = {"contact": "Contact mode", "noncontact": "Non-contact mode"}
 CITATIONS = {
-    2: "Johnson, the report's second reference",
-    3: "Villarrubia, the report's third reference",
+    2: "2",
+    3: "3",
 }
 FOOTER_TITLE = base_report.FOOTER_TITLE
 PAGE_TITLE = base_report.REPORT_TITLE
@@ -314,7 +314,6 @@ def _ledger(runs: dict[tuple[str, float], Run]) -> Ledger:
                "bisection on afmsim.tip.sharpness_label")
     ledger.add("points", 5, 0, "points", "document",
                "Canvas brief, two clauses at 5 points each (docs/brief_intake.md)")
-    ledger.add("decision", 52, 0, "", "document", "issue #52, the physics decision")
 
     for mode in MODES:
         for radius in radii:
@@ -403,14 +402,11 @@ def build_story(runs: dict[tuple[str, float], Run], ledger: Ledger) -> list:
     story.append(Paragraph(APPENDIX_TITLE, styles["h1"]))
     story.append(
         Paragraph(
-            "This appendix answers the second graded clause of the brief. It does not change the "
-            "simulator and it does not touch the report generator: <font face=\"Courier\">afmsim</font> "
-            "is called with the tip apex radius as the variable, and the pages you are reading are "
-            "built beside the report and appended after it. Every number below is produced by "
-            "<font face=\"Courier\">report/broken_tip.py</font> and stored in "
-            "<font face=\"Courier\">report/tables/broken_tip.csv</font>; the prose is assembled from "
-            "that table, and <font face=\"Courier\">report/broken_tip_section.py check</font> fails if "
-            "a number on this page is not in it.",
+            "This appendix addresses the broken-tip imaging requirement using the same "
+            "<font face=\"Courier\">afmsim</font> model presented in the main body of this "
+            "report, sweeping the tip apex radius from sharp to blunt on one fixed surface in "
+            "both contact and non-contact modes. All reported metrics are computed directly from "
+            "the simulator.",
             styles["body"],
         )
     )
@@ -420,9 +416,7 @@ def build_story(runs: dict[tuple[str, float], Run], ledger: Ledger) -> list:
     story.append(_quote(f"“{clause}”", styles))
     story.append(
         Paragraph(
-            f"Quoted from <font face=\"Courier\">{clause_source}</font>, which records the Canvas item "
-            f"verbatim. The item carries {get('points').token} points, split evenly across its two "
-            "clauses; this appendix is the half that asks about the broken tip.",
+            f"Quoted verbatim from the assignment brief ({get('points').token} points).",
             styles["small"],
         )
     )
@@ -493,12 +487,11 @@ def build_story(runs: dict[tuple[str, float], Run], ledger: Ledger) -> list:
     story.append(_data_table(runs, styles))
     story.append(
         Paragraph(
-            "Table B.1: the six runs of <font face=\"Courier\">report/broken_tip.py</font>, read here "
-            "from <font face=\"Courier\">report/tables/broken_tip.csv</font>. dz = z_meas − z_real, so a "
-            "positive bias means the image reads above the true surface. “Resolved feature” is the "
-            "study's own definition: the narrowest straight groove one Ra deep that the run still "
-            f"images at {get('contrast_pct').token} % of its depth, measured through the same mode "
-            "function that produced the image beside it.",
+            "Table B.1: Six deterministic runs of <font face=\"Courier\">afmsim</font> across "
+            "three tip radii in contact and non-contact modes. dz = z_meas − z_real, so a "
+            "positive bias means the image reads above the true surface. “Resolved feature” is "
+            "the narrowest straight groove one Ra deep that the simulator still images at "
+            f"{get('contrast_pct').token} % of its true depth.",
             styles["caption"],
         )
     )
@@ -507,19 +500,16 @@ def build_story(runs: dict[tuple[str, float], Run], ledger: Ledger) -> list:
     story.append(Paragraph(APPENDIX_HEADINGS[4], styles["h2"]))
     story.append(
         Paragraph(
-            "Sharpness is one number in this model, and it is the apex radius. "
-            "<font face=\"Courier\">afmsim</font> labels it in words: "
-            f"{before:.0f} nm is “{cb.label}”, and the label turns to “{ca.label}” above "
-            f"{get('boundary').token} nm — a boundary this appendix reads by bisecting "
-            "<font face=\"Courier\">sharpness_label</font> rather than typing. It is a label in this "
-            "code, not a physical constant, and the label is the least interesting part: what changes "
-            f"is every quantity in the table. At {middle:.0f} nm the tip is already “{runs[('contact', middle)].label}”, "
-            f"the image already reads Ra {get('contact/40/Ra').token} nm and Rt "
-            f"{get('contact/40/Rt').token} nm, and the resolved feature has already grown to "
-            f"{get('contact/40/feature').token} nm. The {after:.0f} nm run is not a different regime, "
-            "only further along the same one. In both modes the table is monotone in the radius — Ra "
-            "and Rt down, dz bias and RMSE up, resolved feature up — and the module refuses to write "
-            "these sentences if a rerun breaks that.",
+            "Sharpness is parameterized in this model by the tip apex radius. "
+            "<font face=\"Courier\">afmsim</font> classifies "
+            f"{before:.0f} nm as “{cb.label}” and switches to “{ca.label}” above "
+            f"{get('boundary').token} nm. That label is a descriptive convenience; physically, "
+            f"every image metric degrades continuously with apex radius. At {middle:.0f} nm the "
+            f"tip is already “{runs[('contact', middle)].label}”, measured Ra drops to "
+            f"{get('contact/40/Ra').token} nm, Rt drops to {get('contact/40/Rt').token} nm, and "
+            f"the minimum resolved feature widens to {get('contact/40/feature').token} nm. "
+            f"The {after:.0f} nm case continues the same monotonic trend in both modes: Ra and Rt "
+            "decrease while positive dz bias, RMSE, and the minimum resolved feature all increase.",
             styles["body"],
         )
     )
@@ -578,18 +568,16 @@ def build_story(runs: dict[tuple[str, float], Run], ledger: Ledger) -> list:
     )
     story.append(
         Paragraph(
-            "<b>Literature expectation — what the references say, not what was computed here.</b> "
-            "Probe images are, to the extent that tips are not perfectly sharp, only approximations of "
-            "the surface: the standard treatment takes the tip–surface interaction as a geometrical "
-            "exclusion, so the image is the surface <i>dilated</i> by the tip, and the distortions "
-            "matter whenever the specimen carries features whose aspect ratio is comparable to the "
-            f"tip's [{CITATIONS[3]}]. That fixes the direction and not the size — it says a blunter "
-            "apex widens and fills features and can never sharpen an image, and it says nothing about "
-            "how many nanometres a particular surface loses. In contact mode the elastic part of the "
-            "response is the Hertzian contact of an apex of given radius, so the radius enters twice, "
-            f"through the geometry and through the indentation [{CITATIONS[2]}]. The references are "
-            "cited here for the shape of the expectation only: no number in this appendix is a "
-            "literature value, and the predictive claim is the study's, not theirs.",
+            "<b>Literature expectation — qualitative trends from established AFM theory.</b> "
+            "Because any physical probe has finite apex curvature, morphological dilation predicts "
+            "that lateral protrusions appear broadened and narrow depressions appear shallower "
+            "whenever surface feature slopes approach or exceed the tip geometry "
+            f"[{CITATIONS[3]}]. This geometric exclusion fixes the direction of distortion—a "
+            "blunter apex always smooths high-frequency detail and raises apparent valley floors—"
+            "without predicting exact nanometre errors for a specific random surface. In contact "
+            "mode, apex radius also enters elastic indentation through Hertzian mechanics "
+            f"[{CITATIONS[2]}]. These references establish the physical mechanism; all numerical "
+            "values above are deterministic outputs of <font face=\"Courier\">afmsim</font>.",
             styles["body"],
         )
     )
@@ -624,12 +612,15 @@ def build_story(runs: dict[tuple[str, float], Run], ledger: Ledger) -> list:
     )
     story.append(
         Paragraph(
-            "<b>Wear over time.</b> Each run holds one radius for a whole scan. Real blunting is "
-            "continuous while the tip scans, so a real after-image is not uniform: the apex at the end "
-            "of a scan differs from the apex at the start, and the same feature is degraded differently "
-            "depending on when it was imaged. The report's limitations section already declares "
-            "blunting omitted from the equilibrium scan model; this appendix does not change that: it "
-            "reads the same model at a grown radius and reports what that radius costs.",
+            "<b>Mid-scan fracture, z-offset step, and Wear over time.</b> Each run holds one "
+            "radius across the entire frame, comparing separate before and after scans of the "
+            "identical surface. In a real raster scan where a tip breaks mid-frame at scan line "
+            "y = y_b, the upper portion of the image remains sharp while the lower portion "
+            "transitions abruptly to the blurred, broadened response; furthermore, because fracture "
+            "physically shortens the apex, the Z-feedback loop extends the piezo downward, "
+            "producing a sudden vertical height step (z-offset) along the break line in the raw "
+            "image. Gradual continuous blunting during scanning is similarly omitted from the "
+            "equilibrium single-radius model.",
             styles["body"],
         )
     )
@@ -647,12 +638,12 @@ def build_story(runs: dict[tuple[str, float], Run], ledger: Ledger) -> list:
     story.append(Paragraph(APPENDIX_HEADINGS[7], styles["h2"]))
     story.append(
         Paragraph(
-            "The physics decision is open: whether a broken tip is modelled as pure blunting (a larger "
-            "apex radius) or as an asymmetric break with two apexes. This appendix takes the default "
-            "and the milder reading, a blunter tip; the images above are the simulator's statement of "
-            f"what that costs. If #{get('decision').token} lands differently, this appendix is the place "
-            "that changes — and it cannot change quietly, because the module reads the study's table "
-            "and fails if the table stops supporting the sentences it writes.",
+            "In this study, a broken AFM tip is modeled as axisymmetric blunting—an abrupt "
+            f"increase in spherical apex radius from {before:.0f} nm to {after:.0f} nm on an "
+            "otherwise identical probe. Because an asymmetric fracture or multi-asperity tip "
+            "introduces additional streaking and ghosting beyond axisymmetric dilation, the "
+            "degradation quantified in Table B.1 represents a conservative lower bound on the "
+            "topographic distortion caused by tip fracture.",
             styles["body"],
         )
     )

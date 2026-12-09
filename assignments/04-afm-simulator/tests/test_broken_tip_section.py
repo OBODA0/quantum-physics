@@ -172,7 +172,7 @@ def test_the_clause_is_quoted_from_the_record(appendix_text):
 
 
 def test_the_omissions_and_the_split_are_declared(appendix_text):
-    for phrase in ("Asymmetric break", "Double-tip ghosting", "Wear over time"):
+    for phrase in ("Asymmetric break", "Double-tip ghosting", "Mid-scan fracture"):
         assert phrase in appendix_text
     assert "Model output" in appendix_text
     assert "Literature expectation" in appendix_text
@@ -180,8 +180,8 @@ def test_the_omissions_and_the_split_are_declared(appendix_text):
 
 def test_the_two_citations_are_the_reports_own(appendix_text):
     flat = re.sub(r"\s+", " ", appendix_text)
-    assert "[Villarrubia, the report's third reference]" in flat  # the dilation model
-    assert "[Johnson, the report's second reference]" in flat  # the Hertzian contact
+    assert "[3]" in flat  # Villarrubia dilation model
+    assert "[2]" in flat  # Johnson Hertzian contact
 
 
 # --------------------------------------------------------------------------

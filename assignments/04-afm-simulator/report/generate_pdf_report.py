@@ -516,7 +516,9 @@ def build() -> None:
             + IM(r"$z_\mathrm{real}(x, y)$") + "; (2) <b>AFM-measured topography</b> "
             + IM(r"$z_\mathrm{meas}(x, y)$") + "; and (3) <b>Difference map</b> "
             + IM(r"$\Delta z = z_\mathrm{meas} - z_\mathrm{real}$") + " quantified by both "
-            "raw RMSE and mean-leveled shape RMSE (" + IM(r"$\mathrm{std}(\Delta z)$") + ").",
+            "raw RMSE and mean-leveled shape RMSE (" + IM(r"$\mathrm{std}(\Delta z)$")
+            + "). Appendix B further evaluates the <b>broken-tip imaging scenario</b> "
+            "(sharp vs. fractured blunt apex in both contact and non-contact modes).",
             s["body"],
         )
     )
@@ -583,7 +585,8 @@ def build() -> None:
             "reduced modulus " + IM(r"$1/E^* = (1-\nu_s^2)/E_s + (1-\nu_t^2)/E_t$") + " [2, 6] "
             "is dominated by the sample (varying " + IM(r"$E_t$") + " across Si's anisotropic "
             "range " + IM(r"$130\text{–}188\text{ GPa}$") + " shifts LDPE " + IM(r"$E^*$")
-            + " by " + IM(r"$< 0.03\%$") + " and silica by " + IM(r"$< 5\%$") + "), yielding "
+            + " by " + IM(r"$< 0.03\%$") + " and silica by up to " + IM(r"$\approx 7\%$")
+            + " [" + IM(r"$-6.6\%$") + " to " + IM(r"$+4.8\%$") + "]), yielding "
             + IM(r"$E^* = " + f"{out_hc.contact_diag.reduced_modulus_gpa:.2f}" + r"\text{ GPa}$")
             + " for fused silica and "
             + IM(r"$E^* = " + f"{out_sc.contact_diag.reduced_modulus_gpa * 1000.0:.1f}" + r"\text{ MPa}$")
@@ -595,12 +598,15 @@ def build() -> None:
             + IM(r"$[0.25/R_\mathrm{tip}, 2.5/R_\mathrm{tip}]$") + "; note that this local "
             "coupling is a simulator heuristic, not an exact 3D Boussinesq solution). "
             "Classical spherical Hertz contact [2] is strictly small-strain when "
-            + IM(r"$a_0 / R_\mathrm{tip} < 0.40$") + " and reaches the cone tangency at "
+            + IM(r"$a_0 / R_\mathrm{tip} \ll 1$") + " (flagged here at "
+            + IM(r"$a_0 / R_\mathrm{tip} < 0.40$") + ") and reaches the cone tangency at "
             + IM(r"$F_t = \frac{4}{3} E^* R_\mathrm{eff}^2 \cos^3\theta_c$") + " ("
             + f"{f_t_soft:.1f} nN" + " on flat LDPE at " + IM(r"$R_\mathrm{tip}=15\text{ nm}$")
             + "). For deep loads " + IM(r"$F > F_t$") + ", we switch via a <i>value-continuous "
-            "piecewise approximation</i> (note: slope is discontinuous at " + IM(r"$F_t$")
-            + ") to Sneddon's conical asymptote [9]:",
+            "piecewise approximation</i> to Sneddon's conical asymptote [9] (note: because "
+            + IM(r"$\delta - \delta_t \propto \sqrt{F - F_t}$") + ", the derivative "
+            + IM(r"$\mathrm{d}\delta/\mathrm{d}F \to \infty$") + " as " + IM(r"$F \to F_t^+$")
+            + "; this branch is an approximate transition rather than an exact blunt-cone solution):",
             s["body"],
         )
     )
@@ -624,10 +630,12 @@ def build() -> None:
             "indentation hardness typically exceeds macroscopic bulk " + IM(r"$\sigma_y$")
             + " (indentation size effect), the flag " + IM(r"$p_0 > 1.6\,\sigma_y$") + " serves "
             "strictly as a <i>conservative macroscopic indicator</i> of potential plastic onset "
-            "rather than an exact nanoscale failure threshold. At our small-strain geometric "
+            "rather than an exact nanoscale failure threshold. At our representative contact-AFM "
             "benchmark (" + IM(r"$F = 2.5\text{ nN}$") + ", " + IM(r"$R_\mathrm{tip} = 15.0\text{ nm}$")
             + "), " + IM(r"$a_0 / R_\mathrm{tip} = " + f"{out_sc.contact_diag.a_over_r_ratio:.3f}" + r" < 0.40$")
-            + " and " + IM(r"$\delta_0 = " + f"{out_sc.contact_diag.flat_indentation_nm:.2f}" + r"\text{ nm}$")
+            + " (near the upper edge of small-strain Hertz; Table 5 also evaluates "
+            + IM(r"$1.0\text{ nN}$") + " at " + IM(r"$a_0/R = 0.284$") + ") and "
+            + IM(r"$\delta_0 = " + f"{out_sc.contact_diag.flat_indentation_nm:.2f}" + r"\text{ nm}$")
             + ", while " + IM(r"$p_0 = " + f"{out_sc.contact_diag.peak_pressure_mpa:.1f}" + r"\text{ MPa}$")
             + " triggers the coarse plasticity flag in both CLI and GUI; in the conical Sneddon "
             "branch (" + IM(r"$F > F_t$") + "), Hertz " + IM(r"$p_0$") + " is omitted because a "
@@ -645,10 +653,10 @@ def build() -> None:
             + IM(r"$A_{12} = \sqrt{A_\mathrm{tip} A_\mathrm{surf}}$") + " with "
             + IM(r"$A_{\mathrm{SiO}_2} = 6.5 \times 10^{-20}\text{ J}$") + " [8, 10], "
             + IM(r"$A_\mathrm{LDPE} = 5.0 \times 10^{-20}\text{ J}$") + " [8], and a "
-            "representative bulk-silicon vacuum value "
-            + IM(r"$A_\mathrm{Si} = 18.65 \times 10^{-20}\text{ J}$") + " (within the typical "
-            + IM(r"$1.8\text{–}2.1 \times 10^{-19}\text{ J}$") + " semiconductor Lifshitz range "
-            "[6, 8]), a <b>constant force-gradient feedback setpoint</b> referenced to hard "
+            "representative simulator value for bulk silicon "
+            + IM(r"$A_\mathrm{Si} = 18.65 \times 10^{-20}\text{ J}$") + " (literature Lifshitz "
+            "estimates vary with dielectric model [6, 8, 10]), a <b>constant force-gradient "
+            "feedback setpoint</b> referenced to hard "
             "silica at nominal distance " + IM(r"$d$") + " ("
             + IM(r"$k_\mathrm{set} = A_{12,\mathrm{ref}} R_\mathrm{tip} / (3 d^3)$")
             + ") adjusts the equilibrium separation on any sample to (referencing "
@@ -703,9 +711,8 @@ def build() -> None:
     story.append(Paragraph("3. Simulator Interfaces: Live PowerShell CLI & Tkinter GUI", s["h1"]))
     story.append(
         Paragraph(
-            "Figures 1 and 2 show authentic live Windows captures (Win32 "
-            "<font face=\"Courier\">PrintWindow</font>) of the PowerShell CLI and Tkinter GUI "
-            "running the small-strain Hertz soft-contact benchmark ("
+            "Figures 1 and 2 show live Windows captures of the PowerShell CLI and Tkinter GUI "
+            "running the soft-contact benchmark ("
             + IM(r"$R_a = 10.0\text{ nm}$") + ", " + IM(r"$F = 2.5\text{ nN}$") + ", "
             + IM(r"$R_\mathrm{tip} = 15.0\text{ nm}$") + ", " + IM(r"$256 \times 256$")
             + ", seed 42). The GUI displays live Hertz/Sneddon regime classification and a "
@@ -864,8 +871,8 @@ def build() -> None:
     story.append(Paragraph("5.1 Tabulated Independent Validation & Multi-Seed Sweeps", s["h2"]))
     story.append(
         Paragraph(
-            "Table 1 lists all verified mechanical, yield, and Hamaker constants. Table 2 "
-            "performs <b>two non-circular grid-convergence checks on the identical "
+            "Table 1 lists all mechanical, yield, and Hamaker constants. Table 2 "
+            "performs <b>two independent grid-convergence checks on the identical "
             + IM(r"$500\text{ nm}$") + " domain</b>: (i) analytical sphere-on-sphere dilation "
             "(" + IM(r"$R_s = 40\text{ nm}$") + " dilated by " + IM(r"$R_\mathrm{tip} = 20\text{ nm}$")
             + " yields exact radius " + IM(r"$60\text{ nm}$") + " [3]), converging monotonically "
@@ -883,9 +890,8 @@ def build() -> None:
             Paragraph(
                 "Table 1: Mechanical constants (isotropic poly-Si [7], fused silica [8, 10], "
                 "LDPE), macroscopic yield strengths, and individual/combined Hamaker constants "
-                + IM(r"$A_{12} = \sqrt{A_\mathrm{tip}A_s}$") + " (using representative bulk-Si "
-                + IM(r"$18.65 \times 10^{-20}\text{ J}$") + " within the typical "
-                + IM(r"$1.8\text{–}2.1 \times 10^{-19}\text{ J}$") + " range [6, 8]).",
+                + IM(r"$A_{12} = \sqrt{A_\mathrm{tip}A_s}$") + " (using representative simulator "
+                "value " + IM(r"$18.65 \times 10^{-20}\text{ J}$") + " for bulk Si [6, 8, 10]).",
                 s["caption"],
             ),
         ])
@@ -1017,7 +1023,9 @@ def build() -> None:
             "capillary meniscus adhesion in humid air (JKR/DMT models [6]), and polymer "
             "viscoelastic creep/lateral shear drag.<br/>"
             "• <b>Approximate Transitions, Heuristics & Leveling:</b> The piecewise Sneddon "
-            "branch for " + IM(r"$F > F_t$") + " (value-continuous, slope-discontinuous), the "
+            "branch for " + IM(r"$F > F_t$") + " (value-continuous at " + IM(r"$F_t$")
+            + " with infinite slope " + IM(r"$\mathrm{d}\delta/\mathrm{d}F \to \infty$")
+            + " as " + IM(r"$F \to F_t^+$") + "), the "
             "local-curvature coupling " + IM(r"$1/R_\mathrm{eff} = 1/R_\mathrm{tip} + \kappa$")
             + " (which creates the apparent Leveled RMSE dip in Table 5 vs. force-invariant "
             + IM(r"$\kappa = 0$") + "), and the non-contact lateral kernel (Eq. 6) are deliberate "
@@ -1046,7 +1054,11 @@ def build() -> None:
             "tracking, and verifying convergence on both analytical sphere-on-sphere dilation "
             "and a downsampled " + IM(r"$512 \times 512$") + " rough surface produce a "
             "transparent, reproducible simulation tool verified by 8 automated tests "
-            "(Appendix A).",
+            "(Appendix A). Appendix B applies the same simulator to the broken-tip before/after "
+            "study (sharp vs. fractured blunt apex), demonstrating that tip fracture lowers measured "
+            + IM(r"$R_a$") + ", substantially widens the minimum resolved feature, "
+            "and increases positive height bias (alongside mid-scan fracture and z-offset step "
+            "effects).",
             s["body"],
         )
     )

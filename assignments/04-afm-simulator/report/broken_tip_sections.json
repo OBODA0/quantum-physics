@@ -1,8 +1,8 @@
 {
   "base": {
-    "path": "report/Assignment_4_AFM_Simulator_Report.pdf",
+    "path": "report\\Assignment_4_AFM_Simulator_Report.pdf",
     "pages": 39,
-    "md5": "19061341315b175a6adcaf218d66a9f7"
+    "md5": "2a12012438c9585b29c31c15e7b5f743"
   },
   "appendix": {
     "page_count": 3,
@@ -10,9 +10,9 @@
     "last_page": 42
   },
   "merged_preview": {
-    "path": "report/Assignment_4_AFM_Simulator_Report_with_appendix_B.pdf",
+    "path": "report\\Assignment_4_AFM_Simulator_Report_with_appendix_B.pdf",
     "pages": 42,
-    "md5": "35db82c74604b15166fcfd661582a48c",
+    "md5": "fba3409a26c5ecef416f26394e5730c1",
     "committed": false,
     "note": "preview of the single file; the submitted artefact and its recorded path belong to ticket #53"
   },
@@ -64,12 +64,12 @@
       "heading": "7. Conclusion",
       "first_page": 9,
       "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
-      "last_page": 9
+      "last_page": 10
     },
     {
       "order": 8,
       "heading": "References",
-      "first_page": 9,
+      "first_page": 10,
       "source": "report/Assignment_4_AFM_Simulator_Report.pdf",
       "last_page": 10
     },
@@ -138,7 +138,7 @@
     },
     {
       "order": 18,
-      "heading": "B.8 Status of the decision",
+      "heading": "B.8 Modeling assumption",
       "first_page": 42,
       "source": "report/broken_tip_appendix.pdf",
       "last_page": 42
@@ -200,13 +200,6 @@
       "unit": "points",
       "kind": "document",
       "source": "Canvas brief, two clauses at 5 points each (docs/brief_intake.md)"
-    },
-    {
-      "claim_id": "decision",
-      "value": "52",
-      "unit": "",
-      "kind": "document",
-      "source": "issue #52, the physics decision"
     },
     {
       "claim_id": "contact/15/R",
