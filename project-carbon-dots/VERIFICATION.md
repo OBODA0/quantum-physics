@@ -2,6 +2,30 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-09 18:42 - A–D ran; the log now says what it cannot support
+
+- PR #144 `37f10fa`, and PR #143 `dea1bd4` which landed the same file with no entry — **this entry
+  covers both**, which is why there is one and not two.
+- **Run:** A, B, C, D on 9 December 2026, in that order, on-times **56 / 75 / 93 / 122 s** reported as
+  planned, **~3.0 mL** of ultra-pure water added after heating. Handed in the same day.
+- **Proves:** the 4 mL tubes survive the full ladder — D at 122 s completed without fracture. That was
+  the open risk left by the tumbler at 11:50 on 9 December, and it is closed.
+- **Resolves** the 2026-12-09 04:05 line "Only C0 has completed a run". It was true when written and
+  is not true now.
+- **Not resolved, and not recoverable:** `t_d` was **not observed on any of the four** — the liquid
+  disappeared in sunlight. **30 s stays a single operator reading**, bracket 20–30 s, so no rung's
+  delivered intensity is known, only its on-time.
+- **No colour, foam, smoke or recovered volume** on any of A–D. The log therefore carries **no
+  observational evidence that charring increased from A to D**; that claim must come from UV-Vis/PL
+  or not be made.
+- **The assay on the bottle was never read.** 0.4025 mL delivers **6.34 mmol NH₃ at 30 %** and
+  **6.98 mmol at 33 %**, against **6.66 mmol** assumed — **±4.8 %** on the variable that separates
+  A–D from C0.
+- **Charging method unresolved:** per-tube as the card requires, or the bulk mix the operator asked
+  for before the run. If bulk, it is a deviation the card forbids. The log does not settle it.
+- **Unverified:** that ~2.25 mL was recovered per tube, that any filtrate was clear, the settle and
+  storage time at 4 °C, and the handover clock time.
+
 ## 2026-12-09 04:30 - scope: one commit edited `route-1` outside the claim it held
 
 - Commit: `083c64b5`, 2026-12-08 22:21, "Design of record: 12.00 mL at 320 W, five samples, C0 as the

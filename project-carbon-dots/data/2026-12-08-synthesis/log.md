@@ -77,7 +77,7 @@ instrument export. Every field the operator did not state is marked *not recorde
 reconstructed. This block is the account of record for these four samples and no second account
 exists.
 
-**Three deviations from the bench card, stated by the operator:**
+**Three deviations the operator stated, and a fourth that is unresolved:**
 
 1. **Run order was A, B, C, D**, not the card's **C, A, B, D**. A was first.
 2. **`t_d` was not observed on any of the four tubes.** The liquid's disappearance happened in
@@ -85,29 +85,51 @@ exists.
    file**, and its 20–30 s bracket is unchanged. The card had asked for the second reading on every
    tube precisely because it was the only thing that would tighten that bracket; it was not taken.
 3. **~3.0 mL of ultra-pure water was added after heating**, not the card's 3.5 mL.
+4. **How the tubes were charged is unresolved, and this is the one that matters.** The card charges
+   each tube separately — 1.100 mL juice mix + 0.4975 mL water + 0.4025 mL ammonia, **ammonia last**,
+   never onto undiluted juice (`experiment-steps.md:97,108`). Before the run the operator asked for a
+   **bulk-mix ratio** instead (8.000 mL = 4.400 juice + 1.990 water + 1.610 ammonia; 9.000 mL =
+   4.950 + 2.239 + 1.811), which implies one mix drawn down into four 2.00 mL charges. **Whether that
+   is what happened, and the volumes actually measured into it, are *not recorded*.** If it did, it is
+   a fourth deviation and the card forbids it; if it did not, the charge was per the card. This file
+   does not settle it.
+
+**The assay on the bottle was never read.** The card requires it (`:113-114`), the stock is labelled
+30–33 %, and the 0.4025 mL dose assumes **31.5 %**. Dosing 0.4025 mL of a 30 % stock delivers
+**6.34 mmol NH₃ (−4.8 %)** and of a 33 % stock **6.98 mmol (+4.8 %)**. A–D differ from C0 only in
+ammonia, so the C0↔C match rests on a number this file does not contain.
 
 **On-times were as planned — the operator reports no run ran short or long.** The seconds were not
 written down independently as each run finished, so "as planned" is his statement, not a stopwatch
 trace.
 
-| run | on-time | delivered | `t_d` read on this tube | water added | colour | foam | smoke | volume recovered |
-|---|---|---|---|---|---|---|---|---|
-| A | 56 s | as planned | *not observed* | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* | *not recorded* |
-| B | 75 s | as planned | *not observed* | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* | *not recorded* |
-| C | 93 s | as planned | *not observed* | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* | *not recorded* |
-| D | 122 s | as planned | *not observed* | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* | *not recorded* |
+**Heating, per tube** — every column is a field the card's log spec names (`experiment-steps.md:162-165`):
 
-Charge per tube: **2.00 mL** drawn from a bulk mix, per the bench card's ratio. The volumes the
-operator actually measured into that mix are *not recorded*.
+| run | tube | charge as measured | assay on bottle | `t_d` on this tube | planned on-time | delivered | colour / foam / smoke | door openings |
+|---|---|---|---|---|---|---|---|---|
+| A | *not recorded* | *not recorded* | *not read* | *not observed* | 56 s | as planned | *not recorded* | *not recorded* |
+| B | *not recorded* | *not recorded* | *not read* | *not observed* | 75 s | as planned | *not recorded* | *not recorded* |
+| C | *not recorded* | *not recorded* | *not read* | *not observed* | 93 s | as planned | *not recorded* | *not recorded* |
+| D | *not recorded* | *not recorded* | *not read* | *not observed* | 122 s | as planned | *not recorded* | *not recorded* |
+
+**Work-up, per tube:**
+
+| run | water added | volume recovered | filtrate clear | time into the fridge |
+|---|---|---|---|---|
+| A | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* |
+| B | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* |
+| C | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* |
+| D | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* |
 
 Samples were worked up and handed in on 9 December 2026. Filtration outcome, settle time, filtrate
 clarity, storage time at 4 °C and the handover clock time are *not recorded* in this file.
 
 **What these four rows do not support.** With no colour, no foam, no smoke and no `t_d` on any of the
 four, this file contains **no observational evidence that charring increased from A to D**. The
-series still varies exactly one thing — on-time — and the tubes all survived, but the claim "D is
+series still varies exactly one thing — on-time — and **the tubes all survived**, but the claim "D is
 darker / more carbonised than A" cannot be made from the log. It has to come from the optical
 measurement, or not be made.
+
 
 **Expected recovery at 3.0 mL of water.** The card's 2.6–2.9 mL assumed 3.5 mL in. At 3.0 mL, with
 the same rough cake (0.15 mL) and paper (0.6 mL) holdup, expect about **2.25 mL** — and that is an

@@ -11,10 +11,10 @@ it was the card of record until 03:26.
 | Sample | Charge | On-time | Status |
 |---|---|---|---|
 | **C0** | 1.100 mL juice mix + 0.900 mL water — **no ammonia** | 3.12 × t_d = **93 s** | **done**, in the fridge |
-| **A** | 1.100 mL juice mix + 0.4975 mL water + 0.4025 mL ammonia | 1.87 × t_d = **56 s** | to run |
-| **B** | same as A | 2.50 × t_d = **75 s** | to run |
-| **C** | same as A | 3.12 × t_d = **93 s** | to run |
-| **D** | same as A | 4.06 × t_d = **122 s** | to run |
+| **A** | 1.100 mL juice mix + 0.4975 mL water + 0.4025 mL ammonia | 1.87 × t_d = **56 s** | **run 9 Dec 2026**, handed in |
+| **B** | same as A | 2.50 × t_d = **75 s** | **run 9 Dec 2026**, handed in |
+| **C** | same as A | 3.12 × t_d = **93 s** | **run 9 Dec 2026**, handed in |
+| **D** | same as A | 4.06 × t_d = **122 s** | **run 9 Dec 2026**, handed in |
 
 `t_d` here is the **measured** drying time, **30 s**, not a prediction. Labels carry the on-time in
 seconds. **C0 carries the same on-time as C** — 93 s — so C0 vs C is a matched pair: same charge
