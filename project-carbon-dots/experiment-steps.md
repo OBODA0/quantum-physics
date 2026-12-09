@@ -143,7 +143,7 @@ nothing else.
 - **Never change the setting mid-series.** All four carry 800 W.
 - **Do not leave the oven unattended while an ammoniated tube is in it.** The runs are short: C is
   93 s of on-time, which is **183 s of wall clock (3:03)**, and D is 122 s, which is **242 s (4:02)**.
-  Four minutes at the longest, all of it in the room, watching through the window.
+  Just over four minutes at the longest, all of it in the room, watching through the window.
 
 ## 7. Write in the log
 
