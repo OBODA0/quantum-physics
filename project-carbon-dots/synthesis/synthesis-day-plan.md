@@ -2,19 +2,35 @@
 
 Project I, EE4005 Fall 2026. Team: Mohamed Oboda (2111011090), Mert Solmaz (2311011039).
 **Run of record for the evening of 8 December 2026: [`../experiment-steps.md`](../experiment-steps.md).**
-This document is its rationale: why the charge is 12.00 mL, why the oven is set to 320 W, why there are
-five samples, and what each of them can and cannot prove. The handover is Wednesday 2026-12-09 before
-16:00, and the TA's announcement of 2026-12-07 says "I will not take anything after 4 pm and there will
-be no excuses for that".
 
-The design of record is **one charge — 12.00 mL, 0.30 of the published 40 mL — heated at 320 W for five
-different on-times, five samples: C0 (no ammonia, stopped at 3.12 × its own measured drying time) and
-A / B / C / D at 1.87 / 2.50 / 3.12 / 4.06 × that time — 3:02 / 4:03 / 5:04 / 6:35 at the predicted
-drying time of 97 s.**
-Every earlier design is dead: the 40 mL lab batch, the 20 mL batch, the 15 mL batch, the 10 mL tube, the
-2.00 mL tube in a 4 mL tube, and yesterday's 4.00 mL charge in a wide-mouth cup. Their tables, rungs and
-tube counts have been deleted from this plan, not left standing beside the new numbers; `VERIFICATION.md`
-records them as superseded designs, with the grep that proves no live row carries one.
+> **Superseded 9 December 2026.** The design described in the body of this document — **12.00 mL at
+> 320 W in a 6 cm glass**, five samples, on-times 3:02 / 4:03 / 5:04 / 6:35 at a predicted 97 s — is
+> **not the run that happens**. Two household vessels fractured on it, the first at 11:50 of a run
+> planned for 12:00. The design of record is **2.00 mL at 800 W in the TA's 4 mL sample tubes**, in
+> 10 s on / 10 s off bursts, on-times **56 / 75 / 93 / 122 s** at the **measured `t_d` = 30 s**; the
+> decision row is the 2026-12-09 entry in [`../experiment-plan.md`](../experiment-plan.md) and the
+> procedure is the bench card. **Everything below is kept as the rationale and the arithmetic of the
+> retired scale.** It is not a procedure to run, and its figures — 31.1 kJ, 97 s, 26.7 W/g, the
+> 50.00 mL mix, the clock from Tuesday 18:30 — all belong to the 12.00 mL charge. Recomputing them at
+> 2.00 mL is a separate job; until it is done, no figure here should be quoted for the tube run.
+> The same applies to `VERIFICATION.md`'s ledger rows and to the 3:02–6:35 grid.
+
+This document is its rationale: why the charge was 12.00 mL, why the oven was set to 320 W, why there
+are five samples, and what each of them can and cannot prove. The handover is Wednesday 2026-12-09
+before 16:00, and the TA's announcement of 2026-12-07 says "I will not take anything after 4 pm and
+there will be no excuses for that".
+
+The design of record **in this document** is **one charge — 12.00 mL, 0.30 of the published 40 mL —
+heated at 320 W for five different on-times, five samples: C0 (no ammonia, stopped at 3.12 × its own
+measured drying time) and A / B / C / D at 1.87 / 2.50 / 3.12 / 4.06 × that time — 3:02 / 4:03 / 5:04 /
+6:35 at the predicted drying time of 97 s.** It is superseded; see the box above.
+
+Every earlier **large-vessel** design is dead: the 40 mL lab batch, the 20 mL batch, the 15 mL batch,
+the 10 mL tube, and the 4.00 mL charge in a wide-mouth cup. Their tables, rungs and tube counts have
+been deleted from this plan, not left standing beside the new numbers; `VERIFICATION.md` records them
+as superseded designs, with the grep that proves no live row carries one. **The 2.00 mL tube in a 4 mL
+tube, retired in this paragraph on 8 December, came back on 9 December and is the run of record** —
+it is the only vessel that has completed a run without fracturing.
 
 Why the design moved twice on 8 December, in one paragraph, because the paper trail matters: the
 session scheduled for the week of 7 December was cancelled, so the synthesis is done at home; there is no

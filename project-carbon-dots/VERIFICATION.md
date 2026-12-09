@@ -2,6 +2,38 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-09 04:05 - the vessel change reaches the documents of record
+
+- Commit: the commit that closes this pass on `mo/drop-c0` and deletes `claims/mo-design-of-record.md`.
+- What changed: **the design of record is 2.00 mL at 800 W in the TA's 4 mL sample tubes**, one tube at
+  a time and uncapped, in 10 s on / 10 s off bursts with the door shut and paused with STOP, on-times
+  **56 / 75 / 93 / 122 s** at the **measured `t_d` = 30 s**, C0 being the ammonia-free probe already
+  run. The 12.00 mL / 320 W / 6 cm glass design is withdrawn at every setting: two household vessels
+  fractured on it. Recorded as the 2026-12-09 row in `experiment-plan.md`, which supersedes the 22:00
+  charge / vessel / samples row and the 22:40 trial row.
+- Why: the first fracture came at **11:50 of a run planned for 12:00** at 320 W, i.e. after about eight
+  minutes of dry-hot residue; the second vessel broke on its replacement, at a setting the log does
+  **not** record. The TA's tubes then carried C0 through **93 s of on-time, 63 s of it dry, intact** —
+  the same dry-hot condition that broke both glasses. 2.00 mL is the 12.00 mL charge divided by six
+  with the ratio held: 1.100 juice + 0.4975 water + 0.4025 ammonia = 2.0000 mL, so four doped samples
+  draw **1.61 mL**, 12.9 %, of the 12.5 mL of stock and the spare is real for the first time.
+- Verified: `grep -rn "Run of record: 12.00 mL" --include=*.md .` -> **0** lines;
+  `grep -rn "10.47 mL" --include=*.md .` -> **0** lines (the route table's stock draw is now 1.61 mL,
+  which is 4 x 0.4025 and was previously the un-derived 10.47);
+  `grep -c "2026-12-09 03:55" experiment-plan.md` -> **1**, the new decision row.
+- **Not reconciled, and marked as such:** `synthesis-day-plan.md` still carries the retired scale in
+  its body — 19 lines naming 320 W, the 97 s dry time, 31.1 kJ, 26.7 W/g, the 50.00 mL mix and the
+  clock from Tuesday 18:30. It now opens with a **supersession box** saying in the first line that
+  the design below is not the run that happens and that no figure in it should be quoted for the tube
+  run. Recomputing that document's arithmetic at 2.00 mL is a separate job; rewriting half of it at
+  04:00 would have been its own defect.
+- **Still not measured:** C0's colour, its recovered volume, and whether 5.0 mL of water was really
+  added to a 4 mL tube that holds 4 mL. All three are marked *not recorded* in
+  `data/2026-12-08-synthesis/log.md` and only the operator can fill them.
+- **Unverified:** that the 4 mL tubes survive C and D. Only C0 has completed a run, and it is the
+  lightest rung. `t_d` = 30 s is an operator reading bracketed **20-30 s**, so every rung inherits
+  that band and C is the paper's optimum only inside it.
+
 ## 2026-12-08 22:45 - the design of record: 12.00 mL at 320 W, five samples, C0 as the drying probe
 
 - Commit: the commit that closes this pass on `mo/drop-c0` and deletes `claims/mo-12ml-five-samples.md`.
@@ -59,7 +91,10 @@ What was run, what it proves, what is not verified. One entry per close-out, new
   counts survives in a live row.
 - Ran: the stale-design grep over `project-carbon-dots/` for `4.00 mL`, `2.00 mL`, `0.805`, `3.019`,
   `2.013`, `six 4 mL tubes`, `15.0 mL`, `15 mL`, `20 mL`, `40 mL`, `0.65`, `1.35`, `21 / 33 / 45` ->
-  **zero** hits for `3.019`, `2.013`, `six 4 mL tubes`, `15.0 mL` and `21 / 33 / 45`. Every other hit
+  **zero** hits for `3.019`, `2.013`, `six 4 mL tubes`, `15.0 mL`. **`21 / 33 / 45` is not zero and
+  never can be: every hit is in this file**, because the ledger quotes the string it greps for. Re-run
+  `grep -rn "21 / 33 / 45" --include=*.md .` and every line listed will be a `VERIFICATION.md` line.
+  Every other hit
   falls into one of five classes, none of them a live charge: (1) **the new charge's own arithmetic** -
   2.415 and 0.585, and the "2.00 mL" / "20 mL" hits are the substring inside "12.00 mL"; (2) **the
   paper's 40 mL reference scale**, which is the source's, not a design of ours; (3) **historical
