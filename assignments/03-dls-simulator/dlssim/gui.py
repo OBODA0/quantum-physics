@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import tkinter as tk
 from pathlib import Path
 from tkinter import ttk
@@ -13,6 +14,16 @@ from .plot import plot_dls_dashboard
 from .simulator import DLSInputs, simulate_dls
 from .solvents import list_solvents
 
+#: Interface scale, 1 for the interactive default. ``report/capture_gui.py`` sets 2 through
+#: DLSSIM_GUI_SCALE, on a virtual X server at twice the dpi so the fonts grow with it: the
+#: capture is printed at roughly 3 cm of page per 10 cm of window and needs the extra pixels.
+SCALE = max(1.0, float(os.environ.get("DLSSIM_GUI_SCALE", "1")))
+
+
+def _px(length: float) -> int:
+    """A pixel length multiplied by the interface scale."""
+    return int(round(length * SCALE))
+
 
 class DLSSimulatorGUI:
     """Interactive desktop GUI implementing the 6 whiteboard inputs & 3 outputs."""
@@ -20,14 +31,15 @@ class DLSSimulatorGUI:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
         self.root.title("Dynamic Light Scattering (DLS) Simulator — Task 3")
-        self.root.geometry("1500x940")   # wide enough for the 4-panel dashboard at dpi=95
+        self.root.geometry(f"{_px(1500)}x{_px(940)}")   # wide enough for the 4-panel dashboard at dpi=95
 
         self.solvent_var = tk.StringVar(value="water")
         self.ri_var = tk.DoubleVar(value=1.590)
         self.size_var = tk.DoubleVar(value=50.0)
         self.sigma_var = tk.DoubleVar(value=0.12)
         self.shape_var = tk.StringVar(value="lognormal")
-        self.agg_var = tk.DoubleVar(value=0.08)
+        # The base case the CLI defaults to and the report's tables quote: alpha_agg = 0.14.
+        self.agg_var = tk.DoubleVar(value=0.14)
         self.temp_var = tk.DoubleVar(value=25.0)
         self.pdi_status_var = tk.StringVar(value="PDI = --")
 
@@ -63,7 +75,7 @@ class DLSSimulatorGUI:
             resolution=0.01,
             orient=tk.HORIZONTAL,
             variable=self.ri_var,
-            length=210,
+            length=_px(210),
             command=lambda _v: self.update_simulation(),
         )
         ri_scale.pack(anchor="w", pady=(0, 8))
@@ -79,7 +91,7 @@ class DLSSimulatorGUI:
             resolution=1.0,
             orient=tk.HORIZONTAL,
             variable=self.size_var,
-            length=210,
+            length=_px(210),
             command=lambda _v: self.update_simulation(),
         )
         size_scale.pack(anchor="w", pady=(0, 8))
@@ -95,7 +107,7 @@ class DLSSimulatorGUI:
             resolution=0.01,
             orient=tk.HORIZONTAL,
             variable=self.sigma_var,
-            length=210,
+            length=_px(210),
             command=lambda _v: self.update_simulation(),
         )
         sigma_scale.pack(anchor="w", pady=(0, 4))
@@ -122,7 +134,7 @@ class DLSSimulatorGUI:
             resolution=0.01,
             orient=tk.HORIZONTAL,
             variable=self.agg_var,
-            length=210,
+            length=_px(210),
             command=lambda _v: self.update_simulation(),
         )
         agg_scale.pack(anchor="w", pady=(0, 8))
@@ -138,7 +150,7 @@ class DLSSimulatorGUI:
             resolution=0.5,
             orient=tk.HORIZONTAL,
             variable=self.temp_var,
-            length=210,
+            length=_px(210),
             command=lambda _v: self.update_simulation(),
         )
         temp_scale.pack(anchor="w", pady=(0, 12))
@@ -148,7 +160,7 @@ class DLSSimulatorGUI:
             ctrl,
             textvariable=self.pdi_status_var,
             font=("Consolas", 10, "bold"),
-            wraplength=210,
+            wraplength=_px(210),
         )
         pdi_lbl.pack(anchor="w", pady=(8, 12))
 

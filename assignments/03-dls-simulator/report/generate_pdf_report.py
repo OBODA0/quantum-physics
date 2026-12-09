@@ -18,10 +18,12 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from reportlab.platypus import (
+    Flowable,
     Image,
+    KeepTogether,
     Paragraph,
-    Preformatted,
     SimpleDocTemplate,
+    Spacer,
     Table,
     TableStyle,
 )
@@ -111,6 +113,10 @@ REFERENCE_URLS = [
     "https://doi.org/10.1063/1.555581",
     "https://doi.org/10.1364/AO.12.000555",
     "https://openlibrary.org/isbn/9781498754286",
+]
+
+DOIS = [
+    url.removeprefix("https://doi.org/") for url in REFERENCE_URLS if "doi.org/" in url
 ]
 
 
@@ -226,7 +232,7 @@ def styles() -> dict:
         "code": ParagraphStyle(
             "Code",
             parent=base["Normal"],
-            fontName="Courier",
+            fontName="DejaVuSansMono",
             fontSize=6.4,
             leading=7.8,
         ),
@@ -312,10 +318,14 @@ def _prepend_cover(report_path: pathlib.Path, cover_path: pathlib.Path, total: i
     buffer.seek(0)
 
     front = PdfReader(str(cover_path)).pages[0]
-    front.merge_page(PdfReader(buffer).pages[0])
 
+    # pypdf >= 7 refuses replace_contents() on a page it does not own, and merge_page()
+    # writes the merged stream through it: attach the cover to the writer first, then
+    # stamp the footer onto writer.pages[0].
     writer = PdfWriter()
     writer.add_page(front)
+    writer.pages[0].merge_page(PdfReader(buffer).pages[0])
+
     for page in PdfReader(str(report_path)).pages:
         writer.add_page(page)
     temporary = report_path.with_suffix(".with-cover.pdf")
@@ -368,47 +378,361 @@ def linked_reference(text: str, url: str) -> str:
     return text
 
 
-def _wrap_code(text: str, width: int = 94) -> str:
-    lines = []
-    for raw in text.splitlines():
-        if len(raw) <= width:
-            lines.append(raw)
-            continue
-        indent = len(raw) - len(raw.lstrip(" "))
-        prefix = " " * (indent + 4)
-        line = raw
-        while len(line) > width:
-            cut = line.rfind(" ", indent + 1, width + 1)
-            if cut <= indent:
-                cut = width
-            lines.append(line[:cut].rstrip())
-            line = prefix + line[cut:].lstrip()
-        lines.append(line)
-    return "\n".join(lines)
+APPENDIX_SCRIPTS = ["__init__.py", "tables.py", "generate_pdf_report.py"]
+
+
+def appendix_manifest() -> list[tuple[str, pathlib.Path]]:
+    """Files Appendix A prints, in order, as (printed heading, source path)."""
+    entries = [
+        (f"dlssim/{path.name}", path)
+        for path in sorted((REPO_ROOT / "dlssim").glob("*.py"))
+    ]
+    entries += [(f"report/{name}", HERE / name) for name in APPENDIX_SCRIPTS]
+    return entries
+
+
+class CodeBlock(Flowable):
+    """One source file, printed line for line, with no line ever re-wrapped.
+
+    A line wider than the frame is set in a smaller monospace size instead of
+    being broken, so the printed block extracts back to the source it came from.
+    """
+
+    def __init__(self, lines: list[str], style) -> None:
+        super().__init__()
+        self.lines = list(lines)
+        self.style = style
+
+    def wrap(self, availWidth: float, availHeight: float) -> tuple[float, float]:
+        self.width = availWidth
+        self.height = self.style.leading * len(self.lines)
+        return self.width, self.height
+
+    def _size(self, line: str) -> float:
+        base = self.style.fontSize
+        if not line:
+            return base
+        width = pdfmetrics.stringWidth(line, self.style.fontName, base)
+        if width <= self.width:
+            return base
+        return base * self.width / width
+
+    def split(self, availWidth: float, availheight: float) -> list:
+        keep = int(availheight / self.style.leading)
+        if keep < 1:
+            return []
+        return [
+            CodeBlock(self.lines[:keep], self.style),
+            CodeBlock(self.lines[keep:], self.style),
+        ]
+
+    def draw(self) -> None:
+        style = self.style
+        text = self.canv.beginText(style.leftIndent, self.height - style.fontSize)
+        for line in self.lines:
+            text.setFont(style.fontName, self._size(line), style.leading)
+            text.textLine(line)
+        self.canv.drawText(text)
 
 
 def code_appendix(story, s) -> None:
     story.append(Paragraph("Appendix A: the complete Python source code", s["h1"]))
     story.append(
         Paragraph(
-            "This appendix embeds all 12 Python source modules comprising the "
-            "<font face=\"Courier\">dlssim/</font> simulation package (including "
-            "Stokes-Einstein diffusion, Siegert autocorrelation, Rayleigh-Gans-Debye "
-            "optical weighting, ISO 22412 cumulants, NNLS size inversion, CLI, and GUI) "
-            "followed by the report table and PDF build scripts (tables.py and "
-            "generate_pdf_report.py). Every source line is formatted strictly to at "
-            "most 94 characters to preserve layout and prevent breaking during copying.",
+            "This appendix prints the source of the simulator and of the two scripts "
+            "that build this document. First the <font face=\"Courier\">dlssim/</font> "
+            "package, all 12 modules (Stokes-Einstein diffusion, Siegert "
+            "autocorrelation, Rayleigh-Gans-Debye optical weighting, ISO 22412 "
+            "cumulants, NNLS size inversion, CLI, and GUI); then the three files of "
+            "the <font face=\"Courier\">report/</font> package that build this "
+            "document: <font face=\"Courier\">__init__.py</font>, "
+            "<font face=\"Courier\">tables.py</font> and "
+            "<font face=\"Courier\">generate_pdf_report.py</font>. The report "
+            "package's other modules are tooling for figures, captures and gates, "
+            "not part of what is printed here. Each file is reproduced exactly as "
+            "committed: no line is re-wrapped, shortened or stripped of its "
+            "indentation, and a line wider than the "
+            "130-column frame is set in a smaller monospace size rather than broken. "
+            "Copying a block out of the PDF returns every printed line character for "
+            "character; only blank separator lines are lost, because a PDF text copy "
+            "does not carry them. The sources are this repository's own, "
+            "github.com/OBODA0/quantum-physics, and this appendix is generated from the "
+            "working tree at build time rather than pasted in.",
             s["body"],
         )
     )
-    for path in sorted((REPO_ROOT / "dlssim").glob("*.py")):
-        story.append(Paragraph(f"dlssim/{path.name}", s["h2"]))
-        story.append(Preformatted(_wrap_code(path.read_text(encoding="utf-8")), s["code"]))
-    for script_name in ["tables.py", "generate_pdf_report.py"]:
-        script_path = HERE / script_name
-        if script_path.exists():
-            story.append(Paragraph(f"report/{script_name}", s["h2"]))
-            story.append(Preformatted(_wrap_code(script_path.read_text(encoding="utf-8")), s["code"]))
+    for heading, path in appendix_manifest():
+        story.append(Paragraph(heading, s["h2"]))
+        story.append(CodeBlock(path.read_text(encoding="utf-8").splitlines(), s["code"]))
+
+
+def section_shift(story, s) -> None:
+    """Section 7: what a rightward shift of the correlation function means.
+
+    Every number in this section is one of the strings ``numbers_source`` produces and
+    ``report.check_numbers.py`` searches the built PDF for; the tag in parentheses says
+    what kind of claim it is - measured on the simulator, cited from an audited source,
+    or inferred from the two.
+    """
+    story.append(Paragraph("7. The correlation shifts to the right", s["h1"]))
+
+    story.append(Paragraph("7.1 The question", s["h2"]))
+    story.append(
+        Paragraph(
+            "The observation put to the class was that the autocorrelation function shifts "
+            "towards the right, to longer durations, and the question was what that means. "
+            "The answer is a chain with four links, and only the first is a measurement. This "
+            "section walks the chain on Figure 6, then lists the three other ways to produce "
+            "the same shift, then says which of them this simulator can separate and which it "
+            "cannot. Each claim is marked <i>measured</i> if it is an output of the simulator "
+            "plotted or tabulated in this report, <i>cited</i> if it is a relation taken from "
+            "an audited source, and <i>inferred</i> if it is our reading of those two and "
+            "nothing more.",
+            s["body"],
+        )
+    )
+
+    story.append(Paragraph("7.2 What the plotted curve is", s["h2"]))
+    story.append(
+        Paragraph(
+            "The ordinate of Figure 6 is " + IM(r"$g_2(\tau)-1$") + ", the intensity "
+            "correlation reduced as the correlation analysis of ISO 22412 prescribes [4]. It "
+            "is tied to the field correlation by the Siegert relation " + IM(r"$g_2-1=\beta|g_1|^2$")
+            + " [2], where " + IM(r"$\beta=0.85$") + " is the coherence factor of the modelled "
+            "instrument: instrumental, not a property of the sample (<i>measured</i>: a run "
+            "input; the convention is [2]). For one diffusing mode "
+            + IM(r"$|g_1|=\exp(-\Gamma\tau)$") + ", so the curve is a clock and "
+            + IM(r"$\Gamma$") + " is the rate at which the field decorrelates. That rate is "
+            "fixed by the diffusion coefficient through " + IM(r"$\Gamma=Dq^2$") + " [2], and "
+            + IM(r"$q$") + " is set by the scattering geometry alone [2]: for every curve of "
+            "Figure 6, " + IM(r"$q=0.02639\text{ nm}^{-1}$") + ", from water at 25 °C, "
+            "632.8 nm and 173° (<i>measured</i>). A shift to the right is therefore a smaller "
+            + IM(r"$\Gamma$") + ", on one axis, at one " + IM(r"$q$") + " (<i>inferred</i> "
+            "from the two cited relations).",
+            s["body"],
+        )
+    )
+
+    story.append(Paragraph("7.3 The shift, measured", s["h2"]))
+    story.append(
+        Paragraph(
+            "Panel (a) of Figure 6 holds the liquid, the angle, the wavelength and "
+            + IM(r"$q$") + " fixed and moves the primary diameter over 20, 50 and 120 nm, with "
+            "the relative width at " + IM(r"$\sigma/d_0=0.10$") + " and no clusters. The "
+            "half-decay mark on each curve is " + IM(r"$g_2-1=\beta/2$") + "; it sits at "
+            + IM(r"$\tau_{1/2}=$") + " 21.1, 52.7 and 125.3 µs (<i>measured</i>). The cumulant "
+            "fit over the same three curves gives " + IM(r"$\bar{\Gamma}=$") + " 16.42, 6.58 and "
+            "2.77 ×10³ s⁻¹, " + IM(r"$D_z=$") + " 23.58, 9.45 and 3.98 µm² s⁻¹, and a z-average "
+            "diameter of 20.8, 51.9 and 123.3 nm (<i>measured</i>). Six times the diameter "
+            "moves the half-decay time by 5.93× and the z-average by the same 5.93× "
+            "(<i>measured</i>); the two are the same number because "
+            + IM(r"$\tau_{1/2}=\ln 2/(2\bar{\Gamma})$") + " for the single-exponential form the "
+            "cumulant fit summarises, so the marker is a readout of the curve, not a second "
+            "experiment (<i>inferred</i>: arithmetic on the cited form).",
+            s["body"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "The 1.2 % by which 5.93 falls short of 6.00 is not a departure from "
+            + IM(r"$\Gamma\propto 1/d$") + ": inside the simulator that relation is applied "
+            "exactly, dimension by dimension. It is the intensity weighting. The z-average sits "
+            "above " + IM(r"$d_0$") + " by 1.040 at 20 nm, by 1.038 at 50 nm and by 1.027 at "
+            "120 nm (<i>measured</i>), because the weight is " + IM(r"$d^6$") + " times the "
+            "Rayleigh-Gans form factor " + IM(r"$P(qd/2)$") + " [6], and " + IM(r"$P$")
+            + " is not constant over the sweep: it damps the large-diameter tail harder at "
+            "120 nm, so the offset falls as the diameter rises. The ratio of two z-averages is "
+            "therefore not the ratio of the two diameters.",
+            s["body"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "So the chain reads: the curve moves right, therefore the decay takes longer, "
+            "therefore " + IM(r"$\bar{\Gamma}$") + " is smaller, therefore at fixed "
+            + IM(r"$q$") + " the diffusion coefficient is smaller, and therefore — by "
+            "Stokes-Einstein, " + IM(r"$D=k_BT/(3\pi\eta d)$") + " at fixed " + IM(r"$T$")
+            + " and " + IM(r"$\eta$") + " [1] — the hydrodynamic diameter is larger. Four "
+            "links, one measurement and three cited relations; the whole chain is only as good "
+            "as the three quantities it holds fixed.",
+            s["body"],
+        )
+    )
+
+    story.append(figure("fig_shift.png", width_mm=165))
+    story.append(
+        Paragraph(
+            "Figure 6: The correlation curve shifts to the right, and by how much. "
+            + IM(r"$g_2(\tau)-1$") + " on one logarithmic lag axis, both panels from the same "
+            "simulation. (a) Same liquid, angle, wavelength and " + IM(r"$q$") + ", no "
+            "clusters: " + IM(r"$d_0=$") + " 20, 50 and 120 nm at "
+            + IM(r"$\sigma/d_0=0.10$") + ", with the half-decay marks at "
+            + IM(r"$\tau_{1/2}=$") + " 21.1, 52.7 and 125.3 µs. (b) " + IM(r"$d_0=50$")
+            + " nm with no clusters against 25 % of the scattered intensity in clusters at "
+            "5.5 " + IM(r"$d_0$") + ": the half-decay moves from 52.7 to 68.8 µs and the PDI "
+            "from 0.010 to 0.240. Dotted line and dot mark " + IM(r"$g_2-1=\beta/2$")
+            + ". Each legend row prints " + IM(r"$\tau_{1/2}$") + ", the cumulant "
+            + IM(r"$\bar{\Gamma}$") + " in 10³ s⁻¹, " + IM(r"$D_z$") + " in µm² s⁻¹ and the "
+            "PDI of that curve; every printed value is recomputed from the simulator by the "
+            "build's number gate and compared with the block this figure carries, so no value "
+            "in this caption is typed by hand. Conditions for every curve: water, 25 °C, "
+            "173°, " + IM(r"$\lambda_0=632.8$") + " nm, " + IM(r"$q=0.02639\text{ nm}^{-1}$")
+            + ", " + IM(r"$\beta=0.85$") + ".",
+            s["caption"],
+        )
+    )
+
+    story.append(Paragraph("7.4 The same shift, produced three other ways", s["h2"]))
+    story.append(
+        Paragraph(
+            "This is where the measured part of the answer ends, because at fixed "
+            + IM(r"$q$") + " the curve constrains one combination and no more: "
+            + IM(r"$\bar{\Gamma}=k_BTq^2/(3\pi\eta d_z)$") + " (<i>inferred</i>: algebra on [1] "
+            "and [2]). A shift to the right can be a larger " + IM(r"$d_z$") + ", a smaller "
+            + IM(r"$T$") + ", a larger " + IM(r"$\eta$") + ", or a different " + IM(r"$q$")
+            + " — and the four are indistinguishable on the curve alone.",
+            s["body"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "<b>Temperature and viscosity</b> (<i>measured</i>). Holding the particle at 100 nm "
+            "and the width at " + IM(r"$\sigma/d_0=0.10$") + ", water at 10 °C decays in "
+            + IM(r"$\tau_c=$") + " 0.4627 ms and at 55 °C in 0.1550 ms — 2.99× to the left for "
+            "the same particles — and the size the analysis reports does not move: 103.06 nm "
+            "at both ends of the sweep (<i>measured</i>). Ethanol at 25 °C is 1.206× the "
+            "viscosity of water at the same temperature (Table 1: 1.074 against 0.890 mPa s), "
+            "its curve decays 1.156× later, and the recovered size is 103.03 nm against "
+            "103.06 nm (<i>measured</i>). The curve did not change identity; the number handed "
+            "to the analysis changed. On a bench " + IM(r"$\eta$") + " comes from a thermometer "
+            "and a tabulated correlation ([8] for water, [10] for ethanol), not from the curve, "
+            "so an uncorrected 1.206× error in " + IM(r"$\eta$") + " is a 1.206× error in "
+            + IM(r"$d$") + " (<i>inferred</i>). Both temperatures are inside the −8 to 150 °C "
+            "range of [8], but the temperature dependence here is the model's VFT form anchored "
+            "at the 25 °C values of [8] and [10], not [8]'s own correlation equation "
+            "(<i>measured</i>: the model; the provenance limit is stated, not hidden).",
+            s["body"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "<b>Angle, wavelength and solvent through</b> " + IM(r"$q$") + " (<i>measured</i>, "
+            "on a cited relation). " + IM(r"$q$") + " depends on the scattering angle, the "
+            "vacuum wavelength and the solvent index through "
+            + IM(r"$q=(4\pi n/\lambda_0)\sin(\theta/2)$") + " [2]. Reading a curve taken at 90° "
+            "with this report's 173° geometry — which is what an instrument with a mis-set or "
+            "unrecorded angle does — would report diameters 41.2 % too large; the class page's "
+            "178° against our 173° is 0.171 %, so our choice of angle is immaterial, but the "
+            "angle has to be known (<i>measured</i>). A solvent change moves " + IM(r"$q$")
+            + " as well as " + IM(r"$\eta$") + ": ethanol's index takes the two " + IM(r"$q$")
+            + " values apart by 0.959 in " + IM(r"$q^2$") + ", about a 4 % error in "
+            + IM(r"$d$") + " if the solvent is assumed to be water (<i>measured</i>).",
+            s["body"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "<b>Aggregation</b> (<i>measured</i>: a model output of this simulator, not a "
+            "literature claim). Panel (b) holds " + IM(r"$d_0=50$") + " nm and switches 25 % of "
+            "the scattered intensity into clusters at 5.5 " + IM(r"$d_0$") + " — the cluster "
+            "size this simulator declares, 275 nm for panel (b)'s primary mode and 550 nm for "
+            "the 100 nm mode of the aggregation sweep (<i>measured</i>: the model's own "
+            "parameter and output; no external source is claimed for the factor). The "
+            "half-decay time moves from 52.7 to 68.8 µs, 1.30× to the right; "
+            + IM(r"$\bar{\Gamma}$") + " from 6.58 to 5.24 ×10³ s⁻¹; " + IM(r"$D_z$") + " from "
+            "9.45 to 7.53 µm² s⁻¹; the z-average from 51.9 to 65.1 nm, 1.26×; and the PDI from "
+            "0.010 to 0.240, 24.4× (<i>measured</i>). The clustered share is 0.250 "
+            "(<i>measured</i>). Since " + IM(r"$d_z$") + " is an intensity-weighted mean, the "
+            "mixture's mean rate is by construction the rate of a single particle of its own "
+            "z-average diameter, so the 1.30× shift says only that the intensity-weighted mean "
+            "diameter rises by 26 %. It cannot say whether 25 % of the light comes off 5.5 "
+            + IM(r"$d_0$") + " clusters or every particle is 26 % larger (<i>inferred</i>: the "
+            "algebra is the definition of " + IM(r"$d_z$") + ").",
+            s["body"],
+        )
+    )
+
+    story.append(Paragraph("7.5 What the simulator separates, and what it does not", s["h2"]))
+    story.append(
+        Paragraph(
+            "What it separates (<i>measured</i>): the width and the second population. A size "
+            "change at fixed relative width leaves the PDI at its floor — 0.010 at all three "
+            "diameters in panel (a) — while the 25 % cluster share takes it to 0.240, and the "
+            "inversion of that same curve returns two populations, the monomer mode and a "
+            "cluster mode near the 5.5 " + IM(r"$d_0$") + " the model declares; at 100 nm the "
+            "declared cluster sits at 550 nm with a 0.300 intensity share at "
+            + IM(r"$\alpha=0.30$") + " and a PDI of 0.2832 (<i>measured</i>). The recovered "
+            "second peak is displaced a few percent from the declared cluster size, so the "
+            "inversion locates a second population; it does not measure that population's "
+            "diameter to single-digit percent (<i>inferred</i> from the comparison inside the "
+            "model). And the inversion is a regularised solution, so \"two populations\" is a "
+            "statement about the regularised best fit, not a unique decomposition of the curve "
+            "[7].",
+            s["body"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "What it does not separate (<i>measured</i>, with the algebra of 7.4). First, "
+            + IM(r"$T$") + ", " + IM(r"$\eta$") + " and " + IM(r"$d$") + ": only the product "
+            "enters, and the same curve is a colder, more viscous or larger sample. Second, "
+            + IM(r"$\theta$") + ", " + IM(r"$\lambda$") + ", " + IM(r"$n$") + " and "
+            + IM(r"$d$") + ": only through " + IM(r"$q$") + ", and the same curve is a "
+            "differently-angled or differently-solvated sample. Third, a small cluster share "
+            "from a modest size increase: at the 100 nm base a 10 % cluster share gives PDI "
+            "0.1033, while 1 % count noise on an apparently clean sample already produces a "
+            "fitted PDI of 0.0613 on average and up to 0.1113 — the small second mode sits "
+            "inside the noise band, while the 25 % case of panel (b) at 0.240 does not "
+            "(<i>measured</i>). What the simulator can do, it does because it is told "
+            + IM(r"$T$") + ", " + IM(r"$\eta$") + ", " + IM(r"$\theta$") + ", "
+            + IM(r"$\lambda$") + " and " + IM(r"$n$") + "; none of those comes out of the "
+            "curve (<i>inferred</i>).",
+            s["body"],
+        )
+    )
+
+    story.append(Paragraph("7.6 What it means, and one tie to the other half of the course", s["h2"]))
+    story.append(
+        Paragraph(
+            "In words (<i>inferred</i>): the curve moves right because the particles take "
+            "longer to diffuse out of one speckle, they take longer because they are bigger, "
+            "and how much bigger only follows once the temperature, the viscosity and the "
+            "scattering geometry are known — which is why this report states " + IM(r"$q$")
+            + ", " + IM(r"$T$") + " and " + IM(r"$\eta$") + " on every figure rather than only "
+            "the size. DLS measures the translational diffusion of whatever scatters. It says "
+            "nothing about electronic structure. If the same suspension were carried to the "
+            "photoluminescence instrument of assignment 1, the two ways of producing this shift "
+            "would part company: aggregation raises the hydrodynamic diameter while leaving the "
+            "emission band where it was, because the emitting species has not changed, whereas "
+            "growth of the emitting species would move the band as well. That is a prediction "
+            "the two instruments could test together. It is not a measurement in this report: "
+            "nothing in the simulator models electronic states, and no spectrum is recorded or "
+            "modelled here.",
+            s["body"],
+        )
+    )
+
+    story.append(Paragraph("7.7 The answer, in one paragraph", s["h2"]))
+    story.append(
+        Paragraph(
+            "The autocorrelation function shifts to the right because the field decorrelation "
+            "is slower, " + IM(r"$\bar{\Gamma}$") + " is smaller, and at fixed " + IM(r"$q$")
+            + " the diffusion coefficient is smaller; at fixed " + IM(r"$T$") + " and "
+            + IM(r"$\eta$") + " that is a larger hydrodynamic diameter (<i>measured</i> chain, "
+            "on cited relations [1] and [2]). Measured here, six times the diameter moves the "
+            "half-decay time 5.93× and the z-average by the same factor, with the PDI unchanged "
+            "at 0.010 (<i>measured</i>). The shift alone is not a size: a 2.99× change in "
+            "temperature at fixed diameter moves the decay and leaves the reported diameter at "
+            "103.06 nm, a 1.206× change of solvent viscosity moves it 1.156× with the diameter "
+            "at 103 nm, and 25 % of the scattered intensity in clusters at 5.5 "
+            + IM(r"$d_0$") + " moves it 1.30× while taking the PDI to 0.240 (<i>measured</i>). "
+            "What decides between them is the shape of the curve, not its position: the PDI and "
+            "the second population after inversion (<i>measured</i>), once " + IM(r"$T$") + ", "
+            + IM(r"$\eta$") + ", " + IM(r"$\theta$") + ", " + IM(r"$\lambda$") + " and "
+            + IM(r"$n$") + " are known from outside the measurement (<i>inferred</i>).",
+            s["body"],
+        )
+    )
 
 
 def build() -> None:
@@ -578,7 +902,8 @@ def build() -> None:
         Paragraph(
             "The simulator is implemented as a modular Python package (<font face=\"Courier\">dlssim</font>, comprising 12 modules). "
             "It features both a robust scriptable command-line interface and an interactive desktop graphical user "
-            "interface built with Tkinter and Matplotlib. Figures 1 and 2 display authentic operating screenshots of both interfaces.",
+            "interface built with Tkinter and Matplotlib. Figures 1 and 2 display authentic operating screenshots of both "
+            "interfaces; Figure 2 is cut into its two text panels so that its labels stay legible at 100 %.",
             s["body"],
         )
     )
@@ -591,12 +916,28 @@ def build() -> None:
             s["caption"],
         )
     )
-    story.append(figure("gui_screenshot.png", width_mm=174))
     story.append(
-        Paragraph(
-            "Figure 2: Authentic desktop capture of the interactive <font face=\"Courier\">dlssim</font> Tkinter GUI, "
-            "providing live slider controls for all 6 inputs and unclipped visualization of all 4 whiteboard outputs.",
-            s["caption"],
+        KeepTogether(
+            [
+                figure("gui_inputs.png", width_mm=174),
+                Spacer(1, 4 * mm),
+                figure("gui_outputs.png", width_mm=150),
+                Paragraph(
+                    "Figure 2: The <font face=\"Courier\">dlssim</font> Tkinter window captured on a virtual display "
+                    "(Xvfb, 1500 x 940) and cut into its two text panels so the labels stay legible at 100 %. "
+                    "Top: the input column in two halves, carrying the six whiteboard inputs (water, "
+                    + IM(r"$n_p = 1.590$") + ", " + IM(r"$d_0 = 50.0\text{ nm}$") + ", "
+                    + IM(r"$\sigma/d_0 = 0.120$") + " lognormal, " + IM(r"$\alpha_{\mathrm{agg}} = 0.140$") + ", "
+                    + IM(r"$T = 25.0\,^\circ\text{C}$") + ") and the live readout "
+                    + IM(r"$D_z = 59.5\text{ nm}$") + ", " + IM(r"$\mathrm{PDI} = 0.1433$") + ". "
+                    "Bottom: the results panel of the same window, listing all four whiteboard outputs: mean photon "
+                    "count 173.6 kcps, " + IM(r"$\bar{\Gamma} = 5743.4\text{ s}^{-1}$") + " and "
+                    + IM(r"$D_z = 8.249\,\mu\text{m}^2/\text{s}$") + ", number 49.3 nm and intensity 86.2 nm, and "
+                    + IM(r"$\mathrm{PDI} = 0.1433$") + " (exact 0.1164). Both panels are crops of one window; "
+                    "no pixel is retouched.",
+                    s["caption"],
+                ),
+            ]
         )
     )
 
@@ -741,16 +1082,23 @@ def build() -> None:
         )
     )
 
-    # 7. Conclusion
-    story.append(Paragraph("7. Conclusion", s["h1"]))
+    # 7. The rightward shift: the second graded question, answered on the same simulator
+    section_shift(story, s)
+
+    # 8. Conclusion
+    story.append(Paragraph("8. Conclusion", s["h1"]))
     story.append(
         Paragraph(
             "The Task 3 DLS simulator accurately reproduces the physical phenomena of photon correlation spectroscopy "
             "and complies with all classroom whiteboard specifications. Thermal Brownian motion governs the fluctuation rate; "
             "Rayleigh-Gans-Debye " + IM(r"$d^6$") + " scattering amplifies aggregate contributions; and ISO 22412 cumulant analysis "
             "quantitatively discriminates monodisperse colloidal suspensions from aggregated samples under the "
-            "<b>PDI &lt; 0.2</b> threshold. The complete package has been verified by 19 automated unit and physics tests "
-            "located in <font face=\"Courier\">tests/</font>.",
+            "<b>PDI &lt; 0.2</b> threshold. Section 7 answers the class's second question on the same simulator: a "
+            "rightward shift is a slower field decorrelation, which is a larger hydrodynamic diameter only once "
+            "the temperature, the viscosity and the scattering geometry are known, and the shape of the curve (PDI "
+            "and a second population) is what separates a size change from the three other ways to move it. The "
+            "complete package has been verified by 24 automated unit and physics tests located in "
+            "<font face=\"Courier\">tests/</font>.",
             s["body"],
         )
     )

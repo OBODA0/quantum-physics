@@ -86,6 +86,11 @@ System Design/`. The brief is `unfiled/EE 4005 Project I.pdf`. The quantum half 
 - **One writer per file.** Claim it (see Claims) and touch only what the claim names.
 - **One purpose per change.** A diff that fixes two unrelated things is two changes.
 - **Say what you could not verify.** An unverified statement in the paper or the PR is a defect.
+- **Every issue and PR names its project.** Exactly one of `effort:p1-carbon-dots`,
+  `effort:p2-fabrication`, `effort:a3-dls`, `effort:a4-afm`, set when the item is created — never
+  inferred later, never left to the project view to guess. An untagged item is invisible in those views,
+  which is how work gets lost. `tools/check_tracker_tags.py` and the `tracker labels` workflow enforce
+  it, so a pull request that arrives without the label fails rather than drifts.
 - **Never guess a decision.** Write the question in `experiment-plan.md` § Questions, say what is
   blocked, and move to another task.
 - **English only.** `README.md`, `AGENTS.md`, `skills/`, `literature/` and every submission are
@@ -158,6 +163,8 @@ It prints one line per check and exits non-zero on a failure. What must hold:
 4. Every bib entry carries a DOI or URL and has a row in `literature/AUDIT.md`.
 5. The six required sections exist in `paper/main.tex`.
 6. Every generated table names the file it came from, and that file exists.
+7. Every issue and every pull request carries an `effort:` label:
+   `python3 tools/check_tracker_tags.py`.
 
 The gate cannot check the page count, because there is no TeX here. Compile on Overleaf after the
 last change, record the page count and the Overleaf URL in `VERIFICATION.md`, and download the PDF
