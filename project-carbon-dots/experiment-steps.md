@@ -96,10 +96,19 @@ optimum, and the paper must say so rather than claim it.
 
 **Per tube:** 1.100 mL juice mix + 0.4975 mL water + **0.4025 mL ammonia stock, 31.5 % w/w**.
 
+**Check the juice mix before you start.** Four tubes need 4 × 1.100 = **4.4 mL**, and the mix separates
+and settles, so confirm the container holds **at least 5 mL** and swirl it hard. If it does not, make
+fresh: **6.0 mL strained lemon + 0.6 mL strained onion**, 10:1, strained through the same paper —
+6.6 mL gives margin for what the sieve holds.
+
+**0.4025 mL is not a volume you can deliver.** A 1 mL syringe graduates at 0.01 mL, so the target is
+**0.40 mL**; the 0.0025 mL you cannot see is **0.6 %** of the dose and does not break the match. Write
+the volume you actually delivered, not the one computed.
+
 Add the ammonia **last**, in a thin stream, stirring, **window open, gloves and goggles on**. Never
 add it to the undiluted juice. Swirl the juice mix before every portion — it separates within minutes.
 
-**Four tubes draw 4 × 0.4025 = 1.61 mL of stock.** C0 drew none.
+**Four tubes draw 4 × 0.40 = 1.60 mL of stock; the computed figure is 1.61.** C0 drew none.
 
 If the stock's assay is not 31.5 % w/w, the volume changes and the charge is no longer matched:
 **record the assay printed on the bottle** and recompute before charging.
@@ -110,13 +119,16 @@ If the stock's assay is not 31.5 % w/w, the volume changes and the charge is no 
 never a cold steel sink. A 4 mL tube cools in a few minutes, not ten.
 
 **Work up:**
-1. Add **3.5 mL of water** — after the cool, never before.
-2. Scrape the solid off the wall and the base with a **silicone** tool. **Never metal.**
+1. Add **2.0 mL of water** — after the cool, never before — and scrape the solid off the wall and the
+   base with a **silicone** tool. **Never metal.**
+2. Add the remaining **1.5 mL** so the total is 3.5 mL. **3.5 mL does not go into a 4 mL tube in one
+   pour with the residue still in it** — two goes, and cap and invert *gently*; do not shake to a froth.
 3. Pour it all through **a quarter of a coffee filter, pre-wetted with 0.5 mL of water**, into a
    **mug** — not into the tube. Drain 3–5 min. **Never press or squeeze** the filter.
-4. Draw the filtrate with the 5 mL syringe, **needle off**, from the top, leaving the last
-   millimetre. **The syringe never takes slurry.**
-5. Back into the cleaned, labelled tube. Cap. Fridge at 4 °C, dark.
+4. Draw the filtrate from the top, leaving the last millimetre, with **whatever you actually have** — a
+   1 mL syringe, a pipette, or a slow pour straight from the mug. **Record which you used.** The syringe
+   was the plan and there is no 5 mL one, so this step must not be written as if there is.
+5. Back into the cleaned, labelled tube. Cap. Fridge at 4 °C, dark. **The syringe never takes slurry.**
 
 **Expect about 2.6–2.9 mL, not 3.7 mL.** 3.5 mL in, less roughly 0.15 mL held by the cake and 0.6 mL
 by the paper. Both of those are estimates, not measurements — **write the volume you actually
