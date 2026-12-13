@@ -78,35 +78,54 @@ def test_antistokes_boltzmann_and_nu4_ratio() -> None:
 
 
 def test_rayleigh_line_and_notch_filter_suppression() -> None:
-    """Rayleigh line at 0 cm^-1 must be suppressed by ~OD 6 while Raman bands pass."""
+    """Rayleigh line at 0 cm^-1: T(0) ~ 1.2e-6, T(200) > 0.998."""
     t_zero = float(notch_filter_transmission(np.array([0.0]))[0])
+    t_200 = float(notch_filter_transmission(np.array([200.0]))[0])
     t_window = notch_filter_transmission(np.linspace(200.0, 3500.0, 200))
-    assert t_zero < 1.0e-5
+    assert 1.0e-6 <= t_zero <= 1.5e-6
+    assert t_200 > 0.998
     assert float(np.min(t_window)) > 0.998
 
     res = simulate_raman(RamanInputs(layers=1, vacancy_pct=0.2, temperature_k=300.0))
     idx_zero = int(np.argmin(np.abs(res.full_shift_cm1)))
     assert res.full_unfiltered[idx_zero] > 1.0e4
-    assert res.full_filtered[idx_zero] < res.full_unfiltered[idx_zero] * 1.0e-5
+    assert res.full_filtered[idx_zero] < res.full_unfiltered[idx_zero] * 2.0e-6
     # Signed delta_lambda spans negative (anti-Stokes) through 0 to positive (Stokes)
     assert float(res.full_delta_lambda_nm.min()) < -50.0
     assert float(res.full_delta_lambda_nm.max()) > 50.0
 
 
 def test_pristine_monolayer_signature() -> None:
-    """Pristine 1L graphene at 532 nm: sharp 2D, I_2D/I_G > 2, D not detectable."""
+    """Pristine 1L graphene at 532 nm: sharp 2D, I_2D/I_G > 2, D/D' not detectable."""
     res = simulate_raman(RamanInputs(layers=1, vacancy_pct=0.0, impurity_pct=0.0))
     m = res.metrics
     assert m.stage == "Pristine"
     assert m.metrics_source == "noise-free model components"
     assert math.isinf(m.l_d_nm)
-    assert m.i_d_i_g == 0.0
+    assert m.i_d_i_g is None
+    assert m.i_dp_i_g is None
     assert m.omega_d_cm1 is None
+    assert m.omega_dp_cm1 is None
     assert m.i_d_i_dp is None
-    assert m.i_2d_i_g > 2.0
+    assert m.i_2d_i_g is not None and m.i_2d_i_g > 2.0
     assert m.fwhm_2d_cm1 is not None and 22.0 <= m.fwhm_2d_cm1 <= 30.0
     assert m.omega_g_cm1 is not None and 1585.0 <= m.omega_g_cm1 <= 1589.0
     assert m.omega_2d_cm1 is not None and 2670.0 <= m.omega_2d_cm1 <= 2686.0
+
+
+@pytest.mark.parametrize("noise_level", [0.005, 0.02, 0.05])
+def test_pristine_noisy_no_false_d_or_dp_detection(noise_level: float) -> None:
+    """Pristine graphene under noise must never report false D or D' detections."""
+    for seed in range(25):
+        res = simulate_raman(
+            RamanInputs(layers=1, noise_level=noise_level, seed=seed)
+        )
+        m = res.metrics
+        assert m.omega_d_cm1 is None
+        assert m.omega_dp_cm1 is None
+        assert m.i_d_i_g is None
+        assert m.i_dp_i_g is None
+        assert m.i_d_i_dp is None
 
 
 def test_layer_count_trends_1_to_10_monotonic_fwhm() -> None:
@@ -158,12 +177,13 @@ def test_lucchese_stage1_to_stage2_turnover_and_detectability() -> None:
     pcts = [0.0, 0.05, 0.25, 1.0, 4.0, 10.0]
     res_list = [simulate_raman(RamanInputs(layers=1, vacancy_pct=p)) for p in pcts]
     ratios = [r.metrics.i_d_i_g for r in res_list]
-    assert ratios[0] == 0.0
-    assert ratios[2] > ratios[1] > ratios[0]
+    assert ratios[0] is None
+    assert ratios[2] > ratios[1] > 0.0
     assert ratios[2] > ratios[3] > ratios[4] > ratios[5]
     # At 10% vacancy, 2D band is below detectability threshold
     assert res_list[-1].metrics.omega_2d_cm1 is None
     assert res_list[-1].metrics.fwhm_2d_cm1 is None
+    assert res_list[-1].metrics.i_2d_i_g is None
 
 
 def test_vacancy_vs_large_impurity_and_footprint_sensitivity() -> None:
@@ -262,8 +282,13 @@ def test_cli_export_csv_and_plot(tmp_path: pathlib.Path) -> None:
             str(png_path),
         ]
     )
+    signed_csv = tmp_path / "spec_signed.csv"
     assert rc == 0
     assert csv_path.exists() and csv_path.stat().st_size > 10_000
+    assert signed_csv.exists() and signed_csv.stat().st_size > 10_000
+    signed_text = signed_csv.read_text(encoding="utf-8")
+    assert "signed_raman_shift_cm1" in signed_text
+    assert "-3500.0000" in signed_text
     assert png_path.exists() and png_path.stat().st_size > 10_000
 
 

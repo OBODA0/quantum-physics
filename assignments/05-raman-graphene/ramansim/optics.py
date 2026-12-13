@@ -151,15 +151,14 @@ def antistokes_to_stokes_ratio(
 
 def notch_filter_transmission(
     shift_cm1: np.ndarray,
-    cutoff_cm1: float = 135.0,
-    edge_width_cm1: float = 10.0,
+    cutoff_cm1: float = 140.0,
+    edge_width_cm1: float = 9.0,
     optical_density: float = 6.0,
 ) -> np.ndarray:
     """Symmetric Rayleigh-blocking notch filter transmission curve in (0, 1].
 
-    Blocks elastic Rayleigh scatter at 0 cm^-1 by ~OD 6 (~10^-6 transmission)
-    while transmitting >99.8% for |Delta_nu| >= 200 cm^-1 (both Stokes and
-    anti-Stokes sides).
+    With cutoff=140 cm^-1, edge_width=9 cm^-1, and OD=6: T(0) ~ 1.18e-6
+    and T(200 cm^-1) ~ 0.9987 (>99.8%) on both Stokes and anti-Stokes sides.
     """
     floor = 10.0 ** (-float(optical_density))
     x = (np.abs(np.asarray(shift_cm1, dtype=float)) - cutoff_cm1) / edge_width_cm1

@@ -10,7 +10,7 @@ from tkinter import filedialog, messagebox, ttk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 from matplotlib.figure import Figure
 
-from .cli import export_csv
+from .cli import export_csv, export_signed_csv
 from .optics import DEFAULT_LASER_NM, DEFAULT_TEMP_K, stokes_delta_lambda_nm
 from .plot import plot_raman_dashboard
 from .spectrum import RamanInputs, RamanResult, simulate_raman
@@ -277,6 +277,8 @@ class RamanApp(tk.Tk):
 
         m = self.result.metrics
         ld_str = "inf" if math.isinf(m.l_d_nm) else f"{m.l_d_nm:.2f} nm"
+        i2d_s = "not detectable" if m.i_2d_i_g is None else f"{m.i_2d_i_g:.3f}"
+        id_s = "not detectable" if m.i_d_i_g is None else f"{m.i_d_i_g:.3f}"
         id_idp = "not detectable" if m.i_d_i_dp is None else f"{m.i_d_i_dp:.2f}"
         w_g = "not detectable" if m.omega_g_cm1 is None else f"{m.omega_g_cm1:.1f} cm^-1"
         w_2d = "not detectable" if m.omega_2d_cm1 is None else f"{m.omega_2d_cm1:.1f} cm^-1"
@@ -284,7 +286,7 @@ class RamanApp(tk.Tk):
         dlam_1k = float(stokes_delta_lambda_nm(lam, 1000.0))
         text = (
             f"Regime  : {m.stage}\n"
-            f"I_2D/I_G: {m.i_2d_i_g:.3f} | I_D/I_G: {m.i_d_i_g:.3f}\n"
+            f"I_2D/I_G: {i2d_s} | I_D/I_G: {id_s}\n"
             f"I_D/I_D': {id_idp}\n"
             f"omega_G : {w_g}\n"
             f"omega_2D: {w_2d}\n"
@@ -312,8 +314,13 @@ class RamanApp(tk.Tk):
             defaultextension=".csv", filetypes=[("CSV table", "*.csv")]
         )
         if path:
-            export_csv(self.result, pathlib.Path(path))
-            messagebox.showinfo("Saved", f"Saved spectrum CSV to:\n{path}")
+            out_p = pathlib.Path(path)
+            export_csv(self.result, out_p)
+            signed_p = out_p.with_name(f"{out_p.stem}_signed{out_p.suffix}")
+            export_signed_csv(self.result, signed_p)
+            messagebox.showinfo(
+                "Saved", f"Saved Stokes & signed CSVs:\n{out_p}\n{signed_p}"
+            )
 
 
 def launch_gui(

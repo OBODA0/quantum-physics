@@ -77,9 +77,9 @@ class BandMetrics:
     omega_d_dp_cm1: float | None
     fwhm_g_cm1: float | None
     fwhm_2d_cm1: float | None
-    i_2d_i_g: float
-    i_d_i_g: float
-    i_dp_i_g: float
+    i_2d_i_g: float | None
+    i_d_i_g: float | None
+    i_dp_i_g: float | None
     i_d_i_dp: float | None
     i_as_i_s_g: float
     l_d_nm: float
@@ -289,8 +289,13 @@ def simulate_raman(inputs: RamanInputs) -> RamanResult:
     full_unfiltered = full_stokes + full_antistokes + full_rayleigh
     full_filtered = full_unfiltered * full_filt
 
-    # Metric extraction with explicit detectability threshold
+    # Model-assisted detectability: require both measured and noise-free peaks
+    # to exceed threshold (prevents false D/D' triggers from G-tail or noise).
     g_peak_clean = float(np.max(components["G"]))
+    d_peak_clean = float(np.max(components["D"]))
+    dp_peak_clean = float(np.max(components["D'"]))
+    two_d_peak_clean = float(np.max(components["2D"]))
+    ddp_peak_clean = float(np.max(components["D+D'"]))
     detect_thresh = max(DETECT_RATIO_MIN * g_peak_clean, DETECT_SNR_MIN * noise_sigma)
 
     if inputs.noise_level > 0.0:
@@ -307,10 +312,10 @@ def simulate_raman(inputs: RamanInputs) -> RamanResult:
     else:
         metrics_source = "noise-free model components"
         g_peak = g_peak_clean
-        d_peak = float(np.max(components["D"]))
-        dp_peak = float(np.max(components["D'"]))
-        two_d_peak = float(np.max(components["2D"]))
-        ddp_peak = float(np.max(components["D+D'"]))
+        d_peak = d_peak_clean
+        dp_peak = dp_peak_clean
+        two_d_peak = two_d_peak_clean
+        ddp_peak = ddp_peak_clean
         omega_g_m = omega_g_model
         omega_d_m = defect.omega_d_cm1
         omega_dp_m = defect.omega_dp_cm1
@@ -319,11 +324,11 @@ def simulate_raman(inputs: RamanInputs) -> RamanResult:
         fwhm_g_val = measure_fwhm(shift, components["G"])
         fwhm_2d_val = measure_fwhm(shift, components["2D"])
 
-    det_g = g_peak >= detect_thresh
-    det_d = d_peak >= detect_thresh
-    det_dp = dp_peak >= detect_thresh
-    det_2d = two_d_peak >= detect_thresh
-    det_ddp = ddp_peak >= detect_thresh
+    det_g = g_peak >= detect_thresh and g_peak_clean >= detect_thresh
+    det_d = d_peak >= detect_thresh and d_peak_clean >= detect_thresh
+    det_dp = dp_peak >= detect_thresh and dp_peak_clean >= detect_thresh
+    det_2d = two_d_peak >= detect_thresh and two_d_peak_clean >= detect_thresh
+    det_ddp = ddp_peak >= detect_thresh and ddp_peak_clean >= detect_thresh
 
     omega_g_out = omega_g_m if det_g else None
     omega_d_out = omega_d_m if det_d else None
@@ -333,9 +338,9 @@ def simulate_raman(inputs: RamanInputs) -> RamanResult:
     fwhm_g_out = fwhm_g_val if det_g else None
     fwhm_2d_out = fwhm_2d_val if det_2d else None
 
-    i_2d_i_g = (two_d_peak / g_peak) if (det_g and det_2d) else 0.0
-    i_d_i_g = (d_peak / g_peak) if (det_g and det_d) else 0.0
-    i_dp_i_g = (dp_peak / g_peak) if (det_g and det_dp) else 0.0
+    i_2d_i_g = (two_d_peak / g_peak) if (det_g and det_2d) else None
+    i_d_i_g = (d_peak / g_peak) if (det_g and det_d) else None
+    i_dp_i_g = (dp_peak / g_peak) if (det_g and det_dp) else None
     i_d_i_dp = (d_peak / dp_peak) if (det_d and det_dp) else None
 
     i_as_i_s_g = float(

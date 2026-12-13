@@ -33,6 +33,7 @@ from ramansim import (
     SUPPORTED_LASERS_NM,
     RamanInputs,
     laser_energy_ev,
+    notch_filter_transmission,
     simulate_raman,
     whiteboard_verification,
 )
@@ -456,6 +457,8 @@ def build_report() -> None:
     story.append(Spacer(1, 3))
     r300_g = simulate_raman(RamanInputs(layers=1, laser_nm=532.0, temperature_k=300.0)).metrics
     r600_g = simulate_raman(RamanInputs(layers=1, laser_nm=532.0, temperature_k=600.0)).metrics
+    t_zero = float(notch_filter_transmission(0.0))
+    t_200 = float(notch_filter_transmission(200.0))
     story.append(
         Paragraph(
             "<b>Whiteboard Numerical Check.</b> At "
@@ -468,9 +471,10 @@ def build_report() -> None:
             f"At 532 nm, the G-band thermal ratio rises from "
             f"<b>{r300_g.i_as_i_s_g:.3e}</b> at 300 K to <b>{r600_g.i_as_i_s_g:.3e}</b> at 600 K. "
             "Because the elastic Rayleigh line at 0 cm<sup>-1</sup> is modeled at 10<sup>5</sup> "
-            "times the G-band peak (phenomenological ratio), an OD-6 notch filter (~10<sup>-6</sup> "
-            "transmission at 0 cm<sup>-1</sup>, &gt;99.8% for |shift| &gt;= 200 cm<sup>-1</sup>) "
-            "is required to reveal the Raman bands (Figures 2 and 3).",
+            "times the G-band peak (phenomenological ratio), a symmetric OD-6 notch filter "
+            f"(cutoff = 140 cm<sup>-1</sup>, edge width = 9 cm<sup>-1</sup>, giving "
+            f"<i>T</i>(0) = <b>{t_zero:.2e}</b> and <i>T</i>(200 cm<sup>-1</sup>) = "
+            f"<b>{t_200 * 100.0:.2f}%</b>) is required to reveal the Raman bands (Figures 2 and 3).",
             st["body"],
         )
     )
@@ -620,10 +624,10 @@ def build_report() -> None:
                 f"{ip:.2f}%",
                 f"{m4.l_d_nm:.2f}",
                 f"{m1.l_d_nm:.2f}",
-                f"{m4.i_d_i_g:.2f}",
-                f"{m1.i_d_i_g:.2f}",
-                f"{m4.i_2d_i_g:.2f}",
-                f"{m1.i_2d_i_g:.2f}",
+                _fmt_opt(m4.i_d_i_g, ".2f"),
+                _fmt_opt(m1.i_d_i_g, ".2f"),
+                _fmt_opt(m4.i_2d_i_g, ".2f"),
+                _fmt_opt(m1.i_2d_i_g, ".2f"),
             ]
         )
     story.append(
@@ -660,16 +664,16 @@ def build_report() -> None:
     story.append(
         Paragraph(
             "<b>Requirements:</b> Python &gt;= 3.10 with <b>numpy &gt;= 1.26</b>, "
-            "<b>scipy &gt;= 1.11</b>, <b>matplotlib &gt;= 3.8</b>, and standard-library "
-            "<b>tkinter</b> (plus <b>pytest</b>, <b>reportlab</b>, <b>pypdf</b>, "
-            "<b>pillow</b>, and <b>pymupdf</b> for testing and PDF generation).",
+            "<b>matplotlib &gt;= 3.8</b>, and standard-library <b>tkinter</b> "
+            "(plus <b>pytest</b>, <b>reportlab</b>, <b>pypdf</b>, <b>pillow</b>, and "
+            "<b>pymupdf</b> for testing and PDF generation).",
             st["body"],
         )
     )
     usage_cmd = (
         "cd assignments/05-raman-graphene\n"
         "py -m ramansim --layers 1 --vacancy-pct 0.2 --laser-nm 500 --whiteboard-check\n"
-        "py -m ramansim --layers 1 --vacancy-pct 0.2 --signed-dlambda --log-scale --save-plot out.png\n"
+        "py -m ramansim --layers 1 --vacancy-pct 0.2 --signed-dlambda --log-scale --export-csv out.csv\n"
         "py -m ramansim --gui\n"
         "py -m pytest -v"
     )
@@ -677,13 +681,17 @@ def build_report() -> None:
     story.append(Spacer(1, 3))
     story.append(
         Paragraph(
-            "<b>Detectability &amp; Metric Extraction:</b> Any band whose peak height falls "
-            "below max(2% of G peak, 3 x noise_sigma) is reported as <b>not detectable</b> "
-            "(Python None) rather than printing a spurious position or width. When "
-            "noise_level = 0, reported metrics are exact <i>noise-free model values</i>; when "
-            "noise_level &gt; 0, peak positions and heights are extracted directly from the "
-            "<i>total (noisy) spectrum</i> in local band windows and labeled accordingly. "
-            "Figures 4 and 5 show live Windows captures taken via Win32 PrintWindow.",
+            "<b>Detectability &amp; Metric Extraction:</b> Band detectability is "
+            "<i>model-assisted</i>: a band is counted as detected only if both its measured "
+            "peak and its noise-free component peak are &gt;= max(2% of G peak, 3 x noise_sigma). "
+            "Undetectable bands report <b>not detectable</b> (Python None) for positions, widths, "
+            "and intensity ratios rather than 0.00. When noise_level = 0, reported metrics are "
+            "exact <i>noise-free model values</i>; when noise_level &gt; 0, peak positions and "
+            "heights are extracted from the <i>total (noisy) spectrum</i> in local windows while "
+            "FWHM values remain taken from the noise-free components. Exporting CSV via "
+            "--export-csv writes both the Stokes spectrum and the full signed anti-Stokes + "
+            "Rayleigh + Stokes spectrum (&lt;stem&gt;_signed.csv). Figures 4 and 5 show live "
+            "Windows captures taken via Win32 PrintWindow.",
             st["body"],
         )
     )
@@ -723,7 +731,7 @@ def build_report() -> None:
                 _fmt_opt(m.fwhm_g_cm1, ".2f"),
                 _fmt_opt(m.omega_2d_cm1, ".1f"),
                 _fmt_opt(m.fwhm_2d_cm1, ".1f"),
-                f"{m.i_2d_i_g:.2f}",
+                _fmt_opt(m.i_2d_i_g, ".2f"),
                 _fmt_opt(m.delta_lambda_g_nm, ".2f"),
                 _fmt_opt(m.delta_lambda_2d_nm, ".2f"),
             ]
@@ -777,11 +785,11 @@ def build_report() -> None:
                 f"{vp:.2f}%",
                 ld_s,
                 m.stage.replace(" (Low-disorder)", " (Low)").replace(" (High-disorder)", " (High)"),
-                f"{m.i_d_i_g:.2f}",
+                _fmt_opt(m.i_d_i_g, ".2f"),
                 _fmt_opt(m.i_d_i_dp, ".2f"),
                 _fmt_opt(m.omega_g_cm1, ".1f"),
                 _fmt_opt(m.omega_2d_cm1, ".1f"),
-                f"{m.i_2d_i_g:.2f}",
+                _fmt_opt(m.i_2d_i_g, ".2f"),
             ]
         )
     story.append(
@@ -790,7 +798,7 @@ def build_report() -> None:
                 _styled_table(
                     ["Vacancy", "L_D (nm)", "Regime", "I_D/I_G", "I_D/I_D'", "w_G", "w_2D", "I_2D/I_G"],
                     vac_rows,
-                    [17 * mm, 16 * mm, 37 * mm, 16 * mm, 21 * mm, 17 * mm, 27 * mm, 21 * mm],
+                    [16 * mm, 15 * mm, 33 * mm, 21 * mm, 21 * mm, 16 * mm, 28 * mm, 22 * mm],
                     st,
                     left_cols={2},
                 ),
@@ -830,12 +838,12 @@ def build_report() -> None:
         cmp_rows.append(
             [
                 label,
-                f"{m.i_d_i_g:.2f}",
-                f"{m.i_dp_i_g:.2f}",
+                _fmt_opt(m.i_d_i_g, ".2f"),
+                _fmt_opt(m.i_dp_i_g, ".2f"),
                 _fmt_opt(m.i_d_i_dp, ".2f"),
                 _fmt_opt(m.omega_g_cm1, ".1f"),
                 _fmt_opt(m.fwhm_g_cm1, ".1f"),
-                f"{m.i_2d_i_g:.2f}",
+                _fmt_opt(m.i_2d_i_g, ".2f"),
             ]
         )
     story.append(
@@ -890,8 +898,8 @@ def build_report() -> None:
                 f"{ip:.2f}%",
                 _fmt_opt(m.omega_g_cm1, ".1f"),
                 _fmt_opt(m.omega_2d_cm1, ".1f"),
-                f"{m.i_d_i_g:.2f}",
-                f"{m.i_2d_i_g:.2f}",
+                _fmt_opt(m.i_d_i_g, ".2f"),
+                _fmt_opt(m.i_2d_i_g, ".2f"),
             ]
         )
     story.append(
@@ -947,7 +955,7 @@ def build_report() -> None:
                 _fmt_opt(m.omega_d_cm1, ".1f"),
                 _fmt_opt(m.omega_g_cm1, ".1f"),
                 _fmt_opt(m.omega_2d_cm1, ".1f"),
-                f"{m.i_d_i_g:.2f}",
+                _fmt_opt(m.i_d_i_g, ".2f"),
                 _fmt_opt(m.delta_lambda_2d_nm, ".2f", " nm"),
             ]
         )
@@ -984,11 +992,12 @@ def build_report() -> None:
     pytest_txt = PYTEST_OUT.read_text(encoding="utf-8").strip()
     story.append(
         Paragraph(
-            "Twenty-four automated pytest checks verify exact Stokes and anti-Stokes optical "
+            "Twenty-seven automated pytest checks verify exact Stokes and anti-Stokes optical "
             "conversions, Boltzmann thermal ratios, OD-6 Rayleigh filter suppression, "
-            "monotonic 1L-10L FWHM_2D growth, Lucchese Stage 1 -> Stage 2 turnover, constant "
-            "C_S across lasers, detectability reporting, m_imp sensitivity, CLI/GUI plotting, "
-            "and 94-character source/test formatting:",
+            "pristine noisy non-detection of D and D', monotonic 1L-10L FWHM_2D growth, "
+            "Lucchese Stage 1 -> Stage 2 turnover, constant C_S across lasers, detectability "
+            "reporting, m_imp sensitivity, CLI/GUI plotting, signed CSV export, and "
+            "94-character source/test formatting:",
             st["body"],
         )
     )
@@ -1041,7 +1050,7 @@ def build_report() -> None:
             "reproduces the full whiteboard optical chain — including elastic Rayleigh scatter, "
             "OD-6 notch filtering, signed wavelength shifts Delta_lambda for both Stokes and "
             "anti-Stokes bands, combined 3-factor parameter sweeps, and explicit detectability "
-            "limits — backed by 24 passing automated tests and live CLI/GUI interfaces.",
+            "limits — backed by 27 passing automated tests and live CLI/GUI interfaces.",
             st["body"],
         )
     )

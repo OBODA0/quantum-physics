@@ -44,9 +44,9 @@ def format_summary(result: RamanResult) -> str:
         f"  D' band    : omega_D' = {_fmt_band(m.omega_dp_cm1, '7.2f', ' cm^-1')}",
         f"  D+D' band  : omega    = {_fmt_band(m.omega_d_dp_cm1, '7.2f', ' cm^-1')}",
         "--------------------------------------------------------",
-        f"  I_2D / I_G : {m.i_2d_i_g:.4f}",
-        f"  I_D  / I_G : {m.i_d_i_g:.4f}",
-        f"  I_D' / I_G : {m.i_dp_i_g:.4f}",
+        f"  I_2D / I_G : {_fmt_band(m.i_2d_i_g, '.4f')}",
+        f"  I_D  / I_G : {_fmt_band(m.i_d_i_g, '.4f')}",
+        f"  I_D' / I_G : {_fmt_band(m.i_dp_i_g, '.4f')}",
         f"  I_D  / I_D': {id_idp_str}",
         f"  I_AS / I_S : {m.i_as_i_s_g:.4e} (G band at {inp.temperature_k:.1f} K)",
         "========================================================",
@@ -84,6 +84,34 @@ def export_csv(result: RamanResult, path: pathlib.Path) -> None:
                     f"{result.components['D\''][idx]:.6f}",
                     f"{result.components['2D'][idx]:.6f}",
                     f"{result.components['D+D\''][idx]:.6f}",
+                ]
+            )
+
+
+def export_signed_csv(result: RamanResult, path: pathlib.Path) -> None:
+    """Write full signed anti-Stokes + Rayleigh + Stokes spectrum to CSV."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(
+            [
+                "signed_raman_shift_cm1",
+                "wavelength_nm",
+                "delta_lambda_nm",
+                "unfiltered_intensity",
+                "filtered_intensity",
+                "rayleigh_intensity",
+            ]
+        )
+        for idx in range(len(result.full_shift_cm1)):
+            writer.writerow(
+                [
+                    f"{result.full_shift_cm1[idx]:.4f}",
+                    f"{result.full_wavelength_nm[idx]:.6f}",
+                    f"{result.full_delta_lambda_nm[idx]:.6f}",
+                    f"{result.full_unfiltered[idx]:.6e}",
+                    f"{result.full_filtered[idx]:.6e}",
+                    f"{result.full_rayleigh[idx]:.6e}",
                 ]
             )
 
@@ -226,7 +254,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.export_csv is not None:
         export_csv(result, args.export_csv)
-        print(f"Saved CSV: {args.export_csv}")
+        signed_path = args.export_csv.with_name(
+            f"{args.export_csv.stem}_signed{args.export_csv.suffix}"
+        )
+        export_signed_csv(result, signed_path)
+        print(f"Saved Stokes CSV: {args.export_csv}")
+        print(f"Saved Signed CSV: {signed_path}")
 
     if args.save_plot is not None:
         import matplotlib

@@ -260,7 +260,7 @@ def make_fig3_vacancy_lucchese() -> None:
     l_colors = {500.0: "#dc2626", 532.0: "#059669", 632.8: "#2563eb"}
     for lam, col in l_colors.items():
         id_ig = [
-            simulate_raman(RamanInputs(layers=1, vacancy_pct=float(p), laser_nm=lam)).metrics.i_d_i_g
+            simulate_raman(RamanInputs(layers=1, vacancy_pct=float(p), laser_nm=lam)).metrics.i_d_i_g or 0.0
             for p in pct_grid
         ]
         ax2.semilogx(pct_grid, id_ig, lw=1.9, color=col, label=rf"$\lambda_0 = {lam:.1f}$ nm")
@@ -313,20 +313,21 @@ def make_fig4_vacancy_vs_impurity() -> None:
     # Panel C: m_imp = 4 (cluster footprint) vs m_imp = 1 (single-site counting)
     p_grid = np.geomspace(0.01, 10.0, 120)
     id_m4 = [
-        simulate_raman(RamanInputs(layers=1, impurity_pct=float(p), impurity_footprint_sites=4.0)).metrics.i_d_i_g
+        simulate_raman(RamanInputs(layers=1, impurity_pct=float(p), impurity_footprint_sites=4.0)).metrics.i_d_i_g or 0.0
         for p in p_grid
     ]
     id_m1 = [
-        simulate_raman(RamanInputs(layers=1, impurity_pct=float(p), impurity_footprint_sites=1.0)).metrics.i_d_i_g
+        simulate_raman(RamanInputs(layers=1, impurity_pct=float(p), impurity_footprint_sites=1.0)).metrics.i_d_i_g or 0.0
         for p in p_grid
     ]
     ax3.semilogx(p_grid, id_m4, color="#2563eb", lw=1.9, label=r"$m_{\mathrm{imp}}=4$ (default cluster)")
     ax3.semilogx(p_grid, id_m1, color="#d97706", lw=1.9, ls="--", label=r"$m_{\mathrm{imp}}=1$ (single-site)")
+    ax3.set_ylim(0.0, max(max(id_m4), max(id_m1)) * 1.38)
     ax3.set_xlabel("Large impurity percentage (%)", fontsize=8.8)
     ax3.set_ylabel(r"$I_D / I_G$ peak ratio", fontsize=8.8)
     ax3.set_title(r"Impurity Definition ($m_{\mathrm{imp}}$ Sensitivity)", fontsize=9.3)
     ax3.grid(True, which="both", ls="--", alpha=0.35)
-    ax3.legend(loc="upper right", fontsize=7.3, framealpha=0.92)
+    ax3.legend(loc="upper right", fontsize=7.3, framealpha=0.95)
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig4_vacancy_vs_impurity.png", dpi=DPI, bbox_inches="tight")
@@ -351,8 +352,10 @@ def make_fig5_combined_heatmaps() -> None:
                 mat_wg[i, j] = m.omega_g_cm1
             if m.omega_2d_cm1 is not None:
                 mat_w2d[i, j] = m.omega_2d_cm1
-            mat_id[i, j] = m.i_d_i_g
-            mat_i2d[i, j] = m.i_2d_i_g
+            if m.i_d_i_g is not None:
+                mat_id[i, j] = m.i_d_i_g
+            if m.i_2d_i_g is not None:
+                mat_i2d[i, j] = m.i_2d_i_g
 
     fig, axes = plt.subplots(2, 2, figsize=(10.6, 6.2), dpi=DPI)
     panels = [
@@ -396,8 +399,9 @@ def make_fig5_combined_heatmaps() -> None:
                 m_wg[i, j] = m.omega_g_cm1
             if m.omega_2d_cm1 is not None:
                 m_w2d[i, j] = m.omega_2d_cm1
-            m_id[i, j] = m.i_d_i_g
-            m_i2d[i, j] = m.i_2d_i_g
+            m_id[i, j] = m.i_d_i_g if m.i_d_i_g is not None else 0.0
+            if m.i_2d_i_g is not None:
+                m_i2d[i, j] = m.i_2d_i_g
 
     fig2, axes2 = plt.subplots(2, 2, figsize=(10.6, 6.2), dpi=DPI)
     panels2 = [

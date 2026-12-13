@@ -263,15 +263,17 @@ def plot_raman_dashboard(
     ax_2d.legend(loc="upper left", fontsize=7.6, framealpha=0.9)
 
     ld_str = "inf" if math.isinf(m.l_d_nm) else f"{m.l_d_nm:.2f} nm"
-    id_idp_str = "N/A" if m.i_d_i_dp is None else f"{m.i_d_i_dp:.2f}"
+    i2d_str = _fmt_opt(m.i_2d_i_g, ".2f")
+    id_str = _fmt_opt(m.i_d_i_g, ".2f")
+    id_idp_str = _fmt_opt(m.i_d_i_dp, ".2f")
     stokes_g = (
         f"{float(raman_shift_to_stokes_nm(laser, m.omega_g_cm1)):.1f}nm"
         if m.omega_g_cm1 is not None
-        else "N/A"
+        else "not detectable"
     )
     summary = (
         f"{m.stage}\n"
-        f"I_2D/I_G={m.i_2d_i_g:.2f} | I_D/I_G={m.i_d_i_g:.2f}\n"
+        f"I_2D/I_G={i2d_str} | I_D/I_G={id_str}\n"
         f"I_D/I_D'={id_idp_str} | L_D={ld_str}\n"
         f"w_G={_fmt_opt(m.omega_g_cm1)}, w_2D={_fmt_opt(m.omega_2d_cm1)}\n"
         f"FWHM_2D={_fmt_opt(m.fwhm_2d_cm1)} | lam'_G={stokes_g}"
