@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\Mert\AppData\Local\Python\pythoncore-3.14-64\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Mert\projects\quantum-physics\assignments\05-raman-graphene
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 21 items
+
+tests/test_ramansim.py::test_whiteboard_optical_conversion_exact PASSED  [  4%]
+tests/test_ramansim.py::test_stokes_round_trip_conversion[500.0] PASSED  [  9%]
+tests/test_ramansim.py::test_stokes_round_trip_conversion[514.5] PASSED  [ 14%]
+tests/test_ramansim.py::test_stokes_round_trip_conversion[532.0] PASSED  [ 19%]
+tests/test_ramansim.py::test_stokes_round_trip_conversion[632.8] PASSED  [ 23%]
+tests/test_ramansim.py::test_notch_filter_blocks_rayleigh_and_passes_raman_window PASSED [ 28%]
+tests/test_ramansim.py::test_pristine_monolayer_signature PASSED         [ 33%]
+tests/test_ramansim.py::test_layer_count_trends_1_to_10 PASSED           [ 38%]
+tests/test_ramansim.py::test_laser_dispersion_and_cancado_scaling PASSED [ 42%]
+tests/test_ramansim.py::test_lucchese_stage1_to_stage2_turnover PASSED   [ 47%]
+tests/test_ramansim.py::test_vacancy_vs_large_impurity_discrimination PASSED [ 52%]
+tests/test_ramansim.py::test_invalid_inputs_raise_value_error[kwargs0] PASSED [ 57%]
+tests/test_ramansim.py::test_invalid_inputs_raise_value_error[kwargs1] PASSED [ 61%]
+tests/test_ramansim.py::test_invalid_inputs_raise_value_error[kwargs2] PASSED [ 66%]
+tests/test_ramansim.py::test_invalid_inputs_raise_value_error[kwargs3] PASSED [ 71%]
+tests/test_ramansim.py::test_invalid_inputs_raise_value_error[kwargs4] PASSED [ 76%]
+tests/test_ramansim.py::test_invalid_inputs_raise_value_error[kwargs5] PASSED [ 80%]
+tests/test_ramansim.py::test_invalid_inputs_raise_value_error[kwargs6] PASSED [ 85%]
+tests/test_ramansim.py::test_noise_reproducibility_and_plotting PASSED   [ 90%]
+tests/test_ramansim.py::test_cli_export_csv_and_plot PASSED              [ 95%]
+tests/test_ramansim.py::test_package_source_line_length_limit PASSED     [100%]
+
+============================= 21 passed in 2.85s ==============================

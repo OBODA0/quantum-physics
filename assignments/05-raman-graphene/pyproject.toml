@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ramansim"
+version = "0.1.0"
+description = "Graphene Raman Spectroscopy Simulator (1-10 layers, vacancy & large impurity defects)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "reportlab>=4.0", "pypdf>=4.0", "pillow>=10.0"]
+
+[tool.setuptools.packages.find]
+include = ["ramansim*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
