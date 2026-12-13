@@ -128,6 +128,26 @@ def test_pristine_noisy_no_false_d_or_dp_detection(noise_level: float) -> None:
         assert m.i_d_i_dp is None
 
 
+@pytest.mark.parametrize("vacancy_pct", [0.25, 1.0, 3.0])
+@pytest.mark.parametrize("noise_level", [0.005, 0.02, 0.05])
+def test_noisy_template_id_idp_matches_noisefree_within_5pct(
+    vacancy_pct: float, noise_level: float
+) -> None:
+    """Median noisy template-projected I_D/I_D' stays within 5% of noise-free."""
+    ref = simulate_raman(RamanInputs(layers=1, vacancy_pct=vacancy_pct)).metrics.i_d_i_dp
+    assert ref is not None
+    vals = []
+    for seed in range(60):
+        m = simulate_raman(
+            RamanInputs(layers=1, vacancy_pct=vacancy_pct, noise_level=noise_level, seed=seed)
+        ).metrics
+        if m.i_d_i_dp is not None:
+            vals.append(m.i_d_i_dp)
+    assert len(vals) >= 30
+    median_val = float(np.median(vals))
+    assert abs(median_val - ref) / ref <= 0.05
+
+
 def test_layer_count_trends_1_to_10_monotonic_fwhm() -> None:
     """Across 1-10L: I_2D/I_G drops, omega_G redshifts, FWHM_2D grows monotonically."""
     results = [simulate_raman(RamanInputs(layers=n)) for n in range(1, 11)]

@@ -205,17 +205,26 @@ def _eval_stokes_bands(
     }
 
 
-def _window_peak(
-    x: np.ndarray, y: np.ndarray, center: float, half_span: float
-) -> tuple[float, float]:
-    """Return (peak_position, peak_height) inside [center-half_span, center+half_span]."""
-    mask = (x >= center - half_span) & (x <= center + half_span)
-    if not np.any(mask):
-        return center, 0.0
-    sub_x = x[mask]
-    sub_y = y[mask]
-    idx = int(np.argmax(sub_y))
-    return float(sub_x[idx]), float(sub_y[idx])
+def _template_amplitude(
+    intensity: np.ndarray,
+    clean_intensity: np.ndarray,
+    component: np.ndarray,
+) -> float:
+    """Estimate band height from noisy spectrum via template projection.
+
+    Subtracts all other noise-free components from the noisy total spectrum
+    and projects the residual onto the unit-peak band template.
+    """
+    comp_max = float(np.max(component))
+    if comp_max <= 0.0:
+        return 0.0
+    other_sum = clean_intensity - component
+    residual = intensity - other_sum
+    template = component / comp_max
+    denom = float(np.dot(template, template))
+    if denom <= 0.0:
+        return 0.0
+    return max(0.0, float(np.dot(residual, template)) / denom)
 
 
 def simulate_raman(inputs: RamanInputs) -> RamanResult:
@@ -298,17 +307,22 @@ def simulate_raman(inputs: RamanInputs) -> RamanResult:
     ddp_peak_clean = float(np.max(components["D+D'"]))
     detect_thresh = max(DETECT_RATIO_MIN * g_peak_clean, DETECT_SNR_MIN * noise_sigma)
 
+    # Positions and widths are reported as noise-free model values in all modes.
+    omega_g_m = omega_g_model
+    omega_d_m = defect.omega_d_cm1
+    omega_dp_m = defect.omega_dp_cm1
+    omega_2d_m = float(shift[int(np.argmax(components["2D"]))])
+    omega_ddp_m = defect.omega_d_dp_cm1
+    fwhm_g_val = measure_fwhm(shift, components["G"])
+    fwhm_2d_val = measure_fwhm(shift, components["2D"])
+
     if inputs.noise_level > 0.0:
         metrics_source = "total (noisy) spectrum"
-        omega_g_m, g_peak = _window_peak(shift, intensity, omega_g_model, 25.0)
-        omega_d_m, d_peak = _window_peak(shift, intensity, defect.omega_d_cm1, 45.0)
-        omega_dp_m, dp_peak = _window_peak(shift, intensity, defect.omega_dp_cm1, 18.0)
-        omega_2d_m, two_d_peak = _window_peak(
-            shift, intensity, float(shift[int(np.argmax(components["2D"]))]), 75.0
-        )
-        omega_ddp_m, ddp_peak = _window_peak(shift, intensity, defect.omega_d_dp_cm1, 60.0)
-        fwhm_g_val = measure_fwhm(shift, components["G"])
-        fwhm_2d_val = measure_fwhm(shift, components["2D"])
+        g_peak = _template_amplitude(intensity, clean_intensity, components["G"])
+        d_peak = _template_amplitude(intensity, clean_intensity, components["D"])
+        dp_peak = _template_amplitude(intensity, clean_intensity, components["D'"])
+        two_d_peak = _template_amplitude(intensity, clean_intensity, components["2D"])
+        ddp_peak = _template_amplitude(intensity, clean_intensity, components["D+D'"])
     else:
         metrics_source = "noise-free model components"
         g_peak = g_peak_clean
@@ -316,13 +330,6 @@ def simulate_raman(inputs: RamanInputs) -> RamanResult:
         dp_peak = dp_peak_clean
         two_d_peak = two_d_peak_clean
         ddp_peak = ddp_peak_clean
-        omega_g_m = omega_g_model
-        omega_d_m = defect.omega_d_cm1
-        omega_dp_m = defect.omega_dp_cm1
-        omega_2d_m = float(shift[int(np.argmax(components["2D"]))])
-        omega_ddp_m = defect.omega_d_dp_cm1
-        fwhm_g_val = measure_fwhm(shift, components["G"])
-        fwhm_2d_val = measure_fwhm(shift, components["2D"])
 
     det_g = g_peak >= detect_thresh and g_peak_clean >= detect_thresh
     det_d = d_peak >= detect_thresh and d_peak_clean >= detect_thresh

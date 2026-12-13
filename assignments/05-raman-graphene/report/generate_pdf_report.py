@@ -659,7 +659,6 @@ def build_report() -> None:
     )
 
     # 4. Software Architecture, Requirements & Usage
-    story.append(PageBreak())
     story.append(Paragraph("4. Software Architecture, Requirements &amp; Usage", st["h1"]))
     story.append(
         Paragraph(
@@ -683,15 +682,21 @@ def build_report() -> None:
         Paragraph(
             "<b>Detectability &amp; Metric Extraction:</b> Band detectability is "
             "<i>model-assisted</i>: a band is counted as detected only if both its measured "
-            "peak and its noise-free component peak are &gt;= max(2% of G peak, 3 x noise_sigma). "
-            "Undetectable bands report <b>not detectable</b> (Python None) for positions, widths, "
-            "and intensity ratios rather than 0.00. When noise_level = 0, reported metrics are "
-            "exact <i>noise-free model values</i>; when noise_level &gt; 0, peak positions and "
-            "heights are extracted from the <i>total (noisy) spectrum</i> in local windows while "
-            "FWHM values remain taken from the noise-free components. Exporting CSV via "
-            "--export-csv writes both the Stokes spectrum and the full signed anti-Stokes + "
-            "Rayleigh + Stokes spectrum (&lt;stem&gt;_signed.csv). Figures 4 and 5 show live "
-            "Windows captures taken via Win32 PrintWindow.",
+            "amplitude and its noise-free component peak are &gt;= max(2% of G peak, "
+            "3 x noise_sigma). Undetectable bands report <b>not detectable</b> (Python None) "
+            "for positions, widths, and intensity ratios rather than 0.00. When "
+            "noise_level = 0, reported metrics are exact <i>noise-free model values</i>. "
+            "When noise_level &gt; 0, band heights and ratios are estimated from the "
+            "<i>total (noisy) spectrum</i> by matched-filter template projection — for each "
+            "band <i>b</i>, the other noise-free components are subtracted to form a residual "
+            "<i>r</i>, which is projected onto the unit-peak template "
+            "<i>t</i> = component<sub><i>b</i></sub> / max(component<sub><i>b</i></sub>) as "
+            "amplitude = (<i>r</i> &middot; <i>t</i>) / (<i>t</i> &middot; <i>t</i>), "
+            "preventing the G-band wing from biasing D' — while band positions and FWHM "
+            "values are reported as noise-free model values. Exporting CSV via --export-csv "
+            "writes both the Stokes spectrum and the full signed anti-Stokes + Rayleigh + "
+            "Stokes spectrum (&lt;stem&gt;_signed.csv). Figures 4 and 5 show live Windows "
+            "captures taken via Win32 PrintWindow.",
             st["body"],
         )
     )
@@ -822,7 +827,6 @@ def build_report() -> None:
     )
 
     # 5.3 Vacancy vs Large Impurity
-    story.append(PageBreak())
     story.append(Paragraph("5.3 Vacancy vs. Large Impurity &amp; Footprint Sensitivity", st["h2"]))
     cmp_cases = [
         ("Pristine 1L", 0.0, 0.0),
@@ -876,7 +880,6 @@ def build_report() -> None:
     )
 
     # 5.4 Combined sweeps (Layers x Vacancy x Impurity)
-    story.append(Paragraph("5.4 Combined Sweeps: Layers (1-10) x Vacancy x Large Impurity", st["h2"]))
     comb_cases = [
         (1, 0.0, 0.0),
         (1, 0.25, 0.25),
@@ -905,6 +908,7 @@ def build_report() -> None:
     story.append(
         KeepTogether(
             [
+                Paragraph("5.4 Combined Sweeps: Layers (1-10) x Vacancy x Large Impurity", st["h2"]),
                 _styled_table(
                     ["Layers", "Vacancy", "Impurity", "w_G (cm^-1)", "w_2D (cm^-1)", "I_D/I_G", "I_2D/I_G"],
                     comb_rows,
@@ -992,19 +996,19 @@ def build_report() -> None:
     pytest_txt = PYTEST_OUT.read_text(encoding="utf-8").strip()
     story.append(
         Paragraph(
-            "Twenty-seven automated pytest checks verify exact Stokes and anti-Stokes optical "
+            "Thirty-six automated pytest checks verify exact Stokes and anti-Stokes optical "
             "conversions, Boltzmann thermal ratios, OD-6 Rayleigh filter suppression, "
-            "pristine noisy non-detection of D and D', monotonic 1L-10L FWHM_2D growth, "
-            "Lucchese Stage 1 -> Stage 2 turnover, constant C_S across lasers, detectability "
-            "reporting, m_imp sensitivity, CLI/GUI plotting, signed CSV export, and "
-            "94-character source/test formatting:",
+            "pristine noisy non-detection of D and D', noisy template-projected I_D/I_D' "
+            "accuracy within 5% of noise-free values across 0.25-3% vacancy and 0.005-0.05 "
+            "noise, monotonic 1L-10L FWHM_2D growth, Lucchese Stage 1 -> Stage 2 turnover, "
+            "constant C_S across lasers, detectability reporting, m_imp sensitivity, CLI/GUI "
+            "plotting, signed CSV export, and 94-character source/test formatting:",
             st["body"],
         )
     )
     story.append(Preformatted(pytest_txt, st["code"], maxLineLength=94))
 
     # 7. Discussion & Model Limitations
-    story.append(PageBreak())
     story.append(Paragraph("7. Discussion &amp; Model Limitations", st["h1"]))
     story.append(
         Paragraph(
@@ -1050,7 +1054,7 @@ def build_report() -> None:
             "reproduces the full whiteboard optical chain — including elastic Rayleigh scatter, "
             "OD-6 notch filtering, signed wavelength shifts Delta_lambda for both Stokes and "
             "anti-Stokes bands, combined 3-factor parameter sweeps, and explicit detectability "
-            "limits — backed by 27 passing automated tests and live CLI/GUI interfaces.",
+            "limits — backed by 36 passing automated tests and live CLI/GUI interfaces.",
             st["body"],
         )
     )
