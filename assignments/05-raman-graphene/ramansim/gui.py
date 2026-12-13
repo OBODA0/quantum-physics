@@ -73,7 +73,7 @@ class RamanApp(tk.Tk):
         sub = tk.Label(
             left,
             text="AB-stacked graphene (1-10L) | Vacancy & Large Impurity",
-            font=("Segoe UI", 8.5),
+            font=("Segoe UI", 9),
             bg="#f8fafc",
             fg="#475569",
         )
@@ -145,21 +145,26 @@ class RamanApp(tk.Tk):
         presets_card.pack(fill=tk.X, pady=(0, 8))
 
         presets = [
-            ("Pristine 1L (532 nm)", 1, 0.0, 0.0, 532.0),
-            ("Bilayer 2L (532 nm)", 2, 0.0, 0.0, 532.0),
-            ("Graphite-like 10L", 10, 0.0, 0.0, 532.0),
-            ("Vacancy Stage 1 (0.2%)", 1, 0.2, 0.0, 532.0),
-            ("Vacancy Stage 2 (3.0%)", 1, 3.0, 0.0, 532.0),
-            ("Large Impurity (2.0%)", 1, 0.0, 2.0, 532.0),
-            ("Whiteboard (500 nm, 1L)", 1, 0.2, 0.0, 500.0),
+            ("Pristine 1L", 1, 0.0, 0.0, 532.0),
+            ("Bilayer 2L", 2, 0.0, 0.0, 532.0),
+            ("Graphite 10L", 10, 0.0, 0.0, 532.0),
+            ("Vac S1 (0.2%)", 1, 0.2, 0.0, 532.0),
+            ("Vac S2 (3.0%)", 1, 3.0, 0.0, 532.0),
+            ("Impurity (2%)", 1, 0.0, 2.0, 532.0),
+            ("Board 500 nm", 1, 0.2, 0.0, 500.0),
+            ("Mixed 0.2/0.2", 1, 0.2, 0.2, 532.0),
         ]
-        for label, lay, vac, imp, lam in presets:
+        presets_grid = tk.Frame(presets_card, bg="#ffffff")
+        presets_grid.pack(fill=tk.X)
+        presets_grid.columnconfigure(0, weight=1)
+        presets_grid.columnconfigure(1, weight=1)
+        for idx, (label, lay, vac, imp, lam) in enumerate(presets):
             btn = ttk.Button(
-                presets_card,
+                presets_grid,
                 text=label,
                 command=lambda l=lay, v=vac, i=imp, w=lam: self._apply_preset(l, v, i, w),
             )
-            btn.pack(fill=tk.X, pady=1.5)
+            btn.grid(row=idx // 2, column=idx % 2, sticky="ew", padx=2, pady=2)
 
         # Live readout panel
         readout_card = ttk.LabelFrame(
@@ -172,7 +177,7 @@ class RamanApp(tk.Tk):
             text="",
             justify=tk.LEFT,
             anchor="nw",
-            font=("Consolas", 8.8),
+            font=("Consolas", 9),
             bg="#dcfce7",
             fg="#0f172a",
             padx=8,

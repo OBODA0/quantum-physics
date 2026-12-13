@@ -95,13 +95,13 @@ def plot_raman_dashboard(result: RamanResult, fig: Figure | None = None) -> Figu
                 color=BAND_COLORS[label],
             )
 
-    ax_full.legend(loc="upper left", fontsize=7.8, ncol=3, framealpha=0.88)
+    ax_full.legend(loc="upper right", fontsize=7.6, ncol=2, framealpha=0.9)
     title_str = (
-        f"Graphene Raman Spectrum — {inp.layers}L Bernal | "
-        f"Vacancy: {inp.vacancy_pct:.2f}% | Large Impurity: {inp.impurity_pct:.2f}% | "
-        f"$\\lambda_0$ = {inp.laser_nm:.1f} nm"
+        f"Graphene Raman ({inp.layers}L Bernal) | "
+        f"Vac: {inp.vacancy_pct:.2f}% | Imp: {inp.impurity_pct:.2f}% | "
+        f"$\\lambda_0$={inp.laser_nm:.1f} nm"
     )
-    fig.suptitle(title_str, fontsize=10.8, fontweight="bold", y=0.985)
+    fig.suptitle(title_str, fontsize=9.8, fontweight="bold", y=0.985)
 
     # Bottom-left: D, G, D' zoom
     mask_dg = (x >= 1180.0) & (x <= 1740.0)
@@ -140,38 +140,34 @@ def plot_raman_dashboard(result: RamanResult, fig: Figure | None = None) -> Figu
                 label=name,
             )
     ax_2d.set_xlim(2520.0, 3080.0)
-    ax_2d.set_ylim(0.0, max(float(y[mask_2d].max()), 0.5) * 1.24)
+    ax_2d.set_ylim(0.0, max(float(y[mask_2d].max()), 0.5) * 1.42)
     ax_2d.set_xlabel(r"Raman shift ($\mathrm{cm}^{-1}$)", fontsize=9.0)
     ax_2d.set_ylabel("Intensity (arb. units)", fontsize=9.0)
     ax_2d.set_title("2D / D+D' Region (Layer Count & Disorder)", fontsize=9.5)
     ax_2d.grid(True, ls="--", alpha=0.35)
-    ax_2d.legend(loc="upper left", fontsize=8.0, framealpha=0.88)
+    ax_2d.legend(loc="upper left", fontsize=7.8, framealpha=0.9)
 
     ld_str = "inf" if math.isinf(m.l_d_nm) else f"{m.l_d_nm:.2f} nm"
     id_idp_str = "N/A" if m.i_d_i_dp <= 0.0 else f"{m.i_d_i_dp:.2f}"
     stokes_g = float(raman_shift_to_stokes_nm(laser, m.omega_g_cm1))
     summary = (
-        f"Stage: {m.stage}\n"
-        f"I_2D / I_G = {m.i_2d_i_g:.2f}\n"
-        f"I_D / I_G  = {m.i_d_i_g:.2f}\n"
-        f"I_D / I_D' = {id_idp_str}\n"
-        f"w_G  = {m.omega_g_cm1:.1f} cm^-1\n"
-        f"w_2D = {m.omega_2d_cm1:.1f} cm^-1\n"
-        f"FWHM_2D = {m.fwhm_2d_cm1:.1f} cm^-1\n"
-        f"L_D = {ld_str}\n"
-        f"lam'_G = {stokes_g:.2f} nm"
+        f"{m.stage}\n"
+        f"I_2D/I_G={m.i_2d_i_g:.2f} | I_D/I_G={m.i_d_i_g:.2f}\n"
+        f"I_D/I_D'={id_idp_str} | L_D={ld_str}\n"
+        f"w_G={m.omega_g_cm1:.1f}, w_2D={m.omega_2d_cm1:.1f}\n"
+        f"FWHM_2D={m.fwhm_2d_cm1:.1f} | lam'_G={stokes_g:.1f}nm"
     )
     ax_2d.text(
+        0.98,
         0.97,
-        0.96,
         summary,
         transform=ax_2d.transAxes,
         ha="right",
         va="top",
-        fontsize=7.6,
+        fontsize=6.9,
         family="monospace",
         bbox=dict(
-            boxstyle="round,pad=0.38",
+            boxstyle="round,pad=0.30",
             facecolor="#dcfce7",
             edgecolor="#16a34a",
             alpha=0.92,

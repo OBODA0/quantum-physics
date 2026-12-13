@@ -1,7 +1,7 @@
 """Vacancy and large-impurity defect physics for graphene Raman spectroscopy.
 
 Implements the Lucchese et al. (Carbon 2010) Stage 1 -> Stage 2 disorder model
-with Cançado et al. (Nano Lett. 2011) laser-energy scaling and Eckmann et al.
+with Cancado et al. (Nano Lett. 2011) laser-energy scaling and Eckmann et al.
 (Nano Lett. 2012) defect-type discrimination via I_D / I_D'.
 
 Phenomenological mappings (impurity cluster footprint, G-band shift/broadening
@@ -114,7 +114,7 @@ def compute_defect_response(
 
     e_l = laser_energy_ev(laser_nm)
     delta_e = e_l - E_REF_EV
-    # Cançado et al. (Nano Lett. 2011) E_L^(-4) scaling of D-band cross-section
+    # Cancado et al. (Nano Lett. 2011) E_L^(-4) scaling of D-band cross-section
     energy_scale = (E_LUCCHESE_EV / e_l) ** 4
 
     # Areal defect densities (nm^-2)
