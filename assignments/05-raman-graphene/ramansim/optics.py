@@ -1,11 +1,11 @@
-"""Optical chain conversions and Rayleigh filter model for Raman spectroscopy.
+"""Optical chain conversions, anti-Stokes ratio, and Rayleigh filter model.
 
-Implements the exact wavenumber-to-wavelength Stokes relations shown on the
-Assignment 5 whiteboard:
+Implements the exact wavenumber-to-wavelength relations from the Assignment 5
+whiteboard for both Stokes (+Delta_nu) and anti-Stokes (-Delta_nu) scattering:
     k_0 = 2 * pi / lambda_0
-    k'  = k_0 - Delta_k = 2 * pi * (1/lambda_0 - Delta_nu_tilde)
-    lambda' = (1/lambda_0 - Delta_nu_tilde)^(-1)
-    Delta_lambda = lambda' - lambda_0
+    Stokes      : lambda_S  = (1/lambda_0 - dnu)^(-1), dlambda > 0
+    Anti-Stokes : lambda_AS = (1/lambda_0 + dnu)^(-1), dlambda < 0
+    I_AS / I_S  = ((nu0 + dnu)/(nu0 - dnu))^4 * exp(-h * c * dnu / (k_B * T))
 """
 
 from __future__ import annotations
@@ -17,10 +17,14 @@ import numpy as np
 # Exact SI / CODATA 2018 constants
 PLANCK_H_J_S = 6.62607015e-34
 SPEED_OF_LIGHT_M_S = 2.99792458e8
+SPEED_OF_LIGHT_CM_S = SPEED_OF_LIGHT_M_S * 100.0
 ELEMENTARY_CHARGE_C = 1.602176634e-19
+BOLTZMANN_KB_J_K = 1.380649e-23
 HC_EV_NM = (PLANCK_H_J_S * SPEED_OF_LIGHT_M_S / ELEMENTARY_CHARGE_C) * 1.0e9
+HC_OVER_KB_CM_K = (PLANCK_H_J_S * SPEED_OF_LIGHT_CM_S) / BOLTZMANN_KB_J_K
 
 DEFAULT_LASER_NM = 532.0
+DEFAULT_TEMP_K = 300.0
 SUPPORTED_LASERS_NM = (500.0, 514.5, 532.0, 632.8)
 RAMAN_MIN_CM1 = 200.0
 RAMAN_MAX_CM1 = 3500.0
@@ -52,39 +56,62 @@ def raman_shift_to_stokes_nm(
     laser_nm: float,
     shift_cm1: float | np.ndarray,
 ) -> float | np.ndarray:
-    """Compute Stokes-scattered wavelength lambda' (nm) from Raman shift (cm^-1).
+    """Compute scattered wavelength lambda' (nm) from signed Raman shift (cm^-1).
 
-    Uses lambda' = (10^7 / lambda_0 - Delta_nu_tilde)^(-1) * 10^7.
+    Positive shift_cm1 gives Stokes (lambda' > lambda_0); negative shift_cm1
+    gives anti-Stokes (lambda' < lambda_0); zero gives Rayleigh (lambda' = lambda_0).
     """
     if laser_nm <= 0.0:
         raise ValueError("laser_nm must be positive")
     nu0_cm1 = 1.0e7 / float(laser_nm)
     shift_arr = np.asarray(shift_cm1, dtype=float)
-    nu_stokes = nu0_cm1 - shift_arr
-    if np.any(nu_stokes <= 0.0):
+    nu_scattered = nu0_cm1 - shift_arr
+    if np.any(nu_scattered <= 0.0):
         raise ValueError("Raman shift exceeds excitation wavenumber")
-    stokes_nm = 1.0e7 / nu_stokes
+    scattered_nm = 1.0e7 / nu_scattered
     if np.ndim(shift_cm1) == 0:
-        return float(stokes_nm)
-    return stokes_nm
+        return float(scattered_nm)
+    return scattered_nm
+
+
+def raman_shift_to_antistokes_nm(
+    laser_nm: float,
+    shift_cm1: float | np.ndarray,
+) -> float | np.ndarray:
+    """Compute anti-Stokes wavelength lambda_AS = (1/lambda_0 + dnu)^(-1) (nm).
+
+    Takes positive Raman shift magnitude dnu (cm^-1).
+    """
+    return raman_shift_to_stokes_nm(laser_nm, -np.asarray(shift_cm1, dtype=float))
 
 
 def stokes_delta_lambda_nm(
     laser_nm: float,
     shift_cm1: float | np.ndarray,
 ) -> float | np.ndarray:
-    """Compute Stokes wavelength shift Delta_lambda = lambda' - lambda_0 (nm)."""
-    stokes = raman_shift_to_stokes_nm(laser_nm, shift_cm1)
+    """Compute signed wavelength shift Delta_lambda = lambda' - lambda_0 (nm).
+
+    Positive for Stokes (shift_cm1 > 0), negative for anti-Stokes (shift_cm1 < 0).
+    """
+    scattered = raman_shift_to_stokes_nm(laser_nm, shift_cm1)
     if np.ndim(shift_cm1) == 0:
-        return float(stokes) - float(laser_nm)
-    return np.asarray(stokes, dtype=float) - float(laser_nm)
+        return float(scattered) - float(laser_nm)
+    return np.asarray(scattered, dtype=float) - float(laser_nm)
+
+
+def antistokes_delta_lambda_nm(
+    laser_nm: float,
+    shift_cm1: float | np.ndarray,
+) -> float | np.ndarray:
+    """Compute anti-Stokes wavelength shift lambda_AS - lambda_0 (< 0) in nm."""
+    return stokes_delta_lambda_nm(laser_nm, -np.asarray(shift_cm1, dtype=float))
 
 
 def stokes_nm_to_raman_shift(
     laser_nm: float,
     stokes_nm: float | np.ndarray,
 ) -> float | np.ndarray:
-    """Inverse conversion from Stokes wavelength lambda' (nm) to Raman shift."""
+    """Inverse conversion from scattered wavelength lambda' (nm) to signed shift."""
     if laser_nm <= 0.0:
         raise ValueError("laser_nm must be positive")
     stokes_arr = np.asarray(stokes_nm, dtype=float)
@@ -96,19 +123,49 @@ def stokes_nm_to_raman_shift(
     return shift
 
 
+def antistokes_to_stokes_ratio(
+    laser_nm: float,
+    shift_cm1: float | np.ndarray,
+    temperature_k: float = DEFAULT_TEMP_K,
+) -> float | np.ndarray:
+    """Thermal anti-Stokes to Stokes intensity ratio I_AS / I_S.
+
+    Uses I_AS/I_S = ((nu0 + dnu)/(nu0 - dnu))^4 * exp(-h*c*dnu / (k_B*T))
+    for positive Raman shift dnu (cm^-1) and absolute temperature T (K).
+    """
+    if laser_nm <= 0.0:
+        raise ValueError("laser_nm must be positive")
+    if temperature_k <= 0.0:
+        raise ValueError("temperature_k must be positive")
+    nu0 = 1.0e7 / float(laser_nm)
+    dnu = np.asarray(shift_cm1, dtype=float)
+    if np.any(dnu < 0.0) or np.any(dnu >= nu0):
+        raise ValueError("shift_cm1 must satisfy 0 <= shift_cm1 < nu0")
+    freq_factor = ((nu0 + dnu) / (nu0 - dnu)) ** 4
+    boltz = np.exp(-HC_OVER_KB_CM_K * dnu / float(temperature_k))
+    ratio = freq_factor * boltz
+    if np.ndim(shift_cm1) == 0:
+        return float(ratio)
+    return ratio
+
+
 def notch_filter_transmission(
     shift_cm1: np.ndarray,
-    cutoff_cm1: float = 110.0,
-    edge_width_cm1: float = 18.0,
+    cutoff_cm1: float = 135.0,
+    edge_width_cm1: float = 10.0,
+    optical_density: float = 6.0,
 ) -> np.ndarray:
-    """Smooth Rayleigh-blocking edge/notch filter transmission curve in [0, 1].
+    """Symmetric Rayleigh-blocking notch filter transmission curve in (0, 1].
 
-    Blocks elastic Rayleigh scatter near 0 cm^-1 while transmitting >99% across
-    the 200-3500 cm^-1 spectrometer window.
+    Blocks elastic Rayleigh scatter at 0 cm^-1 by ~OD 6 (~10^-6 transmission)
+    while transmitting >99.8% for |Delta_nu| >= 200 cm^-1 (both Stokes and
+    anti-Stokes sides).
     """
+    floor = 10.0 ** (-float(optical_density))
     x = (np.abs(np.asarray(shift_cm1, dtype=float)) - cutoff_cm1) / edge_width_cm1
     x = np.clip(x, -40.0, 40.0)
-    return 1.0 / (1.0 + np.exp(-x))
+    sigmoid = 1.0 / (1.0 + np.exp(-x))
+    return floor + (1.0 - floor) * sigmoid
 
 
 def whiteboard_verification() -> dict[str, float]:
@@ -118,6 +175,8 @@ def whiteboard_verification() -> dict[str, float]:
       nu_0 = 20000 cm^-1, nu' = 19000 cm^-1
       lambda' = 10^4 / 19 nm = 526.315789... nm
       Delta_lambda = 10^4 / (20 * 19) nm = 26.315789... nm
+      lambda_AS = 10^4 / 21 nm = 476.190476... nm
+      Delta_lambda_AS = -10^4 / (20 * 21) nm = -23.809524... nm
     """
     laser_nm = 500.0
     shift_cm1 = 1000.0
@@ -127,6 +186,8 @@ def whiteboard_verification() -> dict[str, float]:
     k_prime = 2.0 * math.pi * nu_prime
     lambda_prime = float(raman_shift_to_stokes_nm(laser_nm, shift_cm1))
     delta_lambda = float(stokes_delta_lambda_nm(laser_nm, shift_cm1))
+    lambda_as = float(raman_shift_to_antistokes_nm(laser_nm, shift_cm1))
+    delta_lambda_as = float(antistokes_delta_lambda_nm(laser_nm, shift_cm1))
     return {
         "laser_nm": laser_nm,
         "shift_cm1": shift_cm1,
@@ -138,4 +199,8 @@ def whiteboard_verification() -> dict[str, float]:
         "delta_lambda_nm": delta_lambda,
         "exact_lambda_prime_nm": 1.0e4 / 19.0,
         "exact_delta_lambda_nm": 1.0e4 / (20.0 * 19.0),
+        "lambda_as_nm": lambda_as,
+        "delta_lambda_as_nm": delta_lambda_as,
+        "exact_lambda_as_nm": 1.0e4 / 21.0,
+        "exact_delta_lambda_as_nm": -1.0e4 / (20.0 * 21.0),
     }

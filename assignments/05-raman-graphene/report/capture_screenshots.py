@@ -112,8 +112,8 @@ def capture_live_gui() -> None:
     sys.path.insert(0, str(ASSIGNMENT_DIR))
     from ramansim.gui import RamanApp
 
-    app = RamanApp(layers=1, vacancy_pct=0.2, impurity_pct=0.0, laser_nm=532.0)
-    app.geometry("1360x820+40+40")
+    app = RamanApp(layers=1, vacancy_pct=0.2, impurity_pct=0.0, laser_nm=532.0, temperature_k=300.0)
+    app.geometry("1420x860+30+30")
     app.update_idletasks()
     app.update()
     time.sleep(0.9)
@@ -178,7 +178,7 @@ def capture_live_cli() -> None:
         # Allow command to finish printing inside the PowerShell console
         time.sleep(2.8)
         user32 = ctypes.windll.user32
-        user32.MoveWindow(hwnd, 40, 40, 1140, 660, True)
+        user32.MoveWindow(hwnd, 30, 30, 1180, 740, True)
         time.sleep(0.5)
         w, h = capture_hwnd_printwindow(hwnd, CLI_OUT)
         print(f"Captured live PowerShell CLI ({w}x{h}): {CLI_OUT}")

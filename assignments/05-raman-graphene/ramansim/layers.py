@@ -1,9 +1,11 @@
 """Layer-dependent Raman band parameters for AB-stacked Bernal graphene (1-10L).
 
-Grounded in Ferrari et al. (PRL 2006), Graf et al. (Nano Lett. 2007), Wang et al.
-(J. Phys. Chem. C 2008), Malard et al. (Phys. Rep. 2009), and Ferrari & Basko
-(Nat. Nanotechnol. 2013). Phenomenological sub-component weights and envelope
-interpolation parameters for N = 3..10 are explicitly documented in the report.
+Grounded in Ferrari et al. (PRL 2006), Graf et al. (Nano Lett. 2007), H. Wang
+et al. (J. Raman Spectrosc. 2009), Malard et al. (Phys. Rep. 2009), and Ferrari
+& Basko (Nat. Nanotechnol. 2013). Phenomenological 2D sub-component weights and
+widths for N = 2..10 are calibrated to match the monotonic 2D broadening trend
+reported in Ferrari (2006), Graf (2007), and Malard (2009), and are explicitly
+labeled as model assumptions in the report.
 """
 
 from __future__ import annotations
@@ -46,10 +48,11 @@ class LayerBandModel:
 def pristine_g_position_cm1(layers: int) -> float:
     """G-band center frequency (cm^-1) for N-layer graphene.
 
-    Uses the empirical Bernal-graphene relation from Wang et al. (2008):
+    Uses the relation from H. Wang et al., J. Raman Spectrosc. 40, 1791 (2009)
+    (doi:10.1002/jrs.2321), a theoretical calculation compared with experiment:
         omega_G(N) = 1581.6 + 11.0 / (1 + N^1.6)
-    Yields 1587.1 cm^-1 (1L), 1584.3 cm^-1 (2L), and converges toward
-    bulk graphite (~1581.9 cm^-1 at 10L).
+    Yields 1587.10 cm^-1 (1L), 1584.33 cm^-1 (2L), and converges toward
+    bulk graphite (~1581.87 cm^-1 at 10L).
     """
     return 1581.6 + 11.0 / (1.0 + float(layers) ** 1.6)
 
@@ -98,11 +101,11 @@ def pristine_2d_components(
 ) -> tuple[SubPeak, ...]:
     """Return 2D-band Lorentzian sub-components for N-layer AB graphene.
 
-    At 532 nm (E_L = 2.3305 eV), monolayer graphene exhibits a single sharp
-    Lorentzian near 2678 cm^-1 (FWHM ~ 26 cm^-1). Bilayer graphene splits
-    into 4 double-resonance sub-peaks (Ferrari et al., PRL 2006). Trilayer
-    and few-layer graphene progressively broaden and blueshift into the
-    asymmetric two-component graphite 2D1/2D2 doublet by N >= 5.
+    Calibrated so overall 2D FWHM increases monotonically across 1L -> 10L:
+      1L: ~26 cm^-1 (single sharp Lorentzian)
+      2L: ~52 cm^-1 (4 Bernal sub-peaks per Ferrari et al. 2006; Graf 2007)
+      3L: ~57 cm^-1 (broadened asymmetric envelope)
+      4L..10L: ~60 -> 66 cm^-1 (converging to graphite 2D_1 + 2D_2 doublet).
     """
     delta_e = laser_energy_ev(laser_nm) - E_REF_EV
     base_2d = 2678.0 + DISPERSION_2D_CM1_PER_EV * delta_e
@@ -112,32 +115,34 @@ def pristine_2d_components(
 
     if layers == 2:
         # Four Bernal bilayer sub-peaks: 2D_1B, 2D_1A, 2D_2A, 2D_2B
+        # Central pair dominates, yielding overall FWHM ~ 52 cm^-1 (Graf 2007).
         return (
-            SubPeak(base_2d - 22.0, 24.0, 0.22, "2D_1B"),
-            SubPeak(base_2d + 2.0, 24.0, 0.48, "2D_1A"),
-            SubPeak(base_2d + 22.0, 24.0, 0.44, "2D_2A"),
-            SubPeak(base_2d + 40.0, 24.0, 0.18, "2D_2B"),
+            SubPeak(base_2d - 16.0, 23.0, 0.16, "2D_1B"),
+            SubPeak(base_2d + 2.0, 24.0, 0.52, "2D_1A"),
+            SubPeak(base_2d + 19.0, 24.0, 0.46, "2D_2A"),
+            SubPeak(base_2d + 34.0, 23.0, 0.15, "2D_2B"),
         )
 
     if layers == 3:
-        # Six-transition trilayer envelope represented by 4 effective sub-peaks
+        # Six allowed trilayer transitions represented by 4 effective sub-peaks
+        # yielding overall FWHM ~ 57 cm^-1.
         return (
-            SubPeak(base_2d - 14.0, 25.0, 0.18, "2D_1"),
-            SubPeak(base_2d + 10.0, 26.0, 0.42, "2D_2"),
-            SubPeak(base_2d + 31.0, 26.0, 0.48, "2D_3"),
-            SubPeak(base_2d + 48.0, 25.0, 0.24, "2D_4"),
+            SubPeak(base_2d - 10.0, 25.0, 0.18, "2D_1"),
+            SubPeak(base_2d + 8.0, 26.0, 0.44, "2D_2"),
+            SubPeak(base_2d + 27.0, 26.0, 0.50, "2D_3"),
+            SubPeak(base_2d + 44.0, 25.0, 0.20, "2D_4"),
         )
 
-    # N = 4..10: smooth convergence toward bulk graphite 2D1 (shoulder) + 2D2
-    # Interpolation fraction alpha in [0, 1] from 4L to 10L
+    # N = 4..10: smooth convergence toward bulk graphite 2D_1 (shoulder) + 2D_2
+    # Overall FWHM increases smoothly from ~60 cm^-1 (4L) to ~66 cm^-1 (10L).
     alpha = (float(layers) - 4.0) / 6.0
-    c_low = base_2d + 10.0 + 6.0 * alpha
-    c_mid = base_2d + 30.0 + 4.0 * alpha
-    c_high = base_2d + 44.0 + 8.0 * alpha
-    w_low = 0.36 - 0.04 * alpha
-    w_mid = 0.24 * (1.0 - alpha)
-    w_high = 0.56 + 0.14 * alpha
-    fwhm_low = 32.0 + 4.0 * alpha
+    c_low = base_2d + 9.0 + 4.0 * alpha
+    c_mid = base_2d + 28.0 + 3.0 * alpha
+    c_high = base_2d + 44.0 + 6.0 * alpha
+    w_low = 0.44 + 0.04 * alpha
+    w_mid = 0.22 * (1.0 - alpha)
+    w_high = 0.56 + 0.10 * alpha
+    fwhm_low = 32.0 + 3.0 * alpha
     fwhm_high = 31.0 + 3.0 * alpha
 
     peaks = [

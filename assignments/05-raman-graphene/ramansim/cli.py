@@ -8,8 +8,15 @@ import math
 import pathlib
 import sys
 
-from .optics import DEFAULT_LASER_NM, whiteboard_verification
+from .defects import IMPURITY_FOOTPRINT_SITES
+from .optics import DEFAULT_LASER_NM, DEFAULT_TEMP_K, whiteboard_verification
 from .spectrum import RamanInputs, RamanResult, simulate_raman
+
+
+def _fmt_band(val: float | None, fmt: str = "7.2f", unit: str = "") -> str:
+    if val is None:
+        return "not detectable"
+    return f"{val:{fmt}}{unit}"
 
 
 def format_summary(result: RamanResult) -> str:
@@ -17,26 +24,31 @@ def format_summary(result: RamanResult) -> str:
     inp = result.inputs
     m = result.metrics
     ld_str = "inf (pristine)" if math.isinf(m.l_d_nm) else f"{m.l_d_nm:.3f} nm"
-    id_idp_str = "N/A (no defects)" if m.i_d_i_dp <= 0.0 else f"{m.i_d_i_dp:.3f}"
+    id_idp_str = "not detectable" if m.i_d_i_dp is None else f"{m.i_d_i_dp:.3f}"
     lines = [
         "=== Graphene Raman Spectroscopy Simulator (ramansim) ===",
         f"Inputs : layers={inp.layers}, vacancy={inp.vacancy_pct:.3f}%, "
-        f"large_impurity={inp.impurity_pct:.3f}%, laser={inp.laser_nm:.2f} nm",
-        f"Regime : {m.stage} | L_D = {ld_str} | "
-        f"n_D = {m.defect_density_cm2:.3e} cm^-2",
+        f"large_impurity={inp.impurity_pct:.3f}% (m_imp={inp.impurity_footprint_sites:.1f})",
+        f"Optics : laser={inp.laser_nm:.2f} nm, T={inp.temperature_k:.1f} K, "
+        f"noise={inp.noise_level:.4f}",
+        f"Regime : {m.stage} | L_D = {ld_str} | n_D = {m.defect_density_cm2:.3e} cm^-2",
+        f"Source : {m.metrics_source}",
         "--------------------------------------------------------",
-        f"  G band     : omega_G  = {m.omega_g_cm1:7.2f} cm^-1 "
-        f"(FWHM = {m.fwhm_g_cm1:5.2f} cm^-1, dLambda = {m.delta_lambda_g_nm:6.2f} nm)",
-        f"  2D band    : omega_2D = {m.omega_2d_cm1:7.2f} cm^-1 "
-        f"(FWHM = {m.fwhm_2d_cm1:5.2f} cm^-1, dLambda = {m.delta_lambda_2d_nm:6.2f} nm)",
-        f"  D band     : omega_D  = {m.omega_d_cm1:7.2f} cm^-1",
-        f"  D' band    : omega_D' = {m.omega_dp_cm1:7.2f} cm^-1",
-        f"  D+D' band  : omega    = {m.omega_d_dp_cm1:7.2f} cm^-1",
+        f"  G band     : omega_G  = {_fmt_band(m.omega_g_cm1, '7.2f', ' cm^-1')} "
+        f"(FWHM = {_fmt_band(m.fwhm_g_cm1, '5.2f', ' cm^-1')}, "
+        f"dLam = {_fmt_band(m.delta_lambda_g_nm, '6.2f', ' nm')})",
+        f"  2D band    : omega_2D = {_fmt_band(m.omega_2d_cm1, '7.2f', ' cm^-1')} "
+        f"(FWHM = {_fmt_band(m.fwhm_2d_cm1, '5.2f', ' cm^-1')}, "
+        f"dLam = {_fmt_band(m.delta_lambda_2d_nm, '6.2f', ' nm')})",
+        f"  D band     : omega_D  = {_fmt_band(m.omega_d_cm1, '7.2f', ' cm^-1')}",
+        f"  D' band    : omega_D' = {_fmt_band(m.omega_dp_cm1, '7.2f', ' cm^-1')}",
+        f"  D+D' band  : omega    = {_fmt_band(m.omega_d_dp_cm1, '7.2f', ' cm^-1')}",
         "--------------------------------------------------------",
         f"  I_2D / I_G : {m.i_2d_i_g:.4f}",
         f"  I_D  / I_G : {m.i_d_i_g:.4f}",
         f"  I_D' / I_G : {m.i_dp_i_g:.4f}",
         f"  I_D  / I_D': {id_idp_str}",
+        f"  I_AS / I_S : {m.i_as_i_s_g:.4e} (G band at {inp.temperature_k:.1f} K)",
         "========================================================",
     ]
     return "\n".join(lines)
@@ -97,10 +109,22 @@ def build_parser() -> argparse.ArgumentParser:
         help="Large-impurity defect percentage (0-10%%).",
     )
     parser.add_argument(
+        "--impurity-footprint",
+        type=float,
+        default=IMPURITY_FOOTPRINT_SITES,
+        help="Carbon sites per impurity cluster (default: 4.0; 1.0 = single-site).",
+    )
+    parser.add_argument(
         "--laser-nm",
         type=float,
         default=DEFAULT_LASER_NM,
         help="Excitation laser wavelength in nm (default: 532.0).",
+    )
+    parser.add_argument(
+        "--temperature-k",
+        type=float,
+        default=DEFAULT_TEMP_K,
+        help="Sample temperature in Kelvin for anti-Stokes ratio (default: 300.0).",
     )
     parser.add_argument(
         "--noise",
@@ -109,6 +133,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional Gaussian detector noise level relative to G peak.",
     )
     parser.add_argument("--seed", type=int, default=None, help="RNG seed for noise.")
+    parser.add_argument(
+        "--signed-dlambda",
+        action="store_true",
+        help="Plot signed Delta_lambda view (anti-Stokes, Rayleigh, Stokes).",
+    )
+    parser.add_argument(
+        "--log-scale",
+        action="store_true",
+        help="Use logarithmic intensity axis when saving plot.",
+    )
     parser.add_argument(
         "--save-plot",
         type=pathlib.Path,
@@ -124,7 +158,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--whiteboard-check",
         action="store_true",
-        help="Print the exact whiteboard Stokes conversion check (500 nm, 1000 cm^-1).",
+        help="Print the exact whiteboard Stokes & anti-Stokes check (500 nm, 1000 cm^-1).",
     )
     parser.add_argument(
         "--gui", action="store_true", help="Launch the interactive Tkinter GUI."
@@ -144,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
             vacancy_pct=args.vacancy_pct,
             impurity_pct=args.impurity_pct,
             laser_nm=args.laser_nm,
+            temperature_k=args.temperature_k,
         )
         return 0
 
@@ -159,12 +194,20 @@ def main(argv: list[str] | None = None) -> int:
             f"(nu'  = {wb['nu_prime_cm1']:.0f} cm^-1)"
         )
         print(
-            f"  lambda'      = {wb['lambda_prime_nm']:.6f} nm  "
+            f"  lambda_S     = {wb['lambda_prime_nm']:.6f} nm  "
             f"(exact 10^4/19 = {wb['exact_lambda_prime_nm']:.6f} nm)"
         )
         print(
-            f"  Delta_lambda = {wb['delta_lambda_nm']:.6f} nm  "
+            f"  Delta_lam_S  = {wb['delta_lambda_nm']:.6f} nm  "
             f"(exact 10^4/380 = {wb['exact_delta_lambda_nm']:.6f} nm)"
+        )
+        print(
+            f"  lambda_AS    = {wb['lambda_as_nm']:.6f} nm  "
+            f"(exact 10^4/21 = {wb['exact_lambda_as_nm']:.6f} nm)"
+        )
+        print(
+            f"  Delta_lam_AS = {wb['delta_lambda_as_nm']:.6f} nm  "
+            f"(exact -10^4/420 = {wb['exact_delta_lambda_as_nm']:.6f} nm)"
         )
         print("==================================================")
 
@@ -172,7 +215,9 @@ def main(argv: list[str] | None = None) -> int:
         layers=args.layers,
         vacancy_pct=args.vacancy_pct,
         impurity_pct=args.impurity_pct,
+        impurity_footprint_sites=args.impurity_footprint,
         laser_nm=args.laser_nm,
+        temperature_k=args.temperature_k,
         noise_level=args.noise,
         seed=args.seed,
     )
@@ -191,7 +236,11 @@ def main(argv: list[str] | None = None) -> int:
 
         from .plot import plot_raman_dashboard
 
-        fig = plot_raman_dashboard(result)
+        fig = plot_raman_dashboard(
+            result,
+            show_signed_dlambda=args.signed_dlambda,
+            log_scale=args.log_scale,
+        )
         args.save_plot.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(args.save_plot, dpi=180, bbox_inches="tight")
         plt.close(fig)

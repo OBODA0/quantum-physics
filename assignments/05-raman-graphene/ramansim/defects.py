@@ -1,11 +1,21 @@
 """Vacancy and large-impurity defect physics for graphene Raman spectroscopy.
 
 Implements the Lucchese et al. (Carbon 2010) Stage 1 -> Stage 2 disorder model
-with Cancado et al. (Nano Lett. 2011) laser-energy scaling and Eckmann et al.
-(Nano Lett. 2012) defect-type discrimination via I_D / I_D'.
+with Cancado et al. (Nano Lett. 2011) E_L^(-4) laser-energy scaling on C_A and
+Eckmann et al. (Nano Lett. 2012) defect-type discrimination via I_D / I_D'.
 
-Phenomenological mappings (impurity cluster footprint, G-band shift/broadening
-coefficients, and 2D damping rates) are explicitly documented in the report.
+Explicit modeling assumptions:
+  1. Defect effects are assumed independent of graphene layer count N (uniform
+     defect activation across Bernal layers without interlayer defect coupling).
+  2. C_S (Stage-2 structural saturation parameter) is held constant across laser
+     energies because Cancado et al. (2011) establish E_L^(-4) scaling only for
+     C_A in Stage 1, not for C_S in Stage 2.
+  3. "Large impurity %" is defined as the percentage of carbon lattice sites
+     covered/perturbed by extended impurity clusters; each cluster occupies
+     ``impurity_footprint_sites`` carbon sites (default m_imp = 4.0), so the
+     areal density of scattering centres is n_imp = (p_imp/100) * n_C / m_imp.
+     Setting impurity_footprint_sites = 1.0 treats each impurity atom as one
+     independent scattering centre.
 """
 
 from __future__ import annotations
@@ -30,8 +40,7 @@ C_A_VAC_REF = 4.2
 C_S_VAC = 0.87
 
 # Phenomenological extended/large-impurity parameters:
-# Larger core radius and footprint per impurity site (m_imp = 4 C-sites),
-# plus stronger intravalley scattering (lower I_D / I_D' ~ 3.5 vs ~ 7.0).
+# Default cluster footprint m_imp = 4 C-sites per scattering centre.
 IMPURITY_FOOTPRINT_SITES = 4.0
 R_S_IMP_NM = 1.5
 R_A_IMP_NM = 3.4
@@ -49,6 +58,7 @@ class DefectResponse:
 
     vacancy_pct: float
     impurity_pct: float
+    impurity_footprint_sites: float
     defect_density_cm2: float
     l_d_nm: float
     stage: str
@@ -94,6 +104,7 @@ def compute_defect_response(
     vacancy_pct: float,
     impurity_pct: float,
     laser_nm: float = DEFAULT_LASER_NM,
+    impurity_footprint_sites: float = IMPURITY_FOOTPRINT_SITES,
 ) -> DefectResponse:
     """Compute Raman band shifts, broadenings, and intensities from defects.
 
@@ -102,24 +113,28 @@ def compute_defect_response(
     vacancy_pct : float
         Percentage of carbon lattice sites with vacancy defects (0-10%).
     impurity_pct : float
-        Percentage of lattice sites occupied/perturbed by large impurities
-        (0-10%).
+        Percentage of carbon sites covered/perturbed by large impurities (0-10%).
     laser_nm : float
         Excitation wavelength in nm.
+    impurity_footprint_sites : float
+        Number of carbon lattice sites occupied per impurity scattering centre
+        (default 4.0; set to 1.0 for single-site impurity counting).
     """
     if not (0.0 <= vacancy_pct <= 10.0):
         raise ValueError("vacancy_pct must be between 0 and 10")
     if not (0.0 <= impurity_pct <= 10.0):
         raise ValueError("impurity_pct must be between 0 and 10")
+    if impurity_footprint_sites <= 0.0:
+        raise ValueError("impurity_footprint_sites must be positive")
 
     e_l = laser_energy_ev(laser_nm)
     delta_e = e_l - E_REF_EV
-    # Cancado et al. (Nano Lett. 2011) E_L^(-4) scaling of D-band cross-section
+    # Cancado et al. (Nano Lett. 2011) E_L^(-4) scaling of Stage-1 C_A
     energy_scale = (E_LUCCHESE_EV / e_l) ** 4
 
-    # Areal defect densities (nm^-2)
+    # Areal defect centre densities (nm^-2)
     n_vac_nm2 = (vacancy_pct / 100.0) * CARBON_DENSITY_NM2
-    n_imp_nm2 = (impurity_pct / 100.0) * (CARBON_DENSITY_NM2 / IMPURITY_FOOTPRINT_SITES)
+    n_imp_nm2 = (impurity_pct / 100.0) * (CARBON_DENSITY_NM2 / impurity_footprint_sites)
     n_tot_nm2 = n_vac_nm2 + n_imp_nm2
 
     # Base dispersive centers at 532 nm
@@ -130,6 +145,7 @@ def compute_defect_response(
         return DefectResponse(
             vacancy_pct=0.0,
             impurity_pct=0.0,
+            impurity_footprint_sites=impurity_footprint_sites,
             defect_density_cm2=0.0,
             l_d_nm=math.inf,
             stage="Pristine",
@@ -161,7 +177,8 @@ def compute_defect_response(
     r_s_eff = math.sqrt(f_vac * (R_S_VAC_NM ** 2) + f_imp * (R_S_IMP_NM ** 2))
     r_a_eff = math.sqrt(f_vac * (R_A_VAC_NM ** 2) + f_imp * (R_A_IMP_NM ** 2))
     c_a_eff = (f_vac * C_A_VAC_REF + f_imp * C_A_IMP_REF) * energy_scale
-    c_s_eff = (f_vac * C_S_VAC + f_imp * C_S_IMP) * (energy_scale ** 0.5)
+    # C_S is kept constant across laser energies (no E_L scaling in Cancado 2011)
+    c_s_eff = f_vac * C_S_VAC + f_imp * C_S_IMP
 
     i_d_i_g = _lucchese_id_ig(n_tot_nm2, r_s_eff, r_a_eff, c_a_eff, c_s_eff)
 
@@ -173,7 +190,7 @@ def compute_defect_response(
     id_idp = base_id_idp * stage2_factor
     i_dp_i_g = i_d_i_g / id_idp if id_idp > 0.0 else 0.0
 
-    # D+D' combination band scales with defect-activated intervalley/intravalley
+    # D+D' combination band scales with defect-activated scattering
     i_d_dp_i_g = 0.14 * min(i_d_i_g, 2.5) * (1.0 - 0.35 * math.exp(-l_d_nm / 1.0))
 
     # Stage classification (Lucchese 2010: transition around L_D ~ 3.0 nm)
@@ -187,13 +204,12 @@ def compute_defect_response(
     # Phenomenological G-band frequency shift (cm^-1):
     # - Vacancies: mild Stage-1 stiffening (+3 cm^-1), then Ferrari-Robertson
     #   Stage-2 softening down toward ~1565 cm^-1 at high vacancy density.
-    # - Large impurities: strong charge-transfer/local-strain stiffening
-    #   (+12 cm^-1 peak) before partial relaxation at very high loading.
+    # - Large impurities: charge-transfer/local-strain stiffening (Das 2008).
     vac_shift_g = 3.2 * (1.0 - math.exp(-vacancy_pct / 0.25)) - 2.1 * vacancy_pct
     imp_shift_g = 11.5 * (1.0 - math.exp(-impurity_pct / 1.2)) - 0.55 * impurity_pct
     delta_omega_g = vac_shift_g + imp_shift_g
 
-    # Phenomenological 2D frequency shift (strain/doping from large impurities)
+    # Phenomenological 2D frequency shift
     delta_omega_2d = -1.8 * vacancy_pct + 4.5 * (1.0 - math.exp(-impurity_pct / 2.0))
 
     # D-band slight softening in deep Stage 2
@@ -201,9 +217,7 @@ def compute_defect_response(
     omega_dp = omega_dp_base - 0.6 * vacancy_pct + 0.8 * impurity_pct
     omega_d_dp = omega_d + omega_dp - 25.0
 
-    # Phonon lifetime broadening (cm^-1):
-    # Large impurities induce stronger inhomogeneous broadening than vacancies
-    # at equal percentage due to mass/strain disorder.
+    # Phonon lifetime broadening (cm^-1)
     p_eff_broad = vacancy_pct + 1.35 * impurity_pct
     delta_fwhm_g = 10.0 * math.sqrt(p_eff_broad) + 4.5 * p_eff_broad
     delta_fwhm_2d = 12.0 * math.sqrt(p_eff_broad) + 5.0 * p_eff_broad
@@ -211,7 +225,7 @@ def compute_defect_response(
     fwhm_dp = 14.0 + 6.0 * math.sqrt(p_eff_broad) + 2.5 * p_eff_broad
     fwhm_d_dp = 45.0 + 16.0 * math.sqrt(p_eff_broad) + 4.0 * p_eff_broad
 
-    # 2D peak-height attenuation with disorder (double-resonance coherence loss)
+    # 2D peak-height attenuation with disorder
     area_damaged = math.pi * (r_s_eff ** 2) * n_tot_nm2
     two_d_damping = math.exp(-0.55 * area_damaged) / (
         1.0 + 0.45 * (vacancy_pct + 0.85 * impurity_pct)
@@ -223,6 +237,7 @@ def compute_defect_response(
     return DefectResponse(
         vacancy_pct=vacancy_pct,
         impurity_pct=impurity_pct,
+        impurity_footprint_sites=impurity_footprint_sites,
         defect_density_cm2=n_tot_cm2,
         l_d_nm=l_d_nm,
         stage=stage,
