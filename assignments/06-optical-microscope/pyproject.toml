@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "microscopesim"
+version = "0.1.0"
+description = "Basic Optical Microscope Simulator (Halogen White Light, 5x/20x/40x, NA 0.25/0.50/1.00, 5 um Dielectric Particle in Water)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "reportlab>=4.0", "pypdf>=4.0", "pillow>=10.0", "pymupdf>=1.24"]
+
+[tool.setuptools.packages.find]
+include = ["microscopesim*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
