@@ -125,9 +125,9 @@ If a file you need appears in someone else's claim, ask, do not edit around them
 
 ## Branches and review
 
-- `main` carries claims, this file and `skills/`. Small scaffolding commits may land on it directly.
-- Anything graded — `data/`, `figures/`, `literature/`, `paper/` — lands through a branch
-  `<initials>/<slug>` and a PR. One PR, one purpose.
+- **Everything lands through a branch `<initials>/<slug>` and a PR.** Documentation, tools, this file,
+  scaffolding — one PR, one purpose. Direct commits to `main` are the exception and the only one is
+  `claims/*.md`: the claim is the lock, and a lock that arrives through review is not a lock.
 - The PR body: what changed, the gate output, every number added and where it came from, what is
   unverified. Template in `skills/pr/SKILL.md`.
 - The author merges. A second reader — a human, or a fresh agent given only the diff — may comment;
