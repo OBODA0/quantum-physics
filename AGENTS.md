@@ -139,8 +139,8 @@ If a file you need appears in someone else's claim, ask, do not edit around them
   `<initials>/<slug>` and a PR. One PR, one purpose.
 - The PR body: what changed, the gate output, every number added and where it came from, what is
   unverified. Template in `skills/pr/SKILL.md`.
-- The author merges. A second reader — a human, or a fresh agent given only the diff — may comment;
-  its findings are fixed in the same PR or argued in the thread.
+- The author merges only after a review verdict at the head sha from a human or a fresh agent given
+  only the diff (see Non-negotiables); its findings are fixed in the same PR or argued in the thread.
 
 ## Doors
 
