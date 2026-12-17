@@ -1,4 +1,0 @@
-- task:   AGENTS.md after the Assignment 6 retro: dynamic effort labels, assignment intake, live state, review gate
-- owner:  Oboda via agent (started 2026-12-17 13:58)
-- files:  AGENTS.md, docs/agents/tracker.md, .github/workflows/tracker-labels.yml, tools/check_tracker_tags.py, skills/assignment-intake/SKILL.md, skills/README.md
-- release: deleted by the commit that finishes it
