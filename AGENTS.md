@@ -53,23 +53,14 @@ Read-only context on Alfred (the MAIN vault): `~/MAIN/02-UNI/Sem_11/EE4005 Nano-
 System Design/`. The brief is `unfiled/EE 4005 Project I.pdf`. The quantum half of the talk is
 `Study/Quantum/W8 Project I - quantum talk track.md`.
 
-## State on 2026-12-02
+## Live state
 
-- **The work is tracked as a wayfinder map.** [Map: Project I carbon dots, route to submission](https://github.com/OBODA0/quantum-physics/issues/3) holds the destination, the fog and
-  the decisions. Five phase tickets hang under it, and each phase carries its own work tickets. Read
-  `skills/wayfinder/SKILL.md` and `docs/agents/tracker.md` before working one; claim the ticket by
-  assigning it to yourself. The kanban mirror is
-  [Project I: carbon dots](https://github.com/users/OBODA0/projects/5).
-- **The route is decided (2026-12-02).** We met the instructor and chose route 1: lemon + onion juice
-  + 25 % ammonia, domestic microwave, after Monte-Filho 2019 (`10.1016/j.jpha.2019.02.003`). The
-  procedure is written out in `project-carbon-dots/synthesis/route-1-lemon-onion-ammonia.md`.
-- **Dialysis is skipped, by the same decision.** The published 23.6 % was measured after 1 kDa dialysis;
-  ours will not be comparable, and the plan states what we do instead (a no-ammonia control batch, a
-  0.22 um filter, and the number reported as crude and undialysed). Do not quote 23.6 % as our result.
-- Eleven sources are audited in `literature/AUDIT.md`, with entries in `paper/references.bib`.
-- Nothing is measured. No sample exists, `data/` is empty, and no figure or paper section does.
-- No LaTeX toolchain on Alfred. `main.tex` is built on Overleaf; the compiled PDF is downloaded into
-  `paper/`. A page count is only true when it comes from that compiled PDF.
+Do not snapshot status in this file; a dated snapshot goes stale. Read it where it lives: the open
+wayfinder maps (`gh issue list --label wayfinder:map --state open`) and `docs/agents/tracker.md` for
+the work and its decisions; `project-carbon-dots/experiment-plan.md` (plan of record and
+§ Questions) and `project-carbon-dots/VERIFICATION.md` (what was run, what it proves) for Project I;
+and Canvas course 741, assignments tab, for deadlines and graded briefs (the assignment's note is the
+brief).
 
 ## Non-negotiables
 
@@ -86,11 +77,19 @@ System Design/`. The brief is `unfiled/EE 4005 Project I.pdf`. The quantum half 
 - **One writer per file.** Claim it (see Claims) and touch only what the claim names.
 - **One purpose per change.** A diff that fixes two unrelated things is two changes.
 - **Say what you could not verify.** An unverified statement in the paper or the PR is a defect.
-- **Every issue and PR names its project.** Exactly one of `effort:p1-carbon-dots`,
-  `effort:p2-fabrication`, `effort:a3-dls`, `effort:a4-afm`, set when the item is created — never
-  inferred later, never left to the project view to guess. An untagged item is invisible in those views,
-  which is how work gets lost. `tools/check_tracker_tags.py` and the `tracker labels` workflow enforce
-  it, so a pull request that arrives without the label fails rather than drifts.
+- **Every issue, PR and map names its effort.** Exactly one `effort:<slug>` label, set when the item
+  is created — never inferred later, never left to the project view to guess. A new effort gets its
+  `effort:<slug>` label in the same pass that creates its map. The live list is
+  `gh label list --search 'effort:'` (map conventions in `docs/agents/tracker.md`), not a list copied
+  into this file. An untagged item is invisible in those views, which is how work gets lost.
+  `tools/check_tracker_tags.py` and the `tracker labels` workflow enforce the label, so a pull
+  request that arrives without one fails rather than drifts.
+- **Assignment work is graded work.** `assignments/**` lands through a branch `<initials>/<slug>` and
+  a PR, with a claim — never straight to `main`, whatever the size. Starting one has its own
+  procedure: `skills/assignment-intake/SKILL.md`.
+- **Graded work is reviewed before merge.** A human or a fresh agent given only the diff posts its
+  verdict at the head sha (`REVIEW: pass|block <sha>`; `@gitreviewer` is the usual reviewer); the
+  author merges only after a pass at that sha.
 - **Never guess a decision.** Write the question in `experiment-plan.md` § Questions, say what is
   blocked, and move to another task.
 - **English only.** `README.md`, `AGENTS.md`, `skills/`, `literature/` and every submission are
@@ -105,6 +104,16 @@ System Design/`. The brief is `unfiled/EE 4005 Project I.pdf`. The quantum half 
 4. Run the gate (see Gates) before you say anything is done.
 5. Update `VERIFICATION.md` and, if a decision changed, `experiment-plan.md`.
 6. Push. Delete the claim in the push that finishes the work.
+
+## Starting a new assignment
+
+Follow `skills/assignment-intake/SKILL.md`. In one line: the brief of record is the Canvas course 741
+assignment record and its description note (assignments tab); if the item is not posted, the
+whiteboard or class note is the requirement statement and the absence is recorded. Scaffold
+`assignments/<NN>-<slug>/` (README, TASK, docs source, pyproject), open the effort's map and
+`effort:<slug>` label (`docs/agents/tracker.md`), claim the files, and land the brief verbatim in
+`docs/brief_intake.md` before solving. Assignment work is graded: branch `<initials>/<slug>` and a
+PR, never straight to `main`.
 
 ## Claims
 
@@ -130,8 +139,8 @@ If a file you need appears in someone else's claim, ask, do not edit around them
   `<initials>/<slug>` and a PR. One PR, one purpose.
 - The PR body: what changed, the gate output, every number added and where it came from, what is
   unverified. Template in `skills/pr/SKILL.md`.
-- The author merges. A second reader — a human, or a fresh agent given only the diff — may comment;
-  its findings are fixed in the same PR or argued in the thread.
+- The author merges only after a review verdict at the head sha from a human or a fresh agent given
+  only the diff (see Non-negotiables); its findings are fixed in the same PR or argued in the thread.
 
 ## Doors
 
@@ -148,48 +157,23 @@ Two-way: everything else.
 
 ## Gates
 
-From the repository root:
-
-```bash
-python3 project-carbon-dots/tools/check_paper.py
-```
-
-It prints one line per check and exits non-zero on a failure. What must hold:
-
-1. Open placeholders in `paper/` and `literature/` = 0. Placeholders are `⟨FILL: …⟩`,
-   `⟨MEASURE: …⟩` and `TODO`.
-2. Abstract word count at most 50, the brief's limit.
-3. Every `\cite{key}` resolves to an entry in `paper/references.bib`.
-4. Every bib entry carries a DOI or URL and has a row in `literature/AUDIT.md`.
-5. The six required sections exist in `paper/main.tex`.
-6. Every generated table names the file it came from, and that file exists.
-7. Every issue and every pull request carries an `effort:` label:
-   `python3 tools/check_tracker_tags.py`.
-
-The gate cannot check the page count, because there is no TeX here. Compile on Overleaf after the
-last change, record the page count and the Overleaf URL in `VERIFICATION.md`, and download the PDF
-into `paper/`.
+Run the gate in `skills/verify/SKILL.md` (`python3 project-carbon-dots/tools/check_paper.py`; tracker
+labels: `python3 tools/check_tracker_tags.py`). The checks and what each cannot prove live there.
+The gate cannot check the page count, because there is no TeX here: compile on Overleaf after the
+last change, record the page count and Overleaf URL in `VERIFICATION.md`, and download the PDF into
+`paper/`.
 
 ## Numbers and data
 
-- `⟨MEASURE: …⟩` is filled only from a file under `data/`, committed in the same PR.
-- `⟨FILL: …⟩` is filled by a calculation or a decision, and names its input.
-- Measured, inferred and literature values are labelled in the text. "The emission peak is at
-  520 nm" is measured. "Brus maps that shift to a radius of 2 nm" is inferred, and says so.
-- A value carries the uncertainty the instrument supports, from repeats where there are repeats.
-- Significant figures come from the instrument's resolution, not from the calculator.
-- Processing scripts are committed and write into `figures/` or `paper/tables/`; nothing is typed by
-  hand from a spreadsheet into prose.
-- A size from a fit is a model output, so the model and its parameters are named beside it.
+Follow `skills/data-provenance/SKILL.md`: the chain is instrument file -> processing script ->
+figure or table -> sentence, and the Non-negotiables above are not waived by it.
 
 ## References
 
-A reference exists only when all four hold: it resolves (DOI or publisher URL), it was read at least
-to the abstract, it is cited where it does the work, and `literature/AUDIT.md` has a row with the
-date and the service that resolved it.
-
-Never cite a source you saw only inside another source. When a value has a primary source — a
-standard, a vendor datasheet, a paper — cite the primary source.
+Follow `skills/literature-survey/SKILL.md`: a reference exists only when it resolves, was read at
+least to its abstract, is cited where it does the work, and has a row in `literature/AUDIT.md` with
+the date and service that resolved it. Never cite a source you saw only inside another source; cite
+the primary standard, datasheet or paper.
 
 ## The quantum half
 
@@ -217,6 +201,7 @@ a measurement.
 | Deciding when to check in with the human | `skills/checkpoints/SKILL.md` |
 | Ending a session mid-thought | `skills/handoff/SKILL.md` |
 | A fact that lives outside this repo | `skills/research/SKILL.md` |
+| Starting a new assignment (brief, folder, map, claim) | `skills/assignment-intake/SKILL.md` |
 | Planning the whole project, or working one ticket from it | `skills/wayfinder/SKILL.md` |
 | Prose that reads like a machine wrote it | `skills/unslop/SKILL.md` |
 

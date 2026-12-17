@@ -23,11 +23,13 @@ jobs:
           script: |
             const payload = context.payload.issue || context.payload.pull_request;
             const names = (payload.labels || []).map((label) => label.name);
-            if (!names.some((name) => name.startsWith('effort:'))) {
+            const efforts = names.filter((name) => name.startsWith('effort:'));
+            const valid = /^effort:[a-z0-9][a-z0-9-]*$/;
+            if (efforts.length !== 1 || !valid.test(efforts[0])) {
               core.setFailed(
-                `${context.issue.number} carries no effort: label. Every issue and every pull request ` +
-                `names its project or assignment: effort:p1-carbon-dots, effort:p2-fabrication, ` +
-                `effort:a3-dls or effort:a4-afm. Add one with ` +
-                `gh pr edit ${context.issue.number} --add-label effort:<name>`
+                `${context.issue.number} must carry exactly one effort:<slug> label. Every issue and every pull request ` +
+                `names its effort with an effort:<slug> label (for example effort:a6-optical-microscope). ` +
+                `Add the single label that matches the effort's map: ` +
+                `gh pr edit ${context.issue.number} --add-label effort:<slug>`
               );
             }
