@@ -9,7 +9,7 @@ authority for how a ticket is shaped is `skills/wayfinder/SKILL.md`.
 ## The map
 
 One open issue labelled `wayfinder:map`, titled `Map: ...`. It carries the destination, the notes,
-the decisions made, the fog, and what is out of scope. There is one map per effort; this repo has one:
+the decisions made, the fog, and what is out of scope. There is one map per effort:
 
 ```bash
 gh issue list --label wayfinder:map --state open
@@ -23,22 +23,18 @@ and exactly one `effort:` label (next section). Nothing else. No triage labels.
 
 ## The effort tag
 
-Four efforts share this repository and more than one may be worked at the same time, by different
-people and different agents. Every map, phase and ticket carries **exactly one** `effort:` label, set
-when the map is charted, so the four never read as one queue.
-
-| Label | Effort | Map |
-|---|---|---|
-| `effort:p1-carbon-dots` | EE4005 Project I, carbon dots | #3 |
-| `effort:p2-fabrication` | EE4005 Project II, fabrication | its own map when it opens |
-| `effort:a3-dls` | Assignment 3, DLS simulator (Canvas 3125) | #38 |
-| `effort:a4-afm` | Assignment 4, AFM simulator (Canvas 3126) | its own map when it opens |
+Efforts share this repository and more than one may be worked at the same time, by different people
+and different agents. Every map, phase and ticket carries **exactly one** `effort:` label, set when
+the map is charted, so different efforts never read as one queue.
 
 - One effort label per issue, never two. A ticket carries the label of the map it hangs under.
 - A new effort gets its label in the same pass that creates its map:
   `gh label create effort:<slug> --description "<effort>" --color <hex>`.
+- The authoritative list is the GitHub labels themselves, never a table in a file:
+  `gh label list --search 'effort:'`. Each effort's map is the open issue labelled `wayfinder:map`
+  and that `effort:<slug>`: `gh issue list --state open --label wayfinder:map`.
 - Filter before you work, and never read the whole list as your own backlog:
-  `gh issue list --state open --label effort:p1-carbon-dots`.
+  `gh issue list --state open --label effort:<slug>`.
 - The board repeats the tag on every item and every card, so a card and its issue match by tag
   alone. The board is still not a source of truth.
 

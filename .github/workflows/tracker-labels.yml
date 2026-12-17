@@ -26,8 +26,8 @@ jobs:
             if (!names.some((name) => name.startsWith('effort:'))) {
               core.setFailed(
                 `${context.issue.number} carries no effort: label. Every issue and every pull request ` +
-                `names its project or assignment: effort:p1-carbon-dots, effort:p2-fabrication, ` +
-                `effort:a3-dls or effort:a4-afm. Add one with ` +
-                `gh pr edit ${context.issue.number} --add-label effort:<name>`
+                `names its effort with an effort:<slug> label (for example effort:a6-optical-microscope). ` +
+                `Add the label that matches the effort's map: ` +
+                `gh pr edit ${context.issue.number} --add-label effort:<slug>`
               );
             }

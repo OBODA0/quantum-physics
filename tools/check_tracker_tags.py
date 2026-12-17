@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Every issue and pull request names its project or assignment.
+"""Every issue and pull request names its effort.
 
-The rule, from AGENTS.md: exactly one of the effort: labels below, set when the item is created.
-Nothing infers it later, because an inferred label is a guess and an untagged item disappears from
-the project views, which is how work gets lost.
+The rule, from AGENTS.md: exactly one `effort:<slug>` label, set when the item is created, matching
+the effort's wayfinder map. The authoritative list is the repository's own labels
+(`gh label list --search 'effort:'`); this check accepts any existing `effort:` label rather than a
+list copied here. Nothing infers it later, because an inferred label is a guess and an untagged item
+disappears from the project views, which is how work gets lost.
 
     python3 tools/check_tracker_tags.py      # exits 1 and lists every offender
 
@@ -13,12 +15,7 @@ import json
 import subprocess
 import sys
 
-EFFORTS = (
-    "effort:p1-carbon-dots",
-    "effort:p2-fabrication",
-    "effort:a3-dls",
-    "effort:a4-afm",
-)
+PREFIX = "effort:"
 
 
 def gh_json(args):
@@ -42,16 +39,16 @@ def main():
     for kind, batch in (("issue", issues), ("pull request", prs)):
         for item in batch:
             names = [label["name"] for label in item["labels"]]
-            if not any(name in EFFORTS for name in names):
+            if not any(name.startswith(PREFIX) for name in names):
                 bad.append((kind, item["number"], item["state"], item["title"]))
     if not bad:
         print(f"tracker labels   ok    {len(issues)} issues and {len(prs)} pull requests, "
-              f"every one names its project")
+              f"every one names its effort")
         return 0
     for kind, number, state, title in bad:
         print(f"{kind} {number} ({state}): no effort: label - {title[:70]}")
     print(f"{len(bad)} tracker item(s) with no effort: label; "
-          f"every issue and PR names its project or assignment")
+          f"every issue and PR names its effort (effort:<slug>)")
     return 1
 
 
