@@ -6,19 +6,34 @@ Canvas course 741. Brief: `Fab/EE 4005 Project II.pdf` on Alfred.
 | Part | What | Weight | Due |
 |---|---|---|---|
 | 1 | Topic and plan, Canvas text entry (assignment 2844) | 2/20 | **2026-12-13 23:59 +03** |
-| 2 | Intermediate report, page limit 10, no template (2845) | 8/20 | **2026-12-20 23:59 +03** |
-| 3 | Presentation, 15 min, all members (2846) | 10/20 | week of **2027-01-04** |
+| 2 | Intermediate report, page limit 10, no template, **.docx only**, group upload (2845) | 8/20 | **2026-12-20 23:59 +03** |
+| 3 | Presentation, 15 min, all members, pdf or pptx (2846) | 10/20 | **2027-01-05 23:59 +03** (week of 4 Jan) |
 
 The report is scanned by an AI-detection tool: **over 30 % AI use costs 50 % of its grade.**
 
-## State on 2026-12-07
+## Live state
 
-- **No topic is chosen yet.** That is the first ticket on the map, and everything downstream waits on
-  it: the package name, the physics kernel, the parameter set and the figures.
-- Nothing is built. This folder holds this file, `VERIFICATION.md` and `plan.md`; there is no package,
-  no data and no report yet.
-- The repository's ledger for this effort is the wayfinder map on GitHub issues, labelled
-  `wayfinder:map` and `effort:p2-fabrication`. The board is a mirror of it.
+Status is not snapshotted here — it goes stale. Read it where it lives:
+
+- the wayfinder map on GitHub issues, `wayfinder:map` + `effort:p2-fabrication` (major issue #61), and its
+  board (GitHub Project 6);
+- `plan.md` for the decided topic and the open questions, `VERIFICATION.md` for what was run;
+- Canvas course 741, assignments 2844 (Topic), 2845 (Intermediate report), 2846 (Presentation).
+
+## Folder map
+
+```
+project-fabrication-sim/
+  README.md          this file: the brief, the folder map, what exists elsewhere
+  VERIFICATION.md    what was run, what it proves, what is not verified
+  plan.md            plan of record: decided topic, open questions, dates
+  topic-plan.docx    the plan submitted on Canvas 2844 (graded 2/2, 14 Dec 2026)
+  topics.md          the 61-candidate long list the topic was chosen from (PR #146)
+```
+
+Directories for the tool, the data, the figures and the report are created by the ticket that first
+needs them, so the tree never carries an empty placeholder. The plan's package layout (Python 3,
+NumPy/Matplotlib, CLI, Tkinter GUI, pytest) is fixed by `topic-plan.docx`.
 
 ## What exists elsewhere that this effort may use
 
@@ -34,15 +49,3 @@ The report is scanned by an AI-detection tool: **over 30 % AI use costs 50 % of 
 
 `assignments/` is finished, separately graded work. Nothing here is copied into it, and nothing in it
 is extended for this project.
-
-## Folder map
-
-```
-project-fabrication-sim/
-  README.md         this file: the brief, the state, what exists elsewhere
-  VERIFICATION.md   what was run, what it proves, what is not verified
-  plan.md           plan of record: topic, kernel, parameter set, dates
-```
-
-Folders for the tool, the data, the figures and the report are created by the ticket that first
-needs them, so the tree never carries an empty placeholder.
