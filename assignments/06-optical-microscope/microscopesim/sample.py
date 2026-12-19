@@ -102,18 +102,32 @@ def dielectric_sphere_transmission(
     dx = float(abs(x_um[0, 1] - x_um[0, 0]))
     dy = float(abs(y_um[1, 0] - y_um[0, 0]))
 
+    # Restrict sub-pixel quadrature to the exact bounding box covering the sphere
+    # (outside |x|, |y| > radius_um + dx, transmission is identically 1 + 0j).
+    out = np.ones(x_um.shape, dtype=np.complex128)
+    lim_x = radius_um + dx
+    lim_y = radius_um + dy
+    col_mask = np.abs(x_um[0, :]) <= lim_x
+    row_mask = np.abs(y_um[:, 0]) <= lim_y
+    if not (np.any(col_mask) and np.any(row_mask)):
+        return out
+
+    x_sub = x_um[np.ix_(row_mask, col_mask)]
+    y_sub = y_um[np.ix_(row_mask, col_mask)]
+
     offsets = (np.arange(supersample) + 0.5) / supersample - 0.5
-    accum = np.zeros(x_um.shape, dtype=np.complex128)
+    accum = np.zeros(x_sub.shape, dtype=np.complex128)
 
     for ox in offsets:
         for oy in offsets:
-            r_sub = np.hypot(x_um + ox * dx, y_um + oy * dy)
+            r_sub = np.hypot(x_sub + ox * dx, y_sub + oy * dy)
             h_sub = sphere_chord_thickness_um(r_sub, radius_um)
             t_f = fresnel_two_surface_transmittance(r_sub, radius_um, n_particle, n_medium)
             phase = (2.0 * np.pi / lam_um) * delta_n * h_sub
             accum += np.sqrt(t_f) * np.exp(1j * phase)
 
-    return accum / (supersample * supersample)
+    out[np.ix_(row_mask, col_mask)] = accum / (supersample * supersample)
+    return out
 
 
 def snell_deflection_angle_rad(

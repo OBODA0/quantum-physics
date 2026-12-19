@@ -42,6 +42,7 @@ class MicroscopeGUI(tk.Tk):
         self.noise_var = tk.BooleanVar(value=False)
 
         self._updating = False
+        self._pending_redraw: str | None = None
         self._build_layout()
         self._redraw()
 
@@ -145,7 +146,7 @@ class MicroscopeGUI(tk.Tk):
             to=REFRACTIVE_INDEX_MAX,
             variable=self.n_var,
             orient=tk.HORIZONTAL,
-            command=lambda _v: self._redraw(),
+            command=lambda _v: self._schedule_redraw(),
         ).pack(fill=tk.X, pady=(2, 6))
 
         preset_frame = ttk.Frame(n_box)
@@ -206,7 +207,7 @@ class MicroscopeGUI(tk.Tk):
         self._updating = True
         self.fine_um_var.set(0.0)
         self._updating = False
-        self._redraw()
+        self._schedule_redraw()
 
     def _on_fine_slider(self, _val: str) -> None:
         if self._updating:
@@ -217,7 +218,12 @@ class MicroscopeGUI(tk.Tk):
         self._updating = True
         self.dist_cm_var.set(float(np.clip(z0 + dz_cm, DISTANCE_MIN_CM, DISTANCE_MAX_CM)))
         self._updating = False
-        self._redraw()
+        self._schedule_redraw()
+
+    def _schedule_redraw(self) -> None:
+        if self._pending_redraw is not None:
+            self.after_cancel(self._pending_redraw)
+        self._pending_redraw = self.after(35, self._redraw)
 
     def _snap_focus(self) -> None:
         mag = self.mag_var.get()
@@ -232,10 +238,11 @@ class MicroscopeGUI(tk.Tk):
         self._redraw()
 
     def _redraw(self) -> None:
+        self._pending_redraw = None
         mag = int(self.mag_var.get())
         na = float(self.na_var.get())
-        z_cm = float(np.clip(self.dist_cm_var.get(), DISTANCE_MIN_CM, DISTANCE_MAX_CM))
-        n_p = float(np.clip(self.n_var.get(), REFRACTIVE_INDEX_MIN, REFRACTIVE_INDEX_MAX))
+        z_cm = round(float(np.clip(self.dist_cm_var.get(), DISTANCE_MIN_CM, DISTANCE_MAX_CM)), 5)
+        n_p = round(float(np.clip(self.n_var.get(), REFRACTIVE_INDEX_MIN, REFRACTIVE_INDEX_MAX)), 3)
 
         inp = MicroscopeInputs(
             magnification=mag,
@@ -252,13 +259,13 @@ class MicroscopeGUI(tk.Tk):
 
         self.metrics_text.set(
             f"FOV         : {res.fov_um:6.2f} μm\n"
-            f"Pixel pitch : {res.pixel_size_um:6.4f} μm/px\n"
-            f"Abbe limit  : {res.abbe_limit_um:6.3f} μm\n"
-            f"Rayleigh    : {res.rayleigh_limit_um:6.3f} μm\n"
+            f"Cam / Sim dx: {res.pixel_size_um:.4f} / {res.sim_grid_dx_um:.4f} μm\n"
+            f"Condenser   : {res.condenser_points} pts (disk)\n"
+            f"Abbe / Rayl.: {res.abbe_limit_um:.3f} / {res.rayleigh_limit_um:.3f} μm\n"
             f"Depth Field : {res.dof_um:6.3f} μm\n"
             f"Half-angle  : {res.half_angle_deg:6.2f} deg\n"
-            f"Blur R_coc  : {res.coc_radius_um:6.2f} μm\n"
             f"Contrast C_M: {res.michelson_contrast:6.4f}\n"
+            f"Extinction  : {res.extinction_cross_section_um2:6.2f} μm²\n"
             f"Sharpness   : {res.focus_sharpness:6.4f}"
         )
 

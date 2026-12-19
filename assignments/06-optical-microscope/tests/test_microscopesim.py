@@ -11,7 +11,9 @@ import pytest
 from microscopesim import (
     CAMERA_PIXELS,
     CAMERA_SENSOR_WIDTH_UM,
+    DEFAULT_CONDENSER_R2_MAX,
     HALOGEN_TEMP_K,
+    MIN_WAVELENGTH_NM,
     PARTICLE_DIAMETER_UM,
     SUPPORTED_MAGNIFICATIONS,
     SUPPORTED_NAS,
@@ -27,6 +29,7 @@ from microscopesim import (
     field_of_view_um,
     fresnel_two_surface_transmittance,
     halogen_rgb_weights,
+    kohler_disk_offsets,
     linear_to_srgb,
     object_pixel_size_um,
     planck_spectral_radiance,
@@ -34,8 +37,10 @@ from microscopesim import (
     simulate_microscope,
     snell_deflection_angle_rad,
     sphere_chord_thickness_um,
+    thin_lens_ball_focus_um,
 )
 from microscopesim.cli import main as cli_main
+from microscopesim.optics import image_monochromatic_field
 
 
 # ---------------------------------------------------------------------------
@@ -283,3 +288,100 @@ def test_cli_runs_and_saves_outputs(tmp_path: pathlib.Path, capsys: pytest.Captu
     assert "Abbe limit" in out
     assert img_out.exists() and img_out.stat().st_size > 10_000
     assert csv_out.exists() and csv_out.stat().st_size > 1_000
+
+
+# ---------------------------------------------------------------------------
+# 6. Numerical convergence, condenser quadrature, & focus-physics tests
+# ---------------------------------------------------------------------------
+
+def test_simulation_grid_satisfies_nyquist_criterion_for_all_mag_na() -> None:
+    """Every (mag, NA) combination must satisfy dx_sim <= lambda_min / (4 * NA)."""
+    for mag in SUPPORTED_MAGNIFICATIONS:
+        for na in SUPPORTED_NAS:
+            res = simulate_microscope(
+                MicroscopeInputs(
+                    magnification=mag,
+                    na=na,
+                    distance_cm=WORKING_DISTANCE_CM[mag],
+                    refractive_index=1.59,
+                )
+            )
+            dx_nyquist = (MIN_WAVELENGTH_NM * 1e-3) / (4.0 * na)
+            assert res.sim_grid_dx_um <= dx_nyquist + 1e-12
+
+
+def test_grid_refinement_convergence_under_2_percent() -> None:
+    """Refining the oversampled simulation grid by 2x must change metrics by < 2%."""
+    for mag, na in ((40, 0.50), (20, 1.00), (5, 0.50)):
+        inp = MicroscopeInputs(
+            magnification=mag,
+            na=na,
+            distance_cm=WORKING_DISTANCE_CM[mag],
+            refractive_index=1.59,
+        )
+        r1 = simulate_microscope(inp, refine_factor=1)
+        r2 = simulate_microscope(inp, refine_factor=2)
+        assert r2.oversample_k == 2 * r1.oversample_k
+        assert abs(r2.michelson_contrast - r1.michelson_contrast) / r2.michelson_contrast < 0.02
+        assert abs(r2.extinction_cross_section_um2 - r1.extinction_cross_section_um2) / r2.extinction_cross_section_um2 < 0.02
+        assert abs(r2.focus_sharpness - r1.focus_sharpness) / r2.focus_sharpness < 0.02
+
+
+def test_condenser_disk_density_symmetry_and_convergence_under_2_percent() -> None:
+    """Condenser disk has >= 37 points, C_4v orbit acceleration is exact, and 37 vs 69 pts < 2%."""
+    pts_37 = kohler_disk_offsets(0.50, r2_max=DEFAULT_CONDENSER_R2_MAX)
+    pts_69 = kohler_disk_offsets(0.50, r2_max=20)
+    assert len(pts_37) >= 37
+    assert len(pts_69) > len(pts_37)
+
+    # Verify C_4v symmetry orbit shortcut matches brute-force 37-point sum to machine precision
+    dx = 0.15
+    coords = (np.arange(128) - 63.5) * dx
+    X, Y = np.meshgrid(coords, coords)
+    obj_t = dielectric_sphere_transmission(X, Y, 550.0, 1.59)
+    i_sym, _, _ = image_monochromatic_field(obj_t, dx, 550.0, 0.50, 2.0, symmetric_object=True)
+    i_full, _, _ = image_monochromatic_field(obj_t, dx, 550.0, 0.50, 2.0, symmetric_object=False)
+    assert np.allclose(i_sym, i_full, atol=1e-12)
+
+    # Verify 37-point vs 69-point disk convergence (< 2% across metrics)
+    inp = MicroscopeInputs(magnification=40, na=0.50, distance_cm=0.50, refractive_index=1.59)
+    r37 = simulate_microscope(inp, condenser_r2_max=12)
+    r69 = simulate_microscope(inp, condenser_r2_max=20)
+    assert r37.condenser_points == 37 and r69.condenser_points == 69
+    assert abs(r69.michelson_contrast - r37.michelson_contrast) / r69.michelson_contrast < 0.02
+    assert abs(r69.extinction_cross_section_um2 - r37.extinction_cross_section_um2) / r69.extinction_cross_section_um2 < 0.02
+    assert abs(r69.focus_sharpness - r37.focus_sharpness) / r69.focus_sharpness < 0.02
+
+
+def test_opaque_disk_peaks_at_dz_zero_while_phase_sphere_peaks_at_ball_focus() -> None:
+    """Confirms sharpness peak at +dz for the sphere is ball-lens physics, not a propagator bug."""
+    dx = object_pixel_size_um(40, 256)
+    coords = (np.arange(256) - 127.5) * dx
+    X, Y = np.meshgrid(coords, coords)
+    R = np.hypot(X, Y)
+    t_disk = np.where(R <= 2.5, 0.2, 1.0).astype(np.complex128)
+    t_sphere = dielectric_sphere_transmission(X, Y, 550.0, 1.59)
+
+    dzs = np.linspace(-10.0, 10.0, 21)
+    s_disk, s_sphere = [], []
+    for dz in dzs:
+        i_d, _, _ = image_monochromatic_field(t_disk, dx, 550.0, 0.50, float(dz), symmetric_object=True)
+        i_s, _, _ = image_monochromatic_field(t_sphere, dx, 550.0, 0.50, float(dz), symmetric_object=True)
+        gy, gx = np.gradient(i_d, dx)
+        s_disk.append(float(np.sqrt(np.mean(gx * gx + gy * gy))))
+        gy, gx = np.gradient(i_s, dx)
+        s_sphere.append(float(np.sqrt(np.mean(gx * gx + gy * gy))))
+
+    assert dzs[int(np.argmax(s_disk))] == 0.0
+    peak_sphere_dz = dzs[int(np.argmax(s_sphere))]
+    f_ball = thin_lens_ball_focus_um(1.59)
+    assert 0.0 < peak_sphere_dz <= f_ball + 2.0
+
+
+def test_flux_balanced_extinction_conserved_near_focus() -> None:
+    """Flux-balanced extinction sigma_ext = sum((I_bg - I)/I_bg)*dA is invariant under small defocus."""
+    z0 = WORKING_DISTANCE_CM[40]
+    r0 = simulate_microscope(MicroscopeInputs(magnification=40, na=0.50, distance_cm=z0, refractive_index=1.59))
+    r_def = simulate_microscope(MicroscopeInputs(magnification=40, na=0.50, distance_cm=z0 + 0.0003, refractive_index=1.59))
+    assert r0.extinction_cross_section_um2 > 1.0
+    assert abs(r_def.extinction_cross_section_um2 - r0.extinction_cross_section_um2) / r0.extinction_cross_section_um2 < 0.05
