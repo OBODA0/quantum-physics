@@ -1,6 +1,6 @@
 # Automated QA Report (Assignment 6)
 
-- **PDF inspected:** `Assignment_6_Optical_Microscope_Report.pdf` (46 pages, 3475.5 KB)
+- **PDF inspected:** `Assignment_6_Optical_Microscope_Report.pdf` (51 pages, 3484.9 KB)
 - **Overall status:** **PASS**
 
 ## 1. Turkish Character & Word Scan (Hard Rule R3)

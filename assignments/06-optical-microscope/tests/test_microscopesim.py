@@ -102,8 +102,8 @@ def test_index_matching_gives_unit_transmission_and_zero_deflection() -> None:
     r = np.linspace(0.0, 2.49, 50)
     t_f = fresnel_two_surface_transmittance(r, 2.5, n_particle=1.33, n_medium=1.33)
     delta = snell_deflection_angle_rad(r, 2.5, n_particle=1.33, n_medium=1.33)
-    assert np.allclose(t_f, 1.0)
-    assert np.allclose(delta, 0.0)
+    assert np.allclose(t_f, 1.0, rtol=0.0, atol=1e-12)
+    assert np.allclose(delta, 0.0, rtol=0.0, atol=1e-12)
 
 
 def test_fresnel_transmittance_drops_toward_rim_and_with_higher_n() -> None:
@@ -166,7 +166,7 @@ def test_index_matched_particle_is_completely_invisible() -> None:
     assert res.michelson_contrast < 1e-10
     assert res.weber_dark_contrast < 1e-10
     assert res.max_phase_rad_550nm == 0.0
-    assert np.allclose(res.luminance, 1.0, atol=1e-10)
+    assert np.allclose(res.luminance, 1.0, rtol=0.0, atol=1e-12)
 
 
 def test_contrast_and_extinction_increase_with_refractive_index() -> None:
@@ -258,7 +258,7 @@ def test_shot_noise_toggle_adds_reproducible_variance() -> None:
     noisy2 = simulate_microscope(
         MicroscopeInputs(magnification=40, na=0.50, distance_cm=0.50, refractive_index=1.59, add_shot_noise=True, seed=7)
     )
-    assert np.allclose(noisy1.luminance, noisy2.luminance)
+    assert np.allclose(noisy1.luminance, noisy2.luminance, rtol=0.0, atol=1e-12)
     assert np.std(noisy1.luminance[:20, :20]) > np.std(clean.luminance[:20, :20])
 
 

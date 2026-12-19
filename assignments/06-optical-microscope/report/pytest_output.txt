@@ -34,4 +34,4 @@ tests/test_microscopesim.py::test_edge_spread_resolution_scales_inversely_with_n
 tests/test_microscopesim.py::test_airy_disk_first_zero_in_coherent_limit PASSED [ 96%]
 tests/test_microscopesim.py::test_snell_vs_phase_gradient_cutoff_comparison PASSED [100%]
 
-======================= 32 passed in 118.70s (0:01:58) ========================
+============================= 32 passed in 57.70s =============================

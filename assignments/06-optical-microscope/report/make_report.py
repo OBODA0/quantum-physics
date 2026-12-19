@@ -298,34 +298,37 @@ def compute_all_results() -> dict:
             }
         )
 
-    # T5: Fine focus-sharpness FWHM (1.0 um step from -20 to +20 um) across NA = 0.25, 0.50, 1.00
+    # T5: Fine focus-sharpness FWHM: 0.5 um step for NA 0.25/0.50, 0.25 um step for NA 1.00
     z0 = WORKING_DISTANCE_CM[40]
-    dz_fine = np.arange(-20.0, 20.1, 1.0)
     focus_fwhm_rows = []
-    focus_curves: dict[str, list[float]] = {}
+    focus_curves: dict[str, dict[str, list[float]]] = {}
     for na in SUPPORTED_NAS:
-        # Compute wave-to-geometric cap transition dz_cap for this NA at 40x
         k_g, n_roi, pad_c, dx_s = simulation_grid_geometry(40, na)
         span_um = (n_roi + 2 * pad_c) * k_g * dx_s
         tan_t = na / math.sqrt(WATER_REFRACTIVE_INDEX**2 - na**2)
         dz_cap_um = (0.30 * span_um) / tan_t
 
+        if na >= 0.99:
+            step_um = 0.25
+            dz_grid = np.arange(-10.0, 10.01, step_um)
+        else:
+            step_um = 0.50
+            dz_grid = np.arange(-20.0, 20.01, step_um)
+
         sharp_vals = []
-        for dz_um in dz_fine:
-            # Use 256px 550nm monochromatic or full polychromatic? Use full polychromatic for 0.25/0.50
-            # and full polychromatic for 1.00 (41 pts * ~0.4s for 0.25/0.50, ~1.5s for 1.00?
-            # Note: at |dz| > dz_cap_um (7.26 um for NA 1.00), _cached_wave_camera_stack hits LRU cache!)
+        for dz_um in dz_grid:
             res = simulate_microscope(
                 MicroscopeInputs(40, na, z0 + float(dz_um) * 1e-4, 1.59)
             )
             sharp_vals.append(res.focus_sharpness)
         arr = np.array(sharp_vals)
-        fwhm_um = _measure_fwhm(dz_fine, arr)
-        peak_dz = float(dz_fine[int(np.argmax(arr))])
-        focus_curves[f"{na:.2f}"] = sharp_vals
+        fwhm_um = _measure_fwhm(dz_grid, arr)
+        peak_dz = float(dz_grid[int(np.argmax(arr))])
+        focus_curves[f"{na:.2f}"] = {"dz": dz_grid.tolist(), "sharp": sharp_vals}
         focus_fwhm_rows.append(
             {
                 "na": na,
+                "step_um": step_um,
                 "fwhm_um": fwhm_um,
                 "peak_dz_um": peak_dz,
                 "paraxial_dof_um": depth_of_field_um(na),
@@ -333,7 +336,16 @@ def compute_all_results() -> dict:
                 "dz_cap_um": dz_cap_um,
             }
         )
-    # Fit empirical power law FWHM = A * NA^(-p)
+    # Record specific diagnostic points for NA 0.50 (-8 um shoulder) and NA 1.00 cap cliff
+    r_na05_m8 = simulate_microscope(MicroscopeInputs(40, 0.50, z0 - 8.0e-4, 1.59))
+    r_na10_725 = simulate_microscope(MicroscopeInputs(40, 1.00, z0 + 7.25e-4, 1.59))
+    r_na10_750 = simulate_microscope(MicroscopeInputs(40, 1.00, z0 + 7.50e-4, 1.59))
+    focus_diagnostics = {
+        "na05_m8_center_i": r_na05_m8.center_intensity,
+        "na05_m8_sharp": r_na05_m8.focus_sharpness,
+        "na10_725_sharp": r_na10_725.focus_sharpness,
+        "na10_750_sharp": r_na10_750.focus_sharpness,
+    }
     log_na = np.log([r["na"] for r in focus_fwhm_rows])
     log_fw = np.log([r["fwhm_um"] for r in focus_fwhm_rows])
     slope_p = float(-np.polyfit(log_na, log_fw, 1)[0])
@@ -398,6 +410,7 @@ def compute_all_results() -> dict:
                 "m": m550.relative_index_m,
                 "rho_550": m550.phase_param_rho,
                 "q_mie_550": m550.q_ext,
+                "q_ada_550": m550.q_ext_ada,
                 "q_mie_poly": q_mie_poly,
                 "q_ada_poly": q_ada_poly,
                 "q_sim_025": q_na025,
@@ -450,6 +463,7 @@ def compute_all_results() -> dict:
     r20_2 = simulate_microscope(inp_20_10, refine_factor=2)
     r05_1 = simulate_microscope(inp_05_05, refine_factor=1)
     r05_2 = simulate_microscope(inp_05_05, refine_factor=2)
+    r05_4 = simulate_microscope(inp_05_05, refine_factor=4)
     rc_37 = simulate_microscope(inp_40_05, condenser_r2_max=12)
     rc_69 = simulate_microscope(inp_40_05, condenser_r2_max=20)
     rc_121 = simulate_microscope(inp_40_05, condenser_r2_max=37)
@@ -469,6 +483,7 @@ def compute_all_results() -> dict:
         _conv_row("Grid 2x → 4x: 40x NA 0.50 (σ_ext, µm²)", r40_2.extinction_cross_section_um2, r40_4.extinction_cross_section_um2),
         _conv_row("Grid 1x → 2x: 20x NA 1.00 (σ_ext, µm²)", r20_1.extinction_cross_section_um2, r20_2.extinction_cross_section_um2),
         _conv_row("Grid 1x → 2x: 5x NA 0.50 (σ_ext, µm²)", r05_1.extinction_cross_section_um2, r05_2.extinction_cross_section_um2),
+        _conv_row("Grid 2x → 4x: 5x NA 0.50 (σ_ext, µm²)", r05_2.extinction_cross_section_um2, r05_4.extinction_cross_section_um2),
         _conv_row("Condenser 37 → 69 pts: 40x NA 0.50 (σ_ext)", rc_37.extinction_cross_section_um2, rc_69.extinction_cross_section_um2),
         _conv_row("Condenser 69 → 121 pts: 40x NA 0.50 (σ_ext)", rc_69.extinction_cross_section_um2, rc_121.extinction_cross_section_um2),
     ]
@@ -484,9 +499,9 @@ def compute_all_results() -> dict:
         "condenser_study": condenser_study,
         "n_sweep": n_sweep,
         "focus_fwhm": {
-            "dz_fine": dz_fine.tolist(),
             "curves": focus_curves,
             "rows": focus_fwhm_rows,
+            "diagnostics": focus_diagnostics,
             "fitted_exponent_p": slope_p,
         },
         "macro_defocus": {
@@ -759,7 +774,7 @@ def generate_all_figures(data: dict) -> None:
     ax_top = ax_d.twiny()
     ax_top.set_xlim((1.32 - 1.33) * (5.0 / 0.55), (2.01 - 1.33) * (5.0 / 0.55))
     ax_top.set_xlabel("Central Optical Phase Delay Δφ(0)/(2π) at λ = 550 nm (waves)", fontsize=8.6)
-    ax_d.set_title("(b) Extrema & Center Intensity vs. Central Phase Delay (Evidence for n ≈ 1.50–1.53 Dip)", pad=22)
+    ax_d.set_title("(b) Extrema & Center Intensity vs. Central Phase Delay (Observed Dip Near n ≈ 1.50–1.53)", pad=22)
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig5_refractive_index_sweep.png", dpi=200, bbox_inches="tight")
@@ -781,20 +796,21 @@ def generate_all_figures(data: dict) -> None:
         ax.set_yticks([])
 
     ax_f = fig.add_subplot(gs[1, :3])
-    dz_f = np.array(data["focus_fwhm"]["dz_fine"])
     fwhm_map = {r["na"]: r for r in data["focus_fwhm"]["rows"]}
     for na in SUPPORTED_NAS:
-        arr = np.array(data["focus_fwhm"]["curves"][f"{na:.2f}"])
+        curve = data["focus_fwhm"]["curves"][f"{na:.2f}"]
+        dz_f = np.array(curve["dz"])
+        arr = np.array(curve["sharp"])
         row = fwhm_map[na]
         ax_f.plot(
             dz_f,
             arr / np.max(arr),
             color=colors_na[na],
-            lw=1.8,
-            label=f"NA {na:.2f} (FWHM={row['fwhm_um']:.1f} µm, cap={row['dz_cap_um']:.1f} µm)",
+            lw=1.7,
+            label=f"NA {na:.2f} (FWHM={row['fwhm_um']:.2f}±{row['step_um']:.2f} µm, cap={row['dz_cap_um']:.1f} µm)",
         )
     ax_f.axvline(0.0, color="#0f172a", ls=":", lw=1.0)
-    ax_f.set_xlabel("Fine Axial Defocus Δz = z − z₀ (µm, 1 µm step)")
+    ax_f.set_xlabel("Fine Axial Defocus Δz = z − z₀ (µm; 0.5 / 0.25 µm step)")
     ax_f.set_ylabel("Normalized Focus Sharpness")
     ax_f.set_title(f"(a) Fine Focus Curves vs. NA (Fit: FWHM ∝ NA^(−{data['focus_fwhm']['fitted_exponent_p']:.2f}))")
     ax_f.grid(alpha=0.3)
@@ -910,8 +926,8 @@ def _register_fonts() -> None:
 def _styles() -> dict[str, ParagraphStyle]:
     base = getSampleStyleSheet()
     return {
-        "h1": ParagraphStyle("H1", parent=base["Heading1"], fontName="DejaVuSans-Bold", fontSize=12.0, leading=15.0, textColor=NAVY, spaceBefore=10, spaceAfter=4),
-        "h2": ParagraphStyle("H2", parent=base["Heading2"], fontName="DejaVuSans-Bold", fontSize=10.0, leading=13.0, textColor=NAVY, spaceBefore=7, spaceAfter=3),
+        "h1": ParagraphStyle("H1", parent=base["Heading1"], fontName="DejaVuSans-Bold", fontSize=12.0, leading=15.0, textColor=NAVY, spaceBefore=9, spaceAfter=4, keepWithNext=True),
+        "h2": ParagraphStyle("H2", parent=base["Heading2"], fontName="DejaVuSans-Bold", fontSize=10.0, leading=13.0, textColor=NAVY, spaceBefore=7, spaceAfter=3, keepWithNext=True),
         "body": ParagraphStyle("Body", parent=base["BodyText"], fontName="DejaVuSans", fontSize=8.9, leading=12.4, spaceAfter=4.5),
         "abstract": ParagraphStyle("Abs", parent=base["BodyText"], fontName="DejaVuSans-Oblique", fontSize=8.8, leading=12.2, leftIndent=8, rightIndent=8, spaceAfter=6),
         "bullet": ParagraphStyle("Bullet", parent=base["BodyText"], fontName="DejaVuSans", fontSize=8.7, leading=12.0, leftIndent=12, bulletIndent=5, spaceAfter=2.5),
@@ -1096,8 +1112,8 @@ def build_pdf_report(data: dict) -> None:
             "The tungsten-halogen illuminator is modeled as an ideal Planck blackbody radiator [3] at "
             f"T = {HALOGEN_TEMP_K:.0f} K across seven discrete visible bands (435, 475, 515, 550, 585, "
             "620, and 660 nm). Real tungsten filaments behave as gray bodies with mild wavelength-"
-            "dependent emissivity and are frequently paired with color-balancing filters in microscopy "
-            "[15]; both effects are omitted here as explicit assumptions:",
+            "dependent emissivity and are commonly paired with color-balancing filters in microscopy; "
+            "both effects are omitted here as explicit assumptions:",
             st["body"],
         )
     )
@@ -1202,7 +1218,7 @@ def build_pdf_report(data: dict) -> None:
         Paragraph(
             "Fields are computed in double precision (complex128) on an oversampled, spatially padded "
             "grid with Δx_sim = Δx_cam / k ≤ λ_min/(6 NA) &lt; λ_min/(4 NA) (λ_min = 435 nm), summed "
-            "over a 37-point C_4v-symmetric Kohler condenser disk (i² + j² ≤ 12 inside NA_c = 0.45 NA_o), "
+            "over a 37-point C_4v-symmetric Köhler condenser disk (i² + j² ≤ 12 inside NA_c = 0.45 NA_o), "
             "and area-averaged over k×k sub-pixels onto the 256×256 CMOS camera pixels (3.45 µm "
             "industrial CMOS pitch; sCMOS cameras typically use larger ~6.5 µm pixels). At 5x and "
             "oversampled 20x, only a centered active ROI (33.1 µm at 5x; 22.1 µm at 20x) plus 5.5–11.0 µm "
@@ -1241,7 +1257,7 @@ def build_pdf_report(data: dict) -> None:
     story.append(
         Paragraph(
             "For axial focal depth, we report both the paraxial wave-optical DOF and the non-paraxial "
-            "axial OPD expression [10, 15], which diverges from the paraxial form at NA = 1.00 in water:",
+            "axial OPD expression [10], which diverges from the paraxial form at NA = 1.00 in water:",
             st["body"],
         )
     )
@@ -1256,7 +1272,6 @@ def build_pdf_report(data: dict) -> None:
     # ------------------------------------------------------------------
     # Section 3: Quantitative Results
     # ------------------------------------------------------------------
-    story.append(PageBreak())
     story.append(Paragraph("3. Quantitative Simulation Results", st["h1"]))
     story.append(Paragraph("3.1 Magnification, Numerical Aperture, and Camera vs. Optics Regimes", st["h2"]))
 
@@ -1324,7 +1339,6 @@ def build_pdf_report(data: dict) -> None:
     )
 
     # Section 3.2: Condenser Coherence Ratio Study (T1)
-    story.append(PageBreak())
     story.append(Paragraph("3.2 Condenser Coherence-Ratio Study (σ = NA_c / NA_o)", st["h2"]))
     cs_map = {r["sigma"]: r for r in data["condenser_study"]}
     story.append(
@@ -1333,12 +1347,12 @@ def build_pdf_report(data: dict) -> None:
             f"limit d_eff at 40x, NA = 0.50 from {cs_map[0.25]['effective_abbe_um']:.3f} µm to "
             f"{cs_map[1.00]['effective_abbe_um']:.3f} µm, while reducing phase-bead Michelson "
             f"contrast C_M from {cs_map[0.25]['michelson_contrast']:.3f} to "
-            f"{cs_map[1.00]['michelson_contrast']:.3f} (Figure 5). Standard bright-field practice "
-            f"for absorbing biological specimens fills 70–80% of the objective pupil (σ ≈ 0.70–0.80) "
-            f"[15], whereas unstained transparent phase objects (like dielectric spheres in water) "
-            f"benefit from stopping the condenser down to strengthen phase-gradient rim contrast [15]. "
-            f"We retain σ = {DEFAULT_COHERENCE_RATIO:.2f} as the default to balance clear phase-rim "
-            f"visibility (C_M = {cs_map[0.45]['michelson_contrast']:.3f}) with suppressed coherent "
+            f"{cs_map[1.00]['michelson_contrast']:.3f} (Figure 5). In practical bright-field "
+            f"microscopy [15], opening the condenser improves lateral resolution for absorbing "
+            f"specimens, whereas stopping the condenser down increases edge contrast for unstained "
+            f"transparent phase objects at the cost of stronger diffraction ringing. We retain "
+            f"σ = {DEFAULT_COHERENCE_RATIO:.2f} as a modeling choice that maintains clear phase-rim "
+            f"visibility (C_M = {cs_map[0.45]['michelson_contrast']:.3f}) while suppressing coherent "
             f"ringing.",
             st["body"],
         )
@@ -1357,18 +1371,40 @@ def build_pdf_report(data: dict) -> None:
         )
     )
 
-    # Section 3.3: Refractive Index Sweep & Dip Evidence (T6)
+    # Section 3.3: Refractive Index Sweep & Observed Contrast Dip (T6)
+    ns_147 = min(data["n_sweep"], key=lambda r: abs(r["n_p"] - 1.468))
+    ns_149 = min(data["n_sweep"], key=lambda r: abs(r["n_p"] - 1.488))
+    ns_153 = min(data["n_sweep"], key=lambda r: abs(r["n_p"] - 1.527))
+    story.append(Paragraph("3.3 Refractive Index Sweep and Observed Contrast Dip", st["h2"]))
+    story.append(
+        Paragraph(
+            f"Across n_p ∈ [1.33, 2.00] at 40x, NA = 0.50, the particle vanishes identically at "
+            f"index matching (n_p = 1.33: C_M = 0.000, Q = 0.000) and its flux-balanced extinction "
+            f"efficiency Q = σ_ext/(π a²) rises smoothly across the entire range (Figure 6a). "
+            f"Michelson contrast C_M exhibits an observed non-monotonic dip near n_p = 1.50–1.53 "
+            f"(dropping from {ns_147['michelson_contrast']:.3f} at n_p = {ns_147['n_p']:.3f} to "
+            f"{ns_153['michelson_contrast']:.3f} at n_p = {ns_153['n_p']:.3f}). Figure 6(b) shows "
+            f"that this dip is mainly driven by the dark-rim minimum I_min rising from "
+            f"{ns_149['i_min']:.3f} (at n_p = {ns_149['n_p']:.3f}) to {ns_153['i_min']:.3f} "
+            f"(at n_p = {ns_153['n_p']:.3f}), whereas I_max dips only slightly and the on-axis "
+            f"center intensity I(0, 0) increases monotonically through this interval. As a physical "
+            f"hypothesis, this observed feature coincides with the central optical phase delay "
+            f"Δφ(0)/(2π) passing through ~1.5–1.8 waves at 550 nm, where partial-coherence phase "
+            f"interference between transmitted and rim-diffracted waves partially fills in the dark rim.",
+            st["body"],
+        )
+    )
     story.append(
         KeepTogether(
             [
-                Paragraph("3.3 Refractive Index Sweep and Contrast-Dip Evidence", st["h2"]),
-                _img(FIG_DIR / "fig5_refractive_index_sweep.png", 170),
+                _img(FIG_DIR / "fig5_refractive_index_sweep.png", 168),
                 Paragraph(
                     "Figure 6: Refractive index sweep across n_p ∈ [1.33, 2.00] at 40x, NA = 0.50, "
                     "z = z₀. (a) Exact disappearance at n_p = 1.33 (C_M = 0.000, Q = 0.000) and "
-                    "smooth growth of Q = σ_ext/(π a²). (b) Direct evidence for the n_p ≈ 1.50–1.53 "
-                    "contrast dip: I_max and center intensity I(0, 0) drop sharply near central phase "
-                    "Δφ(0)/(2π) ≈ 1.5–1.8 waves at 550 nm while I_min rises slightly.",
+                    "smooth growth of Q = σ_ext/(π a²). (b) Observed feature near n_p ≈ 1.50–1.53: "
+                    "I_min rises from ~0.07 to ~0.17 while I_max dips only slightly and I(0, 0) "
+                    "increases monotonically; phase interference near 1.5–1.8 waves (550 nm) is "
+                    "hypothesized to partially fill in the dark rim.",
                     st["caption"],
                 ),
             ]
@@ -1376,30 +1412,48 @@ def build_pdf_report(data: dict) -> None:
     )
 
     # Section 3.4: Focus FWHM Quantification & Ball-Lens Focus (T2, T3, T5)
-    story.append(PageBreak())
     story.append(Paragraph("3.4 Focus-Curve Quantification (FWHM vs. DOF) and Macroscopic Defocus", st["h2"]))
-    fw_rows = [["NA", "Simulated Peak Δz (µm)", "Measured FWHM (µm)", "Paraxial DOF (µm)", "Non-Paraxial DOF (µm)", "Wave Cap Δz_cap (µm)"]]
+    fdiag = data["focus_fwhm"]["diagnostics"]
+    fw_rows = [["NA", "Step (µm)", "Peak Δz (µm)", "Measured FWHM (µm)", "Paraxial DOF (µm)", "Non-Paraxial DOF (µm)", "Wave Cap Δz_cap (µm)"]]
     for r in data["focus_fwhm"]["rows"]:
         fw_rows.append(
             [
                 f"{r['na']:.2f}",
-                f"{r['peak_dz_um']:+.1f}",
-                f"{r['fwhm_um']:.2f}",
+                f"{r['step_um']:.2f}",
+                f"{r['peak_dz_um']:+.2f}",
+                f"{r['fwhm_um']:.2f} ± {r['step_um']:.2f}",
                 f"{r['paraxial_dof_um']:.2f}",
                 f"{r['nonparaxial_dof_um']:.2f}",
                 f"{r['dz_cap_um']:.2f}",
             ]
         )
-    story.append(_table(fw_rows, [16, 32, 32, 30, 34, 32], font_size=7.4, wrap_cells=True))
+    story.append(_table(fw_rows, [14, 18, 24, 34, 28, 30, 28], font_size=7.2, wrap_cells=True))
     story.append(
         Paragraph(
-            f"Table 3: Measured focus-sharpness FWHM on a 1.0 µm Δz grid (40x, n_p = 1.59) compared "
-            f"with paraxial and non-paraxial DOF. A log–log fit yields empirical scaling "
-            f"FWHM ∝ NA^(−{data['focus_fwhm']['fitted_exponent_p']:.2f}) rather than pure NA⁻², "
-            f"because the 5 µm sphere's finite axial extent and ball-lens caustic broaden the focal "
-            f"zone at high NA. Slight slope changes near |Δz| = Δz_cap arise from the transition to "
-            f"the macroscopic Gaussian OTF cap.",
+            f"Table 3: Focus-sharpness FWHM measured on fine Δz grids (0.50 µm step for NA 0.25/0.50; "
+            f"0.25 µm step for NA 1.00; step reported as uncertainty) at 40x, n_p = 1.59, compared "
+            f"with paraxial and non-paraxial DOF. A log–log fit yields FWHM ∝ NA^(−{data['focus_fwhm']['fitted_exponent_p']:.2f}) "
+            f"rather than pure NA⁻², because the 5 µm sphere's finite axial extent and ball-lens "
+            f"caustic broaden the focal zone at high NA.",
             st["caption"],
+        )
+    )
+    story.append(
+        Paragraph(
+            f"<b>Diagnosis of secondary focus-curve features:</b> Two distinct features appear in "
+            f"Figure 7(a) with different physical vs. numerical origins. First, the broad shoulder "
+            f"near Δz ≈ −8 to −10 µm for NA = 0.50 lies well <i>inside</i> the wave-optics cap "
+            f"(Δz_cap = 20.41 µm) and is therefore not a cap artifact; at Δz = −8 µm, destructive "
+            f"on-axis wave interference deepens the dark central core (I(0, 0) = {fdiag['na05_m8_center_i']:.3f}, "
+            f"sharpness = {fdiag['na05_m8_sharp']:.4f}), creating a genuine secondary gradient "
+            f"shoulder. Second, the sharp cliff/bump right at |Δz| = 7.26 µm for NA = 1.00 "
+            f"(sharpness dropping from {fdiag['na10_725_sharp']:.4f} at +7.25 µm to "
+            f"{fdiag['na10_750_sharp']:.4f} at +7.50 µm) <i>is</i> a numerical cap-transition "
+            f"artifact: at R_coc = R_cap = 8.28 µm, R_extra = √(R_coc² − R_cap²) has an infinite "
+            f"initial slope, jumping from 0 to 2.13 µm over 0.25 µm of defocus and abruptly damping "
+            f"high spatial frequencies. Because this transition lies well outside the NA = 1.00 FWHM "
+            f"window, it does not bias the FWHM measurement.",
+            st["body"],
         )
     )
     story.append(
@@ -1408,7 +1462,7 @@ def build_pdf_report(data: dict) -> None:
                 _img(FIG_DIR / "fig6_focusing_sweep.png", 172),
                 Paragraph(
                     "Figure 7: (Top) Equatorial and fine-defocus camera frames (40x, NA = 0.50, "
-                    "n_p = 1.59). (a) 1 µm-step sharpness curves with FWHM and wave-cap transitions. "
+                    "n_p = 1.59). (a) 0.50 / 0.25 µm-step sharpness curves with FWHM and wave-cap transitions. "
                     "(b) Macroscopic contrast C_M and extinction σ_ext versus |z − z₀| over [0, 5 cm] "
                     "on a log axis; σ_ext decays toward zero as the heuristic FOV-loss factor dilutes "
                     "the blurred deficit outside the finite camera frame.",
@@ -1470,7 +1524,6 @@ def build_pdf_report(data: dict) -> None:
     # ------------------------------------------------------------------
     # Section 4: Independent Validation & Convergence (T7, T8, T10)
     # ------------------------------------------------------------------
-    story.append(PageBreak())
     story.append(Paragraph("4. Independent Validation, Convergence, and Discussion", st["h1"]))
     story.append(Paragraph("4.1 Bohren–Huffman Mie Scattering, Edge Spread, and Airy Zero", st["h2"]))
     story.append(
@@ -1491,14 +1544,17 @@ def build_pdf_report(data: dict) -> None:
     )
     story.append(
         Paragraph(
-            f"For polystyrene (n_p = 1.59) at λ = 550 nm, x = {mie_ps['x_550']:.2f}, "
-            f"m = {mie_ps['m']:.4f}, and ρ = {mie_ps['rho_550']:.2f} rad, giving polychromatic "
-            f"Q_ext^Mie = {mie_ps['q_mie_poly']:.3f} and Q_ext^ADA = {mie_ps['q_ada_poly']:.3f} "
-            f"(approaching the large-sphere extinction paradox Q → 2 [9]). In contrast, our finite-NA "
-            f"bright-field simulator measures only the flux scattered <i>outside</i> the objective "
-            f"acceptance cone (Q = {mie_ps['q_sim_025']:.3f}, {mie_ps['q_sim_050']:.3f}, and "
-            f"{mie_ps['q_sim_100']:.3f} at NA = 0.25, 0.50, and 1.00; Figure 9a), because forward-"
-            f"scattered light collected within θ_max still reaches the camera! Figure 9(b) further "
+            f"For polystyrene (n_p = 1.59) at monochromatic λ = 550 nm, the dimensionless parameters "
+            f"are x = {mie_ps['x_550']:.2f}, m = {mie_ps['m']:.4f}, and ρ = {mie_ps['rho_550']:.2f} rad, "
+            f"yielding monochromatic Q_ext^Mie(550 nm) = {mie_ps['q_mie_550']:.3f} and "
+            f"Q_ext^ADA(550 nm) = {mie_ps['q_ada_550']:.3f}. Integrating across the 7-band photopic "
+            f"halogen spectrum yields polychromatic Q_ext^Mie = {mie_ps['q_mie_poly']:.3f} and "
+            f"Q_ext^ADA = {mie_ps['q_ada_poly']:.3f} (approaching the large-sphere extinction paradox "
+            f"Q → 2 [9]). In contrast, our finite-NA bright-field simulator measures only the flux "
+            f"scattered <i>outside</i> the objective acceptance cone (polychromatic Q = "
+            f"{mie_ps['q_sim_025']:.3f}, {mie_ps['q_sim_050']:.3f}, and {mie_ps['q_sim_100']:.3f} at "
+            f"NA = 0.25, 0.50, and 1.00; Figure 9a), because forward-scattered light collected within "
+            f"θ_max still reaches the camera. Figure 9(b) further "
             f"compares the thin-phase-screen gradient cutoff radius against exact geometric Snell "
             f"ray deflection (snell_deflection_angle_rad), confirming close agreement at low NA "
             f"(r/a = {data['snell_comparison'][0]['r_over_a_phase_grad']:.2f} vs. "
@@ -1539,10 +1595,10 @@ def build_pdf_report(data: dict) -> None:
                     f"Table 4: Grid-refinement (1x→2x→4x) and condenser-disk (37→69→121 pts) "
                     f"convergence in double precision (complex128). The C_4v symmetry orbit shortcut "
                     f"matches the brute-force 37-point sum to max |ΔI| = {c4v_diff:.2e} "
-                    f"(strictly &lt; 10⁻¹² with rtol = 0). At 20x/NA 1.00, 1x→2x σ_ext changes by "
-                    f"{data['convergence']['rows'][4]['rel_pct']:.2f}% (&lt;2%, slightly above 1% "
-                    f"due to steep rim phase gradients at high NA), while 40x 2x→4x and 69→121 "
-                    f"condenser points converge below 0.3%.",
+                    f"(strictly &lt; 10⁻¹² with rtol = 0). Both 40x/NA 0.50 and 5x/NA 0.50 converge "
+                    f"well below 0.5% on 2x→4x refinement (20x/NA 1.00 4x requires 2304×2304 complex128 "
+                    f"FFTs and is omitted for runtime; its 1x→2x change is "
+                    f"{data['convergence']['rows'][4]['rel_pct']:.2f}%).",
                     st["caption"],
                 ),
             ]
@@ -1552,20 +1608,25 @@ def build_pdf_report(data: dict) -> None:
     # ------------------------------------------------------------------
     # Section 5: Assumptions & Limitations Table (T5, T9, T10, T12)
     # ------------------------------------------------------------------
-    story.append(PageBreak())
-    story.append(Paragraph("5. Assumptions, Limitations, and Model Validity", st["h1"]))
     lim_rows = [
         ["Subsystem", "Model Assumption / Simplification", "Impact &amp; Validity Boundary"],
         ["3D Sphere Sample", "Thin 2D phase screen + Fresnel T_F(r)", "Omits 3D internal diffraction, multiple reflections, vector polarization, Mie resonances, and photonic nanojets [13] for d ≈ 9.1λ."],
         ["Dispersion", "Constant n_m = 1.33 and constant n_p", "Neglects water Sellmeier dispersion [14] and glass/polymer dispersion [7, 12] across 435–660 nm."],
-        ["Halogen Lamp", "Ideal 3200 K Planck blackbody [3]", "Omits gray-body tungsten emissivity and color-balancing filters [15]; warm_tint = 0.28 and bg = 0.88 are display choices."],
+        ["Halogen Lamp", "Ideal 3200 K Planck blackbody [3]", "Omits gray-body tungsten emissivity and color-balancing filters; warm_tint = 0.28 and bg = 0.88 are display choices."],
         ["Objective NA 1.00", "Water immersion medium (n_m = 1.33)", "NA = 1.00 is unphysical in air (θ = 90°); water immersion yields physical θ_max = 48.75°."],
         ["Mag/NA/WD Pairing", "Independent whiteboard selectors", "Combinations such as 5x/NA 1.00 at z₀ = 2.0 cm (or 40x/NA 1.00 at 5 mm) do not exist as commercial objectives."],
         ["Macro Defocus", "Variance-matched Gaussian OTF + heuristic α", "Avoids FFT phase wrap-around beyond R_cap = 0.30 L_sim, but does not resolve mm-scale Fresnel caustics; heuristic α is not flux-conserving."],
         ["CMOS Camera", "256×256, 3.45 µm pitch; central ROI at 5x/20x", "Industrial CMOS pitch (not sCMOS); shot noise assumes 12,000·(NA/0.5)² e⁻/px with no read noise, QE curve, or fill factor."],
     ]
-    story.append(_table(lim_rows, [30, 54, 92], font_size=7.3, wrap_cells=True))
-    story.append(Paragraph("Table 5: Summary of modeling assumptions, display choices, and physical validity boundaries.", st["caption"]))
+    story.append(
+        KeepTogether(
+            [
+                Paragraph("5. Assumptions, Limitations, and Model Validity", st["h1"]),
+                _table(lim_rows, [30, 54, 92], font_size=7.3, wrap_cells=True),
+                Paragraph("Table 5: Summary of modeling assumptions, display choices, and physical validity boundaries.", st["caption"]),
+            ]
+        )
+    )
 
     # ------------------------------------------------------------------
     # Section 6: GUI, CLI, Code Availability, Verification & Conclusion
@@ -1574,10 +1635,12 @@ def build_pdf_report(data: dict) -> None:
     story.append(
         Paragraph(
             "<b>Code Availability and Reproduction:</b> All source code, unit/validation tests, and "
-            "this single-source report builder live in <code>assignments/06-optical-microscope/</code> "
+            "the single-source report builder live in <code>assignments/06-optical-microscope/</code> "
             "(Python 3.10+, <code>numpy</code>, <code>matplotlib</code>, plus dev tools "
             "<code>pytest</code>, <code>reportlab</code>, <code>pypdf</code>, <code>pillow</code>, "
-            "<code>pymupdf</code>). Exact reproduction commands:",
+            "<code>pymupdf</code>). Because <code>report/</code> is a local project folder rather "
+            "than an installed package, the report and QA commands must be run from inside "
+            "<code>assignments/06-optical-microscope/</code>:",
             st["body"],
         )
     )
@@ -1637,8 +1700,9 @@ def build_pdf_report(data: dict) -> None:
             f"256×256 CMOS camera under a 37-point Köhler halogen illuminator reproduces exact "
             f"index-matching disappearance (n_p = 1.33), effective partially coherent Abbe scaling "
             f"(d_eff = {t1_40[0.25]['effective_abbe_limit_um']:.3f} → "
-            f"{t1_40[1.00]['effective_abbe_limit_um']:.3f} µm), non-monotonic phase-interference "
-            f"contrast modulation near n_p = 1.50–1.53, ball-lens caustic focusing (+4 µm vs. "
+            f"{t1_40[1.00]['effective_abbe_limit_um']:.3f} µm), an observed non-monotonic contrast "
+            f"dip near n_p = 1.50–1.53 (driven primarily by I_min rising, hypothesized to stem from "
+            f"partial-coherence phase interference), ball-lens caustic focusing (+4 µm vs. "
             f"f_thin = {bl['thin_screen_focus_um']:.2f} µm and f_EFL = {bl['paraxial_efl_um']:.2f} µm), "
             f"and finite-NA extinction trends consistent with Bohren–Huffman Mie theory. All 32 "
             f"automated physics, validation, and convergence tests pass, and all report numbers are "
@@ -1669,10 +1733,19 @@ def build_pdf_report(data: dict) -> None:
         )
 
     # ------------------------------------------------------------------
-    # Appendix A: Complete Source Code (ALL 12 files)
+    # Appendix A: Complete Simulator and Test Source Code
     # ------------------------------------------------------------------
     story.append(PageBreak())
-    story.append(Paragraph("Appendix A: Complete Simulator, Validation, and Configuration Source Code", st["h1"]))
+    story.append(Paragraph("Appendix A: Complete Simulator and Test Source Code", st["h1"]))
+    story.append(
+        Paragraph(
+            "This appendix lists every package, test, and configuration file of <b>microscopesim</b>. "
+            "The single-source report builder (<code>report/make_report.py</code>) and automated QA "
+            "script (<code>report/qa_check.py</code>) are maintained in the repository under "
+            "<code>assignments/06-optical-microscope/report/</code>.",
+            st["body"],
+        )
+    )
     source_files = [
         "pyproject.toml",
         "microscopesim/__init__.py",
