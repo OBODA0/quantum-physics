@@ -69,7 +69,7 @@ class MicroscopeGUI(tk.Tk):
 
         ttk.Label(
             ctrl,
-            text="Halogen White Light (3200 K) | Focused Köhler Condenser\n"
+            text="Halogen White Light (3200 K) | Focused Kohler Condenser\n"
             "Sample: 5 μm Dielectric Sphere in Water (n = 1.33)",
             font=("Segoe UI", 8),
             foreground="#475569",
@@ -258,14 +258,14 @@ class MicroscopeGUI(tk.Tk):
         self.n_label.config(text=f"n_p = {n_p:.2f}  (Δn = {n_p - inp.medium_index:+.2f})")
 
         self.metrics_text.set(
-            f"FOV         : {res.fov_um:6.2f} μm\n"
+            f"FOV         : {res.fov_um:6.2f} μm ({res.resolution_regime})\n"
             f"Cam / Sim dx: {res.pixel_size_um:.4f} / {res.sim_grid_dx_um:.4f} μm\n"
-            f"Condenser   : {res.condenser_points} pts (disk)\n"
-            f"Abbe / Rayl.: {res.abbe_limit_um:.3f} / {res.rayleigh_limit_um:.3f} μm\n"
-            f"Depth Field : {res.dof_um:6.3f} μm\n"
+            f"Condenser   : {res.condenser_points} pts (σ={inp.coherence_ratio:.2f})\n"
+            f"d_eff / Abbe: {res.effective_abbe_limit_um:.3f} / {res.abbe_limit_um:.3f} μm\n"
+            f"DOF (parax.): {res.dof_um:6.3f} μm (np: {res.nonparaxial_dof_um:.2f})\n"
             f"Half-angle  : {res.half_angle_deg:6.2f} deg\n"
             f"Contrast C_M: {res.michelson_contrast:6.4f}\n"
-            f"Extinction  : {res.extinction_cross_section_um2:6.2f} μm²\n"
+            f"Extinction  : {res.extinction_cross_section_um2:5.2f} μm² (Q={res.extinction_efficiency_q:.2f})\n"
             f"Sharpness   : {res.focus_sharpness:6.4f}"
         )
 

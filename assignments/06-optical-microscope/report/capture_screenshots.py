@@ -181,10 +181,11 @@ def capture_cli() -> None:
     )
     try:
         hwnd = find_hwnd_by_title_substring(title, timeout_s=12.0)
-        deadline = time.time() + 25.0
+        deadline = time.time() + 45.0
         while not flag_path.exists() and time.time() < deadline:
             time.sleep(0.25)
-        time.sleep(0.6)
+        ctypes.windll.user32.ShowWindow(hwnd, 9)  # SW_RESTORE if minimized
+        time.sleep(0.8)
         w, h = capture_hwnd_printwindow(hwnd, CLI_OUT)
         print(f"Captured live CLI screenshot ({w}x{h}): {CLI_OUT}")
     finally:

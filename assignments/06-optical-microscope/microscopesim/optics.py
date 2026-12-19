@@ -3,15 +3,18 @@
 Implements:
 - Discrete whiteboard objective magnifications: 5x, 20x, 40x
 - Discrete whiteboard numerical apertures: 0.25, 0.50, 1.00
-- Realistic scientific CMOS camera sensor (256 x 256 ROI, 3.45 um pixel pitch)
-- Oversampled simulation grid enforcing dx_sim <= lambda_min / (4 * NA) with
-  spatial padding to suppress periodic FFT wrap-around, followed by exact
-  k x k pixel area integration onto the 256 x 256 camera pixels
-- Dense Kohler condenser disk quadrature (>= 37 uniform disk points, C_4v
-  symmetric) with exact symmetry acceleration for centered radial objects
+- Industrial CMOS camera sensor model (256 x 256 ROI, 3.45 um pixel pitch)
+- Oversampled simulation grid enforcing dx_sim <= lambda_min / (6 * NA)
+  (< lambda_min / (4 * NA)) with spatial padding to suppress periodic FFT
+  wrap-around, followed by exact k x k pixel area integration onto the
+  256 x 256 camera pixels
+- Double-precision (complex128) FFT path and dense Kohler condenser disk
+  quadrature (>= 37 uniform disk points, C_4v symmetric) with exact C_4v
+  symmetry acceleration for centered radial objects
 - Non-paraxial angular-spectrum defocus propagator near z_0 transitioning to
-  an analytical geometric-defocus OTF roll-off at macroscopic defocus over
-  z in [0, 5 cm].
+  a variance-matched Gaussian OTF approximation (sigma = R_coc / 2) of a
+  uniform geometric blur disk plus a heuristic FOV-loss attenuation factor at
+  macroscopic defocus over z in [0, 5 cm].
 """
 
 from __future__ import annotations
@@ -37,12 +40,16 @@ WORKING_DISTANCE_CM: dict[int, float] = {
     40: 0.50,  # 5.0 mm
 }
 
-# Scientific CMOS camera sensor parameters (3.45 um pixel pitch)
+# Industrial CMOS camera sensor parameters (3.45 um pixel pitch; sCMOS sensors
+# typically use larger ~6.5 um pixels)
 CAMERA_PIXELS = 256
 CAMERA_PIXEL_PITCH_UM = 3.45
 CAMERA_SENSOR_WIDTH_UM = CAMERA_PIXELS * CAMERA_PIXEL_PITCH_UM  # 883.2 um
 REFERENCE_WAVELENGTH_NM = 550.0
 MIN_WAVELENGTH_NM = float(np.min(DEFAULT_WAVELENGTHS_NM))  # 435.0 nm
+
+# Default Kohler condenser coherence ratio sigma = NA_c / NA_o
+DEFAULT_COHERENCE_RATIO = 0.45
 
 # Default condenser disk radius^2 threshold on integer lattice:
 # i^2 + j^2 <= 12 yields 37 uniformly spaced points (C_4v symmetric).
@@ -55,18 +62,46 @@ def field_of_view_um(magnification: int) -> float:
 
 
 def object_pixel_size_um(magnification: int, n_pixels: int = CAMERA_PIXELS) -> float:
-    """Object-plane camera pixel pitch (um/pixel)."""
+    """Object-plane CMOS camera pixel pitch (um/pixel)."""
     return field_of_view_um(magnification) / float(n_pixels)
 
 
+def camera_nyquist_resolution_um(magnification: int, n_pixels: int = CAMERA_PIXELS) -> float:
+    """Camera Nyquist spatial resolution limit = 2 * object_pixel_size (um)."""
+    return 2.0 * object_pixel_size_um(magnification, n_pixels=n_pixels)
+
+
 def abbe_resolution_um(na: float, wavelength_nm: float = REFERENCE_WAVELENGTH_NM) -> float:
-    """Abbe diffraction resolution limit d_Abbe = lambda / (2 * NA) in um."""
+    """Matched-condenser (sigma = 1) Abbe limit d_Abbe = lambda / (2 * NA) in um."""
     return (wavelength_nm * 1e-3) / (2.0 * na)
 
 
+def effective_abbe_resolution_um(
+    na: float,
+    coherence_ratio: float = DEFAULT_COHERENCE_RATIO,
+    wavelength_nm: float = REFERENCE_WAVELENGTH_NM,
+) -> float:
+    """Partially coherent Abbe limit d_eff = lambda / (NA_o + NA_c) in um."""
+    na_c = coherence_ratio * na
+    return (wavelength_nm * 1e-3) / (na + na_c)
+
+
 def rayleigh_resolution_um(na: float, wavelength_nm: float = REFERENCE_WAVELENGTH_NM) -> float:
-    """Rayleigh two-point resolution limit r_Airy = 0.61 * lambda / NA in um."""
+    """Self-luminous incoherent Rayleigh point-source limit r_Airy = 0.61 * lambda / NA (um)."""
     return 0.61 * (wavelength_nm * 1e-3) / na
+
+
+def resolution_regime(
+    magnification: int,
+    na: float,
+    coherence_ratio: float = DEFAULT_COHERENCE_RATIO,
+    wavelength_nm: float = REFERENCE_WAVELENGTH_NM,
+    n_pixels: int = CAMERA_PIXELS,
+) -> str:
+    """Classify whether camera Nyquist (2 * dx_cam) or diffraction (d_eff) limits resolution."""
+    nyq = camera_nyquist_resolution_um(magnification, n_pixels=n_pixels)
+    d_eff = effective_abbe_resolution_um(na, coherence_ratio=coherence_ratio, wavelength_nm=wavelength_nm)
+    return "Camera-limited" if nyq > d_eff else "Optics-limited"
 
 
 def depth_of_field_um(
@@ -74,8 +109,24 @@ def depth_of_field_um(
     wavelength_nm: float = REFERENCE_WAVELENGTH_NM,
     n_medium: float = WATER_REFRACTIVE_INDEX,
 ) -> float:
-    """Wave-optical depth of field DOF = lambda * n_medium / NA^2 in um."""
+    """Paraxial wave-optical depth of field DOF = lambda * n_medium / NA^2 in um."""
     return (wavelength_nm * 1e-3) * n_medium / (na * na)
+
+
+def nonparaxial_depth_of_field_um(
+    na: float,
+    wavelength_nm: float = REFERENCE_WAVELENGTH_NM,
+    n_medium: float = WATER_REFRACTIVE_INDEX,
+) -> float:
+    """Non-paraxial axial wave-optical focal depth DOF_np = lambda / (n_m - sqrt(n_m^2 - NA^2)).
+
+    In the paraxial limit NA << n_m, n_m - sqrt(n_m^2 - NA^2) ~= NA^2 / (2*n_m),
+    so 0.5 * DOF_np recovers lambda * n_m / NA^2. Here we report the full
+    1-wave axial OPD span lambda / (n_m - sqrt(n_m^2 - NA^2)) / 2 so that it
+    matches the paraxial formula lambda * n_m / NA^2 as NA -> 0.
+    """
+    denom = 2.0 * (n_medium - math.sqrt(max(n_medium * n_medium - na * na, 1e-12)))
+    return (wavelength_nm * 1e-3) / denom
 
 
 def collection_half_angle_deg(na: float, n_medium: float = WATER_REFRACTIVE_INDEX) -> float:
@@ -101,15 +152,42 @@ def thin_lens_ball_focus_um(
 ) -> float:
     """Paraxial focal distance of the thin-phase-screen sphere model in medium n_m.
 
-    For the quadratic expansion of chord thickness h(r) = 2*sqrt(a^2 - r^2)
-    ~= 2a - r^2 / a, the transmitted phase is phi(r) ~= phi_0 - k*(n_p - n_m)*r^2/a,
-    which matches a converging lens of focal length f = n_m * a / (2 * (n_p - n_m))
-    in medium n_m.
+    Expanding h(r) = 2*sqrt(a^2 - r^2) ~= 2a - r^2/a gives quadratic phase
+    phi(r) ~= phi_0 - k*(n_p - n_m)*r^2/a, equivalent to a thin lens in medium
+    n_m with focal length f_thin = n_m * R / (2 * (n_p - n_m)).
     """
     dn = n_particle - n_medium
     if dn <= 1e-12:
         return math.inf
     return n_medium * (0.5 * diameter_um) / (2.0 * dn)
+
+
+def paraxial_ball_lens_efl_um(
+    n_particle: float,
+    diameter_um: float = PARTICLE_DIAMETER_UM,
+    n_medium: float = WATER_REFRACTIVE_INDEX,
+) -> float:
+    """Exact thick-sphere paraxial effective focal length from sphere center in medium n_m.
+
+    From the thick-lens formula for a sphere of radius R and index n_p in medium n_m:
+        f_EFL = n_p * R / (2 * (n_p - n_m)).
+    """
+    dn = n_particle - n_medium
+    if dn <= 1e-12:
+        return math.inf
+    return n_particle * (0.5 * diameter_um) / (2.0 * dn)
+
+
+def paraxial_ball_lens_bfl_um(
+    n_particle: float,
+    diameter_um: float = PARTICLE_DIAMETER_UM,
+    n_medium: float = WATER_REFRACTIVE_INDEX,
+) -> float:
+    """Paraxial back focal distance from the rear sphere surface: f_BFL = f_EFL - R."""
+    efl = paraxial_ball_lens_efl_um(n_particle, diameter_um, n_medium)
+    if math.isinf(efl):
+        return math.inf
+    return efl - 0.5 * diameter_um
 
 
 def oversampling_factor(
@@ -122,9 +200,8 @@ def oversampling_factor(
     """Integer sub-pixel factor k ensuring dx_sim = dx_cam / k <= lambda_min / (6 * NA).
 
     Using 6 * NA (stricter than the 4 * NA intensity-Nyquist bound) provides
-    headroom for the condenser-shifted pupil (NA + NA_c = 1.45 * NA) and the
-    steep phase gradient at the dielectric sphere rim, yielding < 2% grid-
-    refinement error across all magnifications and NAs.
+    headroom for the condenser-shifted pupil (NA + NA_c) and the steep phase
+    gradient at the dielectric sphere rim.
     """
     dx_cam = object_pixel_size_um(magnification, n_pixels=n_pixels)
     dx_max = (min_wavelength_nm * 1e-3) / (6.0 * na)
@@ -139,13 +216,7 @@ def simulation_grid_geometry(
     min_wavelength_nm: float = MIN_WAVELENGTH_NM,
     refine_factor: int = 1,
 ) -> tuple[int, int, int, float]:
-    """Return (k_oversample, n_roi_cam, pad_cam, dx_sim_um) for padded simulation.
-
-    Selects an active centered camera ROI of ``n_roi_cam`` camera pixels plus
-    ``pad_cam`` padding camera pixels on every side so the total simulated
-    physical span is at least ~33-55 um around the 5 um sphere (preventing
-    periodic FFT wrap-around) while keeping dx_sim <= lambda_min / (4 * NA).
-    """
+    """Return (k_oversample, n_roi_cam, pad_cam, dx_sim_um) for padded simulation."""
     k = oversampling_factor(
         magnification=magnification,
         na=na,
@@ -158,13 +229,13 @@ def simulation_grid_geometry(
 
     if magnification == 40:
         n_roi_cam = n_pixels  # full 22.08 um FOV
-        pad_cam = 32  # +2.76 um each side -> 27.60 um total (>11 um from sphere edge)
+        pad_cam = 32  # +2.76 um each side -> 27.60 um total
     elif magnification == 20:
         if k == 1:
             n_roi_cam = n_pixels  # full 44.16 um FOV
             pad_cam = 32  # +5.52 um each side -> 55.20 um total
         else:
-            n_roi_cam = min(n_pixels, 128)  # 22.08 um central ROI (matches 40x FOV)
+            n_roi_cam = min(n_pixels, 128)  # 22.08 um central ROI
             pad_cam = 32  # +5.52 um each side -> 33.12 um total
     else:  # 5x
         n_roi_cam = min(n_pixels, 48)  # 33.12 um central ROI around 5 um sphere
@@ -175,15 +246,14 @@ def simulation_grid_geometry(
 
 def kohler_disk_offsets(
     na_objective: float,
-    coherence_ratio: float = 0.45,
+    coherence_ratio: float = DEFAULT_COHERENCE_RATIO,
     r2_max: int = DEFAULT_CONDENSER_R2_MAX,
 ) -> list[tuple[float, float, float]]:
     """Dense uniform disk quadrature (weight, sx_na, sy_na) for Kohler condenser.
 
-    Constructs all integer lattice points (i, j) with i^2 + j^2 <= r2_max,
-    scaled so the outer radius equals NA_c = coherence_ratio * NA_o.
     - r2_max = 12 -> 37 points (default)
-    - r2_max = 20 -> 69 points (convergence test)
+    - r2_max = 20 -> 69 points
+    - r2_max = 37 -> 121 points
     """
     r_max_int = int(math.floor(math.sqrt(r2_max)))
     pts = [
@@ -200,16 +270,10 @@ def kohler_disk_offsets(
 
 def _kohler_c4v_orbits(
     na_objective: float,
-    coherence_ratio: float = 0.45,
+    coherence_ratio: float = DEFAULT_COHERENCE_RATIO,
     r2_max: int = DEFAULT_CONDENSER_R2_MAX,
 ) -> list[tuple[str, float, float, float]]:
-    """Group the C_4v-symmetric condenser disk into unique irreducible orbits.
-
-    For any object transmission invariant under 90-deg rotations and reflections
-    (such as a centered sphere), evaluating only the unique orbits (8 orbits
-    for the 37-point disk) and symmetrizing each orbit's intensity reproduces
-    the full 37-point sum to machine precision (~1e-15).
-    """
+    """Group the C_4v-symmetric condenser disk into unique irreducible orbits."""
     r_max_int = int(math.floor(math.sqrt(r2_max)))
     all_pts = [
         (i, j)
@@ -242,11 +306,7 @@ def _symmetrize_orbit(img: np.ndarray, kind: str) -> np.ndarray:
     if kind == "origin":
         return img
     if kind == "rot4":
-        r90 = np.rot90(img, 1)
-        r180 = np.rot90(img, 2)
-        r270 = np.rot90(img, 3)
-        return 0.25 * (img + r90 + r180 + r270)
-    # kind == "d4" (8 elements: 4 rotations + 4 transposed rotations)
+        return 0.25 * (img + np.rot90(img, 1) + np.rot90(img, 2) + np.rot90(img, 3))
     s4 = img + np.rot90(img, 1) + np.rot90(img, 2) + np.rot90(img, 3)
     t = img.T
     s4_t = t + np.rot90(t, 1) + np.rot90(t, 2) + np.rot90(t, 3)
@@ -261,21 +321,18 @@ def image_monochromatic_field(
     defocus_um: float,
     n_medium: float = WATER_REFRACTIVE_INDEX,
     particle_diameter_um: float = PARTICLE_DIAMETER_UM,
-    coherence_ratio: float = 0.45,
+    coherence_ratio: float = DEFAULT_COHERENCE_RATIO,
     condenser_r2_max: int = DEFAULT_CONDENSER_R2_MAX,
     symmetric_object: bool = False,
     apply_excess_blur: bool = True,
 ) -> tuple[np.ndarray, float, float]:
-    """Compute 2D bright-field intensity for one wavelength channel.
+    """Compute 2D bright-field intensity for one wavelength channel in complex128.
 
     Uses partially coherent Abbe integration over a dense Kohler condenser disk
     (>= 37 points by default) with the non-paraxial angular-spectrum defocus
     propagator. Coherent phase defocus is capped at R_coc_cap = 0.30 * L_sim
-    to prevent FFT phase wrap-around; excess macroscopic defocus is returned
-    as ``r_coc_extra`` (and applied directly if ``apply_excess_blur=True``).
-
-    Returns:
-        ``(intensity, r_coc_cap, r_coc_extra)``
+    to avoid FFT phase wrap-around; excess macroscopic defocus is returned as
+    ``r_coc_extra`` (and applied via ``apply_macroscopic_defocus`` if requested).
     """
     ny, nx = obj_transmission.shape
     span_um = nx * dx_um
@@ -296,7 +353,7 @@ def image_monochromatic_field(
         dz_wave = math.copysign(r_coc_cap / tan_theta, defocus_um)
         r_coc_extra = math.sqrt(max(0.0, r_coc * r_coc - r_coc_cap * r_coc_cap))
 
-    obj_fft = np.fft.fft2(obj_transmission.astype(np.complex64))
+    obj_fft = np.fft.fft2(np.asarray(obj_transmission, dtype=np.complex128))
     intensity = np.zeros((ny, nx), dtype=np.float64)
     na2 = na * na
     nm2 = n_medium * n_medium
@@ -308,14 +365,14 @@ def image_monochromatic_field(
             uy = lam_um * FY + sy_na
             u2 = ux * ux + uy * uy
             pupil = u2 <= na2
-            H = np.zeros_like(u2, dtype=np.complex64)
+            H = np.zeros_like(u2, dtype=np.complex128)
             if abs(k_dz) < 1e-15:
                 H[pupil] = 1.0
             else:
                 kz_diff = np.sqrt(np.maximum(0.0, nm2 - u2[pupil])) - n_medium
-                H[pupil] = np.exp(1j * k_dz * kz_diff).astype(np.complex64)
+                H[pupil] = np.exp(1j * k_dz * kz_diff)
             img_field = np.fft.ifft2(obj_fft * H)
-            raw_i = img_field.real.astype(np.float64) ** 2 + img_field.imag.astype(np.float64) ** 2
+            raw_i = img_field.real * img_field.real + img_field.imag * img_field.imag
             intensity += weight * _symmetrize_orbit(raw_i, kind)
     else:
         for weight, sx_na, sy_na in kohler_disk_offsets(na, coherence_ratio, condenser_r2_max):
@@ -323,16 +380,14 @@ def image_monochromatic_field(
             uy = lam_um * FY + sy_na
             u2 = ux * ux + uy * uy
             pupil = u2 <= na2
-            H = np.zeros_like(u2, dtype=np.complex64)
+            H = np.zeros_like(u2, dtype=np.complex128)
             if abs(k_dz) < 1e-15:
                 H[pupil] = 1.0
             else:
                 kz_diff = np.sqrt(np.maximum(0.0, nm2 - u2[pupil])) - n_medium
-                H[pupil] = np.exp(1j * k_dz * kz_diff).astype(np.complex64)
+                H[pupil] = np.exp(1j * k_dz * kz_diff)
             img_field = np.fft.ifft2(obj_fft * H)
-            intensity += weight * (
-                img_field.real.astype(np.float64) ** 2 + img_field.imag.astype(np.float64) ** 2
-            )
+            intensity += weight * (img_field.real * img_field.real + img_field.imag * img_field.imag)
 
     if apply_excess_blur and r_coc_extra > 0.0:
         intensity = apply_macroscopic_defocus(
@@ -355,7 +410,16 @@ def apply_macroscopic_defocus(
     r_coc_extra: float,
     particle_diameter_um: float = PARTICLE_DIAMETER_UM,
 ) -> np.ndarray:
-    """Apply analytical Gaussian OTF roll-off + flux-conserving dilution for large defocus."""
+    """Apply variance-matched Gaussian geometric blur + heuristic FOV-loss dilution.
+
+    1. Convolves the capped wave-optics intensity with a Gaussian OTF whose
+       spatial standard deviation sigma_blur = r_coc_extra / 2 matches the
+       second moment (variance = R^2 / 4) of a uniform geometric blur disk.
+    2. Applies the heuristic attenuation factor (r_coc_cap^2 + a^2)/(r_coc^2 + a^2)
+       to emulate the spread of the particle's light deficit outside the finite
+       camera field of view when R_coc >> FOV (this is a heuristic model, not
+       an exact flux-conserving diffraction propagator).
+    """
     if r_coc_extra <= 0.0:
         return intensity
     ny, nx = intensity.shape

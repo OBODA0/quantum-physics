@@ -1,34 +1,37 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.14.6, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\Mert\AppData\Local\Python\pythoncore-3.14-64\python.exe
-cachedir: .pytest_cache
-rootdir: C:\Users\Mert\projects\quantum-physics\assignments\06-optical-microscope
-configfile: pyproject.toml
-testpaths: tests
-collecting ... collected 24 items
+collecting ... collected 32 items
 
-tests/test_microscopesim.py::test_planck_halogen_peaks_in_near_ir_and_rises_across_visible PASSED [  4%]
-tests/test_microscopesim.py::test_cie1931_cmf_non_negative_and_peaks_near_555nm PASSED [  8%]
-tests/test_microscopesim.py::test_halogen_background_is_warm_white_in_srgb PASSED [ 12%]
-tests/test_microscopesim.py::test_sphere_chord_thickness_geometry PASSED [ 16%]
-tests/test_microscopesim.py::test_index_matching_gives_unit_transmission_and_zero_deflection PASSED [ 20%]
-tests/test_microscopesim.py::test_fresnel_transmittance_drops_toward_rim_and_with_higher_n PASSED [ 25%]
-tests/test_microscopesim.py::test_magnification_fov_and_pixel_pitch_scale_inversely PASSED [ 29%]
-tests/test_microscopesim.py::test_abbe_rayleigh_and_dof_scaling_with_na PASSED [ 33%]
-tests/test_microscopesim.py::test_na_1_00_water_immersion_half_angle_is_physical PASSED [ 37%]
-tests/test_microscopesim.py::test_circle_of_confusion_zero_at_focus_and_linear_with_defocus PASSED [ 41%]
-tests/test_microscopesim.py::test_index_matched_particle_is_completely_invisible PASSED [ 45%]
-tests/test_microscopesim.py::test_contrast_and_extinction_increase_with_refractive_index PASSED [ 50%]
-tests/test_microscopesim.py::test_focus_sharpness_peaks_near_working_distance_and_decays_far_from_focus PASSED [ 54%]
-tests/test_microscopesim.py::test_becke_defocus_asymmetry_for_phase_sphere PASSED [ 58%]
-tests/test_microscopesim.py::test_all_whiteboard_mag_na_combinations_run_cleanly PASSED [ 62%]
-tests/test_microscopesim.py::test_radial_symmetry_of_centered_sphere_image PASSED [ 66%]
-tests/test_microscopesim.py::test_shot_noise_toggle_adds_reproducible_variance PASSED [ 70%]
-tests/test_microscopesim.py::test_invalid_inputs_raise_value_error PASSED [ 75%]
-tests/test_microscopesim.py::test_cli_runs_and_saves_outputs PASSED      [ 79%]
-tests/test_microscopesim.py::test_simulation_grid_satisfies_nyquist_criterion_for_all_mag_na PASSED [ 83%]
-tests/test_microscopesim.py::test_grid_refinement_convergence_under_2_percent PASSED [ 87%]
-tests/test_microscopesim.py::test_condenser_disk_density_symmetry_and_convergence_under_2_percent PASSED [ 91%]
-tests/test_microscopesim.py::test_opaque_disk_peaks_at_dz_zero_while_phase_sphere_peaks_at_ball_focus PASSED [ 95%]
-tests/test_microscopesim.py::test_flux_balanced_extinction_conserved_near_focus PASSED [100%]
+tests/test_microscopesim.py::test_planck_halogen_peaks_in_near_ir_and_rises_across_visible PASSED [  3%]
+tests/test_microscopesim.py::test_cie1931_cmf_non_negative_and_peaks_near_555nm PASSED [  6%]
+tests/test_microscopesim.py::test_halogen_background_is_warm_white_in_srgb PASSED [  9%]
+tests/test_microscopesim.py::test_sphere_chord_thickness_geometry PASSED [ 12%]
+tests/test_microscopesim.py::test_index_matching_gives_unit_transmission_and_zero_deflection PASSED [ 15%]
+tests/test_microscopesim.py::test_fresnel_transmittance_drops_toward_rim_and_with_higher_n PASSED [ 18%]
+tests/test_microscopesim.py::test_magnification_fov_and_pixel_pitch_scale_inversely PASSED [ 21%]
+tests/test_microscopesim.py::test_abbe_rayleigh_and_dof_scaling_with_na PASSED [ 25%]
+tests/test_microscopesim.py::test_na_1_00_water_immersion_half_angle_is_physical PASSED [ 28%]
+tests/test_microscopesim.py::test_circle_of_confusion_zero_at_focus_and_linear_with_defocus PASSED [ 31%]
+tests/test_microscopesim.py::test_index_matched_particle_is_completely_invisible PASSED [ 34%]
+tests/test_microscopesim.py::test_contrast_and_extinction_increase_with_refractive_index PASSED [ 37%]
+tests/test_microscopesim.py::test_focus_sharpness_peaks_near_working_distance_and_decays_far_from_focus PASSED [ 40%]
+tests/test_microscopesim.py::test_becke_defocus_asymmetry_for_phase_sphere PASSED [ 43%]
+tests/test_microscopesim.py::test_all_whiteboard_mag_na_combinations_run_cleanly PASSED [ 46%]
+tests/test_microscopesim.py::test_radial_symmetry_of_centered_sphere_image PASSED [ 50%]
+tests/test_microscopesim.py::test_shot_noise_toggle_adds_reproducible_variance PASSED [ 53%]
+tests/test_microscopesim.py::test_invalid_inputs_raise_value_error PASSED [ 56%]
+tests/test_microscopesim.py::test_cli_runs_and_saves_outputs PASSED      [ 59%]
+tests/test_microscopesim.py::test_simulation_grid_satisfies_nyquist_criterion_for_all_mag_na PASSED [ 62%]
+tests/test_microscopesim.py::test_grid_refinement_convergence_under_2_percent PASSED [ 65%]
+tests/test_microscopesim.py::test_condenser_disk_density_symmetry_and_convergence_under_2_percent PASSED [ 68%]
+tests/test_microscopesim.py::test_opaque_disk_peaks_at_dz_zero_while_phase_sphere_peaks_at_ball_focus PASSED [ 71%]
+tests/test_microscopesim.py::test_flux_balanced_extinction_conserved_near_focus PASSED [ 75%]
+tests/test_microscopesim.py::test_effective_abbe_resolution_and_camera_regime PASSED [ 78%]
+tests/test_microscopesim.py::test_ball_lens_efl_bfl_and_nonparaxial_dof_formulas PASSED [ 81%]
+tests/test_microscopesim.py::test_photopic_luminance_weights_and_extinction_efficiency PASSED [ 84%]
+tests/test_microscopesim.py::test_condenser_coherence_ratio_study PASSED [ 87%]
+tests/test_microscopesim.py::test_bohren_huffman_mie_scattering_and_anomalous_diffraction PASSED [ 90%]
+tests/test_microscopesim.py::test_edge_spread_resolution_scales_inversely_with_na PASSED [ 93%]
+tests/test_microscopesim.py::test_airy_disk_first_zero_in_coherent_limit PASSED [ 96%]
+tests/test_microscopesim.py::test_snell_vs_phase_gradient_cutoff_comparison PASSED [100%]
 
-============================= 24 passed in 43.54s =============================
+======================= 32 passed in 118.70s (0:01:58) ========================

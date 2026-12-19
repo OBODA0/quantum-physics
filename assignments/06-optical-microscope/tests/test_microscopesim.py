@@ -11,6 +11,7 @@ import pytest
 from microscopesim import (
     CAMERA_PIXELS,
     CAMERA_SENSOR_WIDTH_UM,
+    DEFAULT_COHERENCE_RATIO,
     DEFAULT_CONDENSER_R2_MAX,
     HALOGEN_TEMP_K,
     MIN_WAVELENGTH_NM,
@@ -21,19 +22,30 @@ from microscopesim import (
     WORKING_DISTANCE_CM,
     MicroscopeInputs,
     abbe_resolution_um,
+    anomalous_diffraction_q_ext,
+    bhmie_sphere,
+    camera_nyquist_resolution_um,
     cie1931_cmf,
     circle_of_confusion_radius_um,
     collection_half_angle_deg,
+    cutoff_radius_comparison,
     depth_of_field_um,
     dielectric_sphere_transmission,
+    effective_abbe_resolution_um,
     field_of_view_um,
     fresnel_two_surface_transmittance,
     halogen_rgb_weights,
     kohler_disk_offsets,
     linear_to_srgb,
+    nonparaxial_depth_of_field_um,
     object_pixel_size_um,
+    paraxial_ball_lens_bfl_um,
+    paraxial_ball_lens_efl_um,
+    photopic_luminance_weights,
     planck_spectral_radiance,
+    polychromatic_mie_q_ext,
     rayleigh_resolution_um,
+    resolution_regime,
     simulate_microscope,
     snell_deflection_angle_rad,
     sphere_chord_thickness_um,
@@ -231,9 +243,9 @@ def test_radial_symmetry_of_centered_sphere_image() -> None:
     res = simulate_microscope(
         MicroscopeInputs(magnification=40, na=1.00, distance_cm=0.50, refractive_index=1.59)
     )
-    # Symmetrically illuminated sphere must be symmetric under 90-degree rotations
-    assert np.allclose(res.luminance, np.rot90(res.luminance), atol=1e-10)
-    assert np.allclose(res.luminance, np.fliplr(res.luminance), atol=1e-10)
+    # Symmetrically illuminated sphere must be symmetric under 90-degree rotations (strict rtol=0)
+    assert np.allclose(res.luminance, np.rot90(res.luminance), rtol=0.0, atol=1e-12)
+    assert np.allclose(res.luminance, np.fliplr(res.luminance), rtol=0.0, atol=1e-12)
 
 
 def test_shot_noise_toggle_adds_reproducible_variance() -> None:
@@ -334,14 +346,16 @@ def test_condenser_disk_density_symmetry_and_convergence_under_2_percent() -> No
     assert len(pts_37) >= 37
     assert len(pts_69) > len(pts_37)
 
-    # Verify C_4v symmetry orbit shortcut matches brute-force 37-point sum to machine precision
+    # Verify C_4v symmetry orbit shortcut matches brute-force 37-point sum to < 1e-12 (strict rtol=0)
     dx = 0.15
     coords = (np.arange(128) - 63.5) * dx
     X, Y = np.meshgrid(coords, coords)
     obj_t = dielectric_sphere_transmission(X, Y, 550.0, 1.59)
     i_sym, _, _ = image_monochromatic_field(obj_t, dx, 550.0, 0.50, 2.0, symmetric_object=True)
     i_full, _, _ = image_monochromatic_field(obj_t, dx, 550.0, 0.50, 2.0, symmetric_object=False)
-    assert np.allclose(i_sym, i_full, atol=1e-12)
+    max_abs_diff = float(np.max(np.abs(i_sym - i_full)))
+    assert max_abs_diff < 1e-12
+    assert np.allclose(i_sym, i_full, rtol=0.0, atol=1e-12)
 
     # Verify 37-point vs 69-point disk convergence (< 2% across metrics)
     inp = MicroscopeInputs(magnification=40, na=0.50, distance_cm=0.50, refractive_index=1.59)
@@ -385,3 +399,145 @@ def test_flux_balanced_extinction_conserved_near_focus() -> None:
     r_def = simulate_microscope(MicroscopeInputs(magnification=40, na=0.50, distance_cm=z0 + 0.0003, refractive_index=1.59))
     assert r0.extinction_cross_section_um2 > 1.0
     assert abs(r_def.extinction_cross_section_um2 - r0.extinction_cross_section_um2) / r0.extinction_cross_section_um2 < 0.05
+
+
+# ---------------------------------------------------------------------------
+# 7. Independent validation tests (T1, T3, T4, T7, T10)
+# ---------------------------------------------------------------------------
+
+def test_effective_abbe_resolution_and_camera_regime() -> None:
+    """Check d_eff = lambda / (NA_o + NA_c) and camera-vs-optics resolution classification."""
+    assert math.isclose(effective_abbe_resolution_um(0.25, 0.45, 550.0), 0.55 / (1.45 * 0.25), rel_tol=1e-12)
+    assert math.isclose(effective_abbe_resolution_um(0.50, 0.45, 550.0), 0.55 / (1.45 * 0.50), rel_tol=1e-12)
+    assert math.isclose(effective_abbe_resolution_um(1.00, 0.45, 550.0), 0.55 / (1.45 * 1.00), rel_tol=1e-12)
+    # 5x has camera Nyquist = 2 * 0.690 = 1.38 um -> camera-limited at NA 0.50 and 1.00
+    assert resolution_regime(5, 0.25) == "Optics-limited"
+    assert resolution_regime(5, 0.50) == "Camera-limited"
+    assert resolution_regime(5, 1.00) == "Camera-limited"
+    # 40x has camera Nyquist = 0.1725 um -> optics-limited for all whiteboard NAs
+    for na in SUPPORTED_NAS:
+        assert resolution_regime(40, na) == "Optics-limited"
+
+
+def test_ball_lens_efl_bfl_and_nonparaxial_dof_formulas() -> None:
+    """Verify exact thick-sphere paraxial EFL, BFL, thin-screen focus, and non-paraxial DOF."""
+    efl = paraxial_ball_lens_efl_um(1.59, 5.0, 1.33)
+    bfl = paraxial_ball_lens_bfl_um(1.59, 5.0, 1.33)
+    f_thin = thin_lens_ball_focus_um(1.59, 5.0, 1.33)
+    assert math.isclose(efl, 1.59 * 2.5 / (2.0 * 0.26), rel_tol=1e-12)
+    assert math.isclose(bfl, efl - 2.5, rel_tol=1e-12)
+    assert math.isclose(f_thin, 1.33 * 2.5 / (2.0 * 0.26), rel_tol=1e-12)
+    # Non-paraxial DOF approaches paraxial DOF at low NA and diverges downward at high NA = 1.00
+    assert abs(nonparaxial_depth_of_field_um(0.25) - depth_of_field_um(0.25)) / depth_of_field_um(0.25) < 0.02
+    assert nonparaxial_depth_of_field_um(1.00) < depth_of_field_um(1.00)
+
+
+def test_photopic_luminance_weights_and_extinction_efficiency() -> None:
+    w = photopic_luminance_weights()
+    assert math.isclose(float(np.sum(w)), 1.0, rel_tol=1e-12)
+    assert np.all(w >= 0.0)
+    res = simulate_microscope(MicroscopeInputs(40, 0.50, 0.50, 1.59))
+    geom_area = math.pi * (0.5 * PARTICLE_DIAMETER_UM) ** 2
+    assert math.isclose(res.extinction_efficiency_q, res.extinction_cross_section_um2 / geom_area, rel_tol=1e-12)
+
+
+def test_condenser_coherence_ratio_study() -> None:
+    """Opening the condenser from sigma = 0.25 to 1.00 reduces phase-object dark-rim contrast."""
+    contrasts = [
+        simulate_microscope(
+            MicroscopeInputs(40, 0.50, 0.50, 1.59, coherence_ratio=sig)
+        ).michelson_contrast
+        for sig in (0.25, 0.45, 0.70, 1.00)
+    ]
+    assert contrasts[0] > contrasts[2] > contrasts[3]
+
+
+def test_bohren_huffman_mie_scattering_and_anomalous_diffraction() -> None:
+    """Validate Bohren-Huffman BHMIE against energy conservation, index matching, and ADA."""
+    m0 = bhmie_sphere(5.0, 550.0, 1.33, 1.33)
+    assert m0.q_ext == 0.0 and m0.q_sca == 0.0 and m0.q_ext_ada == 0.0
+
+    m_ps = bhmie_sphere(5.0, 550.0, 1.59, 1.33)
+    # Non-absorbing dielectric sphere: Q_abs == 0 (Q_ext == Q_sca)
+    assert m_ps.q_abs < 1e-10
+    assert math.isclose(m_ps.q_ext, m_ps.q_sca, rel_tol=1e-10)
+    # Size parameter x = 2*pi*2.5*1.33/0.55 ~= 37.98 -> extinction paradox Q_ext ~ 2
+    assert 37.5 < m_ps.size_parameter_x < 38.5
+    assert 1.4 < m_ps.q_ext < 2.8
+    assert 1.5 < m_ps.q_ext_ada < 2.5
+
+    q_mie_poly, q_ada_poly = polychromatic_mie_q_ext(1.59)
+    assert 1.5 < q_mie_poly < 2.6
+    assert 1.5 < q_ada_poly < 2.5
+
+
+def test_edge_spread_resolution_scales_inversely_with_na() -> None:
+    """10%-90% edge-spread width of a step edge scales inversely with NA (proportional to d_eff)."""
+    dx = 0.025  # fine 25 nm grid for accurate edge width measurement
+    n = 512
+    x = (np.arange(n) - 0.5 * (n - 1)) * dx
+    X, _ = np.meshgrid(x, x)
+    # Periodic-safe wide opaque bar (width 6 um) so the edge at x = -3 um is isolated
+    obj_bar = np.where(np.abs(X) <= 3.0, 0.0, 1.0).astype(np.complex128)
+
+    widths: list[float] = []
+    for na in SUPPORTED_NAS:
+        img, _, _ = image_monochromatic_field(
+            obj_bar,
+            dx_um=dx,
+            wavelength_nm=550.0,
+            na=na,
+            defocus_um=0.0,
+            coherence_ratio=DEFAULT_COHERENCE_RATIO,
+            symmetric_object=False,
+        )
+        prof = img[n // 2, :]
+        # Inspect right edge rising from 0 -> 1 around x = +3.0 um
+        mask = (x >= 1.0) & (x <= 5.0)
+        xs, ps = x[mask], prof[mask]
+        x10 = float(np.interp(0.10, ps, xs))
+        x90 = float(np.interp(0.90, ps, xs))
+        widths.append(x90 - x10)
+
+    # Doubling NA halves the 10%-90% edge-spread width
+    assert 1.80 < (widths[0] / widths[1]) < 2.20
+    assert 1.80 < (widths[1] / widths[2]) < 2.20
+
+
+def test_airy_disk_first_zero_in_coherent_limit() -> None:
+    """A sub-resolution pinhole reproduces the Airy first zero at r_1 = 0.61 * lambda / NA."""
+    dx = 0.03
+    n = 512
+    coords = (np.arange(n) - 0.5 * (n - 1)) * dx
+    X, Y = np.meshgrid(coords, coords)
+    R = np.hypot(X, Y)
+    pinhole = np.where(R <= 0.04, 1.0, 0.0).astype(np.complex128)
+
+    na = 0.50
+    lam_nm = 550.0
+    # r2_max = 0 -> single on-axis coherent plane wave (exact coherent PSF = Airy pattern)
+    img, _, _ = image_monochromatic_field(
+        pinhole,
+        dx_um=dx,
+        wavelength_nm=lam_nm,
+        na=na,
+        defocus_um=0.0,
+        condenser_r2_max=0,
+        symmetric_object=True,
+    )
+    prof = img[n // 2, n // 2 :]
+    r_axis = coords[n // 2 :]
+    # Locate first local minimum after central Airy peak
+    first_min_idx = int(np.argmin(prof[: int(1.2 / dx)]))
+    r_first_zero = float(r_axis[first_min_idx])
+    expected_r1 = rayleigh_resolution_um(na, lam_nm)  # 0.61 * 0.55 / 0.50 = 0.671 um
+    assert abs(r_first_zero - expected_r1) <= 1.5 * dx
+
+
+def test_snell_vs_phase_gradient_cutoff_comparison() -> None:
+    pg_match, sn_match = cutoff_radius_comparison(0.50, 1.33)
+    assert pg_match == 1.0 and sn_match == 1.0
+    pg_low, sn_low = cutoff_radius_comparison(0.25, 1.59)
+    pg_hi, sn_hi = cutoff_radius_comparison(1.00, 1.59)
+    assert 0.0 < pg_low < pg_hi < 1.0
+    assert 0.0 < sn_low < sn_hi < 1.0

@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import lru_cache
+import math
 
 import numpy as np
 
 from .optics import (
     CAMERA_PIXELS,
+    DEFAULT_COHERENCE_RATIO,
     DEFAULT_CONDENSER_R2_MAX,
     DISTANCE_MAX_CM,
     DISTANCE_MIN_CM,
@@ -18,14 +20,20 @@ from .optics import (
     WORKING_DISTANCE_CM,
     abbe_resolution_um,
     apply_macroscopic_defocus,
+    camera_nyquist_resolution_um,
     circle_of_confusion_radius_um,
     collection_half_angle_deg,
     depth_of_field_um,
+    effective_abbe_resolution_um,
     field_of_view_um,
     image_monochromatic_field,
     kohler_disk_offsets,
+    nonparaxial_depth_of_field_um,
     object_pixel_size_um,
+    paraxial_ball_lens_bfl_um,
+    paraxial_ball_lens_efl_um,
     rayleigh_resolution_um,
+    resolution_regime,
     simulation_grid_geometry,
     thin_lens_ball_focus_um,
 )
@@ -39,6 +47,7 @@ from .sample import (
 from .source import (
     DEFAULT_WAVELENGTHS_NM,
     HALOGEN_TEMP_K,
+    photopic_luminance_weights,
     spectral_stack_to_srgb,
 )
 
@@ -54,6 +63,7 @@ class MicroscopeInputs:
     particle_diameter_um: float = PARTICLE_DIAMETER_UM
     medium_index: float = WATER_REFRACTIVE_INDEX
     lamp_temp_k: float = HALOGEN_TEMP_K
+    coherence_ratio: float = DEFAULT_COHERENCE_RATIO
     add_shot_noise: bool = False
     seed: int = 42
 
@@ -73,6 +83,10 @@ class MicroscopeInputs:
                 f"refractive_index must be in [{REFRACTIVE_INDEX_MIN}, {REFRACTIVE_INDEX_MAX}], "
                 f"got {self.refractive_index}"
             )
+        if not (0.0 < self.coherence_ratio <= 1.0 + 1e-9):
+            raise ValueError(
+                f"coherence_ratio must be in (0, 1], got {self.coherence_ratio}"
+            )
         if self.particle_diameter_um <= 0.0:
             raise ValueError("particle_diameter_um must be positive")
 
@@ -83,26 +97,36 @@ class MicroscopeResult:
 
     inputs: MicroscopeInputs
     rgb_image: np.ndarray  # (H, W, 3) float in [0, 1] sRGB
-    luminance: np.ndarray  # (H, W) relative bright-field luminance (background ~ 1.0)
+    luminance: np.ndarray  # (H, W) Planck * CIE y_bar photopic luminance (background = 1.0)
     x_um: np.ndarray  # (W,) 1D object-plane camera coordinate axis in um
     y_um: np.ndarray  # (H,) 1D object-plane camera coordinate axis in um
     center_profile: np.ndarray  # (W,) horizontal luminance profile through particle center
     fov_um: float
     pixel_size_um: float
+    camera_nyquist_um: float
     sim_grid_dx_um: float
     oversample_k: int
     condenser_points: int
     working_distance_cm: float
     defocus_um: float
-    abbe_limit_um: float
-    rayleigh_limit_um: float
-    dof_um: float
+    abbe_limit_um: float  # Matched condenser (sigma = 1): lambda / (2 * NA)
+    effective_abbe_limit_um: float  # Partial coherence: lambda / (NA_o + NA_c)
+    rayleigh_limit_um: float  # Self-luminous point source: 0.61 * lambda / NA
+    resolution_regime: str  # "Camera-limited" or "Optics-limited"
+    dof_um: float  # Paraxial: lambda * n_m / NA^2
+    nonparaxial_dof_um: float  # Non-paraxial: lambda / (2 * (n_m - sqrt(n_m^2 - NA^2)))
     half_angle_deg: float
     coc_radius_um: float
-    ball_focus_um: float
+    ball_focus_um: float  # Thin-phase-screen paraxial focus: n_m * R / (2 * (n_p - n_m))
+    paraxial_ball_efl_um: float  # Thick-sphere paraxial EFL: n_p * R / (2 * (n_p - n_m))
+    paraxial_ball_bfl_um: float  # Thick-sphere paraxial BFL: f_EFL - R
+    i_min: float
+    i_max: float
+    center_intensity: float
     michelson_contrast: float
     weber_dark_contrast: float
     extinction_cross_section_um2: float
+    extinction_efficiency_q: float  # Q = sigma_ext / (pi * a^2)
     focus_sharpness: float
     max_phase_rad_550nm: float
 
@@ -138,6 +162,7 @@ def _cached_wave_camera_stack(
     refractive_index: float,
     particle_diameter_um: float,
     medium_index: float,
+    coherence_ratio: float,
     n_pixels: int,
     wavelengths_tuple: tuple[float, ...],
     refine_factor: int,
@@ -178,6 +203,7 @@ def _cached_wave_camera_stack(
             defocus_um=dz_wave_um,
             n_medium=medium_index,
             particle_diameter_um=particle_diameter_um,
+            coherence_ratio=coherence_ratio,
             condenser_r2_max=condenser_r2_max,
             symmetric_object=True,
             apply_excess_blur=False,
@@ -204,6 +230,7 @@ def _simulate_cached(
     particle_diameter_um: float,
     medium_index: float,
     lamp_temp_k: float,
+    coherence_ratio: float,
     add_shot_noise: bool,
     seed: int,
     n_pixels: int,
@@ -219,6 +246,7 @@ def _simulate_cached(
         particle_diameter_um=particle_diameter_um,
         medium_index=medium_index,
         lamp_temp_k=lamp_temp_k,
+        coherence_ratio=coherence_ratio,
         add_shot_noise=add_shot_noise,
         seed=seed,
     )
@@ -239,17 +267,17 @@ def _simulate_cached(
     wd_cm = WORKING_DISTANCE_CM[magnification]
     defocus_um = (distance_cm - wd_cm) * 1e4  # 1 cm = 10,000 um
     r_coc = circle_of_confusion_radius_um(defocus_um, na, medium_index)
-    tan_theta = na / np.sqrt(max(medium_index * medium_index - na * na, 1e-6))
+    tan_theta = na / math.sqrt(max(medium_index * medium_index - na * na, 1e-6))
     r_coc_cap = 0.30 * span_um
 
     if r_coc <= r_coc_cap:
         dz_wave = round(defocus_um, 6)
         r_coc_extra = 0.0
     else:
-        dz_wave = round(float(np.copysign(r_coc_cap / tan_theta, defocus_um)), 6)
-        r_coc_extra = float(np.sqrt(max(0.0, r_coc * r_coc - r_coc_cap * r_coc_cap)))
+        dz_wave = round(float(math.copysign(r_coc_cap / tan_theta, defocus_um)), 6)
+        r_coc_extra = math.sqrt(max(0.0, r_coc * r_coc - r_coc_cap * r_coc_cap))
 
-    n_cond = len(kohler_disk_offsets(na, r2_max=condenser_r2_max))
+    n_cond = len(kohler_disk_offsets(na, coherence_ratio=coherence_ratio, r2_max=condenser_r2_max))
     base_stack, dx_sim, k, r_coc_cap = _cached_wave_camera_stack(
         magnification=magnification,
         na=na,
@@ -257,6 +285,7 @@ def _simulate_cached(
         refractive_index=refractive_index,
         particle_diameter_um=particle_diameter_um,
         medium_index=medium_index,
+        coherence_ratio=coherence_ratio,
         n_pixels=n_pixels,
         wavelengths_tuple=wavelengths_tuple,
         refine_factor=refine_factor,
@@ -277,6 +306,8 @@ def _simulate_cached(
 
     if add_shot_noise:
         rng = np.random.default_rng(seed)
+        # Assumption: background photon count scales with collection solid angle (~NA^2),
+        # normalized to 12,000 photoelectrons/pixel at NA = 0.50 (no read noise or QE curve).
         photons_bg = 12000.0 * (na / 0.50) ** 2
         stack = rng.poisson(np.clip(stack, 0.0, None) * photons_bg) / photons_bg
 
@@ -286,13 +317,24 @@ def _simulate_cached(
         temperature_k=lamp_temp_k,
     )
 
-    luminance = np.mean(stack, axis=0)
-    center_row = n_pixels // 2
-    profile = luminance[center_row, :]
+    # Photopic-weighted luminance: Planck(lambda, T) * CIE y_bar(lambda) weights
+    # (consistent with the CIE 1931 Y channel used for color rendering; background = 1.0).
+    lum_weights = photopic_luminance_weights(wavelengths_nm, lamp_temp_k)
+    luminance = np.tensordot(stack, lum_weights, axes=([0], [0]))
 
-    # Incident bright-field illumination is normalized to I_bg = 1.0;
-    # using the exact incident reference avoids amplifying faint corner Airy
-    # ripples over the full FOV area in the flux-balanced integral.
+    center_idx = n_pixels // 2
+    profile = luminance[center_idx, :]
+    center_intensity = float(
+        0.25
+        * (
+            luminance[center_idx - 1, center_idx - 1]
+            + luminance[center_idx - 1, center_idx]
+            + luminance[center_idx, center_idx - 1]
+            + luminance[center_idx, center_idx]
+        )
+    )
+
+    # Incident bright-field illumination is normalized to I_bg = 1.0.
     bg_val = 1.0
     i_min = float(np.min(luminance))
     i_max = float(np.max(luminance))
@@ -300,9 +342,10 @@ def _simulate_cached(
     michelson = (i_max - i_min) / denom if denom > 1e-12 else 0.0
     weber_dark = max(0.0, (bg_val - i_min) / bg_val)
 
-    # Flux-balanced bright-field extinction cross-section:
-    # sigma_ext = integral (I_bg - I(x, y)) / I_bg dx dy
+    # Flux-balanced bright-field extinction cross-section and efficiency Q = sigma_ext / (pi * a^2)
     extinction_um2 = float(np.sum((bg_val - luminance) / bg_val) * (dx_cam * dx_cam))
+    geom_area = math.pi * (0.5 * particle_diameter_um) ** 2
+    extinction_q = extinction_um2 / geom_area
 
     # Tenengrad focus sharpness metric (RMS gradient magnitude on camera luminance)
     gy, gx = np.gradient(luminance, dx_cam)
@@ -323,20 +366,36 @@ def _simulate_cached(
         center_profile=profile,
         fov_um=fov,
         pixel_size_um=dx_cam,
+        camera_nyquist_um=camera_nyquist_resolution_um(magnification, n_pixels=n_pixels),
         sim_grid_dx_um=dx_sim,
         oversample_k=k,
         condenser_points=n_cond,
         working_distance_cm=wd_cm,
         defocus_um=defocus_um,
         abbe_limit_um=abbe_resolution_um(na),
+        effective_abbe_limit_um=effective_abbe_resolution_um(na, coherence_ratio=coherence_ratio),
         rayleigh_limit_um=rayleigh_resolution_um(na),
+        resolution_regime=resolution_regime(
+            magnification, na, coherence_ratio=coherence_ratio, n_pixels=n_pixels
+        ),
         dof_um=depth_of_field_um(na, n_medium=medium_index),
+        nonparaxial_dof_um=nonparaxial_depth_of_field_um(na, n_medium=medium_index),
         half_angle_deg=collection_half_angle_deg(na, n_medium=medium_index),
         coc_radius_um=r_coc,
         ball_focus_um=thin_lens_ball_focus_um(refractive_index, particle_diameter_um, medium_index),
+        paraxial_ball_efl_um=paraxial_ball_lens_efl_um(
+            refractive_index, particle_diameter_um, medium_index
+        ),
+        paraxial_ball_bfl_um=paraxial_ball_lens_bfl_um(
+            refractive_index, particle_diameter_um, medium_index
+        ),
+        i_min=i_min,
+        i_max=i_max,
+        center_intensity=center_intensity,
         michelson_contrast=michelson,
         weber_dark_contrast=weber_dark,
         extinction_cross_section_um2=extinction_um2,
+        extinction_efficiency_q=extinction_q,
         focus_sharpness=focus_sharpness,
         max_phase_rad_550nm=max_phase,
     )
@@ -358,6 +417,7 @@ def simulate_microscope(
         particle_diameter_um=float(inputs.particle_diameter_um),
         medium_index=float(inputs.medium_index),
         lamp_temp_k=float(inputs.lamp_temp_k),
+        coherence_ratio=round(float(inputs.coherence_ratio), 6),
         add_shot_noise=bool(inputs.add_shot_noise),
         seed=int(inputs.seed),
         n_pixels=int(n_pixels),
