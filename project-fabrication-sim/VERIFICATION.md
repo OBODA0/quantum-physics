@@ -11,6 +11,14 @@ and its output. This file is written by the ticket that runs the check, not from
 | The team is two members | Canvas discussion 4760, entry dated 2026-11-29 | "Mohamed Oboda Mert Solmaz" |
 | The fabrication reference book resolves | `curl -o /dev/null -w '%{http_code}' -L https://plummergriffinbook.stanford.edu/previous_book` | `200` |
 
+## State on 2026-12-19
+
+| Claim | Command | Result |
+|---|---|---|
+| Canvas 2844 (Topic) was submitted and graded | `/courses/741/assignments/2844/submissions/self` | `workflow_state graded`, `score 2.0`, `graded_at 2026-12-14T09:36:40Z`, `late false`; `body null` (text entry not exposed, so the plan is kept as `topic-plan.docx`) |
+| The report is due 2026-12-20 23:59 +03 and is **.docx only** | `.../assignments/2845` | `due_at 2026-12-20T20:59:59Z`, `points_possible 8.0`, `submission_types ['online_upload']`, `allowed_extensions ['docx']`, `group_category_id 150`; submission state `unsubmitted` |
+| The presentation is due 2027-01-05 23:59 +03 and accepts pdf or pptx | `.../assignments/2846` | `due_at 2027-01-05T20:59:59Z`, `points_possible 10.0`, `allowed_extensions ['pdf','pptx']`; submission state `unsubmitted` |
+
 ## Not verified
 
 - No simulation exists, so no model, no constant and no result in this project is verified yet.

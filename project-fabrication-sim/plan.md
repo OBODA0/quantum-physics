@@ -18,16 +18,29 @@ never ahead of it. The ledger of tickets is the wayfinder map labelled `effort:p
   hand calculation where one applies.
 - The report is scanned by an AI-detection tool; **over 30 % costs 50 % of the grade**.
 
+## Decided
+
+- **Topic and the tool's scope** — closed 2026-12-19. *Silicon Thermal Oxidation and Two-Step Dopant
+  Diffusion (Thermal-Budget) Simulator*: Deal–Grove oxidation (single and dry–wet–dry sequences,
+  Arrhenius B and B/A, 1.68 orientation factor, 0.44/0.56 consumption), two-step dopant diffusion
+  (erfc predeposition → Gaussian drive-in, junction depth against C_B), and thermal-budget tracking
+  √(Dt) across steps. One integrated tool, two kernels, one wafer stack. Python 3 (NumPy,
+  Matplotlib), CLI for sweeps and export, Tkinter GUI, pytest. Submitted plan:
+  `topic-plan.docx`; Canvas 2844 graded **2/2** on 2026-12-14.
+- **The parameter set** — fixed by the submitted plan, six: T; t and the step sequence; ambient
+  (dry O₂ / wet H₂O); orientation (100)/(111); species (B, P, As) and C_B; initial oxide x_i (τ).
+  The report's two preliminary results are the oxidation temperature/ambient curves and the two-step
+  diffusion profiles; the presentation carries all six.
+
 ## Open questions
 
 Each is a ticket on the map. Nothing downstream of a question is built before it closes.
 
-1. **Topic and the tool's scope** — which process, which physics kernel, one model or two. Blocks
-   the package name, the parameter set, the figures and the citations.
-2. **The working rule for the 30 % AI clause** — what may enter report prose, and who writes it.
-3. **Report structure and build chain** — sections, ownership, and whether it is LaTeX or another
-   toolchain. Ten pages with equations argues for LaTeX.
-4. **The parameter set** — two for the report, five for the presentation, all realisable in the tool.
+1. **The working rule for the 30 % AI clause** (#67) — what may enter report prose, and who writes
+   it. Open; the report's text cannot be written before it closes.
+2. **Report structure and build chain** (#74) — sections and ownership. Canvas 2845 accepts **.docx
+   only**, so the chain is Word or Google Docs exported to .docx, or pandoc; LaTeX needs a
+   conversion step.
 
 ## What a number in this project must be able to say
 
