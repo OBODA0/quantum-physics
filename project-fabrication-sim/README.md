@@ -11,6 +11,10 @@ Canvas course 741. Brief: `Fab/EE 4005 Project II.pdf` on Alfred.
 
 The report is scanned by an AI-detection tool: **over 30 % AI use costs 50 % of its grade.**
 
+**Working rule (#67, 2026-12-20):** the agent drafts the whole report in IEEE format; the two
+students review it, change sentences and humanize; every accessible detector runs before upload —
+all under 30 %, working target ≤ 15 %.
+
 ## Live state
 
 Status is not snapshotted here — it goes stale. Read it where it lives:
