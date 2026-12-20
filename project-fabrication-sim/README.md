@@ -74,20 +74,22 @@ name the slide and table it comes from.
 
 `uv run python -m fabsim --gui` opens the simulator window. The six input groups cover temperature,
 duration or a multi-step oxidation sequence, ambient, orientation, dopant species and background
-concentration C_B, and the initial oxide x_i or time shift tau. The four output panels show oxide
-thickness, a dopant profile table, junction depth and thermal budget.
+concentration C<sub>B</sub>, and the initial oxide x<sub>i</sub> or time shift τ. The four output
+panels show oxide thickness, a dopant profile table, junction depth and thermal budget.
 
 ![Fabrication simulator window with six input groups and four output panels](figures/gui_screenshot.png)
 
-The screenshot shows the default dry oxidation at 1000 C for 1 h on (100) silicon with boron and
-C_B = 1e16 cm^-3. The compute and format functions in `fabsim/gui.py` do not import Tkinter, so the
-tests run without a display; the Tkinter import is guarded, so `--help` and the other command line
-paths work when Tkinter is missing.
+The screenshot shows the default dry oxidation at 1000 °C for 1 h on (100) silicon with boron and
+C<sub>B</sub> = 1e16 cm⁻³. Labels and the result panels use Unicode sub/superscripts where the
+font has them and Tk Text tags with a smaller font and a baseline offset for the rest. The compute
+and format functions in `fabsim/gui.py` do not import Tkinter, so the tests run without a display;
+the Tkinter import is guarded, so `--help` and the other command line paths work when Tkinter is
+missing.
 
 Use the sequence field for a multi-step recipe, for example `wet 920 1; dry 1000 1`. Each leg lists
-ambient, temperature in C and duration in hours. The dopant profile uses the constant-source erfc
-predeposition branch at C_s = 1.3e20 cm^-3, evaluated at the accumulated thermal budget and the last
-leg's temperature.
+ambient, temperature in °C and duration in hours. The dopant profile uses the constant-source erfc
+predeposition branch at C<sub>s</sub> = 1.3e20 cm⁻³, evaluated at the accumulated thermal budget and
+the last leg's temperature.
 
 ## What exists elsewhere that this effort may use
 

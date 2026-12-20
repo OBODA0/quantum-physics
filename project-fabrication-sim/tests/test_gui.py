@@ -151,7 +151,30 @@ def test_format_sections_has_four_outputs() -> None:
     assert "nm after 1 h" in sections["Oxide thickness"]
     assert "Species: B" in sections["Dopant profile"]
     assert "398.5" in sections["Junction depth"]
-    assert "sqrt((Dt)_eff)" in sections["Thermal budget"]
+    assert "sqrt((Dt)ₑff)" in sections["Thermal budget"]
+
+
+def test_typeset_text_maps_ascii_notation() -> None:
+    assert gui.typeset_text("C_B = 1e16 cm^-3") == "Cʙ = 1e16 cm⁻³"
+    assert gui.typeset_text("x_j = 41.8 nm; C_s = 1.3e20 cm^-3") == (
+        "xⱼ = 41.8 nm; Cₛ = 1.3e20 cm⁻³"
+    )
+    assert gui.typeset_text("(Dt)_eff = sum D(T_i) t_i") == (
+        "(Dt)ₑff = sum D(Tᵢ) tᵢ"
+    )
+    assert gui.typeset_text("x_i^2 + A x_i; tau; um^2/h; 1000 C") == (
+        "xᵢ² + A xᵢ; τ; µm²/h; 1000 °C"
+    )
+    assert gui.typeset_text("T_max, D_0, E_A") == "Tₘₐₓ, D₀, Eᴀ"
+
+
+def test_format_report_has_no_raw_underscore_or_caret() -> None:
+    report = format_report(compute())
+    assert "_" not in report
+    assert "^" not in report
+    assert "Cₛ = 1.300e+20 cm⁻³" in report
+    assert "Cʙ = 1.000e+16 cm⁻³" in report
+    assert "(Dt)ₑff = " in report
 
 
 def test_profile_at_junction_equals_background() -> None:

@@ -38,7 +38,7 @@ def test_cli_dry_1000_worked_case(capsys: pytest.CaptureFixture[str]) -> None:
     rc = main(["--ambient", "dry", "--temperature-c", "1000", "--orientation", "100", "--thickness-nm", "100"])
     out = capsys.readouterr().out
     assert rc == 0
-    assert "A: 0.2772 um" in out
+    assert "A: 0.2772 µm" in out
     assert "Time: 2.85 h" in out
 
 
@@ -126,7 +126,7 @@ def test_cli_arrhenius_wet_1100_prints_0_64_h(
     out = capsys.readouterr().out
     assert rc == 0
     assert "Time: 0.64 h" in out
-    assert "tau: 0 h" in out
+    assert "τ: 0 h" in out
 
 
 def test_cli_initial_oxide_overrides_tabulated_tau(
@@ -148,7 +148,7 @@ def test_cli_initial_oxide_overrides_tabulated_tau(
     )
     out = capsys.readouterr().out
     assert rc == 0
-    assert "tau: 0.508034 h" in out
+    assert "τ: 0.508034 h" in out
     assert "Time: 2.72 h" in out
 
 
@@ -172,7 +172,7 @@ def test_cli_arrhenius_out_of_range_returns_two(
     captured = capsys.readouterr()
     assert rc == 2
     assert "error:" in captured.err
-    assert "valid from 700 to 1200 C" in captured.err
+    assert "valid from 700 to 1200 °C" in captured.err
 
 
 def test_help_lists_all_six_parameter_groups() -> None:
@@ -227,8 +227,8 @@ def test_cli_sequence_wet_dry_chain(capsys: pytest.CaptureFixture[str]) -> None:
     out = capsys.readouterr().out
     assert rc == 0
     assert "Deal-Grove oxidation (sequence)" in out
-    assert "Step 1: wet H2O at 920 C for 1 h, start 0.0 nm, end 196.0 nm" in out
-    assert "Step 2: dry O2 at 1000 C for 1 h, start 196.0 nm, end 213.0 nm" in out
+    assert "Step 1: wet H₂O at 920 °C for 1 h, start 0.0 nm, end 196.0 nm" in out
+    assert "Step 2: dry O₂ at 1000 °C for 1 h, start 196.0 nm, end 213.0 nm" in out
     assert "Final thickness: 213.0 nm" in out
     assert "Total time: 2 h" in out
 
@@ -251,7 +251,7 @@ def test_cli_orientation_111_uses_111_constants(
     out = capsys.readouterr().out
     assert rc == 0
     assert "Orientation: (111)" in out
-    assert "A: 0.165 um" in out
+    assert "A: 0.165 µm" in out
     assert "Time: 1.89 h" in out
 
 
@@ -279,12 +279,12 @@ def test_cli_predep_and_drivein_junction(
     out = capsys.readouterr().out
     assert rc == 0
     assert "Species: B" in out
-    assert "Background C_B: 1e+16 cm^-3" in out
-    assert "D: 9.308e-16 cm^2/s" in out
-    assert "Q: 1.096e+14 cm^-2" in out
-    assert "Predep junction x_j: 41.8 nm" in out
-    assert "C(0,t): 2.717e+18 cm^-3" in out
-    assert "Drive-in junction x_j: 1.0778 um" in out
+    assert "Background Cʙ: 1e+16 cm⁻³" in out
+    assert "D: 9.308e-16 cm²/s" in out
+    assert "Q: 1.096e+14 cm⁻²" in out
+    assert "Predep junction xⱼ: 41.8 nm" in out
+    assert "C(0,t): 2.717e+18 cm⁻³" in out
+    assert "Drive-in junction xⱼ: 1.0778 µm" in out
 
 
 def test_cli_thermal_budget_accumulates_steps(
@@ -303,10 +303,10 @@ def test_cli_thermal_budget_accumulates_steps(
     out = capsys.readouterr().out
     assert rc == 0
     assert "Thermal budget: 2 steps" in out
-    assert "D*t = 5.585e-13 cm^2" in out
-    assert "D*t = 5.182e-10 cm^2" in out
-    assert "(Dt)_eff: 5.187e-10 cm^2" in out
-    assert "Diffusion length sqrt((Dt)_eff): 227.8 nm" in out
+    assert "D*t = 5.585e-13 cm²" in out
+    assert "D*t = 5.182e-10 cm²" in out
+    assert "(Dt)ₑff: 5.187e-10 cm²" in out
+    assert "Diffusion length sqrt((Dt)ₑff): 227.8 nm" in out
 
 
 def test_cli_standalone_drivein_uses_dose_flag(
@@ -329,9 +329,44 @@ def test_cli_standalone_drivein_uses_dose_flag(
     out = capsys.readouterr().out
     assert rc == 0
     assert "Species: P" in out
-    assert "Drive-in: 1100 C for 3600 s, Q = 1.100e+14 cm^-2" in out
-    assert "Drive-in junction x_j:" in out
+    assert "Drive-in: 1100 °C for 3600 s, Q = 1.100e+14 cm⁻²" in out
+    assert "Drive-in junction xⱼ:" in out
     assert "Predeposition:" not in out
+
+
+def test_cli_help_and_output_have_no_raw_typography_markers(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    help_result = subprocess.run(
+        [sys.executable, "-m", "fabsim", "--help"],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert help_result.returncode == 0
+    assert "_" not in help_result.stdout
+    assert "^" not in help_result.stdout
+    rc = main(
+        [
+            "--species",
+            "B",
+            "--background-cm3",
+            "1e16",
+            "--surface-cm3",
+            "1.3e20",
+            "--predep-temp-c",
+            "900",
+            "--predep-time-s",
+            "600",
+            "--budget-step",
+            "900:600",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "_" not in out
+    assert "^" not in out
 
 
 def test_cli_sequence_rejects_single_step_flags(
