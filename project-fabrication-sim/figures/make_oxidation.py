@@ -58,12 +58,20 @@ RESULTS_NAME = "oxidation_results.md"
 CAPTIONS_NAME = "captions.md"
 
 # Documented hand checks: constants.md sections 4.1 and 4.2, plus the
-# Arrhenius values in the oxidation kernel docstring and ticket #176.
+# Arrhenius tau = 0 values in the oxidation kernel docstring (fabsim/oxidation.py).
+# The dry Arrhenius fit gives 2.80 h with the tabulated tau = 0.37 h
+# (constants.md section 4.1) and 3.17 h at tau = 0 (kernel docstring).
 CROSS_CHECKS = (
-    ("dry", 1000.0, "100", 100.0, "table", 2.85),
-    ("dry", 1000.0, "100", 100.0, "arrhenius", 3.17),
-    ("wet", 1100.0, "100", 500.0, "table", 0.67),
-    ("wet", 1100.0, "100", 500.0, "arrhenius", 0.6425),
+    ("dry", 1000.0, "100", 100.0, "table", None, 2.85,
+     "constants.md section 4.1 (table, tau = 0.37 h)"),
+    ("dry", 1000.0, "100", 100.0, "arrhenius", None, 3.17,
+     "kernel docstring fabsim/oxidation.py (tau = 0)"),
+    ("dry", 1000.0, "100", 100.0, "arrhenius", 0.37, 2.80,
+     "constants.md section 4.1 (arrhenius, tau = 0.37 h)"),
+    ("wet", 1100.0, "100", 500.0, "table", None, 0.67,
+     "constants.md section 4.2 (table, tau = 0)"),
+    ("wet", 1100.0, "100", 500.0, "arrhenius", None, 0.6425,
+     "kernel docstring fabsim/oxidation.py (tau = 0; §4.2 prints 0.6426)"),
 )
 
 CAPTIONS = """# Figure captions
@@ -88,6 +96,12 @@ Arrhenius rate model. Markers are the D04 s13 Table 1 and Table 2 rate rows at
 
 def _f(value: float, spec: str = ".6g") -> str:
     return format(value, spec)
+
+
+def _fmt_h(value: float) -> str:
+    """Format hours with at least two decimals (2.80, 3.17, 0.6425)."""
+    text = f"{value:.4f}".rstrip("0")
+    return f"{value:.2f}" if len(text.split(".")[1]) < 2 else text
 
 
 def build_rows() -> list[dict[str, str]]:
@@ -149,28 +163,42 @@ def build_rows() -> list[dict[str, str]]:
     return rows
 
 
-def check_cross_checks() -> list[tuple[str, float, float]]:
-    """Verify the documented hand checks and return (label, got, expected)."""
+def check_cross_checks() -> list[tuple[str, str, float, float, str]]:
+    """Verify the documented hand checks and return (case, model, got, expected, source)."""
     results = []
-    for ambient, temperature, orientation, target_nm, rate_model, expected in CROSS_CHECKS:
+    for (
+        ambient,
+        temperature,
+        orientation,
+        target_nm,
+        rate_model,
+        tau_h,
+        expected,
+        source,
+    ) in CROSS_CHECKS:
         result = oxidize_step(
             ambient=ambient,
             temperature_c=temperature,
             target_thickness_um=target_nm / 1000.0,
             orientation=orientation,
             rate_model=rate_model,
+            tau_h=tau_h,
         )
         got = result.elapsed_h
-        label = (
-            f"{ambient} {temperature:g} C ({orientation}) "
-            f"{target_nm:g} nm, {rate_model}"
+        case = (
+            f"{ambient} {temperature:g} C ({orientation}) {target_nm:g} nm"
         )
+        model = rate_model if tau_h is None else f"{rate_model}, tau={tau_h:g} h"
         if abs(got - expected) > 0.005:
             raise SystemExit(
-                f"cross-check failed: {label}: got {got:.4f} h, expected {expected:g} h"
+                f"cross-check failed: {case}, {model}: "
+                f"got {got:.4f} h, expected {_fmt_h(expected)} h"
             )
-        print(f"cross-check ok: {label}: {got:.4f} h (expected {expected:g} h)")
-        results.append((label, got, expected))
+        print(
+            f"cross-check ok: {case}, {model}: "
+            f"{got:.4f} h (expected {_fmt_h(expected)} h)"
+        )
+        results.append((case, model, got, expected, source))
     return results
 
 
@@ -311,7 +339,7 @@ def build_figure(rows: list[dict[str, str]]) -> None:
 
 def write_results(
     rows: list[dict[str, str]],
-    cross_checks: list[tuple[str, float, float]],
+    cross_checks: list[tuple[str, str, float, float, str]],
 ) -> None:
     lines = [
         "# Oxidation sweep results",
@@ -358,19 +386,24 @@ def write_results(
         f"and the D04 s13 table-model rows at 920, 1000, 1100 and 1200 C are in "
         f"`project-fabrication-sim/figures/{CSV_NAME}`.",
         "",
-        "## Table 2. Cross-check against the constants table",
+        "## Table 2. Cross-check against the documented hand values",
         "",
-        "Hand checks from `project-fabrication-sim/constants.md` sections 4.1 and 4.2 "
-        "(branch `research/p2-constants`). Data file: "
-        f"`project-fabrication-sim/figures/{CSV_NAME}`; same rows are regenerated "
-        "by `project-fabrication-sim/figures/make_oxidation.py`.",
+        "Hand checks from `project-fabrication-sim/constants.md` sections 4.1 "
+        "and 4.2 (branch `research/p2-constants`) and the `oxidize_step` "
+        "docstring in `project-fabrication-sim/fabsim/oxidation.py` (line 523). "
+        "The dry Arrhenius fit gives 2.80 h with the tabulated tau = 0.37 h "
+        "(constants.md §4.1) and 3.17 h at tau = 0 (kernel docstring). "
+        "Data file: "
+        f"`project-fabrication-sim/figures/{CSV_NAME}`; same rows are "
+        "regenerated by `project-fabrication-sim/figures/make_oxidation.py`.",
         "",
-        "| Case | Model | Time (h) | constants.md (h) |",
-        "|---|---|---:|---:|",
+        "| Case | Model | Time (h) | Expected (h) | Expected-value source |",
+        "|---|---|---:|---:|---|",
     ]
-    for label, got, expected in cross_checks:
-        case, model = label.rsplit(", ", 1)
-        lines.append(f"| {case} | {model} | {got:.4f} | {expected:g} |")
+    for case, model, got, expected, source in cross_checks:
+        lines.append(
+            f"| {case} | {model} | {got:.4f} | {_fmt_h(expected)} | {source} |"
+        )
 
     lines += [
         "",
