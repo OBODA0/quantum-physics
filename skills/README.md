@@ -20,6 +20,7 @@ requirement, no absolute paths: "read and follow skill X" means open `skills/<na
 | `handoff` | EE303 Project 1 library | verbatim + repo header |
 | `live-document-edit` | EE303 Project 1 library | verbatim + repo header |
 | `unslop` | EE303 Project 1 library | verbatim + repo header |
+| `guard-the-context-window` | the owner's pstack library | adapted: repo note, orchestrator wording |
 | `verify-can-fail` | EE303 Project 1 library | verbatim + repo header |
 | `principle-explain-the-number` | EE303 Project 1 library | edited: the physical-number wording |
 | `research` | EE303 Project 1 library | edited: findings go to `literature/research/` |
