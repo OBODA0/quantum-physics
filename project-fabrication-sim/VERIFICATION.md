@@ -120,7 +120,7 @@ The drive-in commands ran in `project-fabrication-sim/` with `uv` and Python 3.1
 | The PDF is US Letter and has one page | `pdfinfo report/fixtures/fixture.pdf` | `Pages: 1`, `Page size: 612 x 792 pts (letter)` |
 | The page count matches pypdf | `uv run python -c "from pypdf import PdfReader; print('pypdf pages:', len(PdfReader('report/fixtures/fixture.pdf').pages))"` | `pypdf pages: 1` |
 | The pinned tool versions | `uv run python -c "from importlib.metadata import version; print('python-docx', version('python-docx'), 'pypdf', version('pypdf'))"` and `soffice --version` | `python-docx 1.2.0 pypdf 7.4.2`; `LibreOffice 26.8.3.1 680(Build:1)` |
-| Existing simulator tests still pass with the added report dependencies | `uv run pytest -q` | `161 passed in 0.45s` |
+| Existing simulator tests still pass with the added report dependencies | `uv run pytest -q` | `189 passed in 0.57s` |
 
 The fixture output paths are `project-fabrication-sim/report/fixtures/fixture.docx` and
 `project-fabrication-sim/report/fixtures/fixture.pdf`. A longer scratch manuscript built through
