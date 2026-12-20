@@ -42,11 +42,31 @@ project-fabrication-sim/
   plan.md            plan of record: decided topic, open questions, dates
   topic-plan.docx    the plan submitted on Canvas 2844 (graded 2/2, 14 Dec 2026)
   topics.md          the 61-candidate long list the topic was chosen from (PR #146)
+  pyproject.toml     uv project, pytest settings and dependency groups
+  uv.lock            frozen dependency lock for clean-environment runs
+  fabsim/            package: Deal-Grove oxidation closed form and `python -m fabsim` CLI
+  tests/             pytest suite for the oxidation closed form and CLI
 ```
 
-Directories for the tool, the data, the figures and the report are created by the ticket that first
-needs them, so the tree never carries an empty placeholder. The plan's package layout (Python 3,
-NumPy/Matplotlib, CLI, Tkinter GUI, pytest) is fixed by `topic-plan.docx`.
+The package `fabsim` exists from #70. Directories for the data, the figures and the report are
+created by the ticket that first needs them, so the tree never carries an empty placeholder. The
+plan's package layout (Python 3, NumPy/Matplotlib, CLI, Tkinter GUI, pytest) is fixed by
+`topic-plan.docx`.
+
+## Package quick start
+
+Run from `project-fabrication-sim/`:
+
+```bash
+uv run python -m fabsim --help
+uv run python -m fabsim --ambient dry --temperature-c 1000 --orientation 100 --thickness-nm 100
+uv run pytest -q
+```
+
+The dry oxidation command prints `Time: 2.85 h`. That is the hand check in section 4.1 of the
+constants table on `research/p2-constants` (`project-fabrication-sim/constants.md`). The wet 500 nm
+case at 1100 C prints `Time: 0.67 h` (section 4.2). Code comments beside each tabulated constant
+name the slide and table it comes from. The Tkinter GUI comes in a later ticket.
 
 ## What exists elsewhere that this effort may use
 
