@@ -1,4 +1,0 @@
-- task:   Draft the one-page interview defence sheet (#210)
-- owner:  Hermes agent for Oboda (started 2026-12-21 01:14)
-- files:  project-fabrication-sim/presentation/defence-sheet.md, project-fabrication-sim/verification/p2-defence-sheet.md
-- release: deleted by the commit that finishes it
