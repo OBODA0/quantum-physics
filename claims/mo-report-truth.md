@@ -1,0 +1,4 @@
+- task:   Report truth pass: §a/§b/§d describe the shipped CLI, sequence, thermal budget, GUI and sensitivity study (#203)
+- owner:  Oboda via agent (started 2026-12-20 21:58 +03)
+- files:  project-fabrication-sim/report/manuscript.md, project-fabrication-sim/report/report.docx, project-fabrication-sim/report/report.pdf, project-fabrication-sim/verification/p2-report-truth.md
+- release: deleted by the commit that finishes it
