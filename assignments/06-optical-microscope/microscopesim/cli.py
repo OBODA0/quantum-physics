@@ -20,27 +20,29 @@ def format_summary(res: MicroscopeResult) -> str:
         "  EE4005 Assignment 6 — Basic Optical Microscope Simulator",
         "=" * 68,
         f"  Light source      : Halogen lamp (Planck blackbody, T = {inp.lamp_temp_k:.0f} K)",
-        "  Condenser         : Focused Köhler illumination (NA_c = 0.45 * NA_o)",
+        f"  Condenser         : Focused Kohler disk ({res.condenser_points} pts, NA_c = {inp.coherence_ratio:.2f} * NA_o)",
         f"  Objective         : {inp.magnification}x | NA = {inp.na:.2f} | "
         f"Half-angle = {res.half_angle_deg:.2f} deg (in water)",
         f"  Distance z        : {inp.distance_cm:.5f} cm "
-        f"(Working distance z_0 = {res.working_distance_cm:.2f} cm, "
+        f"(Equatorial focus z_0 = {res.working_distance_cm:.2f} cm, "
         f"defocus dz = {res.defocus_um:+.2f} um)",
         f"  Sample            : {inp.particle_diameter_um:.1f} um dielectric sphere in water "
         f"(n_water = {inp.medium_index:.2f}, n_p = {inp.refractive_index:.2f})",
         "-" * 68,
-        f"  Camera FOV        : {res.fov_um:.2f} x {res.fov_um:.2f} um "
-        f"({res.pixel_size_um:.4f} um/px, 256x256 CMOS)",
-        f"  Abbe limit (550nm): {res.abbe_limit_um:.3f} um  |  "
-        f"Rayleigh limit : {res.rayleigh_limit_um:.3f} um",
-        f"  Depth of field    : {res.dof_um:.3f} um  |  "
-        f"Circle of conf.: {res.coc_radius_um:.3f} um",
+        f"  CMOS Camera FOV   : {res.fov_um:.2f} x {res.fov_um:.2f} um "
+        f"({res.pixel_size_um:.4f} um/px, sim dx = {res.sim_grid_dx_um:.4f} um, {res.oversample_k}x)",
+        f"  Abbe limit (s={inp.coherence_ratio:.2f}): {res.effective_abbe_limit_um:.3f} um  |  "
+        f"Matched (s=1.00): {res.abbe_limit_um:.3f} um  [{res.resolution_regime}]",
+        f"  Rayleigh (incoh.) : {res.rayleigh_limit_um:.3f} um  |  "
+        f"Cam Nyquist  : {res.camera_nyquist_um:.3f} um",
+        f"  DOF parax/nonparax: {res.dof_um:.3f} / {res.nonparaxial_dof_um:.3f} um  |  "
+        f"Circle conf. : {res.coc_radius_um:.3f} um",
         f"  Max phase (550nm) : {res.max_phase_rad_550nm:.2f} rad  "
         f"({res.max_phase_rad_550nm / (2.0 * 3.141592653589793):.2f} waves)",
         f"  Michelson contrast: {res.michelson_contrast:.4f}  |  "
         f"Weber dark rim : {res.weber_dark_contrast:.4f}",
-        f"  Extinction sigma  : {res.extinction_cross_section_um2:.2f} um^2  |  "
-        f"Focus sharpness: {res.focus_sharpness:.4f} um^-1",
+        f"  Extinction sigma  : {res.extinction_cross_section_um2:.2f} um^2 (Q = {res.extinction_efficiency_q:.3f}) | "
+        f"Sharpness: {res.focus_sharpness:.4f} um^-1",
         "=" * 68,
     ]
     return "\n".join(lines)

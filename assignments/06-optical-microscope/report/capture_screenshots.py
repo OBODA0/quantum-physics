@@ -160,6 +160,9 @@ def capture_gui() -> None:
 def capture_cli() -> None:
     """Launch a live PowerShell console running the CLI and capture via PrintWindow."""
     title = "EE4005_A6_CLI_CAPTURE"
+    flag_path = HERE / "_cli_done.flag"
+    if flag_path.exists():
+        flag_path.unlink()
     ps_cmd = (
         f"$Host.UI.RawUI.WindowTitle = '{title}'; "
         f"Set-Location '{ASSIGNMENT_DIR}'; "
@@ -169,7 +172,8 @@ def capture_cli() -> None:
         f"Write-Host ''; "
         f"Write-Host 'PS> py -m microscopesim --mag 20 --na 0.25 --distance-cm 1.00 --refractive-index 1.33' -ForegroundColor Cyan; "
         f"& '{sys.executable}' -m microscopesim --mag 20 --na 0.25 --distance-cm 1.00 --refractive-index 1.33; "
-        f"Start-Sleep -Seconds 6"
+        f"Set-Content -Path '{flag_path}' -Value 'done'; "
+        f"Start-Sleep -Seconds 8"
     )
     proc = subprocess.Popen(
         ["powershell.exe", "-NoLogo", "-NoProfile", "-Command", ps_cmd],
@@ -177,7 +181,11 @@ def capture_cli() -> None:
     )
     try:
         hwnd = find_hwnd_by_title_substring(title, timeout_s=12.0)
-        time.sleep(3.2)
+        deadline = time.time() + 45.0
+        while not flag_path.exists() and time.time() < deadline:
+            time.sleep(0.25)
+        ctypes.windll.user32.ShowWindow(hwnd, 9)  # SW_RESTORE if minimized
+        time.sleep(0.8)
         w, h = capture_hwnd_printwindow(hwnd, CLI_OUT)
         print(f"Captured live CLI screenshot ({w}x{h}): {CLI_OUT}")
     finally:
@@ -186,6 +194,8 @@ def capture_cli() -> None:
             proc.wait(timeout=5)
         except subprocess.TimeoutExpired:
             proc.kill()
+        if flag_path.exists():
+            flag_path.unlink()
 
 
 def main() -> None:

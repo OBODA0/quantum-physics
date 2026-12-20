@@ -53,7 +53,7 @@ def generate_cover() -> None:
     )
 
     c.setFont("DejaVuSans-Bold", 12)
-    c.drawCentredString(width / 2.0, 360, "Submitted on: 17.12.2026")
+    c.drawCentredString(width / 2.0, 360, "Submitted on: 17 December 2026")
 
     c.drawCentredString(width / 2.0, 290, "Students:")
     c.drawCentredString(width / 2.0, 265, "Mohamed Oboda (2111011090)")
