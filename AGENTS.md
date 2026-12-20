@@ -95,6 +95,11 @@ brief).
 - **English only.** `README.md`, `AGENTS.md`, `skills/`, `literature/` and every submission are
   written once, in English.
 - **Do not fabricate a lab session.** If a measurement was not taken, the paper says so.
+- **Human-read prose is unslopped.** Report sections, deck slides, README and paper prose run through
+  `skills/unslop/SKILL.md` before they ship; machine-flavoured prose is a defect.
+- **Orchestrators guard their context.** Any session that fans out sub-work — the main session or a
+  worker — reads `skills/guard-the-context-window/SKILL.md` before dispatching: size phases, route bulk
+  into workers, keep summaries in the main thread, never raw payloads.
 
 ## The loop
 
@@ -206,7 +211,8 @@ a measurement.
 | A fact that lives outside this repo | `skills/research/SKILL.md` |
 | Starting a new assignment (brief, folder, map, claim) | `skills/assignment-intake/SKILL.md` |
 | Structuring and tracking an assignment or project, from its opening map to its closed record | `skills/wayfinder/SKILL.md` + `docs/agents/tracker.md` |
-| Prose that reads like a machine wrote it | `skills/unslop/SKILL.md` |
+| Anything a human reads — report, deck, README, paper: cut AI tells before it ships | `skills/unslop/SKILL.md` |
+| Orchestrating: keep your context lean while routing bulk into workers | `skills/guard-the-context-window/SKILL.md` |
 
 A skill is added only when a task has already repeated without it.
 
