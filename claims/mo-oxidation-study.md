@@ -1,0 +1,4 @@
+- task:   Result 1 oxidation study: sweep driver, figure and results table (#176)
+- owner:  Oboda (subagent, started 2026-12-20)
+- files:  project-fabrication-sim/figures/make_oxidation.py, figures/oxidation_sweep.png, figures/oxidation_sweep.pdf, figures/oxidation_sweep.csv, figures/oxidation_results.md, figures/captions.md, project-fabrication-sim/pyproject.toml, project-fabrication-sim/uv.lock
+- release: deleted by the commit that finishes it
