@@ -805,6 +805,12 @@ def add_table(doc, block: dict, style: dict) -> None:
                 set_cell_border(cell, top={"sz": 12}, bottom={"sz": 6})
             if r_idx == len(rows) - 1:
                 set_cell_border(cell, bottom={"sz": 12})
+    for r_idx in range(len(rows)):
+        trPr = table.rows[r_idx]._tr.get_or_add_trPr()
+        if trPr.find(qn("w:cantSplit")) is None:
+            trPr.append(OxmlElement("w:cantSplit"))
+        if r_idx == 0 and trPr.find(qn("w:tblHeader")) is None:
+            trPr.append(OxmlElement("w:tblHeader"))
     for c_idx, col in enumerate(table.columns):
         col.width = widths[c_idx]
 
