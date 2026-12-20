@@ -56,7 +56,7 @@ System Design/`. The brief is `unfiled/EE 4005 Project I.pdf`. The quantum half 
 ## Live state
 
 Do not snapshot status in this file; a dated snapshot goes stale. Read it where it lives: the open
-wayfinder maps (`gh issue list --label wayfinder:map --state open`) and `docs/agents/tracker.md` for
+wayfinder maps (`gh issue list --label work:map --state open`) and `docs/agents/tracker.md` for
 the work and its decisions; `project-carbon-dots/experiment-plan.md` (plan of record and
 § Questions) and `project-carbon-dots/VERIFICATION.md` (what was run, what it proves) for Project I;
 and Canvas course 741, assignments tab, for deadlines and graded briefs (the assignment's note is the

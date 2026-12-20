@@ -15,7 +15,7 @@ The report is scanned by an AI-detection tool: **over 30 % AI use costs 50 % of 
 
 Status is not snapshotted here — it goes stale. Read it where it lives:
 
-- the wayfinder map on GitHub issues, `wayfinder:map` + `effort:p2-fabrication` (major issue #61), and its
+- the wayfinder map on GitHub issues, `work:map` + `effort:p2-fabrication` (major issue #61), and its
   board (GitHub Project 6);
 - `plan.md` for the decided topic and the open questions, `VERIFICATION.md` for what was run;
 - Canvas course 741, assignments 2844 (Topic), 2845 (Intermediate report), 2846 (Presentation).
