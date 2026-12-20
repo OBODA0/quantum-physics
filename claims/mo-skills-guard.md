@@ -1,0 +1,4 @@
+- task:   Skills: unslop rule for human-read prose; port guard-the-context-window (#164)
+- owner:  Oboda via agent (started 2026-12-20 16:25)
+- files:  AGENTS.md § Skills, § Non-negotiables; skills/guard-the-context-window/SKILL.md; skills/README.md
+- release: deleted by the commit that finishes it
