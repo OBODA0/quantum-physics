@@ -1,4 +1,0 @@
-- task:   Assemble the report's figures and tables with provenance (#75)
-- owner:  Oboda (started 2026-12-20 18:56 +03)
-- files:  project-fabrication-sim/report/build.py, project-fabrication-sim/report/figures/**, project-fabrication-sim/report/tables/**, project-fabrication-sim/verification/p2-report-figures.md
-- release: deleted by the commit that finishes it
