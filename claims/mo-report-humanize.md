@@ -1,0 +1,4 @@
+- task:   Report #76: full-document humanising rewrite of the IEEE report draft
+- owner:  Hermes agent for Oboda (started 2026-12-20 22:42)
+- files:  project-fabrication-sim/report/manuscript.md, project-fabrication-sim/report/report.docx, project-fabrication-sim/report/report.pdf, project-fabrication-sim/report/figures/captions.md, project-fabrication-sim/verification/p2-report-humanize.md
+- release: deleted by the commit that finishes it
