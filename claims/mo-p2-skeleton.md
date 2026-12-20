@@ -1,4 +1,0 @@
-- task:   Package skeleton, entry point and CLI for the P2 fabrication simulator (#70)
-- owner:  Oboda (started 2026-12-20 17:11)
-- files:  project-fabrication-sim/pyproject.toml, project-fabrication-sim/uv.lock, project-fabrication-sim/fabsim/**, project-fabrication-sim/tests/**, project-fabrication-sim/VERIFICATION.md § State on 2026-12-20, project-fabrication-sim/README.md § Folder map and package quick start
-- release: deleted by the commit that finishes it
