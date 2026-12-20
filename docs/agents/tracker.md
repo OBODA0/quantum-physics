@@ -136,12 +136,16 @@ It takes about half a minute: one API call per open ticket.
 ## The board
 
 **One Projects board per effort**, linked to this repository and named for what it finishes. A
-teammate opens their own assignment's board and sees only their work:
+teammate opens their own assignment's board and sees only their work. The board holds the **whole
+tree** — the map, its tasks/phases, and every step — so one table reads the entire effort from its
+opening map to its closed record:
 
 | project | effort label | items |
 | --- | --- | --- |
-| [#5](https://github.com/users/OBODA0/projects/5) Project I: carbon dots | `effort:p1-carbon-dots` | tickets #10–#37 |
-| [#7](https://github.com/users/OBODA0/projects/7) Assignment 3: DLS | `effort:a3-dls` | tickets #39–#46, #73, #81 |
+| [#5](https://github.com/users/OBODA0/projects/5) Project I: carbon dots | `effort:p1-carbon-dots` | map, phases and tickets #10–#37 |
+| [#6](https://github.com/users/OBODA0/projects/6) Project II: fabrication simulation | `effort:p2-fabrication` | 24 items: map #61, 4 tasks, 19 steps |
+| [#10](https://github.com/users/OBODA0/projects/10) Assignment 6: optical microscope | `effort:a6-optical-microscope` | 4 items: map #147 and 3 tasks |
+| [#11](https://github.com/users/OBODA0/projects/11) Assignment 5: Raman graphene | `effort:a5-raman-graphene` | 0 — charted, no issues yet |
 
 Create one with:
 
@@ -151,10 +155,10 @@ gh project link <number> --owner OBODA0 --repo OBODA0/quantum-physics
 gh project item-add <number> --owner OBODA0 --url <issue url>
 ```
 
-It is a **mirror**, not a source of truth. The step tickets are items; a map and its phase or task
-containers are not — grouping is what the sub-issue tree is for, and GitHub renders it on the issue
-itself. Project I carries `Todo`, `Blocked`, `In Progress`, `Done`; a new project starts with
-`Todo`, `In Progress`, `Done`, which is enough to read.
+It is a **mirror**, not a source of truth. Every item carries a `Level` column (`Map`, `Task`,
+`Step`) and a `Status`; the four statuses are `Todo`, `Blocked`, `In Progress`, `Done`.
+
+Assignments 3 and 4 finished; their Projects 7 and 8 were closed and unlinked on 2026-12-19.
 
 The board decides nothing: the frontier query above decides what is takeable. Keep the board honest
 anyway, because a teammate reads it before reading the issues:
@@ -165,6 +169,12 @@ anyway, because a teammate reads it before reading the issues:
 
 GitHub's built-in `item closed -> Done` workflow does the second automatically once enabled in the
 project's settings; do not rely on it without checking.
+
+## Pull requests
+
+A PR names the issue it finishes: its body opens with `Closes #<n>`, one issue per PR, one purpose
+per change. A graded change with no issue behind it is a task with no record, and is sent back at
+review. The PR body follows `skills/pr/SKILL.md`.
 
 ## Claiming
 

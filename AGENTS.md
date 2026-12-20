@@ -110,8 +110,8 @@ brief).
 Follow `skills/assignment-intake/SKILL.md`. In one line: the brief of record is the Canvas course 741
 assignment record and its description note (assignments tab); if the item is not posted, the
 whiteboard or class note is the requirement statement and the absence is recorded. Scaffold
-`assignments/<NN>-<slug>/` (README, TASK, docs source, pyproject), open the effort's map and
-`effort:<slug>` label (`docs/agents/tracker.md`), claim the files, and land the brief verbatim in
+`assignments/<NN>-<slug>/` (README, TASK, docs source, pyproject), open the effort's map,
+its `effort:<slug>` label and its Projects board (`docs/agents/tracker.md`), claim the files, and land the brief verbatim in
 `docs/brief_intake.md` before solving. Assignment work is graded: branch `<initials>/<slug>` and a
 PR, never straight to `main`.
 
@@ -139,6 +139,8 @@ If a file you need appears in someone else's claim, ask, do not edit around them
   `<initials>/<slug>` and a PR. One PR, one purpose.
 - The PR body: what changed, the gate output, every number added and where it came from, what is
   unverified. Template in `skills/pr/SKILL.md`.
+- A PR names the issue it finishes: the body opens with `Closes #<n>`, one issue per PR. A graded
+  change with no issue behind it is a task with no record, and is sent back at review.
 - The author merges only after a review verdict at the head sha from a human or a fresh agent given
   only the diff (see Non-negotiables); its findings are fixed in the same PR or argued in the thread.
 
@@ -200,9 +202,10 @@ a measurement.
 | Reporting a number | `skills/principle-explain-the-number/SKILL.md` |
 | Deciding when to check in with the human | `skills/checkpoints/SKILL.md` |
 | Ending a session mid-thought | `skills/handoff/SKILL.md` |
+| Choosing a topic, scope or design, and the terms it settles | `skills/grill-with-docs/SKILL.md` (with `skills/domain-modeling/SKILL.md`) |
 | A fact that lives outside this repo | `skills/research/SKILL.md` |
 | Starting a new assignment (brief, folder, map, claim) | `skills/assignment-intake/SKILL.md` |
-| Planning the whole project, or working one ticket from it | `skills/wayfinder/SKILL.md` |
+| Structuring and tracking an assignment or project, from its opening map to its closed record | `skills/wayfinder/SKILL.md` + `docs/agents/tracker.md` |
 | Prose that reads like a machine wrote it | `skills/unslop/SKILL.md` |
 
 A skill is added only when a task has already repeated without it.
