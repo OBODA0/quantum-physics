@@ -109,3 +109,20 @@ The drive-in commands ran in `project-fabrication-sim/` with `uv` and Python 3.1
 - The Gaussian branch does not enforce the delta-source validity ratio sqrt(D1*t1) much smaller than sqrt(D2*t2); the caller supplies Q from the predeposition step and must respect the assumption stated in constants.md section 2.2.
 - The drive-in kernel has no CLI option, plot, or two-step combined prefactor function yet.
 - The thermal-budget sum covers one species at a time; mixed-species sequences are not summed.
+
+## State on 2026-12-20: report build chain
+
+| Claim | Command | Result |
+|---|---|---|
+| The report build dependencies install from the lock in a clean virtual environment | `uv sync --locked` | `Installed 19 packages in 157ms`, including `python-docx==1.2.0` and `pypdf==7.4.2`, Python 3.14.9 |
+| The markdown fixture builds to a two-column IEEE-style DOCX and a PDF | `uv run python report/build.py report/fixtures/fixture.md --out report/fixtures/fixture.docx` | `Wrote DOCX: report/fixtures/fixture.docx`, `Wrote PDF: report/fixtures/fixture.pdf`, `Page count: 1` |
+| The DOCX has a full-width title block, a two-column body balanced by a final continuous break, the six IEEE sections in order, citation `[1]`, equation `(1)`, one table, and two references | `uv run python -c "import re; from docx import Document; from docx.oxml.ns import qn; d=Document('report/fixtures/fixture.docx'); cols=[c.get(qn('w:num')) for s in d.sections if (c:=s._sectPr.find(qn('w:cols'))) is not None]; print('sections',len(d.sections),'columns',','.join(cols)); print('headings',' / '.join(p.text.strip() for p in d.paragraphs if re.match(r'^[A-F][.]',p.text.strip()))); text=chr(10).join(p.text for p in d.paragraphs); print('citation [1]','[1]' in text,'citation [2]','[2]' in text,'equation','(1)' in text,'tables',len(d.tables),'table rows',len(d.tables[0].rows)); print('title',d.paragraphs[0].text)"` | `sections 3 columns 1,2,1`; `headings A. Theory / B. Application / C. Model / D. Methods / E. Results / F. References`; `citation [1] True citation [2] True equation True tables 1 table rows 3`; `title Fixture manuscript. Thermal oxidation and two-step diffusion in silicon` |
+| The PDF is US Letter and has one page | `pdfinfo report/fixtures/fixture.pdf` | `Pages: 1`, `Page size: 612 x 792 pts (letter)` |
+| The page count matches pypdf | `uv run python -c "from pypdf import PdfReader; print('pypdf pages:', len(PdfReader('report/fixtures/fixture.pdf').pages))"` | `pypdf pages: 1` |
+| The pinned tool versions | `uv run python -c "from importlib.metadata import version; print('python-docx', version('python-docx'), 'pypdf', version('pypdf'))"` and `soffice --version` | `python-docx 1.2.0 pypdf 7.4.2`; `LibreOffice 26.8.3.1 680(Build:1)` |
+| Existing simulator tests still pass with the added report dependencies | `uv run pytest -q` | `189 passed in 0.57s` |
+
+The fixture output paths are `project-fabrication-sim/report/fixtures/fixture.docx` and
+`project-fabrication-sim/report/fixtures/fixture.pdf`. A longer scratch manuscript built through
+the same chain gave `Page count: 4` and balanced its last page into two columns; the fixture itself
+is one page. `report/manuscript.md` was not created or modified by this ticket.

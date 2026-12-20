@@ -1,4 +1,0 @@
-- task:   Build report chain: markdown manuscript -> two-column IEEE .docx + PDF page count
-- owner:  Oboda (started 2026-12-20 17:40)
-- files:  project-fabrication-sim/report/**, project-fabrication-sim/VERIFICATION.md (append), project-fabrication-sim/pyproject.toml + uv.lock (report deps)
-- release: deleted by the commit that finishes it

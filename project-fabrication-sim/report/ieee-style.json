@@ -1,0 +1,36 @@
+{
+  "page": {
+    "width_in": 8.5,
+    "height_in": 11.0,
+    "top_in": 0.75,
+    "bottom_in": 1.0,
+    "left_in": 0.625,
+    "right_in": 0.625
+  },
+  "columns": {
+    "count": 2,
+    "gap_in": 0.25
+  },
+  "fonts": {
+    "body": "Times New Roman",
+    "math": "Times New Roman",
+    "code": "Consolas"
+  },
+  "sizes_pt": {
+    "title": 24,
+    "authors": 11,
+    "affiliation": 10,
+    "abstract": 9,
+    "body": 10,
+    "section": 10,
+    "reference": 8,
+    "caption": 8,
+    "table": 8,
+    "code": 9
+  },
+  "paragraph": {
+    "body_first_line_indent_in": 0.2,
+    "reference_hanging_in": 0.2,
+    "equation_number_width_in": 3.5
+  }
+}
