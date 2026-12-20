@@ -18,6 +18,7 @@ and its output. This file is written by the ticket that runs the check, not from
 | Canvas 2844 (Topic) was submitted and graded | `/courses/741/assignments/2844/submissions/self` | `workflow_state graded`, `score 2.0`, `graded_at 2026-12-14T09:36:40Z`, `late false`; `body null` (text entry not exposed, so the plan is kept as `topic-plan.docx`) |
 | The report is due 2026-12-20 23:59 +03 and is **.docx only** | `.../assignments/2845` | `due_at 2026-12-20T20:59:59Z`, `points_possible 8.0`, `submission_types ['online_upload']`, `allowed_extensions ['docx']`, `group_category_id 150`; submission state `unsubmitted` |
 | The presentation is due 2027-01-05 23:59 +03 and accepts pdf or pptx | `.../assignments/2846` | `due_at 2027-01-05T20:59:59Z`, `points_possible 10.0`, `allowed_extensions ['pdf','pptx']`; submission state `unsubmitted` |
+| Canvas 2845 (Intermediate report) was submitted and is ungraded | `GET /courses/741/assignments/2845/submissions/self?include[]=submission_history` | `workflow_state submitted`, `submitted_at 2026-12-20T20:58:38Z`, `late false`, `attempt 1`, submission id 90357, file `P2.2-report.docx` 569192 B Canvas file id 81452, read back 2026-12-21 +03 via Canvas API, `graded_at null`, `score null`; see `verification/p2-submission.md` |
 
 ## State on 2026-12-20
 
