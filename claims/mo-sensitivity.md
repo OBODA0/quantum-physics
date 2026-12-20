@@ -1,0 +1,4 @@
+- task:   Sensitivity study: one sweep per parameter with effect table (#182)
+- owner:  Oboda (started 2026-12-20 19:15 +03)
+- files:  project-fabrication-sim/figures/make_sensitivity.py, project-fabrication-sim/figures/sensitivity_*.csv, project-fabrication-sim/figures/sensitivity_effect.png, project-fabrication-sim/figures/sensitivity_effect.pdf, project-fabrication-sim/figures/sensitivity_results.md, project-fabrication-sim/figures/sensitivity_captions.md, project-fabrication-sim/verification/p2-sensitivity.md
+- release: deleted by the commit that finishes it
