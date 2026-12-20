@@ -187,16 +187,29 @@ def build_parameters_table() -> str:
     c_b_high = format_sci(c_b_values[-1], 0)
     c_b_count = len(c_b_values)
 
-    def by_species(field: str, spec: str) -> str:
-        return ", ".join(
-            f"{species} {format_g(recipes[species][field], spec)}"
+    nb = "\u00a0"
+    predep_t = (
+        ", ".join(
+            f"{species} {format_g(recipes[species]['predep_T_c'], 'g')}"
             for species in species_order
         )
-
-    predep_t = by_species("predep_T_c", "g")
+        + f"{nb}°C"
+    )
     predep_time = recipes[species_order[0]]["predep_t_s"]
-    predep_c_s = by_species("predep_C_s_cm3", ".2e")
-    drivein_t = by_species("drivein_T_c", "g")
+    predep_c_s = (
+        ", ".join(
+            f"{species} {format_g(recipes[species]['predep_C_s_cm3'], '.2e')}"
+            for species in species_order
+        )
+        + f"{nb}cm⁻³"
+    )
+    drivein_t = (
+        ", ".join(
+            f"{species} {format_g(recipes[species]['drivein_T_c'], 'g')}"
+            for species in species_order
+        )
+        + f"{nb}°C"
+    )
     drivein_time = recipes[species_order[0]]["drivein_t_s"]
     if any(
         recipes[species]["predep_t_s"] != predep_time
@@ -211,113 +224,62 @@ def build_parameters_table() -> str:
 
     rows = [
         [
-            "Oxidation",
-            "Temperature sweep",
-            "T",
-            f"{t_low} to {t_high} in {t_step} °C steps",
-            "°C",
-            "oxidation_sweep.csv",
+            "Oxidation: Temperature sweep",
+            f"{t_low} to {t_high}{nb}°C in {t_step}{nb}°C steps",
         ],
-        ["Oxidation", "Ambient", "", ambient_text, "", "oxidation_sweep.csv"],
-        ["Oxidation", "Orientation", "", orientation_text, "", "oxidation_sweep.csv"],
-        ["Oxidation", "Oxidation time", "t", "1.0", "h", "oxidation_sweep.csv"],
-        ["Oxidation", "Target thickness, dry", "x_ox", dry_target, "nm", "oxidation_sweep.csv"],
-        ["Oxidation", "Target thickness, wet", "x_ox", wet_target, "nm", "oxidation_sweep.csv"],
+        ["Oxidation: Ambient", ambient_text],
+        ["Oxidation: Orientation", orientation_text],
+        ["Oxidation: Time", f"1.0{nb}h"],
+        ["Oxidation: Dry target", f"{dry_target}{nb}nm"],
+        ["Oxidation: Wet target", f"{wet_target}{nb}nm"],
+        ["Oxidation: Rate models", "Arrhenius sweep; D04 s13 table rows"],
+        ["Diffusion: Species", ", ".join(species_order)],
         [
-            "Oxidation",
-            "Rate models",
-            "",
-            f"Arrhenius sweep; D04 s13 table rows at {table_text}",
-            "",
-            "oxidation_sweep.csv",
+            "Diffusion: Background C_B",
+            f"{c_b_low} to {c_b_high}{nb}cm⁻³, {c_b_count} log-spaced values",
         ],
+        ["Diffusion: Predep T", predep_t],
+        ["Diffusion: Predep time", f"{format_g(predep_time, 'g')}{nb}s"],
+        ["Diffusion: Predep C_s", predep_c_s],
+        ["Diffusion: Drive-in T", drivein_t],
+        ["Diffusion: Drive-in time", f"{format_g(drivein_time, 'g')}{nb}s"],
         [
-            "Diffusion",
-            "Species",
-            "",
-            ", ".join(species_order),
-            "",
-            "diffusion_sweep.csv",
+            "Diffusion: Depth grid",
+            f"{x_low} to {x_high}{nb}nm in {len(profile_x)} log-spaced points",
         ],
         [
-            "Diffusion",
-            "Background concentration",
-            "C_B",
-            f"{c_b_low} to {c_b_high} in {c_b_count} log-spaced values",
-            "cm⁻³",
-            "diffusion_sweep.csv",
-        ],
-        ["Diffusion", "Predeposition temperature", "T", predep_t, "°C", "diffusion_sweep.csv"],
-        [
-            "Diffusion",
-            "Predeposition time",
-            "t",
-            format_g(predep_time, "g"),
-            "s",
-            "diffusion_sweep.csv",
+            "Diffusion: Deck 05 C_B",
+            f"{format_sci(float(deck['background_C_B_cm3']), 0)}{nb}cm⁻³",
         ],
         [
-            "Diffusion",
-            "Predeposition surface concentration",
-            "C_s",
-            predep_c_s,
-            "cm⁻³",
-            "diffusion_sweep.csv",
-        ],
-        ["Diffusion", "Drive-in temperature", "T", drivein_t, "°C", "diffusion_sweep.csv"],
-        [
-            "Diffusion",
-            "Drive-in time",
-            "t",
-            format_g(drivein_time, "g"),
-            "s",
-            "diffusion_sweep.csv",
-        ],
-        [
-            "Diffusion",
-            "Profile depth grid",
-            "x",
-            f"{x_low} to {x_high} in {len(profile_x)} log-spaced points",
-            "nm",
-            "diffusion_profiles.csv",
-        ],
-        [
-            "Diffusion",
-            "Deck 05 hand-check background",
-            "C_B",
-            format_sci(float(deck["background_C_B_cm3"]), 0),
-            "cm⁻³",
-            "diffusion_sweep.csv",
-        ],
-        [
-            "Diffusion",
-            "Deck 05 hand-check surface concentration",
-            "C_s",
-            format_g(deck["predep_C_s_cm3"], ".2g"),
-            "cm⁻³",
-            "diffusion_sweep.csv",
+            "Diffusion: Deck 05 C_s",
+            f"{format_g(deck['predep_C_s_cm3'], '.2g')}{nb}cm⁻³",
         ],
     ]
 
     lines = [
         "**TABLE I.** Parameters and sweep conditions for the oxidation and diffusion studies.",
         "",
-        "| Study | Parameter | Symbol | Value | Unit | Source |",
-        "|:---|:---|:---:|---:|:---:|:---|",
+        "| Parameter | Value |",
+        "|:---|:---|",
     ]
     for row in rows:
         lines.append("| " + " | ".join(row) + " |")
     lines += [
         "",
         "Table note. Built by `project-fabrication-sim/report/tables/make_report_tables.py` "
-        "from `project-fabrication-sim/figures/oxidation_sweep.csv`, "
-        "`project-fabrication-sim/figures/diffusion_sweep.csv`, and "
-        "`project-fabrication-sim/figures/diffusion_profiles.csv`. The CSV files are written "
-        "by `project-fabrication-sim/figures/make_oxidation.py` and "
-        "`project-fabrication-sim/figures/make_diffusion.py`. Values are quoted to the "
-        "significant figures of the study inputs: temperatures to the nearest 1 °C, times in "
-        "seconds, and C_s to three significant figures. The oxidation time is the 1 h column "
-        "`thickness_after_1h_nm` in the oxidation sweep file.",
+        "from `project-fabrication-sim/figures/oxidation_sweep.csv` for the oxidation rows "
+        "and `project-fabrication-sim/figures/diffusion_sweep.csv` for the diffusion rows, "
+        "except the depth grid from `project-fabrication-sim/figures/diffusion_profiles.csv`. "
+        "The CSV files are written by `project-fabrication-sim/figures/make_oxidation.py` and "
+        "`project-fabrication-sim/figures/make_diffusion.py`. Symbols: T is temperature, t is "
+        "time, C_B is background concentration, C_s is surface concentration, and the depth "
+        "grid is x. The Arrhenius sweep uses the D04 s13 table rows at "
+        f"{table_text} °C. Values are quoted to the significant figures of the study inputs: "
+        "temperatures to the nearest 1 °C, times in hours for oxidation and seconds for "
+        "diffusion steps, and C_s follows the study precision (three significant figures for "
+        "the sweep recipes and two for the Deck 05 input). The oxidation time is the 1 h "
+        "column `thickness_after_1h_nm` in the oxidation sweep file.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -357,22 +319,22 @@ def build_handcheck_table() -> str:
                 raise SystemExit(
                     f"unit mismatch in tolerance for {case!r}: {tolerance_unit!r} vs {unit!r}"
                 )
+            nb = "\u00a0"
             rows.append(
                 [
-                    model,
-                    clean_case(case),
-                    f"{clean_number_text(analytic_num)} {unit}".strip(),
-                    f"{format_g(tool_num, '.4g')} {unit}".strip(),
-                    f"{format_g(diff_num, '+.2g')} {unit}".strip(),
-                    f"±{clean_number_text(tolerance_num)} {unit}".strip(),
+                    f"{model}: {clean_case(case)}",
+                    f"{clean_number_text(analytic_num)}{nb}{unit}".strip(),
+                    f"{format_g(tool_num, '.4g')}{nb}{unit}".strip(),
+                    f"{format_g(diff_num, '+.2g')}{nb}{unit}".strip(),
+                    f"±{clean_number_text(tolerance_num)}{nb}{unit}".strip(),
                 ]
             )
 
     lines = [
         "**TABLE II.** Hand-check comparison of the closed-form kernels against the analytic values.",
         "",
-        "| Model | Case | Analytic | Tool | Difference | Tolerance |",
-        "|:---|:---|---:|---:|---:|---:|",
+        "| Case | Analytic | Tool | Difference | Tolerance |",
+        "|:---|---:|---:|---:|---:|",
     ]
     for row in rows:
         lines.append("| " + " | ".join(row) + " |")
