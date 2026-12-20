@@ -1,0 +1,4 @@
+- task:   Hand-check proof: diffusion and thermal-budget cases (#179)
+- owner:  Oboda (started 2026-12-20)
+- files:  project-fabrication-sim/tests/test_handcheck_diffusion.py, project-fabrication-sim/verification/p2-diffusion-proof.md
+- release: deleted by the commit that finishes it
