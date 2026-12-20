@@ -1,0 +1,4 @@
+- task:   Submit on Canvas 2845 and record the readback (#98): copy the submitted report and record the Canvas readback
+- owner:  Hermes agent for Oboda (started 2026-12-21 00:10)
+- files:  claims/mo-submission-readback.md, project-fabrication-sim/report/report-submitted.docx, project-fabrication-sim/verification/p2-submission.md, project-fabrication-sim/VERIFICATION.md § report submission record
+- release: deleted by the commit that finishes it
