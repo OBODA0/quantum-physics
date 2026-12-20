@@ -173,3 +173,197 @@ def test_cli_arrhenius_out_of_range_returns_two(
     assert rc == 2
     assert "error:" in captured.err
     assert "valid from 700 to 1200 C" in captured.err
+
+
+def test_help_lists_all_six_parameter_groups() -> None:
+    """Acceptance: --help exposes every parameter flag and its group."""
+    result = subprocess.run(
+        [sys.executable, "-m", "fabsim", "--help"],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0
+    for heading in (
+        "oxidation parameters",
+        "multi-step oxidation sequence",
+        "dopant diffusion parameters",
+        "thermal budget",
+    ):
+        assert heading in result.stdout
+    for option in (
+        "--ambient",
+        "--temperature-c",
+        "--orientation",
+        "--rate-model",
+        "--initial-oxide-nm",
+        "--thickness-nm",
+        "--time-h",
+        "--step",
+        "--species",
+        "--background-cm3",
+        "--surface-cm3",
+        "--predep-temp-c",
+        "--predep-time-s",
+        "--drivein-temp-c",
+        "--drivein-time-s",
+        "--budget-step",
+    ):
+        assert option in result.stdout
+
+
+def test_cli_sequence_wet_dry_chain(capsys: pytest.CaptureFixture[str]) -> None:
+    rc = main(
+        [
+            "--step",
+            "wet:920:1",
+            "--step",
+            "dry:1000:1",
+            "--orientation",
+            "100",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "Deal-Grove oxidation (sequence)" in out
+    assert "Step 1: wet H2O at 920 C for 1 h, start 0.0 nm, end 196.0 nm" in out
+    assert "Step 2: dry O2 at 1000 C for 1 h, start 196.0 nm, end 213.0 nm" in out
+    assert "Final thickness: 213.0 nm" in out
+    assert "Total time: 2 h" in out
+
+
+def test_cli_orientation_111_uses_111_constants(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--ambient",
+            "dry",
+            "--temperature-c",
+            "1000",
+            "--orientation",
+            "111",
+            "--thickness-nm",
+            "100",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "Orientation: (111)" in out
+    assert "A: 0.165 um" in out
+    assert "Time: 1.89 h" in out
+
+
+def test_cli_predep_and_drivein_junction(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--species",
+            "B",
+            "--background-cm3",
+            "1e16",
+            "--surface-cm3",
+            "1.3e20",
+            "--predep-temp-c",
+            "900",
+            "--predep-time-s",
+            "600",
+            "--drivein-temp-c",
+            "1100",
+            "--drivein-time-s",
+            "3600",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "Species: B" in out
+    assert "Background C_B: 1e+16 cm^-3" in out
+    assert "D: 9.308e-16 cm^2/s" in out
+    assert "Q: 1.096e+14 cm^-2" in out
+    assert "Predep junction x_j: 41.8 nm" in out
+    assert "C(0,t): 2.717e+18 cm^-3" in out
+    assert "Drive-in junction x_j: 1.0778 um" in out
+
+
+def test_cli_thermal_budget_accumulates_steps(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--species",
+            "B",
+            "--budget-step",
+            "900:600",
+            "--budget-step",
+            "1100:3600",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "Thermal budget: 2 steps" in out
+    assert "D*t = 5.585e-13 cm^2" in out
+    assert "D*t = 5.182e-10 cm^2" in out
+    assert "(Dt)_eff: 5.187e-10 cm^2" in out
+    assert "Diffusion length sqrt((Dt)_eff): 227.8 nm" in out
+
+
+def test_cli_standalone_drivein_uses_dose_flag(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--species",
+            "P",
+            "--background-cm3",
+            "1e16",
+            "--dose-cm2",
+            "1.1e14",
+            "--drivein-temp-c",
+            "1100",
+            "--drivein-time-s",
+            "3600",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "Species: P" in out
+    assert "Drive-in: 1100 C for 3600 s, Q = 1.100e+14 cm^-2" in out
+    assert "Drive-in junction x_j:" in out
+    assert "Predeposition:" not in out
+
+
+def test_cli_sequence_rejects_single_step_flags(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(["--step", "wet:920:1", "--ambient", "wet"])
+    captured = capsys.readouterr()
+    assert rc == 2
+    assert "error:" in captured.err
+    assert "sequence mode takes ambient and temperature" in captured.err
+
+
+def test_cli_budget_requires_species(capsys: pytest.CaptureFixture[str]) -> None:
+    rc = main(["--budget-step", "900:600"])
+    captured = capsys.readouterr()
+    assert rc == 2
+    assert "--species is required" in captured.err
+
+
+def test_cli_drivein_requires_dose_or_predep(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--species",
+            "B",
+            "--drivein-temp-c",
+            "1100",
+            "--drivein-time-s",
+            "3600",
+        ]
+    )
+    captured = capsys.readouterr()
+    assert rc == 2
+    assert "standalone drive-in needs --dose-cm2" in captured.err
