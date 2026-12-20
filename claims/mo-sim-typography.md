@@ -1,4 +1,0 @@
-- task:   Simulator output typography: real subscripts/superscripts in GUI and CLI text (#201)
-- owner:  Oboda (started 2026-12-20 21:06 +03)
-- files:  project-fabrication-sim/fabsim/gui.py, project-fabrication-sim/fabsim/cli.py, project-fabrication-sim/tests/test_cli.py, project-fabrication-sim/tests/test_gui.py, project-fabrication-sim/figures/gui_screenshot.png, project-fabrication-sim/README.md, project-fabrication-sim/verification/p2-sim-typography.md
-- release: deleted by the commit that finishes it

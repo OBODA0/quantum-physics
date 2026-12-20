@@ -9,6 +9,7 @@ from typing import Sequence
 
 from .diffusion import predeposition
 from .drivein import drivein, thermal_budget
+from .gui import typeset_text
 from .oxidation import (
     NM_PER_UM,
     OxidationStep,
@@ -20,7 +21,7 @@ from .oxidation import (
 )
 
 # D04 s16 Table 6.2 ambient names: dry O2 and wet H2O.
-AMBIENT_LABELS = {"dry": "dry O2", "wet": "wet H2O"}
+AMBIENT_LABELS = {"dry": "dry O₂", "wet": "wet H₂O"}
 
 
 def _parse_finite_float(text: str, name: str) -> float:
@@ -38,7 +39,7 @@ def _parse_oxidation_steps(text: str, args: argparse.Namespace) -> OxidationStep
     parts = text.split(":")
     if len(parts) != 3:
         raise ValueError(
-            "--step wants AMBIENT:TEMPERATURE_C:TIME_H; "
+            "--step wants AMBIENT:TEMPERATURE:HOURS; "
             f"got {text!r}"
         )
     ambient, temperature_text, time_text = (part.strip() for part in parts)
@@ -66,7 +67,7 @@ def _parse_budget_steps(text: str) -> tuple[float, float]:
     parts = text.split(":")
     if len(parts) != 2:
         raise ValueError(
-            f"--budget-step wants TEMPERATURE_C:TIME_S; got {text!r}"
+            f"--budget-step wants TEMPERATURE:SECONDS; got {text!r}"
         )
     temperature_text, time_text = (part.strip() for part in parts)
     temperature_c = _parse_finite_float(temperature_text, "--budget-step temperature")
@@ -98,15 +99,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--ambient",
         choices=["dry", "wet"],
         default=None,
-        help="Oxidation ambient: dry (O2) or wet (H2O).",
+        help="Oxidation ambient: dry (O₂) or wet (H₂O).",
     )
     oxidation.add_argument(
         "--temperature-c",
         type=float,
         default=None,
+        metavar="TEMPERATURE",
         help=(
             "Process temperature in degrees Celsius; an exact D04 s13 table "
-            "row for the table model, or 700-1200 C for the Arrhenius fits."
+            "row for the table model, or 700-1200 °C for the Arrhenius fits."
         ),
     )
     oxidation.add_argument(
@@ -121,28 +123,31 @@ def build_parser() -> argparse.ArgumentParser:
         default="table",
         help=(
             "Rate-constant source: 'table' uses D04 s13 (111) rows with "
-            "tabulated tau (default); 'arrhenius' uses D04 s16 Table 6.2 "
-            "fits with tau = 0 unless --initial-oxide-nm is given."
+            "tabulated τ (default); 'arrhenius' uses D04 s16 Table 6.2 "
+            "fits with τ = 0 unless --initial-oxide-nm is given."
         ),
     )
     oxidation.add_argument(
         "--initial-oxide-nm",
         type=float,
         default=None,
+        metavar="NM",
         help=(
-            "Initial oxide thickness in nm; sets tau = (x_i^2 + A x_i)/B "
-            "and overrides the tabulated tau."
+            "Initial oxide thickness in nm; sets τ = (xᵢ² + A xᵢ)/B "
+            "and overrides the tabulated τ."
         ),
     )
     target = oxidation.add_mutually_exclusive_group()
     target.add_argument(
         "--thickness-nm",
         type=float,
+        metavar="NM",
         help="Target oxide thickness in nm; prints the time to reach it.",
     )
     target.add_argument(
         "--time-h",
         type=float,
+        metavar="HOURS",
         help="Oxidation time in hours; prints the oxide thickness reached.",
     )
 
@@ -151,7 +156,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--step",
         action="append",
         default=None,
-        metavar="AMBIENT:TEMP_C:TIME_H",
+        metavar="AMBIENT:TEMPERATURE:HOURS",
         help=(
             "Repeatable oxidation leg, for example wet:920:1 or dry:1000:1. "
             "Each leg chains its final thickness into the next leg as the "
@@ -170,14 +175,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--background-cm3",
         type=float,
         default=None,
-        help="Background concentration C_B in cm^-3 for the junction depth.",
+        metavar="CONCENTRATION",
+        help="Background concentration Cʙ in cm⁻³ for the junction depth.",
     )
     dopant.add_argument(
         "--surface-cm3",
         type=float,
         default=None,
+        metavar="CONCENTRATION",
         help=(
-            "Constant-source surface concentration C_s in cm^-3 for the "
+            "Constant-source surface concentration Cₛ in cm⁻³ for the "
             "erfc predeposition step."
         ),
     )
@@ -185,32 +192,37 @@ def build_parser() -> argparse.ArgumentParser:
         "--predep-temp-c",
         type=float,
         default=None,
-        help="Predeposition temperature in degrees Celsius (600-1200 C).",
+        metavar="TEMPERATURE",
+        help="Predeposition temperature in degrees Celsius (600-1200 °C).",
     )
     dopant.add_argument(
         "--predep-time-s",
         type=float,
         default=None,
+        metavar="SECONDS",
         help="Predeposition time in seconds.",
     )
     dopant.add_argument(
         "--drivein-temp-c",
         type=float,
         default=None,
-        help="Drive-in temperature in degrees Celsius (600-1200 C).",
+        metavar="TEMPERATURE",
+        help="Drive-in temperature in degrees Celsius (600-1200 °C).",
     )
     dopant.add_argument(
         "--drivein-time-s",
         type=float,
         default=None,
+        metavar="SECONDS",
         help="Drive-in time in seconds.",
     )
     dopant.add_argument(
         "--dose-cm2",
         type=float,
         default=None,
+        metavar="DOSE",
         help=(
-            "Predeposition dose Q in cm^-2 for a standalone drive-in; when a "
+            "Predeposition dose Q in cm⁻² for a standalone drive-in; when a "
             "predeposition leg runs in the same command, its dose is used."
         ),
     )
@@ -220,10 +232,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--budget-step",
         action="append",
         default=None,
-        metavar="TEMP_C:TIME_S",
+        metavar="TEMPERATURE:SECONDS",
         help=(
             "Repeatable thermal-budget leg, for example 900:600. Steps "
-            "accumulate (Dt)_eff = sum D(T_i) t_i for --species."
+            "accumulate (Dt)ₑff = sum D(Tᵢ) tᵢ for --species."
         ),
     )
 
@@ -497,8 +509,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             lines = _run_single_oxidation(parser, args)
     except ValueError as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print(f"error: {typeset_text(str(exc))}", file=sys.stderr)
         return 2
 
-    print("\n".join(lines))
+    print(typeset_text("\n".join(lines)))
     return 0
