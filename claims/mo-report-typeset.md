@@ -1,0 +1,4 @@
+- task:   Report typesetting: inline math sub/superscripts and even word spacing (#200)
+- owner:  Oboda via agent (started 2026-12-20 22:10 +03)
+- files:  project-fabrication-sim/report/build.py, project-fabrication-sim/report/ieee-style.json, project-fabrication-sim/report/BUILD.md, project-fabrication-sim/report/manuscript.md, project-fabrication-sim/verification/p2-report-typeset.md
+- release: deleted by the commit that finishes it
