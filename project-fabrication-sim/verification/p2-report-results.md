@@ -1,25 +1,29 @@
 # Verification: report title, abstract, §e Results and §f Conclusion (#185)
 
 State on 2026-12-20. Commands ran in `project-fabrication-sim/` in the worktree
-`/home/oboda/.hermes/cache/scratch/w185` on branch `work/report-results` with `uv`
-and Python 3.14.9. This file records only #185; the shared
-`project-fabrication-sim/VERIFICATION.md` stays untouched.
+`/home/oboda/.hermes/cache/scratch/w199reb` on branch `w199-rebase` (the rebased
+#185 branch pushed to `origin/work/report-results`) with `uv` and Python 3.14.9.
+The report figures, tables and `verification/p2-report-figures.md` are
+`origin/main`'s #195 versions, and `report/build.py` keeps main's token-width
+allocation with #185's row-page properties on top. This file records only #185;
+the shared `project-fabrication-sim/VERIFICATION.md` stays untouched.
 
 ## Evidence
 
 | Claim | Command | Result |
 |---|---|---|
-| The manuscript with the title block, abstract, §e and §f builds through the #184 chain to the two-column .docx and the PDF, and the page count is inside the 6 to 10 range | `uv run python report/build.py report/manuscript.md --out report/report.docx` | `Wrote DOCX: report/report.docx`; `Wrote PDF: report/report.pdf`; `Page count: 8` |
+| The manuscript with the title block, abstract, §e and §f and #195's reshaped report tables builds through the #184 chain to the two-column .docx and the PDF, and the page count is inside the 6 to 10 range | `uv run python report/build.py report/manuscript.md --out report/report.docx` | `Wrote DOCX: report/report.docx`; `Wrote PDF: report/report.pdf`; `Page count: 8` |
 | pdfinfo and pypdf agree on 8 US Letter pages | `pdfinfo report/report.pdf \| grep -E "Pages\|Page size"` and `uv run python -c "from pypdf import PdfReader; print('pypdf pages:', len(PdfReader('report/report.pdf').pages))"` | `Pages: 8`; `Page size: 612 x 792 pts (letter)`; `pypdf pages: 8` |
-| The .docx carries the title block, abstract, index terms, sections A to F with E Results and F Conclusion, citations [1] to [6], three figures and two tables | python-docx check below | `sections 3 columns 1,2,1`; six headings with `E. Results` and `F. Conclusion`; citations `[1]=10 [2]=26 [3]=40 [4]=36 [5]=6 [6]=2`; `images 3 tables 2`; image widths `[3.2, 3.2, 3.2]` in; table rows `[18, 7]`; table grid sums `[3.5, 3.499]` in |
+| The .docx carries the title block, abstract, index terms, sections A to F with E Results and F Conclusion, citations [1] to [6], three figures and two tables | python-docx check below | `sections 3 columns 1,2,1`; six headings with `E. Results` and `F. Conclusion`; citations `[1]=10 [2]=26 [3]=40 [4]=36 [5]=6 [6]=2`; `images 3 tables 2`; image widths `[3.2, 3.2, 3.2]` in; table rows `[18, 7]`; table columns `[2, 5]`; table grid sums `[3.5, 3.501]` in |
 | Every figure and table is cited in §e with its report-tree path and a caption that names the generating script and the data file | `grep -n "report/figures/fig_\|report/tables/table_" report/manuscript.md` and the caption check below | Table I path at manuscript line 55, Fig. 1 at line 83, Fig. 2 at line 91, Fig. 3 at line 93, Table II at line 101; captions `Fig. 1.`, `Fig. 2.`, `Fig. 3.`, `TABLE I`, `TABLE II` |
 | The title, authors and affiliation are the two team members and the course line | python-docx check below | `title Silicon Thermal Oxidation and Two-Step Dopant Diffusion: A Closed-Form Thermal-Budget Simulator`; `Mohamed Oboda (2111011090) and Mert Solmaz (2311011039)`; `EE4005 Nano- and Micro-Scale System Design, Fall 2026-2027` |
 | The manuscript reports two studies on different parameter sets and conditions | CSV row check below | oxidation: 68 rows over 900 to 1200 °C, dry and wet, (100) and (111), 1 h thickness and time to 100 nm dry or 500 nm wet; diffusion: 31 rows, one Deck 05 hand-check row plus 30 sweep rows for B, P and As over ten C_B values from 1e14 to 1e17 cm⁻³, with two-step recipes that differ in species, C_s and drive-in temperature |
 | The §e numbers match the committed CSV files and the generated results tables | CSV row check below | `900.0 dry 1h_nm= 9.3 t_target_h= 12.9539`; `1000.0 wet 1h_nm= 389.5 t_target_h= 1.45836`; `1200.0 wet 1h_nm= 868.1 t_target_h= 0.354148`; `table rows: [('1000.0', 'dry', '100', '49.1204', '2.85393'), ...]`; Deck 05 `9.30836e-16`, `1.09625e+14`, `41.7869`, `2.71708e+18`, `1.07781`; `B 1e+14 52.077 1.44899`, `B 1e+17 35.316 0.81721`; `As 1e+14 273.798 2.06714`, `As 1e+17 203.698 1.4872`; `diffusion_sweep rows: 31`, `profiles rows: 1205` |
-| The new prose passes the unslop scan and has no placeholders | python scan below | every checked pattern returns 0; `placeholders []`; `new_words 2588`; manuscript `5928` words total |
-| The existing simulator suite stays green with the build-chain table change | `uv run pytest -q` | `193 passed in 0.56s` |
-| The table width change leaves the layout fixture at one page | `uv run python report/build.py report/fixtures/fixture.md --out /home/oboda/.hermes/cache/scratch/w185-fixture.docx` | `Wrote DOCX: .../w185-fixture.docx`, `Wrote PDF: .../w185-fixture.pdf`, `Page count: 1` |
-| The generated 6-column tables render inside the 3.5 in column without mid-word header breaks after the table width change | python-docx grid check and `pdftotext -layout -f 4 -l 4 report/report.pdf - \| grep -n "Symbol"` | Table I grid widths `[0.496, 0.688, 0.433, 0.55, 0.306, 1.026]` in; Table II `[0.53, 0.749, 0.506, 0.532, 0.601, 0.581]` in; header line `Study     Parameter        Symbol         Value Unit Source`; Table II repeats `Model     Case            Analytic      Tool Difference Tolerance` at the top of page 7 |
+| The new prose passes the unslop scan and has no placeholders | python scan below | every checked pattern returns 0; `placeholders []`; `new_words 2528`; manuscript `5868` words total |
+| The existing simulator suite stays green with the merged #196/#197/#198/#195 work and the build-chain table change | `uv run pytest -q` | `217 passed in 0.57s` |
+| The table width change leaves the layout fixture at one page | `uv run python report/build.py report/fixtures/fixture.md --out /home/oboda/.hermes/cache/scratch/w199reb/fixture-check.docx` | `Wrote DOCX: /home/oboda/.hermes/cache/scratch/w199reb/fixture-check.docx`, `Wrote PDF: /home/oboda/.hermes/cache/scratch/w199reb/fixture-check.pdf`, `Page count: 1` |
+| The reshaped #195 tables render inside the 3.5 in column with whole headers and no mid-word breaks | python-docx grid check and `pdftotext -layout report/report.pdf -` | Table I (2 columns) grid widths `[1.486, 2.014]` in; Table II (5 columns) `[0.722, 0.667, 0.778, 0.722, 0.612]` in; every report-table column is at least 0.612 in; headers `Parameter Value` and `Case Analytic Tool Difference Tolerance` print whole; values and units print on one line |
+| The committed report tree is clean after rebuilding and rerunning both report scripts | `git status --porcelain` | no output after the report commit |
 
 ## Build and page count
 
@@ -60,6 +64,7 @@ print("citations", " ".join("[{}]={}".format(i, text.count("[{}]".format(i))) fo
 print("images", len(d.inline_shapes), "tables", len(d.tables))
 print("image widths in", [round(s.width.inches, 2) for s in d.inline_shapes])
 print("table rows", [len(t.rows) for t in d.tables])
+print("table cols", [len(t.columns) for t in d.tables])
 print("table grid in", [round(sum(int(c.get(qn("w:w"))) for c in t._tbl.tblGrid.findall(qn("w:gridCol"))) / 1440, 3) for t in d.tables])
 caps = [p.text.strip() for p in d.paragraphs if re.match(r"^(Fig\. \d+\.|TABLE [IVX]+)", p.text.strip())]
 for c in caps:
@@ -74,7 +79,8 @@ citations [1]=10 [2]=26 [3]=40 [4]=36 [5]=6 [6]=2
 images 3 tables 2
 image widths in [3.2, 3.2, 3.2]
 table rows [18, 7]
-table grid in [3.5, 3.499]
+table cols [2, 5]
+table grid in [3.5, 3.501]
 caption: TABLE I / Parameters and sweep conditions for the oxidation and diffusion studies.
 caption: Fig. 1. Silicon thermal oxidation sweep from 900 to 1200 °C in 25 °C steps for d
 caption: Fig. 2. Two-step dopant diffusion profiles. Panel (a) shows the Deck 05 boron ex
@@ -195,36 +201,38 @@ boasts 0
 In order to 0
 it is important to note 0
 placeholders []
-new_words 2588
+new_words 2528
 ```
 
-`wc -w report/manuscript.md` prints `5928 report/manuscript.md`.
+`wc -w report/manuscript.md` prints `5868 report/manuscript.md`.
 
 ## Build-chain table width change
 
-`report/build.py` `add_table` sized each column from the longest whole cell
-string. With the 6-column generated tables inside the 3.5 in body column this
-crushed short columns: the old grid widths for Table I were
-`[0.497, 0.703, 0.347, 0.558, 0.246, 1.15]` in and the rendered page broke
-`Symbol`, `Unit`, `Oxidation` and `Diffusion` mid-word. The function now sizes
-each column to fit its longest word plus cell padding, shares the remainder in
-proportion to its longest cell, prevents a row splitting across pages, and
-repeats the header row on a continued table. After the change:
+The rebased branch keeps `origin/main`'s `report/build.py` `add_table`
+token-width allocation from #195, where each column first receives at least its
+longest unbreakable token width and the remaining width goes to columns whose
+full cells still need room. #185 keeps one addition on top of that function:
+`cantSplit` on every table row and `tblHeader` on the header row, so a row never
+splits across pages and the header repeats on a continued table. The diff of
+`report/build.py` against `origin/main` is those six lines. The report tables
+are #75's reshaped 2-column TABLE I and 5-column TABLE II, copied verbatim from
+`report/tables/table_parameters.md` and `report/tables/table_handcheck.md` into
+§e of the manuscript.
+
+After the rebuild:
 
 ```text
-table 1 widths in [0.496, 0.688, 0.433, 0.55, 0.306, 1.026] sum 3.499
-table 2 widths in [0.53, 0.749, 0.506, 0.532, 0.601, 0.581] sum 3.499
+table 0 widths in [1.486, 2.014] sum 3.5
+table 1 widths in [0.722, 0.667, 0.778, 0.722, 0.612] sum 3.501
 ```
 
-`pdftotext -layout -f 4 -l 4 report/report.pdf - | grep -n "Symbol"` returns
-`12:Study     Parameter        Symbol         Value Unit Source ...` with every
-header word whole, and the top of page 7 repeats
-`Model     Case            Analytic      Tool Difference Tolerance` for the
-continued Table II. The fixture still builds at `Page count: 1` and the suite
-reports `193 passed in 0.56s`.
+`pdftotext -layout report/report.pdf -` prints TABLE I's header as
+`Parameter                      Value` and TABLE II's header as
+`Case                 Analytic              Tool     Difference     Tolerance`
+whole, with no mid-word breaks and each value plus unit on one line. The fixture
+still builds at `Page count: 1` and the suite reports `217 passed in 0.57s`.
 
 ## Not verified
 
 - The page count is from the LibreOffice PDF export; Word wraps lines differently and can move the count.
 - The title block, tables and figures were read from the `.docx` XML and the PDF text and layout extraction, not opened in Word or printed.
-- The build was run before #75 merged as PR #195; the report figures and tables were merged from `origin/work/report-figures` (PR #195 head `dee36da`) and the branch was refreshed against `origin/main` before the PR opened.
