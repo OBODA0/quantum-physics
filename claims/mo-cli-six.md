@@ -1,0 +1,4 @@
+- task:   CLI: expose all six parameters, one scenario per parameter (#180)
+- owner:  Oboda (started 2026-12-20 19:15 +03)
+- files:  project-fabrication-sim/fabsim/cli.py, project-fabrication-sim/fabsim/__main__.py, project-fabrication-sim/tests/test_cli.py, project-fabrication-sim/verification/p2-cli-six.md
+- release: deleted by the commit that finishes it
