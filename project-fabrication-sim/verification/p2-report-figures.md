@@ -1,7 +1,7 @@
 # Verification: report figures and tables (#75)
 
 State on 2026-12-20. Commands ran in `project-fabrication-sim/` on branch
-`work/report-figures` (rebased on `main` at `e853078`) with `uv` and Python
+`work/report-figures` (rebased on `main` at `eb31192`) with `uv` and Python
 3.14.9. This file records only #75; the shared
 `project-fabrication-sim/VERIFICATION.md` stays untouched.
 
@@ -16,7 +16,7 @@ State on 2026-12-20. Commands ran in `project-fabrication-sim/` on branch
 | `report/build.py` embeds images and markdown tables; its `add_table` gained the token-width allocation described below so report tables fit the 3.5 in column (fixture build unchanged) | `uv run python report/build.py report/fixtures/fixture.md --out /home/oboda/.hermes/cache/scratch/w195-fixture.docx` | `Wrote DOCX: .../w195-fixture.docx`, `Wrote PDF: .../w195-fixture.pdf`, `Page count: 1` |
 | A probe manuscript with the three report figures and both report tables builds through the same script | probe build below | `Wrote DOCX: .../w195-probe.docx`, `Wrote PDF: .../w195-probe.pdf`, `Page count: 3`; `inline_shapes 3`; `tables 3`; image widths `[3.2, 3.2, 3.2]` in; table rows `[3, 18, 7]`; captions show `TABLE I`, `Fig. 1`, `Fig. 2`, `Fig. 3`, `TABLE II` |
 | Both report tables fit the 3.5 in column with no broken header or value tokens | python-docx widths and `pdftotext -layout -f 3 -l 3` below | TABLE I column widths `[1.486, 2.014]` in; TABLE II column widths `[0.722, 0.667, 0.778, 0.722, 0.612]` in; every report-table column is at least 0.612 in; headers `Parameter Value`, `Case Analytic Tool Difference Tolerance` print whole; values and units print on one line (`2.85 h`, `1.096e14 cm⁻²`, `±5e12 cm⁻²`, `227.8 nm`) |
-| The package test suite stays green | `uv run pytest -q` | `202 passed in 0.66s` |
+| The package test suite stays green | `uv run pytest -q` | `217 passed in 0.59s` |
 
 Exact `uv run python report/figures/make_report_figures.py` output:
 
@@ -166,10 +166,11 @@ Exact test output tail:
 
 ```text
 $ uv run pytest -q
-........................................................................ [ 35%]
-........................................................................ [ 71%]
-..........................................................               [100%]
-202 passed in 0.66s
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+217 passed in 0.59s
 ```
 
 ## What each report artifact reads and writes
