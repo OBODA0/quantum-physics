@@ -36,8 +36,9 @@ never ahead of it. The ledger of tickets is the wayfinder map labelled `effort:p
 
 Each is a ticket on the map. Nothing downstream of a question is built before it closes.
 
-1. **The working rule for the 30 % AI clause** (#67) — what may enter report prose, and who writes
-   it. Open; the report's text cannot be written before it closes.
+1. **AI clause working rule — closed 2026-12-20 (#67).** The report draft is written by the agent in
+   IEEE format; the two students review it, change sentences and humanize; every accessible detector
+   is run before upload — under 30 %, working target ≤ 15 %.
 2. **Report structure and build chain** (#74) — sections and ownership. Canvas 2845 accepts **.docx
    only**, so the chain is Word or Google Docs exported to .docx, or pandoc; LaTeX needs a
    conversion step.
@@ -59,7 +60,7 @@ Four kinds of number appear and they are never mixed in one sentence:
 |---|---|
 | 2026-12-09 23:59 | Assignments 3 and 4 are due — separate efforts, and they own this week |
 | 2026-12-13 23:59 | Topic plan submitted on Canvas (2844) |
-| 2026-12-15 to 12-19 | report prose written by the two students, not by an agent |
+| 2026-12-19 to 12-20 | agent drafts the report in IEEE format (#67); the two students review, edit and humanize; detectors run before upload |
 | 2026-12-20 23:59 | Intermediate report submitted (2845) |
 | week of 2026-12-21 | Project I paper is due — a different effort, and it owns that week |
 | week 13 of term | Project II interview |
