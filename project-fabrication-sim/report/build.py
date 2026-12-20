@@ -729,18 +729,51 @@ def add_table(doc, block: dict, style: dict) -> None:
         [re.sub(r"\*\*|\*|`|\$", "", c).strip() for c in row] for row in rows
     ]
     lengths = []
+    token_lengths = []
     for c_idx in range(ncols):
         longest = max(
             (len(r[c_idx]) for r in visible_rows if c_idx < len(r)),
             default=1,
         )
         lengths.append(max(longest, 4))
-    # At 8 pt Times New Roman, a character is about 0.055 in wide. Add cell padding.
-    desired = [length * 0.055 + 0.06 for length in lengths]
+        longest_token = max(
+            (
+                len(token)
+                for r in visible_rows
+                if c_idx < len(r)
+                for token in re.split(r"[ \t]+", r[c_idx])
+                if token
+            ),
+            default=1,
+        )
+        token_lengths.append(max(longest_token, 4))
+    # At 8 pt Times New Roman, a character is about 0.057 in wide. Add cell padding.
+    char_in = 0.057
+    pad_in = 0.06
+    desired = [length * char_in + pad_in for length in lengths]
     total_desired = sum(desired)
-    widths = [
-        Inches(content_width * (width / total_desired)) for width in desired
-    ]
+    if total_desired <= content_width:
+        widths_in = [content_width * (width / total_desired) for width in desired]
+    else:
+        # No column is narrower than its longest unbreakable token; any space left
+        # over goes to the columns whose full cells still need more room.
+        minimum = [length * char_in + pad_in for length in token_lengths]
+        minimum_total = sum(minimum)
+        if minimum_total >= content_width:
+            scale = content_width / minimum_total
+            widths_in = [width * scale for width in minimum]
+        else:
+            remaining = content_width - minimum_total
+            needs = [max(desired[i] - minimum[i], 0.0) for i in range(ncols)]
+            total_need = sum(needs)
+            if total_need > 0:
+                widths_in = [
+                    minimum[i] + remaining * needs[i] / total_need
+                    for i in range(ncols)
+                ]
+            else:
+                widths_in = [width + remaining / ncols for width in minimum]
+    widths = [Inches(width) for width in widths_in]
     aligns = block.get("aligns") or []
     size = style["sizes_pt"]["table"]
     for r_idx, row in enumerate(rows):
