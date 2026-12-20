@@ -1,4 +1,0 @@
-- task:   Diffusion kernel: diffusivity D(T) and erfc predeposition dose Q (issue #174)
-- owner:  Oboda via agent (started 2026-12-20 17:35)
-- files:  project-fabrication-sim/fabsim/diffusion.py, project-fabrication-sim/tests/test_diffusion.py, project-fabrication-sim/VERIFICATION.md
-- release: deleted by the commit that finishes it

@@ -39,3 +39,19 @@ The clean clone was `git clone --depth 1 --branch work/p2-skeleton https://githu
 - The Tkinter GUI and the NumPy/Matplotlib exports do not exist yet.
 - The AI-detection score cannot be checked until report prose exists.
 - The page count is only true from a compiled and downloaded PDF, and only once the report is written.
+
+## Diffusion predeposition kernel (#174)
+
+| Claim | Command | Result |
+|---|---|---|
+| The D05 s23-s24 boron example gives D(900 C), Q and x_j at C_B = 1e16 | `uv run python -c "from fabsim.diffusion import predeposition; r = predeposition(900.0, 600.0, 'B', 1.3e20); print(f'D={r.D_cm2_per_s:.3e} Q={r.Q_cm2:.3e} xj_nm={r.profile.junction_depth_cm(1e16)*1e7:.1f} regime={r.regime}')"` | `D=9.308e-16 Q=1.096e+14 xj_nm=41.8 regime=constant-source (unlimited source, surface held at C_s)` |
+| Diffusivity, erfc profile, dose and junction tests cover the 600-1200 C range, x >= 0, t = 0 and C_B < C_s boundaries from both sides, and the full suite stays green | `uv run pytest -q` | `100 passed in 0.18s` |
+| The D0 table check can fail: setting the B row to 1.1 makes the deck example and constant check fail, then restoring 1.0 returns the suite to green | `uv run pytest -q tests/test_diffusion.py::test_predeposition_deck05_boron_example tests/test_diffusion.py::test_sourceless_constant_values_match_table` | `2 failed in 0.05s` on the mutated copy |
+
+The diffusion commands ran in `project-fabrication-sim/` with `uv` and Python 3.14.9. The mutation row was a deliberate temporary edit to the B `D0` value, reverted before the full suite run above.
+
+### Not verified for #174
+
+- The intrinsic diffusivity fit is enforced only inside the sourced 600-1200 C range; below or above that range the code raises and no extrinsic or high-concentration diffusion is implemented (D05 s26-s28).
+- The constant-source erfc branch assumes a semi-infinite wafer, constant intrinsic D, surface held at C_s and no dopant loss. The limited-source Gaussian drive-in, the two-step profile, the solid-solubility lookup and the thermal-budget sum are separate tickets.
+- The package `__init__.py`, CLI, README and `oxidation.py` were not changed, so the CLI has no diffusion option yet.
