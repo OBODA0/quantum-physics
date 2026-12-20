@@ -36,7 +36,7 @@ rather than the brief's words. Keep the raw HTML at the end for a description-on
   see the assignment's own gate (`pytest`, `report/check_pdf.py` or `tools/check_all.py`).
 - Tracker: create `effort:<slug>` label (`gh label create effort:<slug> --description "<effort>"`)
   and the wayfinder map titled `Map: Assignment <NN> <topic>, route to a submitted PDF`, labelled
-  `wayfinder:map` + `effort:<slug>`, with child tickets under it. See `docs/agents/tracker.md` and
+  `work:map` + `effort:<slug>`, with child tickets under it. See `docs/agents/tracker.md` and
   `skills/wayfinder/SKILL.md`.
 - Claim the brief-intake/files with a `claims/<initials>-<slug>.md` commit pushed straight to
   `main` (the lock); delete the claim in the commit that finishes the work.

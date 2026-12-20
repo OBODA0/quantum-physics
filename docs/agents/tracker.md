@@ -8,17 +8,17 @@ authority for how a ticket is shaped is `skills/wayfinder/SKILL.md`.
 
 ## The map
 
-One open issue labelled `wayfinder:map`, titled `Map: ...`. It carries the destination, the notes,
+One open issue labelled `work:map`, titled `Map: ...`. It carries the destination, the notes,
 the decisions made, the fog, and what is out of scope. There is one map per effort:
 
 ```bash
-gh issue list --label wayfinder:map --state open
+gh issue list --label work:map --state open
 ```
 
 ## Tickets
 
 A ticket is a child issue of the map, or of a phase issue that is itself a child of the map. Every
-ticket carries exactly one `wayfinder:<type>` label: `research`, `prototype`, `grilling` or `task`,
+ticket carries exactly one `work:<type>` label: `research`, `prototype`, `brainstorming` or `task`,
 and exactly one `effort:` label (next section). Nothing else. No triage labels.
 
 ## The effort tag
@@ -31,14 +31,14 @@ the map is charted, so different efforts never read as one queue.
 - A new effort gets its label in the same pass that creates its map:
   `gh label create effort:<slug> --description "<effort>" --color <hex>`.
 - The authoritative list is the GitHub labels themselves, never a table in a file:
-  `gh label list --search 'effort:'`. Each effort's map is the open issue labelled `wayfinder:map`
-  and that `effort:<slug>`: `gh issue list --state open --label wayfinder:map`.
+  `gh label list --search 'effort:'`. Each effort's map is the open issue labelled `work:map`
+  and that `effort:<slug>`: `gh issue list --state open --label work:map`.
 - Filter before you work, and never read the whole list as your own backlog:
   `gh issue list --state open --label effort:<slug>`.
 - The board repeats the tag on every item and every card, so a card and its issue match by tag
   alone. The board is still not a source of truth.
 
-A **phase** issue is a container, labelled `wayfinder:phase` and its effort's label. It is never
+A **phase** issue is a container, labelled `phase` and its effort's label. It is never
 worked as a ticket; its children are. Phases exist so a long effort reads as four or five groups in the GitHub UI.
 
 ## The shape of a map
@@ -48,10 +48,10 @@ list, on the project board and in a session:
 
 | Level | What it is | Label | Example (#3, Project I) |
 |---|---|---|---|
-| 1 | the major issue: one per effort, named for finishing it | `wayfinder:map` | #3 |
-| 2 | the bigger groups inside it; never worked themselves | `wayfinder:phase` | #5 Phase 0 |
-| 3 | the tickets: one decision or one piece of work | `wayfinder:<type>` | #15 Buy the kit |
-| 4 | the steps inside a ticket | `wayfinder:step` | #102 Confirm the lab's items |
+| 1 | the major issue: one per effort, named for finishing it | `work:map` | #3 |
+| 2 | the bigger groups inside it; never worked themselves | `phase` | #5 Phase 0 |
+| 3 | the tickets: one decision or one piece of work | `work:<type>` | #15 Buy the kit |
+| 4 | the steps inside a ticket | `step` | #102 Confirm the lab's items |
 
 - An issue has **exactly one parent**. GitHub refuses a second, so reparent by removing the old
   parent before adding the new one, never by creating a duplicate issue.
@@ -69,7 +69,7 @@ parent's):
 
 ```bash
 gh issue create --title "<step>" --body-file /tmp/step.md \
-  --label wayfinder:step --label effort:p1-carbon-dots
+  --label step --label effort:p1-carbon-dots
 CID=$(gh api repos/OBODA0/quantum-physics/issues/<step> --jq .id)
 gh api -X POST repos/OBODA0/quantum-physics/issues/<task>/sub_issues -F sub_issue_id=$CID
 ```
@@ -79,7 +79,7 @@ Read the tree back at any level with `gh api repos/OBODA0/quantum-physics/issues
 Create a ticket:
 
 ```bash
-gh issue create --title "<name>" --body-file /tmp/ticket.md --label wayfinder:task
+gh issue create --title "<name>" --body-file /tmp/ticket.md --label work:task
 ```
 
 Link it under its parent (GitHub native sub-issue; the API wants the child's database id, not its
@@ -119,7 +119,7 @@ Unblocked, open, unclaimed tickets. There is no repo-wide query, so loop over th
 
 ```bash
 for n in $(gh issue list --state open --limit 200 --json number,labels \
-  --jq '.[] | select([.labels[].name] | index("wayfinder:task") or index("wayfinder:research") or index("wayfinder:prototype") or index("wayfinder:grilling")) | .number'); do
+  --jq '.[] | select([.labels[].name] | index("work:task") or index("work:research") or index("work:prototype") or index("work:brainstorming")) | .number'); do
   open_blocks=$(gh api repos/OBODA0/quantum-physics/issues/$n/dependencies/blocked_by \
     --jq '[.[] | select(.state=="open")] | length')
   assignee=$(gh issue view "$n" --json assignees --jq '.assignees | length')
@@ -131,7 +131,7 @@ done
 
 It takes about half a minute: one API call per open ticket.
 
-`wayfinder:map` and `wayfinder:phase` issues are never frontier tickets.
+`work:map` and `phase` issues are never frontier tickets.
 
 ## The board
 
