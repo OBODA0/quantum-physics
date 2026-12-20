@@ -1,0 +1,4 @@
+- task:   Report: Title, Abstract, §e Results and §f Conclusion (#185)
+- owner:  Oboda via agent (started 2026-12-20 19:35 +03)
+- files:  project-fabrication-sim/report/manuscript.md § Title, Abstract, §e Results, §f Conclusion; project-fabrication-sim/verification/p2-report-results.md
+- release: deleted by the commit that finishes it
