@@ -47,9 +47,15 @@ Both Python dependencies, `python-docx` and `pypdf`, are pinned in
 is US Letter with 0.625 in side margins, 0.75 in top margin, 1.0 in bottom
 margin, a 0.25 in column gap, and two 3.5 in columns. The title block, abstract
 and index terms span the full width. A continuous section break starts the
-two-column body. Body text is Times New Roman 10 pt, justified, with a 0.2 in
-first-line indent. References, captions and tables are 8 pt. Tables have
-horizontal rules only.
+two-column body. Body text is Times New Roman 10 pt, left-aligned (ragged
+right), with a 0.2 in first-line indent. References, captions and tables are
+8 pt. Tables have horizontal rules only. The paragraph key
+`paragraph.body_alignment` in `report/ieee-style.json` sets the alignment for
+abstract, index terms, body paragraphs, list items and references; it defaults
+to `left`. Left alignment replaces justification because LibreOffice spreads
+words across a column when a long unbreakable identifier or formula cannot fit,
+which leaves wide gaps. Headings, captions and table cells keep their own
+alignment.
 
 ## Manuscript format
 
@@ -63,8 +69,14 @@ The builder accepts these markdown constructs:
   F. References. A heading without a letter gets the canonical letter from its
   name. Lowercase labels such as `a)` map to `A.` and so on. A wrong order stops
   the build with an error. `#` headings work too.
-- Body paragraphs, `###` subheadings, `**bold**`, `*italic*`, inline code and
-  `$...$` inline math.
+- Body paragraphs, `###` subheadings, `**bold**`, `*italic*`, inline code,
+  `$...$` inline math, and `_{...}` subscript or `^{...}` superscript runs in
+  prose. The braces are required: `C_{B}` renders C with subscript B,
+  `(Dt)_{eff}` renders the subscript `eff`, and `x^{2}` renders a superscript 2.
+  A `_` or `^` not followed by `{` stays a literal character. Markup works
+  inside bold and italic spans, table cells and figure captions, and does not
+  touch citation brackets such as `[1]`. The same markup is written as `C_B`
+  inside `$...$` math, where LaTeX sub/superscript syntax applies.
 - Display equations as `$$...$$` on their own lines. They are numbered in
   order. Common LaTeX commands map to Unicode, and `^` and `_` become
   superscript and subscript runs.

@@ -39,7 +39,16 @@ TABLE_CAPTION_RE = re.compile(
 )
 REFERENCE_RE = re.compile(r"^\[\d+\]\s+")
 IMAGE_RE = re.compile(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$")
-INLINE_RE = re.compile(r"(\*\*.+?\*\*|\*[^*]+?\*|`[^`]+`|\$[^$]+\$)")
+INLINE_RE = re.compile(
+    r"(\*\*.+?\*\*|\*[^*]+?\*|`[^`]+`|\$[^$]+\$|_\{[^{}]+\}|\^\{[^{}]+\})"
+)
+
+ALIGNMENTS = {
+    "left": WD_ALIGN_PARAGRAPH.LEFT,
+    "center": WD_ALIGN_PARAGRAPH.CENTER,
+    "right": WD_ALIGN_PARAGRAPH.RIGHT,
+    "justify": WD_ALIGN_PARAGRAPH.JUSTIFY,
+}
 
 LATEX_SYMBOLS = {
     r"\Delta": "Δ",
@@ -77,6 +86,16 @@ class BuildError(ValueError):
 
 def load_style(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def body_alignment(style: dict):
+    name = style.get("paragraph", {}).get("body_alignment", "left").lower()
+    if name not in ALIGNMENTS:
+        raise BuildError(
+            f"unknown paragraph.body_alignment {name!r}; use one of "
+            f"{', '.join(sorted(ALIGNMENTS))}"
+        )
+    return ALIGNMENTS[name]
 
 
 def set_run_font(run, name: str) -> None:
@@ -537,6 +556,20 @@ def add_inline(
             run.italic = italic
         elif token.startswith("$") and token.endswith("$"):
             add_math_runs(paragraph, token[1:-1], style, bold=bold)
+        elif token.startswith("_{") and token.endswith("}"):
+            run = paragraph.add_run(token[2:-1])
+            set_run_font(run, base_font)
+            run.font.size = Pt(base_size)
+            run.bold = bold
+            run.italic = italic
+            run.font.subscript = True
+        elif token.startswith("^{") and token.endswith("}"):
+            run = paragraph.add_run(token[2:-1])
+            set_run_font(run, base_font)
+            run.font.size = Pt(base_size)
+            run.bold = bold
+            run.italic = italic
+            run.font.superscript = True
         pos = match.end()
     if pos < len(text):
         run = paragraph.add_run(text[pos:])
@@ -726,7 +759,8 @@ def add_table(doc, block: dict, style: dict) -> None:
     usable = style["page"]["width_in"] - style["page"]["left_in"] - style["page"]["right_in"]
     content_width = (usable - style_col["gap_in"]) / style_col["count"]
     visible_rows = [
-        [re.sub(r"\*\*|\*|`|\$", "", c).strip() for c in row] for row in rows
+        [re.sub(r"\*\*|\*|`|\$|_\{|\^\{|\}", "", c).strip() for c in row]
+        for row in rows
     ]
     lengths = []
     token_lengths = []
@@ -916,7 +950,7 @@ def build_document(meta: dict, blocks: list[dict], style: dict, base_dir: Path):
 
     if title_block["abstract"]:
         p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.alignment = body_alignment(style)
         p.paragraph_format.first_line_indent = Inches(
             style["paragraph"]["body_first_line_indent_in"]
         )
@@ -935,7 +969,7 @@ def build_document(meta: dict, blocks: list[dict], style: dict, base_dir: Path):
 
     if title_block["keywords"]:
         p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.alignment = body_alignment(style)
         p.paragraph_format.space_after = Pt(8)
         run = p.add_run("Index Terms. ")
         set_run_font(run, style["fonts"]["body"])
@@ -984,7 +1018,7 @@ def build_document(meta: dict, blocks: list[dict], style: dict, base_dir: Path):
             add_image(doc, block, base_dir, fig_number, style)
         elif kind == "paragraph":
             p = doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.alignment = body_alignment(style)
             p.paragraph_format.line_spacing = 1.0
             if in_references:
                 p.paragraph_format.left_indent = hanging
@@ -997,7 +1031,7 @@ def build_document(meta: dict, blocks: list[dict], style: dict, base_dir: Path):
                 add_inline(p, block["text"], style)
         elif kind in ("bullet", "numbered"):
             p = doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.alignment = body_alignment(style)
             p.paragraph_format.left_indent = Inches(0.25)
             p.paragraph_format.first_line_indent = Inches(-0.15)
             p.paragraph_format.space_after = Pt(2)
