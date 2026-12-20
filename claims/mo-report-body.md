@@ -1,4 +1,0 @@
-- task:   IEEE manuscript body §a Theory, §b Application, §c Model, §d Methods and reference list (issue #183)
-- owner:  Oboda via agent (started 2026-12-20 17:38)
-- files:  project-fabrication-sim/report/manuscript.md (§a–§d and the numbered reference list; title, abstract, §e Results and §f Conclusion are not claimed)
-- release: deleted by the commit that finishes it
