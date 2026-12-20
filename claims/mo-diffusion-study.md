@@ -1,0 +1,4 @@
+- task:   Result 2 diffusion study: two-step sweep driver, profiles and x_j vs C_B figures, results table (#177)
+- owner:  Oboda (subagent, started 2026-12-20)
+- files:  project-fabrication-sim/figures/make_diffusion.py, figures/diffusion_profiles.csv, figures/diffusion_profiles.png, figures/diffusion_profiles.pdf, figures/diffusion_sweep.csv, figures/diffusion_junction.png, figures/diffusion_junction.pdf, figures/diffusion_results.md, figures/diffusion_captions.md, project-fabrication-sim/verification/p2-diffusion-study.md
+- release: deleted by the commit that finishes it
