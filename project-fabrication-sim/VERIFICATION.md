@@ -55,3 +55,19 @@ The diffusion commands ran in `project-fabrication-sim/` with `uv` and Python 3.
 - The intrinsic diffusivity fit is enforced only inside the sourced 600-1200 C range; below or above that range the code raises and no extrinsic or high-concentration diffusion is implemented (D05 s26-s28).
 - The constant-source erfc branch assumes a semi-infinite wafer, constant intrinsic D, surface held at C_s and no dopant loss. The limited-source Gaussian drive-in, the two-step profile, the solid-solubility lookup and the thermal-budget sum are separate tickets.
 - The package `__init__.py`, CLI, README and `oxidation.py` were not changed, so the CLI has no diffusion option yet.
+
+## State on 2026-12-20, oxidation kernel (#172)
+
+| Claim | Command | Result |
+|---|---|---|
+| The oxidation kernel tests cover the table and Arrhenius rate models, orientation, tau, regime boundaries, multi-step sequences and the CLI | `uv run pytest -q` | `109 passed in 0.24s` |
+| The CLI help lists the new rate model and initial oxide options | `uv run python -m fabsim --help` | exit 0; `[--rate-model {table,arrhenius}]` and `[--initial-oxide-nm INITIAL_OXIDE_NM]` in the usage line |
+| The dry table worked case matches constants table section 4.1 | `uv run python -m fabsim --ambient dry --temperature-c 1000 --orientation 100 --thickness-nm 100` | `Time: 2.85 h` (section 4.1 gives 2.8539 h) |
+| The wet table worked case matches constants table section 4.2 | `uv run python -m fabsim --ambient wet --temperature-c 1100 --orientation 100 --thickness-nm 500` | `Time: 0.67 h` (section 4.2 gives 0.6714 h) |
+| The dry Arrhenius fit reproduces the recorded 3.17 h | `uv run python -m fabsim --ambient dry --temperature-c 1000 --orientation 100 --rate-model arrhenius --thickness-nm 100` | `Time: 3.17 h` with `tau: 0 h` (3.1698 h; adding the tabulated 0.37 h tau gives the 2.80 h of section 4.1) |
+| The wet Arrhenius fit reproduces the recorded 0.643 h | `uv run python -m fabsim --ambient wet --temperature-c 1100 --orientation 100 --rate-model arrhenius --thickness-nm 500` | `Time: 0.64 h` with `tau: 0 h` (0.6425 h; section 4.2 gives 0.6426 h) |
+| An explicit 20 nm initial oxide sets tau from `(x_i**2 + A x_i)/B` | `uv run python -m fabsim --ambient dry --temperature-c 1000 --orientation 100 --initial-oxide-nm 20 --thickness-nm 100` | `tau: 0.508034 h`, `Time: 2.72 h` (section 4.4 gives tau 0.508 h and 2.7159 h) |
+| The D04 s19-s20 wet-dry cycle chains 0.196 um into 0.213 um | `uv run pytest -q tests/test_oxidation.py::test_d04_s19_s20_wet_dry_cycle` | `1 passed in 0.03s` (second leg adds 17 nm; deck quotes 0.196 um and 0.213 um) |
+| The linear and parabolic regime boundaries are hit from both sides | `uv run pytest -q tests/test_oxidation.py -k 'regime_for_'` | `6 passed, 92 deselected in 0.03s` |
+
+The #172 kernel extends the single-step minimum from #70. The constants table split is kept as `rate_model="table"` (D04 s13 rows, 2.85 h dry and 0.67 h wet) and `rate_model="arrhenius"` (D04 s16 Table 6.2 fits, 3.17 h dry at tau = 0 and 0.6426 h wet). Dopant diffusion and the thermal-budget sum remain for later tickets.

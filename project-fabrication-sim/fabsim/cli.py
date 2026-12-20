@@ -6,7 +6,13 @@ import argparse
 import sys
 from typing import Sequence
 
-from .oxidation import lookup_constants, thickness_after_time_h, time_to_thickness_h
+from .oxidation import (
+    NM_PER_UM,
+    lookup_constants,
+    tau_from_initial_oxide_h,
+    thickness_after_time_h,
+    time_to_thickness_h,
+)
 
 # D04 s16 Table 6.2 ambient names: dry O2 and wet H2O.
 AMBIENT_LABELS = {"dry": "dry O2", "wet": "wet H2O"}
@@ -18,7 +24,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="fabsim",
         description=(
             "Silicon thermal-budget simulator (Project II). "
-            "Minimal Deal-Grove single-step oxidation calculation."
+            "Deal-Grove single-step oxidation calculation."
         ),
     )
     parser.add_argument(
@@ -31,13 +37,35 @@ def build_parser() -> argparse.ArgumentParser:
         "--temperature-c",
         type=float,
         required=True,
-        help="Process temperature in degrees Celsius; must match a D04 s13 table row.",
+        help=(
+            "Process temperature in degrees Celsius; an exact D04 s13 table "
+            "row for the table model, or 700-1200 C for the Arrhenius fits."
+        ),
     )
     parser.add_argument(
         "--orientation",
         choices=["100", "111"],
         default="100",
         help="Silicon crystal orientation (default: 100).",
+    )
+    parser.add_argument(
+        "--rate-model",
+        choices=["table", "arrhenius"],
+        default="table",
+        help=(
+            "Rate-constant source: 'table' uses D04 s13 (111) rows with "
+            "tabulated tau (default); 'arrhenius' uses D04 s16 Table 6.2 "
+            "fits with tau = 0 unless --initial-oxide-nm is given."
+        ),
+    )
+    parser.add_argument(
+        "--initial-oxide-nm",
+        type=float,
+        default=None,
+        help=(
+            "Initial oxide thickness in nm; sets tau = (x_i^2 + A x_i)/B "
+            "and overrides the tabulated tau."
+        ),
     )
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument(
@@ -59,7 +87,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        consts = lookup_constants(args.ambient, args.temperature_c, args.orientation)
+        consts = lookup_constants(
+            args.ambient,
+            args.temperature_c,
+            args.orientation,
+            rate_model=args.rate_model,
+        )
+        if args.initial_oxide_nm is not None:
+            tau_h = tau_from_initial_oxide_h(
+                args.initial_oxide_nm / NM_PER_UM,
+                A_um=consts.A_um,
+                B_um2_per_h=consts.B_um2_per_h,
+            )
+        else:
+            tau_h = consts.tau_h
         lines = [
             "Deal-Grove oxidation (single step)",
             f"Ambient: {AMBIENT_LABELS[consts.ambient]}",
@@ -67,16 +108,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"Orientation: ({consts.orientation})",
             f"B: {consts.B_um2_per_h:g} um^2/h",
             f"A: {consts.A_um:g} um",
-            f"tau: {consts.tau_h:g} h",
+            f"tau: {tau_h:g} h",
             f"Constants: {consts.source}",
         ]
         if args.thickness_nm is not None:
-            x_um = args.thickness_nm / 1000.0  # 1 um = 1000 nm
+            x_um = args.thickness_nm / NM_PER_UM
             t_h = time_to_thickness_h(
                 x_um,
                 A_um=consts.A_um,
                 B_um2_per_h=consts.B_um2_per_h,
-                tau_h=consts.tau_h,
+                tau_h=tau_h,
             )
             lines.insert(4, f"Target thickness: {args.thickness_nm:g} nm")
             lines.append(f"Time: {t_h:.2f} h")
@@ -85,10 +126,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.time_h,
                 A_um=consts.A_um,
                 B_um2_per_h=consts.B_um2_per_h,
-                tau_h=consts.tau_h,
+                tau_h=tau_h,
             )
             lines.insert(4, f"Time: {args.time_h:g} h")
-            lines.append(f"Thickness: {x_um * 1000.0:.1f} nm")
+            lines.append(f"Thickness: {x_um * NM_PER_UM:.1f} nm")
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

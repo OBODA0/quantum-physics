@@ -68,3 +68,108 @@ def test_cli_requires_thickness_or_time() -> None:
     with pytest.raises(SystemExit) as excinfo:
         main(["--ambient", "dry", "--temperature-c", "1000"])
     assert excinfo.value.code == 2
+
+
+def test_help_lists_rate_model_and_initial_oxide() -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "fabsim", "--help"],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0
+    assert "--rate-model" in result.stdout
+    assert "--initial-oxide-nm" in result.stdout
+
+
+def test_cli_arrhenius_dry_1000_prints_3_17_h(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--ambient",
+            "dry",
+            "--temperature-c",
+            "1000",
+            "--orientation",
+            "100",
+            "--rate-model",
+            "arrhenius",
+            "--thickness-nm",
+            "100",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "Time: 3.17 h" in out
+    assert "D04 s16 Table 6.2" in out
+
+
+def test_cli_arrhenius_wet_1100_prints_0_64_h(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--ambient",
+            "wet",
+            "--temperature-c",
+            "1100",
+            "--orientation",
+            "100",
+            "--rate-model",
+            "arrhenius",
+            "--thickness-nm",
+            "500",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "Time: 0.64 h" in out
+    assert "tau: 0 h" in out
+
+
+def test_cli_initial_oxide_overrides_tabulated_tau(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--ambient",
+            "dry",
+            "--temperature-c",
+            "1000",
+            "--orientation",
+            "100",
+            "--initial-oxide-nm",
+            "20",
+            "--thickness-nm",
+            "100",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "tau: 0.508034 h" in out
+    assert "Time: 2.72 h" in out
+
+
+def test_cli_arrhenius_out_of_range_returns_two(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--ambient",
+            "dry",
+            "--temperature-c",
+            "600",
+            "--orientation",
+            "100",
+            "--rate-model",
+            "arrhenius",
+            "--thickness-nm",
+            "100",
+        ]
+    )
+    captured = capsys.readouterr()
+    assert rc == 2
+    assert "error:" in captured.err
+    assert "valid from 700 to 1200 C" in captured.err
