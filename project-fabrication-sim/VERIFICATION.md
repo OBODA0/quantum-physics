@@ -71,3 +71,25 @@ The diffusion commands ran in `project-fabrication-sim/` with `uv` and Python 3.
 | The linear and parabolic regime boundaries are hit from both sides | `uv run pytest -q tests/test_oxidation.py -k 'regime_for_'` | `6 passed, 92 deselected in 0.03s` |
 
 The #172 kernel extends the single-step minimum from #70. The constants table split is kept as `rate_model="table"` (D04 s13 rows, 2.85 h dry and 0.67 h wet) and `rate_model="arrhenius"` (D04 s16 Table 6.2 fits, 3.17 h dry at tau = 0 and 0.6426 h wet). Dopant diffusion and the thermal-budget sum remain for later tickets.
+
+## Hand-check proof for oxidation closed-form cases (#178)
+
+| Case | Analytic value | Tool value | Difference | Tolerance |
+|---|---:|---:|---:|---:|
+| 100 nm dry at 1000 C, (100) | 2.85 h | 2.8539 h | 0.0039 h | ±0.005 h |
+| 500 nm wet at 1100 C, (100) | 0.67 h | 0.6714 h | 0.0014 h | ±0.005 h |
+
+The analytic values are the hand calculations in constants.md sections 4.1 and 4.2 on `research/p2-constants`, 2.8539 h and 0.6714 h rounded to three and two significant figures. Each tolerance is half the last quoted digit of the rounded value. The difference is the tool value minus the rounded analytic value. Both tests call `oxidize_step` with `rate_model="table"`, which reads the D04 s13 Table 2 dry row and Table 1 wet row for (100). The D04 s16 Arrhenius fit gives 3.17 h dry and 0.643 h wet, both outside the tolerance, so the tolerance respects the D04 s13 table constants and rejects the fit.
+
+| Test | Mutation in a scratch copy | Command | Result |
+|---|---|---|---|
+| `test_dry_1000c_100nm_on_100_matches_table_hand_check` | `RATE_TABLE` dry 1000 C row, B from 0.0117 to 0.0127 | `uv run pytest -q tests/test_handcheck_oxidation.py` | `1 failed, 1 passed`; dry test failed at the B constant check, wet test passed |
+| `test_dry_1000c_100nm_on_100_matches_table_hand_check` | `time_to_thickness_h`, subtract `tau_h` changed to add `tau_h` | `uv run pytest -q tests/test_handcheck_oxidation.py` | `1 failed, 1 passed`; tool returned 3.5939 h against 2.85 ± 0.005 h |
+| `test_wet_1100c_500nm_on_100_matches_table_hand_check` | `RATE_TABLE` wet 1100 C row, B from 0.510 to 0.570 | `uv run pytest -q tests/test_handcheck_oxidation.py` | `1 failed, 1 passed`; wet test failed at the B constant check, dry test passed |
+| `test_wet_1100c_500nm_on_100_matches_table_hand_check` | `time_to_thickness_h`, result multiplied by 1.05 | `uv run pytest -q tests/test_handcheck_oxidation.py::test_wet_1100c_500nm_on_100_matches_table_hand_check` | `1 failed`; tool returned 0.7049 h against 0.67 ± 0.005 h |
+
+The mutations ran in scratch copies of the worktree under `/home/oboda/.hermes/cache/scratch/w178-mut-*`, and the worktree stayed unmodified. In the worktree, `uv run pytest -q` at the head of the PR runs `163 passed`, and `uv run pytest -q tests/test_handcheck_oxidation.py` runs `2 passed`.
+
+### Not verified for #178
+
+- The two tests call `oxidize_step` directly and not the CLI. They check the two constants.md table hand checks only, not other temperatures, other orientations, the Arrhenius fit as a target or multi-step sequences; `tests/test_oxidation.py` covers those.
