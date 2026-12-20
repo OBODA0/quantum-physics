@@ -44,8 +44,10 @@ project-fabrication-sim/
   topics.md          the 61-candidate long list the topic was chosen from (PR #146)
   pyproject.toml     uv project, pytest settings and dependency groups
   uv.lock            frozen dependency lock for clean-environment runs
-  fabsim/            package: Deal-Grove oxidation closed form and `python -m fabsim` CLI
-  tests/             pytest suite for the oxidation closed form and CLI
+  fabsim/            package: oxidation and dopant kernels, CLI and Tkinter GUI
+  tests/             pytest suite for the kernels, CLI, GUI compute path and headless tests
+  figures/           generated figures, sweep tables and the GUI screenshot
+  verification/      per-ticket evidence rows waiting for consolidation
 ```
 
 The package `fabsim` exists from #70. Directories for the data, the figures and the report are
@@ -66,7 +68,26 @@ uv run pytest -q
 The dry oxidation command prints `Time: 2.85 h`. That is the hand check in section 4.1 of the
 constants table on `research/p2-constants` (`project-fabrication-sim/constants.md`). The wet 500 nm
 case at 1100 C prints `Time: 0.67 h` (section 4.2). Code comments beside each tabulated constant
-name the slide and table it comes from. The Tkinter GUI comes in a later ticket.
+name the slide and table it comes from.
+
+## Tkinter GUI
+
+`uv run python -m fabsim --gui` opens the simulator window. The six input groups cover temperature,
+duration or a multi-step oxidation sequence, ambient, orientation, dopant species and background
+concentration C_B, and the initial oxide x_i or time shift tau. The four output panels show oxide
+thickness, a dopant profile table, junction depth and thermal budget.
+
+![Fabrication simulator window with six input groups and four output panels](figures/gui_screenshot.png)
+
+The screenshot shows the default dry oxidation at 1000 C for 1 h on (100) silicon with boron and
+C_B = 1e16 cm^-3. The compute and format functions in `fabsim/gui.py` do not import Tkinter, so the
+tests run without a display; the Tkinter import is guarded, so `--help` and the other command line
+paths work when Tkinter is missing.
+
+Use the sequence field for a multi-step recipe, for example `wet 920 1; dry 1000 1`. Each leg lists
+ambient, temperature in C and duration in hours. The dopant profile uses the constant-source erfc
+predeposition branch at C_s = 1.3e20 cm^-3, evaluated at the accumulated thermal budget and the last
+leg's temperature.
 
 ## What exists elsewhere that this effort may use
 

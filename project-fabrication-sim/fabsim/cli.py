@@ -87,6 +87,11 @@ def build_parser() -> argparse.ArgumentParser:
             "Deal-Grove oxidation and two-step dopant diffusion."
         ),
     )
+    parser.add_argument(
+        "--gui",
+        action="store_true",
+        help="Open the Tkinter GUI window instead of running a CLI calculation.",
+    )
 
     oxidation = parser.add_argument_group("oxidation parameters")
     oxidation.add_argument(
@@ -448,6 +453,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI and return a process exit status."""
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.gui:
+        from . import gui
+
+        return gui.launch_gui()
 
     diff_flags_given = any(
         value is not None
