@@ -1,0 +1,4 @@
+- task:   Record the #67 AI working rule and IEEE format in plan.md and README (#166)
+- owner:  Oboda via agent (started 2026-12-20 16:45)
+- files:  project-fabrication-sim/plan.md, project-fabrication-sim/README.md
+- release: deleted by the commit that finishes it
