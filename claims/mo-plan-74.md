@@ -1,4 +1,0 @@
-- task:   Record #74 report structure decisions in plan.md and README.md
-- owner:  Oboda (started 2026-12-20 16:33)
-- files:  project-fabrication-sim/plan.md § Open questions item 2, project-fabrication-sim/README.md § Report plan
-- release: deleted by the commit that finishes it

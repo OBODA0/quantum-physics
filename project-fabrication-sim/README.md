@@ -15,6 +15,15 @@ The report is scanned by an AI-detection tool: **over 30 % AI use costs 50 % of 
 students review it, change sentences and humanize; every accessible detector runs before upload —
 all under 30 %, working target ≤ 15 %.
 
+**Report plan (#74, 2026-12-20):** IEEE numbered citations and section order; the graded file is
+`.docx`, with a clean two-column Word file if the IEEE template converts cleanly. Length is flexible
+at 6–10 pages (6, 7, 8, 9 all fine), and the page budget shifts freely. No per-section owners —
+everyone works on everything; the agent writes the complete report (full text, no gaps or
+placeholders, not a skeleton draft), and the two students review, edit and humanize it. Build chain:
+markdown or LaTeX source → `.docx` built by script → page count from a PDF export. Two figures
+(oxidation curves; diffusion profiles) and two tables (analytic vs tool; parameters) are inline in
+§ e; no code appendix — the code lives in the repo.
+
 ## Live state
 
 Status is not snapshotted here — it goes stale. Read it where it lives:
