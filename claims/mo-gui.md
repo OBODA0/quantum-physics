@@ -1,0 +1,4 @@
+- task:   Tkinter GUI with six inputs, four outputs and headless-safe test (#181)
+- owner:  Oboda (started 2026-12-20 21:10 +03)
+- files:  project-fabrication-sim/fabsim/gui.py, project-fabrication-sim/fabsim/cli.py (--gui flag), project-fabrication-sim/tests/test_gui.py, project-fabrication-sim/figures/gui_screenshot.png, project-fabrication-sim/verification/p2-gui.md, project-fabrication-sim/README.md
+- release: deleted by the commit that finishes it
