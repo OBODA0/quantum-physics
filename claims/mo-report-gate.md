@@ -1,0 +1,4 @@
+- task:   Report #77: rebuild the report, run the gate and record the AI-detection score
+- owner:  Hermes agent for Oboda (started 2026-12-20 23:48)
+- files:  project-fabrication-sim/verification/p2-report-gate.md
+- release: deleted by the commit that finishes it
