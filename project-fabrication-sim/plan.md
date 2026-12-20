@@ -39,9 +39,14 @@ Each is a ticket on the map. Nothing downstream of a question is built before it
 1. **AI clause working rule — closed 2026-12-20 (#67).** The report draft is written by the agent in
    IEEE format; the two students review it, change sentences and humanize; every accessible detector
    is run before upload — under 30 %, working target ≤ 15 %.
-2. **Report structure and build chain** (#74) — sections and ownership. Canvas 2845 accepts **.docx
-   only**, so the chain is Word or Google Docs exported to .docx, or pandoc; LaTeX needs a
-   conversion step.
+2. **Report structure and build chain — closed 2026-12-20 (#74).** IEEE numbered citations and
+   section order; a clean two-column Word file if the IEEE template converts cleanly, and the `.docx`
+   is graded. Length stays flexible at 6–10 pages (6, 7, 8, 9 all fine), and the page budget shifts
+   freely. No per-section owners — everyone works on everything. The agent writes the complete report
+   (full text, no gaps or placeholders, not a skeleton draft); the two students review, edit and
+   humanize it. Build chain: markdown or LaTeX source → `.docx` built by script → page count from a
+   PDF export. Two figures (oxidation curves; diffusion profiles) and two tables (analytic vs tool;
+   parameters) sit inline in § e; no code appendix, the code lives in the repo.
 
 ## What a number in this project must be able to say
 
