@@ -13,6 +13,8 @@ requirement, no absolute paths: "read and follow skill X" means open `skills/<na
 | `pr` | written for this project | what a reviewer needs in the body |
 | `assignment-intake` | written for this project | start a new assignment: brief, folder, map, claim |
 | `wayfinder` | EE303 Project 1 library, after Matt Pocock | edited: `wayfinder:` labels, GitHub sub-issues and native blocking, ticket claim by assignee |
+| `grill-with-docs` | after Matt Pocock | adapted: repo note, `wayfinder:`-labelled hand-off, no Skill tool |
+| `domain-modeling` | after Matt Pocock | adapted: repo note; `GLOSSARY.md` and `docs/adr/` at the repository root |
 | `change-scope` | EE303 Project 1 library | verbatim + repo header |
 | `checkpoints` | EE303 Project 1 library | verbatim + repo header |
 | `handoff` | EE303 Project 1 library | verbatim + repo header |
