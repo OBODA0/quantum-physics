@@ -1,0 +1,13 @@
+parameter,range,change_in_output,direction
+Temperature T,1000 to 1200 C,Oxide thickness 38.7 to 178.8 nm (x4.62),Increases with T
+Temperature T,1000 to 1200 C,Drive-in junction depth 0.369 to 2.641 um (x7.17),Increases with T
+Temperature T,1000 to 1200 C,Thermal budget sqrt((Dt)_eff) 71.7 to 621.1 nm (x8.67),Increases with T
+Duration t,0.25 to 4 h,Oxide thickness 34.2 to 246.0 nm (x7.20),Increases with t
+Step sequence,single dry 1 h to dry-wet-dry 0.25/0.5/0.25 h at the same total 1 h,Oxide thickness 99.3 to 444.9 nm (x4.48),Increases with the wet leg
+Ambient,dry O2 to wet H2O,Oxide thickness 99.3 to 643.1 nm (x6.47),Increases in wet H2O
+Orientation,(100) to (111),Oxide thickness 99.3 to 118.0 nm (x1.19),Increases on (111)
+Dopant species,"B to P to As at C_B = 1e16 cm^-3, sourced recipes","Drive-in junction depth 1.070, 1.235, 1.703 um",Increases from B to P to As
+Dopant species,"B to P to As at C_B = 1e16 cm^-3, sourced recipes","Thermal budget sqrt((Dt)_eff) 227.8, 230.8, 275.4 nm",Increases from B to P to As
+Background C_B,1e+14 to 1e+17 cm^-3,Drive-in junction depth 1.449 to 0.817 um (x0.56),Decreases with C_B
+Background C_B,1e+14 to 1e+17 cm^-3,Predeposition junction depth 52.1 to 35.3 nm (x0.68),Decreases with C_B
+Initial oxide x_i,0 to 100 nm (tau 0.000 to 1.010 h),Oxide thickness 99.3 to 159.4 nm (+60.5 %),Increases with x_i
