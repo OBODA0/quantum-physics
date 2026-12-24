@@ -7,9 +7,11 @@ Window-independent valley metrics:
 - FWHM baseline definition: half-depth relative to the left-hand TIR plateau
   R_TIR = max_{theta in [theta_c, theta_sp]} R_p(theta), i.e.,
       R_half = R_min + 0.5 * (R_TIR - R_min).
-  If the valley clamps to a grid edge, has depth < 0.15, or fails to close on either
-  side of theta_sp, valid_resonance is set to False, fwhm_deg = NaN, and a warning
-  message is recorded.
+- Bulk sensitivity S = d(theta_sp)/d(n_buf) perturbs n_buf by +/-0.001 RIU AND
+  recomputes the solution-filled antibody adlayer refractive index
+      n_ab'(n_buf') = n_buf' + coverage * (n_sat(n_buf') - n_buf')
+  while keeping the immobilized 6 nm antigen layer fixed. At C = 0 (coverage = 0),
+  the 5-layer stack reduces identically to a 4-layer stack without the antibody slab.
 """
 
 from __future__ import annotations
@@ -21,7 +23,9 @@ import numpy as np
 
 from .biosensor import (
     ANTIBODY_PAIR_NAME,
+    DEFAULT_ANTIGEN_MASS_NG_MM2,
     DEFAULT_KD_NM,
+    DEFAULT_STOICHIOMETRY,
     BiolayerState,
     antibody_layer_state,
 )
@@ -68,6 +72,8 @@ class SPRInputs:
     concentrations_nm: tuple[float, ...] = DEFAULT_CONCENTRATIONS_NM
     gold_thickness_nm: float = DEFAULT_GOLD_THICKNESS_NM
     kd_nm: float = DEFAULT_KD_NM
+    stoichiometry: float = DEFAULT_STOICHIOMETRY
+    antigen_mass_ng_mm2: float = DEFAULT_ANTIGEN_MASS_NG_MM2
 
     def validate(self) -> None:
         if not (WAVELENGTH_MIN_NM <= self.wavelength_nm <= WAVELENGTH_MAX_NM):
@@ -90,6 +96,10 @@ class SPRInputs:
             raise ValueError("gold_thickness_nm must be in [10, 120] nm.")
         if self.kd_nm <= 0.0:
             raise ValueError("kd_nm must be > 0 nM.")
+        if not (0.1 <= self.stoichiometry <= 3.0):
+            raise ValueError("stoichiometry must be in [0.1, 3.0] Ab/Ag.")
+        if self.antigen_mass_ng_mm2 <= 0.0:
+            raise ValueError("antigen_mass_ng_mm2 must be > 0 ng/mm^2.")
 
 
 @dataclass(frozen=True)
@@ -145,11 +155,7 @@ def _extract_valley_metrics_canonical(
     canonical_angles: np.ndarray,
     canonical_rp: np.ndarray,
 ) -> tuple[float, float, float, float, bool, str]:
-    """Extract (theta_sp, r_min, r_tir, fwhm_deg, valid, warning) on canonical grid.
-
-    Baseline definition: R_TIR = max(R_p) on [theta_c, theta_sp].
-    Half-depth level: R_half = R_min + 0.5 * (R_TIR - R_min).
-    """
+    """Extract (theta_sp, r_min, r_tir, fwhm_deg, valid, warning) on canonical grid."""
     idx = int(np.argmin(canonical_rp))
     n = len(canonical_angles)
 
@@ -163,7 +169,6 @@ def _extract_valley_metrics_canonical(
             "No valid resonance: reflectance minimum clamped to grid boundary.",
         )
 
-    # Parabolic sub-grid refinement around discrete minimum
     y_m, y_0, y_p = (
         float(canonical_rp[idx - 1]),
         float(canonical_rp[idx]),
@@ -179,7 +184,6 @@ def _extract_valley_metrics_canonical(
         theta_sp = float(canonical_angles[idx])
         r_min = float(canonical_rp[idx])
 
-    # Explicit window-independent baseline: left-hand TIR plateau peak
     r_tir = float(np.max(canonical_rp[: idx + 1]))
     depth = r_tir - r_min
     if depth < MIN_VALID_VALLEY_DEPTH:
@@ -266,15 +270,36 @@ def _bulk_sensitivity_deg_per_riu(
     n_buf: float,
     gold_thickness_nm: float,
 ) -> float:
-    """Compute bulk refractive-index sensitivity S = d(theta_SP)/d(n_buf) in deg/RIU."""
+    """Compute bulk refractive-index sensitivity S = d(theta_SP)/d(n_buf) in deg/RIU.
+
+    Recomputes the hydrated antibody adlayer index for each perturbed buffer index
+    (keeping the immobilized 6 nm antigen layer fixed), so the aqueous volume inside
+    the antibody slab properly tracks bulk buffer refractive index changes.
+    """
     dn = BULK_RI_PERTURBATION
+    bio_plus = antibody_layer_state(
+        concentration_nm=bio.concentration_nm,
+        n_buffer=n_buf + dn,
+        kd_nm=bio.kd_nm,
+        stoichiometry=bio.stoichiometry,
+        antigen_mass_ng_mm2=bio.antigen_mass_ng_mm2,
+        d_antibody_nm=bio.d_antibody_nm,
+    )
+    bio_minus = antibody_layer_state(
+        concentration_nm=bio.concentration_nm,
+        n_buffer=n_buf - dn,
+        kd_nm=bio.kd_nm,
+        stoichiometry=bio.stoichiometry,
+        antigen_mass_ng_mm2=bio.antigen_mass_ng_mm2,
+        d_antibody_nm=bio.d_antibody_nm,
+    )
     t_plus, _, _, _, ok_p, _ = _stack_theta_sp(
         wavelength_nm,
         n_prism,
         eps_au,
         bio.n_immobilized,
         bio.d_immobilized_nm,
-        bio.n_antibody,
+        bio_plus.n_antibody,
         bio.d_antibody_nm,
         n_buf + dn,
         gold_thickness_nm,
@@ -285,7 +310,7 @@ def _bulk_sensitivity_deg_per_riu(
         eps_au,
         bio.n_immobilized,
         bio.d_immobilized_nm,
-        bio.n_antibody,
+        bio_minus.n_antibody,
         bio.d_antibody_nm,
         n_buf - dn,
         gold_thickness_nm,
@@ -307,8 +332,13 @@ def simulate_spr(inputs: SPRInputs) -> SPRSimulationResult:
     theta_c = critical_angle_deg(n_prism, n_buf)
     analytic_bare = analytic_spp_angle_deg(n_prism, eps_au, n_buf)
 
-    # Zero-concentration baseline on canonical grid
-    bio_zero = antibody_layer_state(0.0, n_buf, kd_nm=inputs.kd_nm)
+    bio_zero = antibody_layer_state(
+        0.0,
+        n_buf,
+        kd_nm=inputs.kd_nm,
+        stoichiometry=inputs.stoichiometry,
+        antigen_mass_ng_mm2=inputs.antigen_mass_ng_mm2,
+    )
     theta_sp_zero, _, _, _, ok_zero, _ = _stack_theta_sp(
         inputs.wavelength_nm,
         n_prism,
@@ -321,8 +351,13 @@ def simulate_spr(inputs: SPRInputs) -> SPRSimulationResult:
         inputs.gold_thickness_nm,
     )
 
-    # Low-concentration sensitivity S_C = d(theta_SP)/dC at C -> 0
-    bio_dc = antibody_layer_state(LOW_CONC_PERTURBATION_NM, n_buf, kd_nm=inputs.kd_nm)
+    bio_dc = antibody_layer_state(
+        LOW_CONC_PERTURBATION_NM,
+        n_buf,
+        kd_nm=inputs.kd_nm,
+        stoichiometry=inputs.stoichiometry,
+        antigen_mass_ng_mm2=inputs.antigen_mass_ng_mm2,
+    )
     theta_sp_dc, _, _, _, ok_dc, _ = _stack_theta_sp(
         inputs.wavelength_nm,
         n_prism,
@@ -343,7 +378,13 @@ def simulate_spr(inputs: SPRInputs) -> SPRSimulationResult:
 
     curves: list[SPRCurveResult] = []
     for conc in inputs.concentrations_nm:
-        bio = antibody_layer_state(conc, n_buf, kd_nm=inputs.kd_nm)
+        bio = antibody_layer_state(
+            conc,
+            n_buf,
+            kd_nm=inputs.kd_nm,
+            stoichiometry=inputs.stoichiometry,
+            antigen_mass_ng_mm2=inputs.antigen_mass_ng_mm2,
+        )
         eps_stack = (
             n_prism * n_prism,
             eps_au,
@@ -469,7 +510,6 @@ def optimize_gold_thickness(
         )
         return r_min
 
-    # Coarse grid search followed by golden-section refinement to < 0.05 nm
     grid = np.linspace(d_min_nm, d_max_nm, 46)
     vals = [_rmin(float(d)) for d in grid]
     best_i = int(np.argmin(vals))
@@ -504,12 +544,9 @@ def sweep_wavelengths(
     angle_points: int = 2401,
     gold_thickness_nm: float | None = DEFAULT_GOLD_THICKNESS_NM,
     kd_nm: float = DEFAULT_KD_NM,
+    stoichiometry: float = DEFAULT_STOICHIOMETRY,
 ) -> list[SPRSimulationResult]:
-    """Run SPR simulations across multiple optical wavelengths.
-
-    If gold_thickness_nm is None, re-optimizes the gold thickness at each wavelength
-    to achieve critical coupling (minimum R_min).
-    """
+    """Run SPR simulations across multiple optical wavelengths."""
     results: list[SPRSimulationResult] = []
     for wl in wavelengths_nm:
         d_au = (
@@ -527,6 +564,7 @@ def sweep_wavelengths(
             else (0.0,),
             gold_thickness_nm=d_au,
             kd_nm=kd_nm,
+            stoichiometry=stoichiometry,
         )
         results.append(simulate_spr(inp))
     return results

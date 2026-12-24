@@ -7,6 +7,7 @@ from typing import Sequence
 
 import numpy as np
 
+from .biosensor import DEFAULT_STOICHIOMETRY
 from .materials import WAVELENGTH_MAX_NM, WAVELENGTH_MIN_NM
 from .simulator import (
     DEFAULT_ANGLE_MAX_DEG,
@@ -32,8 +33,9 @@ def format_cli_summary(result: SPRSimulationResult) -> str:
         f"Optical Stack         : SF10 (n={result.n_prism:.4f}) / Au ({result.inputs.gold_thickness_nm:.1f} nm, "
         f"eps={eps.real:.2f}{eps.imag:+.2f}j) / 11-MUA+IgG (6 nm) / Anti-IgG (10 nm) / PBS (n={result.n_buffer:.4f})",
         f"Wavelength            : {result.inputs.wavelength_nm:.1f} nm (validated {WAVELENGTH_MIN_NM:.0f}-{WAVELENGTH_MAX_NM:.0f} nm) | "
-        f"Display window: [{result.inputs.angle_min_deg:.1f}, {result.inputs.angle_max_deg:.1f}] deg | "
-        f"K_D: {result.inputs.kd_nm:.1f} nM",
+        f"Display window: [{result.inputs.angle_min_deg:.1f}, {result.inputs.angle_max_deg:.1f}] deg",
+        f"Binding Parameters    : K_D = {result.inputs.kd_nm:.1f} nM | Stoichiometry = {result.inputs.stoichiometry:.2f} Ab/Ag | "
+        f"Gamma_max = {c0.biolayer.max_antibody_mass_ng_mm2:.2f} ng/mm2 (n_sat = {c0.biolayer.n_saturated:.4f})",
         f"Critical Angle (TIR)  : {result.critical_angle_deg:.3f} deg | "
         f"Bare-Au Analytic SPP: {result.analytic_spp_bare_deg:.3f} deg",
         f"Baseline Sensor Merit : S = {c0.bulk_sensitivity_deg_per_riu:.2f} deg/RIU | "
@@ -132,6 +134,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Antibody-antigen dissociation constant K_D in nM (default: 25.0).",
     )
     parser.add_argument(
+        "--stoichiometry",
+        type=float,
+        default=DEFAULT_STOICHIOMETRY,
+        help="Antibody-to-antigen binding stoichiometry Ab/Ag (0.1-3.0, default: 1.0).",
+    )
+    parser.add_argument(
         "--save",
         type=str,
         default=None,
@@ -178,6 +186,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         concentrations_nm=concs,
         gold_thickness_nm=args.gold_nm,
         kd_nm=args.kd_nm,
+        stoichiometry=args.stoichiometry,
     )
     result = simulate_spr(inputs)
     print(format_cli_summary(result))

@@ -331,8 +331,8 @@ def make_fig4_concentration_analysis() -> None:
     )
     for curve, col in zip(res.curves, cols):
         ax_in.plot(curve.angles_deg, curve.reflectance_p, color=col, lw=1.5)
-    ax_in.set_xlim(56.8, 59.4)
-    ax_in.set_ylim(-0.005, 0.14)
+    ax_in.set_xlim(57.1, 58.3)
+    ax_in.set_ylim(-0.003, 0.08)
     ax_in.set_title("Valley zoom", fontsize=7.5, pad=3)
     ax_in.tick_params(labelsize=7)
     ax_in.grid(True, alpha=0.3)

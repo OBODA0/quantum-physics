@@ -4,25 +4,26 @@ cachedir: .pytest_cache
 rootdir: C:\Users\Mert\.gemini\antigravity\worktrees\quantum-physics\assignment_seven_simulation\assignments\07-spr-biosensor
 configfile: pyproject.toml
 testpaths: tests
-collecting ... collected 18 items
+collecting ... collected 19 items
 
 tests/test_sprsim.py::test_sf10_sellmeier_catalog_values PASSED          [  5%]
-tests/test_sprsim.py::test_water_and_pbs_dispersion PASSED               [ 11%]
-tests/test_sprsim.py::test_johnson_christy_exact_knots_and_633nm_permittivity PASSED [ 16%]
-tests/test_sprsim.py::test_fresnel_brewster_and_tir_limits PASSED        [ 22%]
-tests/test_sprsim.py::test_energy_conservation_all_angles PASSED         [ 27%]
-tests/test_sprsim.py::test_tm_excites_spr_while_te_does_not PASSED       [ 33%]
-tests/test_sprsim.py::test_published_benchmark_sf10_50nm_au_water_633nm PASSED [ 38%]
-tests/test_sprsim.py::test_thick_film_limit_converges_to_analytic_spp PASSED [ 44%]
-tests/test_sprsim.py::test_window_invariance_of_valley_metrics PASSED    [ 50%]
-tests/test_sprsim.py::test_invalid_resonance_detection_flag PASSED       [ 55%]
-tests/test_sprsim.py::test_de_feijter_surface_mass_and_langmuir_isotherm PASSED [ 61%]
-tests/test_sprsim.py::test_bulk_sensitivity_fom_and_lod_metrics PASSED   [ 66%]
-tests/test_sprsim.py::test_antibody_concentration_monotonically_redshifts_valley_with_saturation PASSED [ 72%]
-tests/test_sprsim.py::test_wavelength_sweep_physics_and_gold_optimization PASSED [ 77%]
-tests/test_sprsim.py::test_optimize_gold_thickness_bounds PASSED         [ 83%]
-tests/test_sprsim.py::test_evanescent_penetration_depth_limits PASSED    [ 88%]
+tests/test_sprsim.py::test_water_and_pbs_dispersion PASSED               [ 10%]
+tests/test_sprsim.py::test_johnson_christy_exact_knots_and_633nm_permittivity PASSED [ 15%]
+tests/test_sprsim.py::test_fresnel_brewster_and_tir_limits PASSED        [ 21%]
+tests/test_sprsim.py::test_energy_conservation_all_angles PASSED         [ 26%]
+tests/test_sprsim.py::test_tm_excites_spr_while_te_does_not PASSED       [ 31%]
+tests/test_sprsim.py::test_zero_coverage_5layer_matches_4layer_reflectance_and_bulk_sensitivity PASSED [ 36%]
+tests/test_sprsim.py::test_sf10_50nm_au_water_633nm_self_consistency PASSED [ 42%]
+tests/test_sprsim.py::test_low_loss_thick_film_analytic_spp_limit PASSED [ 47%]
+tests/test_sprsim.py::test_window_invariance_of_valley_metrics PASSED    [ 52%]
+tests/test_sprsim.py::test_invalid_resonance_detection_flag PASSED       [ 57%]
+tests/test_sprsim.py::test_stoichiometric_mass_limit_enforced PASSED     [ 63%]
+tests/test_sprsim.py::test_langmuir_isotherm_and_bulk_metrics PASSED     [ 68%]
+tests/test_sprsim.py::test_antibody_concentration_monotonically_redshifts_valley_with_saturation PASSED [ 73%]
+tests/test_sprsim.py::test_wavelength_sweep_physics_and_gold_optimization PASSED [ 78%]
+tests/test_sprsim.py::test_optimize_gold_thickness_bounds PASSED         [ 84%]
+tests/test_sprsim.py::test_evanescent_penetration_depth_limits PASSED    [ 89%]
 tests/test_sprsim.py::test_input_validation_errors PASSED                [ 94%]
 tests/test_sprsim.py::test_cli_runs_and_saves_figure PASSED              [100%]
 
-============================= 18 passed in 3.95s ==============================
+============================= 19 passed in 4.72s ==============================
