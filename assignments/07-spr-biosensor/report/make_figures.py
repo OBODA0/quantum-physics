@@ -91,7 +91,7 @@ def make_fig0_kretschmer_diagram() -> None:
     yw = 2.86 + 0.16 * np.exp(-0.7 * (xw - 4.7)) * np.sin(14.0 * (xw - 4.7))
     ax.plot(xw, yw, color="#dc2626", lw=1.6, linestyle="-")
     ax.annotate(
-        "Evanescent SPP wave\n(decay ~ 81 nm)",
+        "Evanescent SPP wave\n(decay ~ 87 nm)",
         xy=(5.6, 2.98),
         xytext=(5.15, 4.05),
         fontsize=8.2,
@@ -139,8 +139,8 @@ def make_fig0_kretschmer_diagram() -> None:
 
 
 def make_fig1_optical_dispersion() -> None:
-    """Gold complex permittivity (Johnson & Christy) and dielectric dispersion."""
-    wls = np.linspace(520.0, 900.0, 200)
+    """Gold complex permittivity (Johnson & Christy 1972 PCHIP) and dielectric dispersion."""
+    wls = np.linspace(550.0, 900.0, 200)
     eps_re = np.array([gold_permittivity(w).real for w in wls])
     eps_im = np.array([gold_permittivity(w).imag for w in wls])
     n_sf10 = np.array([sf10_refractive_index(w) for w in wls])
@@ -219,51 +219,66 @@ def make_fig2_polarization_and_baseline() -> None:
 
 
 def make_fig3_wavelength_analysis() -> None:
-    """Analysis Question 1: How wavelength affects the SPR reflection valley."""
+    """Analysis Question 1: Wavelength effects (fixed 50 nm Au vs. re-optimized Au)."""
     wls = [550.0, 580.0, 633.0, 680.0, 750.0, 850.0]
-    results = sweep_wavelengths(wls, concentration_nm=500.0, angle_min_deg=48.0, angle_max_deg=78.0)
+    fixed_res = sweep_wavelengths(wls, concentration_nm=500.0, angle_min_deg=48.0, angle_max_deg=76.0, gold_thickness_nm=50.0)
+    opt_res = sweep_wavelengths(wls, concentration_nm=500.0, angle_min_deg=48.0, angle_max_deg=76.0, gold_thickness_nm=None)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.8, 4.4), dpi=200, gridspec_kw={"width_ratios": [1.3, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.5), dpi=200, gridspec_kw={"width_ratios": [1.25, 1.05]})
 
     colors = ["#7c3aed", "#2563eb", "#059669", "#d97706", "#dc2626", "#7f1d1d"]
-    for res, col in zip(results, colors):
-        c0 = res.curves[0]
+    for r_fix, r_opt, col in zip(fixed_res, opt_res, colors):
+        c0_f = r_fix.curves[0]
+        c0_o = r_opt.curves[0]
         ax1.plot(
-            c0.angles_deg,
-            c0.reflectance_p,
+            c0_f.angles_deg,
+            c0_f.reflectance_p,
             color=col,
             lw=1.9,
-            label=f"{res.inputs.wavelength_nm:.0f} nm ($\\theta_{{SP}}$={c0.theta_sp_deg:.1f}$^\\circ$, FWHM={c0.fwhm_deg:.1f}$^\\circ$)",
+            label=f"{r_fix.inputs.wavelength_nm:.0f} nm (50 nm Au: FWHM={c0_f.fwhm_deg:.1f}$^\\circ$)",
         )
+        ax1.plot(
+            c0_o.angles_deg,
+            c0_o.reflectance_p,
+            color=col,
+            lw=1.2,
+            ls="--",
+            alpha=0.85,
+        )
+    ax1.plot([], [], color="#334155", ls="--", lw=1.2, label="Dashed: re-optimized $d_{\\mathrm{Au}}^*(\\lambda)$")
     ax1.set_xlabel("Incident Angle $\\theta$ (deg)", fontsize=9.5)
     ax1.set_ylabel("p-Polarized Reflectance $R_p$", fontsize=9.5)
-    ax1.set_xlim(48.0, 78.0)
+    ax1.set_xlim(48.0, 76.0)
     ax1.set_ylim(-0.02, 1.05)
-    ax1.set_title("SPR Reflection Valley vs. Wavelength (0 nM Baseline)", fontsize=10, fontweight="bold")
+    ax1.set_title("SPR Reflection Valley vs. Wavelength (0 nM)", fontsize=10, fontweight="bold")
     ax1.grid(True, alpha=0.3)
-    ax1.legend(fontsize=7.6, loc="lower right", framealpha=0.94)
+    ax1.legend(fontsize=7.2, loc="lower right", framealpha=0.94)
 
-    # Dense wavelength sweep for smooth trend curves
-    wls_dense = np.linspace(550.0, 850.0, 31)
-    res_dense = sweep_wavelengths(wls_dense, concentration_nm=500.0, angle_min_deg=48.0, angle_max_deg=78.0, angle_points=2401)
-    fwhms = [r.curves[0].fwhm_deg for r in res_dense]
-    shifts = [r.curves[1].delta_theta_sp_deg for r in res_dense]
-    foms = [s / w for s, w in zip(shifts, fwhms)]
+    # Dense wavelength sweep for S (deg/RIU) and canonical FOM = S / FWHM (RIU^-1)
+    wls_dense = np.linspace(550.0, 850.0, 16)
+    res_fix_d = sweep_wavelengths(wls_dense, concentration_nm=500.0, angle_min_deg=48.0, angle_max_deg=76.0, angle_points=1201, gold_thickness_nm=50.0)
+    res_opt_d = sweep_wavelengths(wls_dense, concentration_nm=500.0, angle_min_deg=48.0, angle_max_deg=76.0, angle_points=1201, gold_thickness_nm=None)
 
-    ax2.plot(wls_dense, fwhms, color="#dc2626", lw=2.1, label="Valley FWHM (deg)")
-    ax2.plot(wls_dense, shifts, color="#1d4ed8", lw=2.1, label=r"500 nM Shift $\Delta\theta_{\mathrm{SP}}$ (deg)")
+    s_fix = [r.curves[0].bulk_sensitivity_deg_per_riu for r in res_fix_d]
+    s_opt = [r.curves[0].bulk_sensitivity_deg_per_riu for r in res_opt_d]
+    fom_fix = [r.curves[0].fom_per_riu for r in res_fix_d]
+    fom_opt = [r.curves[0].fom_per_riu for r in res_opt_d]
+
+    ax2.plot(wls_dense, s_fix, color="#1d4ed8", lw=2.1, label="Bulk S (50 nm Au, deg/RIU)")
+    ax2.plot(wls_dense, s_opt, color="#1d4ed8", lw=1.5, ls="--", label="Bulk S (opt. $d_{\\mathrm{Au}}^*$, deg/RIU)")
     ax2_r = ax2.twinx()
-    ax2_r.plot(wls_dense, foms, color="#059669", lw=2.1, ls="--", label=r"FOM = $\Delta\theta_{\mathrm{SP}}$ / FWHM")
+    ax2_r.plot(wls_dense, fom_fix, color="#059669", lw=2.1, label="FOM = S/FWHM (50 nm Au)")
+    ax2_r.plot(wls_dense, fom_opt, color="#059669", lw=1.5, ls="--", label="FOM = S/FWHM (opt. $d_{\\mathrm{Au}}^*$)")
 
     ax2.set_xlabel("Wavelength (nm)", fontsize=9.5)
-    ax2.set_ylabel("Angle Metric (deg)", fontsize=9.5)
-    ax2_r.set_ylabel("Figure of Merit (dimensionless)", color="#059669", fontsize=9.5)
-    ax2.set_title("Valley Sharpness, Sensitivity, and FOM vs. Wavelength", fontsize=10, fontweight="bold")
+    ax2.set_ylabel("Bulk Sensitivity S (deg/RIU)", color="#1d4ed8", fontsize=9.5)
+    ax2_r.set_ylabel("Figure of Merit FOM ($\\mathrm{RIU}^{-1}$)", color="#059669", fontsize=9.5)
+    ax2.set_title("Bulk Sensitivity S and FOM vs. Wavelength", fontsize=10, fontweight="bold")
     ax2.grid(True, alpha=0.3)
 
     l1, lb1 = ax2.get_legend_handles_labels()
     l2, lb2 = ax2_r.get_legend_handles_labels()
-    ax2.legend(l1 + l2, lb1 + lb2, fontsize=8.0, loc="upper center", framealpha=0.94)
+    ax2.legend(l1 + l2, lb1 + lb2, fontsize=7.5, loc="upper center", framealpha=0.94)
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig3_wavelength_analysis.png", dpi=200, bbox_inches="tight")
@@ -316,7 +331,7 @@ def make_fig4_concentration_analysis() -> None:
     )
     for curve, col in zip(res.curves, cols):
         ax_in.plot(curve.angles_deg, curve.reflectance_p, color=col, lw=1.5)
-    ax_in.set_xlim(57.8, 60.4)
+    ax_in.set_xlim(56.8, 59.4)
     ax_in.set_ylim(-0.005, 0.14)
     ax_in.set_title("Valley zoom", fontsize=7.5, pad=3)
     ax_in.tick_params(labelsize=7)

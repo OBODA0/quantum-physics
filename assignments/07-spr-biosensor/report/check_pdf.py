@@ -67,8 +67,8 @@ def audit_pdf() -> None:
                 placeholder_hits.append((page_num, pat))
 
     PREVIEW_DIR.mkdir(exist_ok=True)
-    for pno in range(min(n_pages, 10)):
-        pix = doc[pno].get_pixmap(dpi=130)
+    for pno in range(min(n_pages, 14)):
+        pix = doc[pno].get_pixmap(dpi=120)
         pix.save(str(PREVIEW_DIR / f"page_{pno + 1:02d}.png"))
 
     doc.close()

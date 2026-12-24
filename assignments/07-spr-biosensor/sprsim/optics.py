@@ -20,7 +20,6 @@ def _normal_wavevector_kz(
     """Return complex normal wavevector component k_{z,j} (nm^-1) with Im(k_z) >= 0."""
     arg = eps_j - (n_prism * sin_theta) ** 2
     root = np.sqrt(arg.astype(np.complex128))
-    # Enforce physical branch: decaying wave in lossy/evanescent media (Im >= 0)
     flip = (np.imag(root) < 0.0) | (
         (np.imag(root) == 0.0) & (np.real(root) < 0.0)
     )
@@ -35,23 +34,7 @@ def transfer_matrix_reflectance(
     thicknesses_nm: Sequence[float],
     polarization: str = "p",
 ) -> np.ndarray:
-    """Compute exact multilayer reflectance R(theta) via the Abeles 2x2 TMM.
-
-    Parameters
-    ----------
-    angles_deg:
-        Incident angles in the prism (layer 0), in degrees.
-    wavelength_nm:
-        Free-space optical wavelength in nanometers.
-    eps_layers:
-        Complex relative permittivities [eps_0, eps_1, ..., eps_{N-1}], where
-        layer 0 is the semi-infinite incident prism (real, > 0) and layer N-1
-        is the semi-infinite sensing medium.
-    thicknesses_nm:
-        Layer thicknesses in nm for the N-2 interior layers (index 1 .. N-2).
-    polarization:
-        'p' (TM, excites surface plasmons) or 's' (TE, no SPR excitation).
-    """
+    """Compute exact multilayer reflectance R(theta) via the Abeles 2x2 TMM."""
     if polarization not in ("p", "s"):
         raise ValueError(f"polarization must be 'p' or 's', got {polarization!r}")
     if len(eps_layers) < 2:
@@ -73,7 +56,6 @@ def transfer_matrix_reflectance(
             return (kz_j / k0_nm) / complex(eps_j)
         return kz_j / k0_nm
 
-    # Initialize total characteristic matrix M = I for all angles
     m11 = np.ones_like(angles, dtype=np.complex128)
     m12 = np.zeros_like(angles, dtype=np.complex128)
     m21 = np.zeros_like(angles, dtype=np.complex128)
@@ -85,9 +67,16 @@ def transfer_matrix_reflectance(
         beta_j = kz_j * float(d_j)
         cos_b = np.cos(beta_j)
         sin_b = np.sin(beta_j)
+        # Avoid 0/0 singularity at theta == theta_c where kz_j == 0:
+        # sin(kz * d) / q_j = (k0 * eps_j * d) * (sin(beta)/beta) for TM,
+        #                   = (k0 * d)         * (sin(beta)/beta) for TE.
+        small = np.abs(beta_j) < 1e-7
+        safe_beta = np.where(small, 1.0, beta_j)
+        sinc_b = np.where(small, 1.0 - (beta_j * beta_j) / 6.0, sin_b / safe_beta)
+        prefactor = (k0_nm * complex(eps_j) * float(d_j)) if polarization == "p" else (k0_nm * float(d_j))
 
         a11 = cos_b
-        a12 = -1j * sin_b / q_j
+        a12 = -1j * prefactor * sinc_b
         a21 = -1j * q_j * sin_b
         a22 = cos_b
 

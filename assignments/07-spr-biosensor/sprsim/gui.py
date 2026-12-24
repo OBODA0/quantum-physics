@@ -12,6 +12,7 @@ matplotlib.use("TkAgg")
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
+from .materials import WAVELENGTH_MAX_NM, WAVELENGTH_MIN_NM
 from .simulator import (
     DEFAULT_ANGLE_MAX_DEG,
     DEFAULT_ANGLE_MIN_DEG,
@@ -29,10 +30,9 @@ class SPRBiosensorApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
         self.root.title("Kretschmer SPR Biosensor Simulator (Human IgG / Anti-Human IgG)")
-        self.root.geometry("1220x720")
-        self.root.minsize(1040, 640)
+        self.root.geometry("1260x800")
+        self.root.minsize(1100, 720)
 
-        # Control variables
         self.wavelength_var = tk.DoubleVar(value=DEFAULT_WAVELENGTH_NM)
         self.angle_min_var = tk.DoubleVar(value=DEFAULT_ANGLE_MIN_DEG)
         self.angle_max_var = tk.DoubleVar(value=DEFAULT_ANGLE_MAX_DEG)
@@ -50,22 +50,26 @@ class SPRBiosensorApp:
         main.pack(fill=tk.BOTH, expand=True)
 
         # Left control panel
-        controls = ttk.LabelFrame(main, text="SPR Biosensor Inputs", padding=10)
+        controls = ttk.LabelFrame(main, text="SPR Biosensor Inputs", padding=8)
         controls.pack(side=tk.LEFT, fill=tk.Y, padx=(0, 10))
 
         ttk.Label(
             controls,
-            text="Pair: Human IgG (antigen)\n       + Anti-Human IgG (antibody)\nGeometry: Kretschmer (SF10 / Au / PBS)",
+            text=(
+                "Pair: Human IgG (antigen)\n"
+                "       + Anti-Human IgG (antibody)\n"
+                f"Validated range: {WAVELENGTH_MIN_NM:.0f}-{WAVELENGTH_MAX_NM:.0f} nm (SF10 / Au)"
+            ),
             font=("Segoe UI", 9, "bold"),
             foreground="#1a2a40",
-        ).pack(anchor=tk.W, pady=(0, 8))
+        ).pack(anchor=tk.W, pady=(0, 6))
 
         self._add_slider(
             controls,
             "Wavelength (nm):",
             self.wavelength_var,
-            550.0,
-            850.0,
+            WAVELENGTH_MIN_NM,
+            WAVELENGTH_MAX_NM,
             1.0,
             "{:.0f} nm",
         )
@@ -83,7 +87,7 @@ class SPRBiosensorApp:
             "Angle Max (deg):",
             self.angle_max_var,
             60.0,
-            82.0,
+            85.0,
             0.5,
             "{:.1f} deg",
         )
@@ -116,7 +120,7 @@ class SPRBiosensorApp:
         )
 
         steps_frame = ttk.Frame(controls)
-        steps_frame.pack(fill=tk.X, pady=(6, 4))
+        steps_frame.pack(fill=tk.X, pady=(4, 2))
         ttk.Label(steps_frame, text="Concentration curves:").pack(side=tk.LEFT)
         ttk.Spinbox(
             steps_frame,
@@ -132,41 +136,47 @@ class SPRBiosensorApp:
             text="Show s-polarization (TE) control",
             variable=self.show_spol_var,
             command=self.update_simulation,
-        ).pack(anchor=tk.W, pady=(4, 8))
+        ).pack(anchor=tk.W, pady=(2, 6))
 
         # Quick presets
-        preset_frame = ttk.LabelFrame(controls, text="Wavelength Presets", padding=6)
-        preset_frame.pack(fill=tk.X, pady=(2, 8))
+        preset_frame = ttk.LabelFrame(controls, text="Wavelength Presets", padding=4)
+        preset_frame.pack(fill=tk.X, pady=(0, 6))
+        preset_row = ttk.Frame(preset_frame)
+        preset_row.pack(fill=tk.X)
         for label, wl, amin, amax in [
-            ("580 nm (Yellow)", 580.0, 52.0, 74.0),
-            ("633 nm (He-Ne)", 633.0, 48.0, 68.0),
-            ("780 nm (NIR)", 780.0, 48.0, 62.0),
+            ("580 nm", 580.0, 50.0, 74.0),
+            ("633 nm", 633.0, 48.0, 68.0),
+            ("780 nm", 780.0, 48.0, 62.0),
         ]:
             ttk.Button(
-                preset_frame,
+                preset_row,
                 text=label,
                 command=lambda w=wl, a0=amin, a1=amax: self._apply_preset(w, a0, a1),
-            ).pack(fill=tk.X, pady=2)
+            ).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=2)
 
-        # Readout box
-        readout_frame = ttk.LabelFrame(controls, text="Live SPR Readout", padding=8)
+        # Scrollable Readout box showing theta_c, baseline metrics, S, FOM, and LOD
+        readout_frame = ttk.LabelFrame(controls, text="Live SPR Readout", padding=6)
         readout_frame.pack(fill=tk.BOTH, expand=True)
+        scroll = ttk.Scrollbar(readout_frame, orient=tk.VERTICAL)
+        scroll.pack(side=tk.RIGHT, fill=tk.Y)
         self.readout_text = tk.Text(
             readout_frame,
-            width=34,
-            height=12,
+            width=36,
+            height=18,
             font=("Consolas", 9),
             state=tk.DISABLED,
             bg="#f8fafc",
             relief=tk.FLAT,
+            yscrollcommand=scroll.set,
         )
-        self.readout_text.pack(fill=tk.BOTH, expand=True)
+        self.readout_text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        scroll.config(command=self.readout_text.yview)
 
         # Right matplotlib canvas
         plot_frame = ttk.Frame(main)
         plot_frame.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True)
 
-        self.fig = Figure(figsize=(8.6, 6.4), dpi=100)
+        self.fig = Figure(figsize=(8.6, 7.0), dpi=100)
         self.ax_r = self.fig.add_subplot(2, 1, 1)
         self.ax_c = self.fig.add_subplot(2, 1, 2)
         self.canvas = FigureCanvasTkAgg(self.fig, master=plot_frame)
@@ -183,7 +193,7 @@ class SPRBiosensorApp:
         fmt: str,
     ) -> None:
         frame = ttk.Frame(parent)
-        frame.pack(fill=tk.X, pady=2)
+        frame.pack(fill=tk.X, pady=1)
         top = ttk.Frame(frame)
         top.pack(fill=tk.X)
         ttk.Label(top, text=label).pack(side=tk.LEFT)
@@ -225,7 +235,6 @@ class SPRBiosensorApp:
             self.conc_max_var.set(cmax)
 
         steps = max(2, min(10, int(self.conc_steps_var.get())))
-        # Use logarithmic-like spacing when starting at 0 for clear Langmuir progression
         if cmin == 0.0 and steps >= 4:
             nonzero = np.geomspace(max(cmax / 50.0, 5.0), cmax, steps - 1)
             concs = tuple([0.0] + [round(float(x), 1) for x in nonzero])
@@ -259,12 +268,17 @@ class SPRBiosensorApp:
             )
         for i, curve in enumerate(result.curves):
             col = cmap(0.10 + 0.80 * (i / max(n_curves - 1, 1)))
+            lbl = (
+                f"{curve.concentration_nm:g} nM ($\\theta_{{SP}}$={curve.theta_sp_deg:.2f}$^\\circ$)"
+                if curve.valid_resonance
+                else f"{curve.concentration_nm:g} nM (no valid SPR)"
+            )
             self.ax_r.plot(
                 curve.angles_deg,
                 curve.reflectance_p,
                 color=col,
                 linewidth=1.8,
-                label=f"{curve.concentration_nm:g} nM ($\\theta_{{SP}}$={curve.theta_sp_deg:.2f}$^\\circ$)",
+                label=lbl,
             )
         self.ax_r.axvline(
             result.critical_angle_deg,
@@ -320,26 +334,37 @@ class SPRBiosensorApp:
         self.fig.tight_layout(pad=1.6)
         self.canvas.draw_idle()
 
-        # Update text readout
+        # Update scrollable text readout with full metrics
         c_first = result.curves[0]
         c_last = result.curves[-1]
+        warn_line = (
+            f"WARNING: {c_first.warning}\n"
+            if not c_first.valid_resonance
+            else "Status     : Valid SPR valley\n"
+        )
         summary = (
             f"Wavelength : {inputs.wavelength_nm:.1f} nm\n"
             f"SF10 prism : n = {result.n_prism:.4f}\n"
             f"Gold film  : {inputs.gold_thickness_nm:.1f} nm\n"
             f"eps_Au     : {result.eps_gold.real:.2f}{result.eps_gold.imag:+.2f}j\n"
             f"PBS buffer : n = {result.n_buffer:.4f}\n"
-            f"Critical   : {result.critical_angle_deg:.2f} deg\n"
-            f"---------------------------\n"
+            f"theta_c    : {result.critical_angle_deg:.3f} deg\n"
+            f"{warn_line}"
+            f"-----------------------------\n"
             f"Baseline ({c_first.concentration_nm:g} nM):\n"
             f"  theta_SP : {c_first.theta_sp_deg:.3f} deg\n"
             f"  R_min    : {c_first.r_min:.4f}\n"
             f"  FWHM     : {c_first.fwhm_deg:.3f} deg\n"
             f"  delta_d  : {c_first.penetration_depth_nm:.1f} nm\n"
+            f"  S (bulk) : {c_first.bulk_sensitivity_deg_per_riu:.1f} deg/RIU\n"
+            f"  FOM      : {c_first.fom_per_riu:.2f} RIU^-1\n"
+            f"  LOD_RI   : {c_first.lod_ri_riu:.2e} RIU\n"
+            f"  LOD_C    : {result.lod_conc_nm:.3f} nM\n"
             f"Max Conc ({c_last.concentration_nm:g} nM):\n"
             f"  Coverage : {100.0 * c_last.biolayer.coverage:.1f} %\n"
+            f"  Mass     : {c_last.biolayer.surface_mass_ng_mm2:.2f} ng/mm2\n"
             f"  theta_SP : {c_last.theta_sp_deg:.3f} deg\n"
-            f"  dTheta   : {c_last.delta_theta_sp_deg:+.3f} deg\n"
+            f"  dTheta   : {c_last.delta_theta_sp_deg:+.4f} deg\n"
         )
         self.readout_text.config(state=tk.NORMAL)
         self.readout_text.delete("1.0", tk.END)

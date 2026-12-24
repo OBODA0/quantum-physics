@@ -1,27 +1,33 @@
 """Antigen-antibody bio-recognition model for Human IgG / Anti-Human IgG.
 
 Models a Kretschmer gold sensor surface functionalized with:
-1. An immobilized antigen layer: 11-mercaptoundecanoic acid (11-MUA) SAM plus
-   covalently immobilized Human IgG (antigen), fixed optical thickness.
-2. A target antibody binding adlayer: Anti-Human IgG (antibody) captured from
-   aqueous PBS solution according to a 1:1 Langmuir equilibrium isotherm.
+1. An immobilized antigen layer: 11-mercaptoundecanoic acid (11-MUA) SAM (~1.5 nm)
+   plus covalently immobilized Human IgG (antigen, ~4.5 nm effective hydrated
+   thickness), modeled as a fixed 6.0 nm optical layer (n = 1.41).
+2. A target antibody binding adlayer: Anti-Human IgG captured from aqueous PBS
+   solution according to a 1:1 Langmuir equilibrium isotherm into a 10.0 nm
+   monolayer (consistent with IgG molecular dimensions ~14.5 x 8.5 x 4.0 nm).
+
+Bound antibody surface mass density Gamma(C) is derived directly from the
+de Feijter relation (de Feijter et al., Biopolymers 17, 1759, 1978):
+    Gamma = d_ab * (n_ab - n_buf) / (dn/dc)
+using dn/dc = 0.185 cm^3/g.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-# Immobilized 11-MUA SAM + Human IgG antigen baseline layer
+# Immobilized 11-MUA SAM (~1.5 nm) + Human IgG antigen baseline layer
 IMMOBILIZED_THICKNESS_NM = 6.0
 IMMOBILIZED_REFRACTIVE_INDEX = 1.41
 
 # Target Anti-Human IgG antibody binding adlayer parameters
 ANTIBODY_PAIR_NAME = "Human IgG (antigen) / Anti-Human IgG (antibody)"
-ANTIBODY_THICKNESS_NM = 10.0  # Typical IgG monolayer thickness (~10-12 nm)
+ANTIBODY_THICKNESS_NM = 10.0  # Tilted/end-on IgG monolayer thickness (~10 nm)
 DEFAULT_KD_NM = 25.0          # Equilibrium dissociation constant (nM)
-PROTEIN_N_SATURATED = 1.45    # Hydrated close-packed IgG monolayer refractive index
-GAMMA_MAX_NG_MM2 = 6.5        # Saturated IgG surface mass density (ng/mm^2)
-DN_DC_CM3_G = 0.185           # Standard protein refractive index increment (cm^3/g)
+PROTEIN_N_SATURATED = 1.45    # Hydrated close-packed protein monolayer index (Jung 1998)
+DN_DC_CM3_G = 0.185           # Standard globular protein refractive index increment (cm^3/g)
 
 
 @dataclass(frozen=True)
@@ -49,17 +55,36 @@ def langmuir_coverage(concentration_nm: float, kd_nm: float = DEFAULT_KD_NM) -> 
     return float(concentration_nm / (concentration_nm + kd_nm))
 
 
+def de_feijter_surface_mass_ng_mm2(
+    d_layer_nm: float,
+    n_layer: float,
+    n_buffer: float,
+    dn_dc_cm3_g: float = DN_DC_CM3_G,
+) -> float:
+    """Compute adsorbed surface mass density (ng/mm^2) via the de Feijter equation.
+
+    Gamma [g/cm^2] = d [cm] * (n_layer - n_buffer) / (dn/dc [cm^3/g]).
+    Converting d_layer_nm to cm (1e-7) and g/cm^2 to ng/mm^2 (1e7) cancels the
+    powers of ten cleanly: Gamma [ng/mm^2] = d_layer_nm * (n_layer - n_buffer) / dn_dc_cm3_g.
+    """
+    delta_n = max(0.0, float(n_layer) - float(n_buffer))
+    return float(d_layer_nm * delta_n / dn_dc_cm3_g)
+
+
 def antibody_layer_state(
     concentration_nm: float,
     n_buffer: float,
     kd_nm: float = DEFAULT_KD_NM,
     d_antibody_nm: float = ANTIBODY_THICKNESS_NM,
     n_saturated: float = PROTEIN_N_SATURATED,
+    dn_dc_cm3_g: float = DN_DC_CM3_G,
 ) -> BiolayerState:
-    """Compute effective refractive index and surface mass of bound Anti-Human IgG."""
+    """Compute effective refractive index and de Feijter surface mass of bound Anti-Human IgG."""
     cov = langmuir_coverage(concentration_nm, kd_nm=kd_nm)
     n_ab = n_buffer + cov * (n_saturated - n_buffer)
-    mass = GAMMA_MAX_NG_MM2 * cov
+    mass = de_feijter_surface_mass_ng_mm2(
+        d_antibody_nm, n_ab, n_buffer, dn_dc_cm3_g=dn_dc_cm3_g
+    )
     return BiolayerState(
         concentration_nm=float(concentration_nm),
         kd_nm=float(kd_nm),
