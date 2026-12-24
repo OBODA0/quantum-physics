@@ -1,0 +1,177 @@
+"""Command-line interface for the Kretschmer SPR biosensor simulator."""
+
+from __future__ import annotations
+
+import argparse
+from typing import Sequence
+
+import numpy as np
+
+from .simulator import (
+    DEFAULT_ANGLE_MAX_DEG,
+    DEFAULT_ANGLE_MIN_DEG,
+    DEFAULT_ANGLE_POINTS,
+    DEFAULT_CONCENTRATIONS_NM,
+    DEFAULT_GOLD_THICKNESS_NM,
+    DEFAULT_KD_NM,
+    DEFAULT_WAVELENGTH_NM,
+    SPRInputs,
+    SPRSimulationResult,
+    simulate_spr,
+)
+
+
+def format_cli_summary(result: SPRSimulationResult) -> str:
+    """Format a readable CLI summary table for the simulated SPR curves."""
+    eps = result.eps_gold
+    lines = [
+        "=== Kretschmer SPR Biosensor Simulator (sprsim) ===",
+        f"Antigen-Antibody Pair : {result.antibody_pair}",
+        f"Optical Stack         : SF10 (n={result.n_prism:.4f}) / Au ({result.inputs.gold_thickness_nm:.1f} nm, "
+        f"eps={eps.real:.2f}{eps.imag:+.2f}j) / 11-MUA+IgG (6 nm) / Anti-IgG (10 nm) / PBS (n={result.n_buffer:.4f})",
+        f"Wavelength            : {result.inputs.wavelength_nm:.1f} nm | "
+        f"Angle range: [{result.inputs.angle_min_deg:.1f}, {result.inputs.angle_max_deg:.1f}] deg | "
+        f"K_D: {result.inputs.kd_nm:.1f} nM",
+        f"Critical Angle (TIR)  : {result.critical_angle_deg:.3f} deg | "
+        f"Bare-Au Analytic SPP: {result.analytic_spp_bare_deg:.3f} deg",
+        "",
+        f"{'Conc (nM)':>10} {'Cov (%)':>8} {'n_ab':>8} {'theta_SP (deg)':>15} "
+        f"{'dTheta (deg)':>13} {'R_min':>8} {'FWHM (deg)':>11} {'delta_d (nm)':>13}",
+        "-" * 92,
+    ]
+    for c in result.curves:
+        lines.append(
+            f"{c.concentration_nm:10.1f} {100.0 * c.biolayer.coverage:8.1f} "
+            f"{c.biolayer.n_antibody:8.4f} {c.theta_sp_deg:15.4f} "
+            f"{c.delta_theta_sp_deg:+13.4f} {c.r_min:8.4f} "
+            f"{c.fwhm_deg:11.3f} {c.penetration_depth_nm:13.1f}"
+        )
+    lines.append("-" * 92)
+    lines.append(
+        f"Max resonance shift across concentration range: {result.max_shift_deg:+.4f} deg"
+    )
+    return "\n".join(lines)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="sprsim",
+        description="Kretschmer-Geometry SPR Biosensor Simulator (Human IgG / Anti-Human IgG).",
+    )
+    parser.add_argument(
+        "--wavelength-nm",
+        type=float,
+        default=DEFAULT_WAVELENGTH_NM,
+        help="Incident optical wavelength in nm (520-900, default: 633.0).",
+    )
+    parser.add_argument(
+        "--angle-min",
+        type=float,
+        default=DEFAULT_ANGLE_MIN_DEG,
+        help="Minimum incident angle in degrees (default: 48.0).",
+    )
+    parser.add_argument(
+        "--angle-max",
+        type=float,
+        default=DEFAULT_ANGLE_MAX_DEG,
+        help="Maximum incident angle in degrees (default: 68.0).",
+    )
+    parser.add_argument(
+        "--angle-points",
+        type=int,
+        default=DEFAULT_ANGLE_POINTS,
+        help="Number of angular sample points (default: 2001).",
+    )
+    parser.add_argument(
+        "--concentrations",
+        type=float,
+        nargs="+",
+        default=None,
+        help="Explicit list of antibody concentrations in nM (overrides --conc-min/max/steps).",
+    )
+    parser.add_argument(
+        "--conc-min",
+        type=float,
+        default=None,
+        help="Minimum antibody concentration in nM (default: 0.0).",
+    )
+    parser.add_argument(
+        "--conc-max",
+        type=float,
+        default=None,
+        help="Maximum antibody concentration in nM (default: 500.0).",
+    )
+    parser.add_argument(
+        "--conc-steps",
+        type=int,
+        default=6,
+        help="Number of concentration steps when using --conc-min/--conc-max (default: 6).",
+    )
+    parser.add_argument(
+        "--gold-nm",
+        type=float,
+        default=DEFAULT_GOLD_THICKNESS_NM,
+        help="Gold film thickness in nm (default: 50.0).",
+    )
+    parser.add_argument(
+        "--kd-nm",
+        type=float,
+        default=DEFAULT_KD_NM,
+        help="Antibody-antigen dissociation constant K_D in nM (default: 25.0).",
+    )
+    parser.add_argument(
+        "--save",
+        type=str,
+        default=None,
+        help="Save the reflection vs. angle output figure to this PNG path.",
+    )
+    parser.add_argument(
+        "--show",
+        action="store_true",
+        help="Display the matplotlib plot window after simulation.",
+    )
+    parser.add_argument(
+        "--gui",
+        action="store_true",
+        help="Launch the interactive Tkinter GUI.",
+    )
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.gui:
+        from .gui import launch_gui
+
+        launch_gui()
+        return 0
+
+    if args.concentrations is not None:
+        concs = tuple(float(c) for c in args.concentrations)
+    elif args.conc_min is not None or args.conc_max is not None:
+        c_min = 0.0 if args.conc_min is None else float(args.conc_min)
+        c_max = 500.0 if args.conc_max is None else float(args.conc_max)
+        steps = max(2, int(args.conc_steps))
+        concs = tuple(float(x) for x in np.linspace(c_min, c_max, steps))
+    else:
+        concs = DEFAULT_CONCENTRATIONS_NM
+
+    inputs = SPRInputs(
+        wavelength_nm=args.wavelength_nm,
+        angle_min_deg=args.angle_min,
+        angle_max_deg=args.angle_max,
+        angle_points=args.angle_points,
+        concentrations_nm=concs,
+        gold_thickness_nm=args.gold_nm,
+        kd_nm=args.kd_nm,
+    )
+    result = simulate_spr(inputs)
+    print(format_cli_summary(result))
+
+    if args.save is not None or args.show:
+        from .plot import plot_spr_result
+
+        plot_spr_result(result, save_path=args.save, show=args.show)
+    return 0
