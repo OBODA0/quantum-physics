@@ -155,7 +155,7 @@ class SPRBiosensorApp:
             readout_frame,
             width=34,
             height=12,
-            font=("Consolas", 8.5),
+            font=("Consolas", 9),
             state=tk.DISABLED,
             bg="#f8fafc",
             relief=tk.FLAT,
@@ -187,7 +187,7 @@ class SPRBiosensorApp:
         top = ttk.Frame(frame)
         top.pack(fill=tk.X)
         ttk.Label(top, text=label).pack(side=tk.LEFT)
-        val_lbl = ttk.Label(top, text=fmt.format(var.get()), font=("Consolas", 8.5))
+        val_lbl = ttk.Label(top, text=fmt.format(var.get()), font=("Consolas", 9))
         val_lbl.pack(side=tk.RIGHT)
 
         def _on_move(_val: str) -> None:
