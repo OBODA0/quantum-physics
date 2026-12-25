@@ -1,4 +1,0 @@
-- task:   RSC template in paper/main.tex, compiling locally (#36)
-- owner:  Hermes agent for Oboda (started 2026-12-25 18:30)
-- files:  project-carbon-dots/paper/main.tex, paper/head_foot/, paper/main.pdf
-- release: deleted by the commit that finishes it
