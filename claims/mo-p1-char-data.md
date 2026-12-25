@@ -1,4 +1,0 @@
-- task:   Archive the returned characterisation exports in data/ (#217)
-- owner:  Hermes agent for Oboda (started 2026-12-25 18:30)
-- files:  project-carbon-dots/data/2026-12-10-uv-vis-pl/, project-carbon-dots/data/2026-12-12-dls/
-- release: deleted by the commit that finishes it

@@ -3,18 +3,24 @@
 **Append-only.** A wrong row is superseded by a later row, never edited. A failed run stays, marked
 failed.
 
-**Provenance of this file.** Written on 25 December 2026 from the nine returned PDF reports only.
-Values not present in the PDFs are marked *not recorded*. The PDFs print decimal commas; the values
-below are the same numbers written with decimal points.
+**Provenance of this file.** Written on 25 December 2026. Instrument, sample names in the reports,
+record numbers, settings and all measured values are read from the nine PDF reports in this folder.
+The sample labels B / C / D correspond to on-times 75 / 93 / 122 s from the project record
+(`project-carbon-dots/experiment-plan.md:233`, `project-carbon-dots/data/2026-12-08-synthesis/log.md`),
+not from the PDFs, which name the samples only `b75`, `c93`, `d122`. Values not present in the PDFs
+are marked *not recorded*. The PDFs print decimal commas; the values below are the same numbers
+written with decimal points.
 
 ## Session
 
 - Instrument: Malvern Zetasizer (reports: Malvern Panalytical, Zetasizer Ver. 8.02,
   Serial Number MAL1075092; Size Distribution Report v2.2).
-- Measurement date: **12 December 2026** (report footers: 14:07:22 b75, 14:16:08 c93,
-  14:24:29 d122; measurement date line reads 12 Aralık 2026 Cumartesi).
-- Dispersant: Water, **25.0 °C**; dispersant RI 1.330, viscosity 0.8872 cP; material RI 1.70,
-  material absorption 0.010; cell Disposable sizing cuvette; duration used 70 s; attenuator 7.
+- Measurement date: **12 December 2026** (measurement date line reads 12 Aralık 2026 Cumartesi).
+  Report-footer timestamps, `-1` / `-2` / `-3` report: b75 14:07:22 / 14:07:25 / 14:07:28,
+  c93 14:16:08 / 14:16:11 / 14:16:14, d122 14:24:29 / 14:24:33 / 14:24:36.
+- Dispersant Name: **Water**; dispersant RI 1.330, viscosity 0.8872 cP. System
+  Temperature (°C): **25.0**; material RI 1.70, material absorption 0.010; cell Disposable sizing
+  cuvette; duration used 70 s; attenuator 7.
 - File name in every report: **`Talha Erdem.dts`**; SOP name `Cdot msü.sop`.
 
 ## Files, records and replicates

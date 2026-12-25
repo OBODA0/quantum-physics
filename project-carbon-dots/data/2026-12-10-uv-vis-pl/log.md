@@ -3,9 +3,16 @@
 **Append-only.** A wrong row is superseded by a later row, never edited. A failed run stays, marked
 failed.
 
-**Provenance of this file.** Written on 25 December 2026 from the returned instrument exports only.
-Measurements by TA Müzeyyen Savaş; the exports were returned on 10 December 2026. Values the exports
-do not contain are marked *not recorded* rather than reconstructed.
+**Provenance of this file.** Written on 25 December 2026. Each class of fact has its own source.
+
+- **From the exports in this folder** (`*.csv`, `mert.FBSW`): instrument identity, serials, settings,
+  collection times, column labels and the file names the TA saved the exports under.
+- **From the project record, not the exports**: sample identity (which file is C0 / A / B / C / D),
+  the on-times 93 / 56 / 75 / 93 / 122 s and the "no-ammonia control" identity of C0
+  (`project-carbon-dots/experiment-plan.md:233`, `project-carbon-dots/data/2026-12-08-synthesis/log.md`);
+  the TA's name, Müzeyyen Savaş (`AGENTS.md:21`); the 10 December return date (issue #24).
+
+Values neither source contains are marked *not recorded* rather than reconstructed.
 
 ## Sample-to-file map
 
@@ -44,17 +51,25 @@ do not contain are marked *not recorded* rather than reconstructed.
   instrument wavelength axis (not an exact 1.00 nm grid: e.g. 360, 361.070007324219, 362, …). The
   rest of the file is the per-scan parameter block; it names the fifth block `co ref`.
 - **PL column order:** `a96`, `b75`, `c93`, `d122`, `co ref`.
+- **Export quirk — fifth scan label.** The embedded RTF Scan Report inside `mert.FBSW` labels the
+  fifth scan `Sample name: c93` (peak 438.03 nm / 237.161, identical to the c93 scan), whereas the
+  parameter block and `mert.csv` label the fifth column/block `co ref`. This log follows the
+  parameter block and `mert.csv`; the RTF label is recorded here as-is and is not reconciled.
 
 ## Visible-range blank
 
-The visible-range blank is the reference **`co ref`** — the no-ammonia control C0 (93 s). No solvent
-blank was measured: the exports show only these five columns (`co ref`, and the four samples), so no
-solvent-blank subtraction exists or is implied.
+The five returned columns are the five samples: `co ref` and `a96` / `b75` / `c93` / `d122`.
+**`co ref` is the no-ammonia control C0 (93 s)** — a real sample spectrum, not a blank:
+`co_ref.csv` gives `A` = 0.2763 at 300 nm, 0.0949 at 400 nm and 0.0045 at 800 nm. The exports
+contain **no blank spectrum**, and no blank subtraction is implied or performed in them. Whether a
+solvent (deionised-water) blank was measured is *not recorded* in the exports; the plan called for
+one (`project-carbon-dots/experiment-plan.md:149`), and the exports do not say whether it was run.
 
 ## What was not recorded
 
 - room temperature — *not recorded*
 - cuvette path length — *not recorded*
 - dilution — *not recorded*
-- solvent blank — **not measured** (only the five columns above exist)
+- solvent (deionised-water) blank — *not recorded* in the exports (no blank spectrum is among the
+  returned files; the plan at `experiment-plan.md:149` asked for one)
 - operator name — *not recorded* (the Operator / Operator Name fields are blank in the PL exports)
