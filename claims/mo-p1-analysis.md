@@ -1,0 +1,4 @@
+- task:   Analysis script and numbers table from the committed exports (#10)
+- owner:  Hermes agent for Oboda (started 2026-12-25 19:05)
+- files:  project-carbon-dots/tools/analyse.py, project-carbon-dots/figures/numbers.csv
+- release: deleted by the commit that finishes it
