@@ -1,4 +1,0 @@
-- task:   Finalise figures and tables (#29)
-- owner:  Hermes agent for Oboda (started 2026-12-25 21:30)
-- files:  project-carbon-dots/paper/supporting-information.tex, paper/main.tex captions
-- release: deleted by the commit that finishes it
