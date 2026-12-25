@@ -2,6 +2,67 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-25 - figures from the committed data and numbers (#12)
+
+- Commit: `eec9c47a6262fee4d028905a7b2d3a349bfd0373` (the commit carrying `figures/make_figures.py`
+  and the four PNGs; this finishing commit on `mo/p1-figures` adds only this entry and releases
+  `claims/mo-p1-figures.md`).
+- Ran, from the repository root: `python3 project-carbon-dots/figures/make_figures.py` -> rc 0,
+  after deleting the four PNGs, so every figure was regenerated from the committed inputs
+  (`data/2026-12-10-uv-vis-pl/`, `figures/numbers.csv`, the DLS table parsed from
+  `data/2026-12-12-dls/log.md`):
+
+```
+wrote project-carbon-dots/figures/fig1_uvvis.png (151840 bytes, 300 dpi)
+wrote project-carbon-dots/figures/fig2_pl.png (146375 bytes, 300 dpi)
+wrote project-carbon-dots/figures/fig3_pl_vs_time.png (84964 bytes, 300 dpi)
+wrote project-carbon-dots/figures/fig4_dls.png (72142 bytes, 300 dpi)
+```
+
+- Output files (sha256):
+  - `figures/fig1_uvvis.png`, 151840 bytes, `0287a075b08ed1dcba69373d7490cda17757ed378510ad45004be814e64c7213`
+  - `figures/fig2_pl.png`, 146375 bytes, `21522e1f67b3965f20118a9a75d01451fea068e2d6e39f640777b38369cf8bbe`
+  - `figures/fig3_pl_vs_time.png`, 84964 bytes, `89df2c309ef5b64b8aea8e06c939d3309ba26a062b7e9c89b925c32e4187e37e`
+  - `figures/fig4_dls.png`, 72142 bytes, `eba0ef27998972bd579545aaca93ac9222e1f3dd7ad8ded034b96e1235694d49`
+  - `figures/make_figures.py`, `418cadd234e260ec2537f67b957b1f987ce9aec16ed0b21d695e6701035a6a00`
+- Re-running the script on a clean tree reproduces all four PNGs byte-identically (`sha256sum -c`
+  after deleting and regenerating them: four `OK` lines). `PIL.Image` reports 1410x959 px (fig1)
+  and 1409x959 px (fig2-4), dpi (299.9994, 299.9994), mode RGBA.
+- Conventions: fig1 plots the exported absorbance values (1 nm grid, 300-800 nm) with no smoothing
+  or blank subtraction; fig2 plots the exported PL intensity (Cary Eclipse, Ex 350 nm, 360-700 nm)
+  as recorded, no baseline subtraction and no smoothing (the processed peak intensities live in
+  fig3); fig3 plots `pl_peak_int` from `figures/numbers.csv` against on-time with A-D connected in
+  on-time order (56, 75, 93, 122 s) and C0 (93 s, no ammonia) as a separate open square; fig4 plots
+  the Z-average parsed from the DLS log table with PdI annotated on each point, notes n = 1, and
+  cites `data/2026-12-12-dls/log.md` as the source. Sample labels are C0, A, B, C, D; the legend
+  carries each on-time and C0 is marked "no NH3".
+- Read: each of the four PNGs opened and checked (axes carry units, legend readable, curves and
+  points visible, labels not clipped).
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> rc 1:
+
+```
+placeholders  ok    0 open
+abstract      FAIL  no abstract environment
+citations     ok    0 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    5 sections
+tables        ok    no generated tables yet
+
+1 check(s) failed; the page count is verified on Overleaf, not here.
+```
+
+- Proves: one committed script regenerates all four figures, at 300 dpi, from the committed
+  UV-Vis/PL exports, `figures/numbers.csv`, and the DLS log table with no manual export or
+  hand-edited image, and destroys and rebuilds them identically.
+- Not verified: no human visual review yet (only file properties, script output and an automated
+  image read); matplotlib is required and is installed for `/usr/bin/python3` here, not for every
+  interpreter on PATH (the script re-executes itself under `/usr/bin/python3` if its own
+  interpreter lacks it); fig1/fig2 show raw exported spectra, so they include the PMT baseline
+  offset and do not match the baseline-subtracted peak values in fig3; the DLS position confound
+  recorded in `data/2026-12-12-dls/log.md` (c93 at 1.05 mm against b75/d122 at 4.65 mm) is not
+  drawn on fig4; the figures are not yet placed in `paper/main.tex` or captioned, and the paper
+  page count is checked on Overleaf, not here.
+
 ## 2026-12-25 - analysis script and numbers table from the UV-Vis/PL exports (#10)
 
 - Commit: `ba630274f1d64a728baba477d9639cba52daebd1` (the commit carrying `tools/analyse.py` and
