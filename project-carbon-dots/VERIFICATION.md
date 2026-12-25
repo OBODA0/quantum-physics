@@ -2,6 +2,57 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-25 - supporting information document (#31)
+
+- Commit: this commit on `mo/p1-si` (parent `94e4a76`). `paper/supporting-information.tex`
+  sha256 `e0c8cf00e53d238bd99b9057f21431b772642a9c10d57027c53ee221c6696d31`; `paper/main.tex`
+  unchanged at sha256 `d786bf97594d6c4e906be9808fb89565face486f22e4d8fbf3012dd10d80d85a`.
+  `paper/fig1_uvvis.png` and `paper/fig4_dls.png` are byte-identical copies of
+  `figures/fig1_uvvis.png` and `figures/fig4_dls.png`.
+- What changed: added `paper/supporting-information.tex` (article class, 11 pt A4) with
+  Fig. S1 (UV-Vis 300-800 nm), Fig. S2 (DLS Z-average with PdI), Table S1 (samples, on-times
+  and charges), Table S2 (the UV-Vis/PL values from `figures/numbers.csv`), Table S3 (DLS
+  summary), instrument settings, synthesis record and deviations, and a figures/source
+  section. The two PNGs cited by the main text were copied into `paper/`. `paper/main.tex`
+  is untouched: its `(ESI Fig. S1)` and `(ESI Fig. S2)` citations match this numbering. The
+  claim `claims/mo-p1-si.md` is deleted in this commit.
+- Ran, in `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode
+  supporting-information.tex` twice (rc 0 both passes), no errors, no overfull boxes, no
+  undefined references or citations.
+- Output: `Output written on supporting-information.pdf (4 pages, 431946 bytes).`;
+  `pdfinfo supporting-information.pdf | grep Pages` -> `Pages: 4`.
+- Main article checked unchanged: pass 1 (rc 0), `bibtex main` (rc 2, the same three
+  `pages is a missing field` notices), passes 2 and 3 (rc 0) -> `Output written on main.pdf
+  (3 pages, 1164536 bytes).`; `pdfinfo main.pdf | grep Pages` -> `Pages: 3`.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> rc 0:
+
+```
+placeholders  ok    0 open
+abstract      ok    48 words (limit 50)
+citations     ok    11 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    8 sections
+tables        ok    no generated tables yet
+
+all checks passed; verify the page count from the compiled PDF (VERIFICATION.md).
+```
+
+- Numbers: Table S1 from `experiment-steps.md` and `data/2026-12-08-synthesis/log.md`;
+  Table S2 transcribed cell-by-cell from `figures/numbers.csv` and checked programmatically
+  against it; Table S3 and DLS settings from `data/2026-12-12-dls/log.md`; UV-Vis/PL
+  settings from `data/2026-12-10-uv-vis-pl/log.md`. Multiples 1.87/2.50/3.12/4.06 and
+  3.12 x 30 = 93.6 s are from `experiment-steps.md`; the 6.34/6.97 mmol and +/-4.8 % stock
+  figures are from the synthesis log.
+- Read: all 4 rendered pages of `supporting-information.pdf`: figures and tables within
+  margins, no overlap, no placeholder tokens, captions legible.
+- Proves: the SI compiles to a 4-page A4 PDF holding the two cited spectra figures, the
+  three tables, the instrument settings and the recorded deviations; the main article still
+  compiles to 3 pages and the gate passes.
+- Not verified: `supporting-information.pdf` is not committed (build/freeze step #13); the
+  page counts are the local TeX Live build, not Overleaf; no human review of the SI; the
+  unresolved log items (stock assay never read, C0 5.0 mL water volume, per-tube vs bulk-mix
+  charging, `t_d` 20-30 s bracket) are carried as unresolved.
+
 ## 2026-12-25 - review fixes: hedged 23.6 %, corrected Monte-Filho gap, Experimental attributions (#27)
 
 - Commit: this commit on `mo/p1-draft` (parent `b0c25633846d628c85c7ec002c2cef5b366f3e42`, the sha
