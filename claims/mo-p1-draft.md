@@ -1,0 +1,4 @@
+- task:   Draft the sections in order (#27)
+- owner:  Hermes agent for Oboda (started 2026-12-25 19:30)
+- files:  project-carbon-dots/paper/main.tex
+- release: deleted by the commit that finishes it
