@@ -2,6 +2,72 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-25 - freeze: gate at the base commit, compile main and SI, record the PDFs (#34, #11, #13)
+
+- Base commit: `141ab9728b6011e84ff761f7adb7a58bb3800f7e` on `mo/p1-build` (also `main` at the time
+  of the freeze). `paper/main.tex` sha256
+  `e6b7020ad66278d2f1298afef918be6956e6e3df64efc8bcc1538111475ac42c`,
+  `paper/supporting-information.tex` sha256
+  `b6205b5b9845fb9a270cdca2c0e8c9abb28ee0ef72b49b225abd064d4cba7fbd`, `paper/references.bib` sha256
+  `a66140d67ad79f64f725bfee6cba283bb8b550362c4cf4a4d92cd1f7bbf2ba27`. No paper content was
+  edited; the finishing commit adds only `paper/main.pdf`, `paper/supporting-information.pdf` and
+  this entry, and deletes `claims/mo-p1-freeze.md`.
+- Gate (#11) at base commit `141ab9728b6011e84ff761f7adb7a58bb3800f7e`, from the worktree root,
+  `python3 project-carbon-dots/tools/check_paper.py` -> rc 0:
+
+```
+placeholders  ok    0 open
+abstract      ok    48 words (limit 50)
+citations     ok    11 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    8 sections
+tables        ok    no generated tables yet
+
+all checks passed; verify the page count from the compiled PDF (VERIFICATION.md).
+```
+
+- Build (#34, #13), local TeX Live 2026 on Arch Linux (`pdfTeX 3.141592653-2.6-1.40.29`, BibTeX
+  `0.99e`) — no Overleaf build and no Overleaf URL, no Overleaf account is available (see #125).
+  The PDFs were built from base commit `141ab9728b6011e84ff761f7adb7a58bb3800f7e`.
+  - In `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode main.tex` (pass 1, rc 0);
+    `bibtex main` (rc 0, `rsc 2016/08/22 v3.1f`, no missing-field warning); `pdflatex
+    -interaction=nonstopmode main.tex` (pass 2, rc 0); `pdflatex -interaction=nonstopmode main.tex`
+    (pass 3, rc 0); no undefined citation or reference in pass 3.
+    Output, pass 3: `Output written on main.pdf (3 pages, 1164807 bytes).` and `Transcript written
+    on main.log.` `pdfinfo main.pdf`: `Pages: 3`, `Creator: LaTeX with hyperref`, `Producer:
+    pdfTeX-1.40.29`, `CreationDate: Fri Dec 25 21:00:51 2026 +03`, empty `Title`. Main article:
+    **3 pages** (limit 3). `paper/main.pdf` sha256
+    `e47a2e8219ff32e9fcb697d61924da79bf4d043703e096f4fd36709cfe5f0dfe`.
+  - In `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode
+    supporting-information.tex` twice (rc 0 both passes), no errors, no undefined references.
+    Output, pass 2: `Output written on supporting-information.pdf (4 pages, 432029 bytes).`;
+    `Transcript written on supporting-information.log.` `pdfinfo supporting-information.pdf`:
+    `Pages: 4`, `Creator: TeX`, `Producer: pdfTeX-1.40.29`, `CreationDate: Fri Dec 25 21:00:58 2026
+    +03`, no `Title` line. Supporting information: **4 pages** (no page limit).
+    `paper/supporting-information.pdf` sha256
+    `c0a7dcc6556dc1471e0a3f48424c44bd8afaf572ca19a7346b105c9b078170d8`.
+  - Build byproducts (`main.aux`, `main.log`, `main.out`, `main.bbl`, `main.blg`,
+    `supporting-information.aux`, `supporting-information.log`, `supporting-information.out`) were
+    removed; only the two PDFs were added under `paper/`.
+- Gate re-run at the finishing tree (PDFs and this entry added, `claims/mo-p1-freeze.md` deleted,
+  before committing), from the worktree root, `python3 project-carbon-dots/tools/check_paper.py` ->
+  rc 0:
+
+```
+placeholders  ok    0 open
+abstract      ok    48 words (limit 50)
+citations     ok    11 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    8 sections
+tables        ok    no generated tables yet
+
+all checks passed; verify the page count from the compiled PDF (VERIFICATION.md).
+```
+
+- Not verified: the 3-page and 4-page counts are the local TeX Live 2026 build, not an Overleaf
+  build (same as #36, no Overleaf account, see #125); the compiled PDFs have not been through a
+  second human read or submission upload; the gate cannot check the page count.
+
 ## 2026-12-25 - reference audit pass: 11 citations checked against sources, audit rows and bib fields corrected (#32)
 
 - Commit: `0a2c61178b167a2ca36209d498129025fb903888` on `mo/p1-refaudit` (the commit carrying

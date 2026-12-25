@@ -1,4 +1,0 @@
-- task:   Freeze: gate, compile and record the PDFs (#11, #13, #34)
-- owner:  Hermes agent for Oboda (started 2026-12-25 21:10)
-- files:  project-carbon-dots/paper/main.pdf, paper/supporting-information.pdf, VERIFICATION.md
-- release: deleted by the commit that finishes it
