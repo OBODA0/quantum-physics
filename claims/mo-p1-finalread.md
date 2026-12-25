@@ -1,0 +1,4 @@
+- task:   Final read of the printed PDF (#28) and internal review record (#35)
+- owner:  Hermes agent for Oboda (started 2026-12-25 21:10)
+- files:  project-carbon-dots/paper/main.pdf, paper/supporting-information.pdf, paper/*.tex, VERIFICATION.md
+- release: deleted by the commit that finishes it
