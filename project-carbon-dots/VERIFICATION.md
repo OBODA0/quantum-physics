@@ -2,6 +2,62 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-25 - finalise figures and tables (#29)
+
+- Commit: `4096e9145bc3fa3ea033e34eb60216d75f399527` (the commit carrying
+  `paper/supporting-information.tex`; this finishing commit adds only this entry and deletes
+  `claims/mo-p1-finaltables.md`). `paper/supporting-information.tex` sha256
+  `b6205b5b9845fb9a270cdca2c0e8c9abb28ee0ef72b49b225abd064d4cba7fbd`; `paper/main.tex` unchanged
+  at sha256 `e6b7020ad66278d2f1298afef918be6956e6e3df64efc8bcc1538111475ac42c`.
+- What changed, all in `supporting-information.tex` prose/comments:
+  - `Table~S2` was never cited in the SI text; added one sentence before the column-definition
+    paragraph: "Table~S2 lists the UV-Vis and photoluminescence values for each tube."
+  - Added `% source:` comment lines directly above Table S1
+    (`project-carbon-dots/data/2026-12-08-synthesis/log.md; project-carbon-dots/experiment-steps.md`)
+    and Table S3 (`project-carbon-dots/data/2026-12-12-dls/log.md`); Table S2 already carried
+    `% source: project-carbon-dots/figures/numbers.csv`. All three paths exist. No numbers,
+    captions' meaning, template preamble, abstract or `main.tex` changed.
+- Citation order verified: main.tex cites `fig:pl` (line 169) before `fig:time` (line 178), both
+  floats cited; SI cites Table S1 (line 33), Fig. S1 (line 67), Table S2 (line 106), Fig. S2 and
+  Table S3 (line 118) in ascending order within each series; every float/table is cited.
+- DPI verified with PIL `Image.open(p).info["dpi"]`: all eight PNGs (paper/ and figures/:
+  `fig1_uvvis`, `fig2_pl`, `fig3_pl_vs_time`, `fig4_dls`) report `(299.9994, 299.9994)` ~ 300 dpi,
+  and each paper/ copy is byte-identical to its figures/ counterpart (same sha256).
+- Units verified from `figures/make_figures.py`: fig1 axes Wavelength (nm) / Absorbance
+  (dimensionless); fig2 Wavelength (nm) / PL intensity (a.u.); fig3 Microwave on-time (s) / PL
+  peak intensity (a.u.); fig4 Microwave on-time (s) / Z-average (nm). Table headers: S1 has
+  On-time (s), Juice mix (mL), Water (mL), NH4OH stock (mL) (Multiple of t_d dimensionless); S2 has
+  `t_on` (s), wavelengths/FWHM (nm), `I_PL,peak` (a.u.) (absorbances and ratio dimensionless);
+  S3 has Z-average (d.nm), Count rate (kcps), Peaks by intensity d.nm (%), Position (mm) (PdI and
+  Record dimensionless). No axis or column header is missing units.
+- Ran, in `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode main.tex` (pass 1,
+  rc 0); `bibtex main` (rc 2, the three pre-existing `pages is a missing field` notices for
+  `ding2020surface`, `he2018lemon`, `vandam2017single`; all 11 references in the .bbl);
+  `pdflatex -interaction=nonstopmode main.tex` (pass 2, rc 0); `pdflatex -interaction=nonstopmode
+  main.tex` (pass 3, rc 0), no undefined citation or reference. Output: `Output written on
+  main.pdf (3 pages, 1164780 bytes).`; `pdfinfo main.pdf | grep Pages` -> `Pages: 3`.
+- Ran, in `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode
+  supporting-information.tex` twice (rc 0 both passes), no errors, no undefined references.
+  Output: `Output written on supporting-information.pdf (4 pages, 432029 bytes).`; `pdfinfo
+  supporting-information.pdf | grep Pages` -> `Pages: 4`.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> rc 0:
+
+```
+placeholders  ok    0 open
+abstract      ok    48 words (limit 50)
+citations     ok    11 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    8 sections
+tables        ok    no generated tables yet
+
+all checks passed; verify the page count from the compiled PDF (VERIFICATION.md).
+```
+
+- Not verified: no human review of the one added SI sentence and source comments; the 3-page and
+  4-page counts are the local TeX Live 2026 build, not an Overleaf build; `bibtex` rc 2 is the
+  pre-existing missing `pages` fields in `references.bib`, unchanged in this PR; `main.pdf` and
+  `supporting-information.pdf` are not committed.
+
 ## 2026-12-25 - fix the two citation overclaims flagged by #32 (#225)
 
 - Commit: `5c7b660f681fd17ab81d32a5ebd2c00861fdaa6e` (the commit carrying `paper/main.tex` and
