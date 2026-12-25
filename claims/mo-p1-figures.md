@@ -1,4 +1,0 @@
-- task:   Figures from the committed data and numbers (#12)
-- owner:  Hermes agent for Oboda (started 2026-12-25 19:25)
-- files:  project-carbon-dots/figures/*.png, project-carbon-dots/figures/*.py
-- release: deleted by the commit that finishes it
