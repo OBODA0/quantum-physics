@@ -2,6 +2,46 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-25 - RSC article template lands as `paper/main.tex` and compiles locally (#36)
+
+- Commit: `6423a53adeb412c4a636d03c7c92afc1878e6dfd` (the template commit the compile ran on;
+  this finishing commit on `mo/p1-paper-template` adds only this entry and releases
+  `claims/mo-p1-paper-template.md`, and changes no file under `paper/`). `paper/main.tex` sha256
+  `b26a1ac42c50325df3aa3a4e674738110eeb357b78ab4abc4392cd6eb8086958`; the body is the template's
+  placeholder body (`Title of the article`, `Abstract text goes here.`, `Text.`), no drafted text.
+- Ran, in `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode main.tex` (pass 1, rc 0);
+  `bibtex main` (rc 2, `I found no \citation commands---while reading file main.aux` - expected
+  while the placeholder body has no `\cite`, the `.bbl` is empty); `pdflatex -interaction=nonstopmode
+  main.tex` (pass 2, rc 0); `pdflatex -interaction=nonstopmode main.tex` (pass 3, rc 0). No
+  missing-package errors; pass 3 has no undefined-reference warnings (pass 1 only has the first-pass
+  `LastPage`/label warnings), and the remaining warnings are font-shape/layout notices from the
+  template packages.
+- Output tail, pass 3: `Output written on main.pdf (1 page, 866518 bytes).` and
+  `Transcript written on main.log.`
+- `pdfinfo main.pdf | grep Pages` -> `Pages:           1` (612 x 792 pts letter, 866518 bytes).
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> rc 1:
+
+```
+placeholders  ok    0 open
+abstract      FAIL  no abstract environment
+citations     ok    0 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    5 sections
+tables        ok    no generated tables yet
+
+1 check(s) failed; the page count is verified on Overleaf, not here.
+```
+
+- The `abstract` FAIL is genuine and disclosed: the RSC template puts the abstract in the
+  twocolumn title block, not a LaTeX `abstract` environment, so the gate's regex does not find it;
+  the gate is unchanged and the drafting ticket handles the abstract. `sections` finds 5 headings
+  (the four template sections plus the template's empty `\section*{}` spacing call).
+- Not verified: the page count of the final paper content - the single page is the template's
+  placeholder body, not the paper text. No sample, measurement or drafted prose is in this compile.
+- Claim note: `claims/mo-p1-paper-template.md` did not name `VERIFICATION.md` (it named
+  `paper/main.tex`, `paper/head_foot/`, `paper/main.pdf`); this entry was added after review and the
+  claim is deleted in the same commit.
+
 ## 2026-12-09 18:42 - A–D ran; the log now says what it cannot support
 
 - PR #144 (head `4417c2ce`, first commit `37f10fa`), and PR #143 `dea1bd4` which landed the same file
