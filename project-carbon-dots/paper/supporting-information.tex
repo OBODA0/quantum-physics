@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=2.2cm,right=2.2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[english]{babel}
+
+\captionsetup{labelsep=period,font=small}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Supporting information}\\[1.1em]
+{\large\bfseries Ammonia-derived carbon dots from lemon and onion juice:\\
+microwave on-time and the role of ammonia}\\[0.8em]
+Mohamed Oboda and Mert Solmaz\\[0.25em]
+{\small Department of Electrical and Electronics Engineering, Abdullah Gul University, Kayseri, Turkiye}
+\end{center}
+
+\vspace{0.5em}
+
+\section{Samples and synthesis charges}
+
+Table~S1 lists the five tubes, the microwave on-times and the 2.00~mL charges.
+Each ammonia tube was charged with 1.100~mL juice mix, 0.4975~mL ultra-pure water and
+0.4025~mL ammonium hydroxide stock labelled 30--33~\% w/w NH$_3$, with the ammonia added
+last; the control C0 was charged with 1.100~mL juice mix and 0.900~mL ultra-pure water and
+no ammonia. The juice mix was fresh lemon and onion juice strained through a paper filter
+and mixed 10:1 by volume.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Samples, microwave on-times and 2.00~mL charges. The multiple is the on-time as a
+multiple of the drying time $t_{\mathrm{d}} = 30$~s measured on C0 (bracketed 20--30~s by the
+10~s burst).}
+\label{tab:s1}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Tube & On-time (s) & Multiple of $t_{\mathrm{d}}$ & Juice mix (mL) & Water (mL) & NH$_4$OH stock (mL) \\
+\midrule
+C0 & 93 (no NH$_3$) & 3.12 & 1.100 & 0.900  & none \\
+A  & 56 & 1.87 & 1.100 & 0.4975 & 0.4025 \\
+B  & 75 & 2.50 & 1.100 & 0.4975 & 0.4025 \\
+C  & 93 & 3.12 & 1.100 & 0.4975 & 0.4025 \\
+D  & 122 & 4.06 & 1.100 & 0.4975 & 0.4025 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The stock is labelled 30--33~\% w/w NH$_3$. The 0.4025~mL dose assumes 31.5~\% w/w; the
+assay printed on the bottle was never read. The stock volume was calculated arithmetically
+and the charge was not verified by an assay.
+
+\section{UV-Vis absorption and photoluminescence}
+
+Figure~S1 shows the UV-Vis absorption spectra of all five tubes over the recorded range
+300--800~nm. The curves are the exported instrument values plotted as recorded, with no
+smoothing and no baseline subtraction. No blank spectrum is among the exports, so no blank
+subtraction was performed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{fig1_uvvis.png}
+\caption{UV-Vis absorption spectra of C0 (93~s, no NH$_3$) and A to D (56, 75, 93 and
+122~s), recorded on a GENESYS 10S UV-Vis (serial 2L9T304213) from 300 to 800~nm with a
+1~nm step. The exported spectra are plotted as recorded, without smoothing or blank
+subtraction; $n = 1$ per tube.}
+\label{fig:s1}
+\end{figure}
+
+% source: project-carbon-dots/figures/numbers.csv
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{UV-Vis and photoluminescence values for each tube, transcribed from
+\texttt{figures/numbers.csv} (produced by \texttt{tools/analyse.py}). $n = 1$ per tube.}
+\label{tab:s2}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Sample & $t_{\mathrm{on}}$ & $A_{300}$ & $A_{350}$ & $A_{400}$ & $A_{800}$ &
+$\lambda_{\mathrm{abs,max}}$ & $\lambda_{\mathrm{PL,max}}$ & FWHM &
+$I_{\mathrm{PL,peak}}$ & $I_{\mathrm{peak}}/A_{350}$ \\
+ & (s) & & & & & (nm) & (nm) & (nm) & (a.u.) & \\
+\midrule
+C0 & 93  & 0.2763 & 0.1534 & 0.0949 & 0.0045 & 300.0 & 438.93 & 104.3 & 20.16  & 131.5 \\
+A  & 56  & 0.3625 & 0.2242 & 0.1066 & 0.0071 & 300.0 & 438.93 & 89.0  & 197.46 & 880.7 \\
+B  & 75  & 0.4227 & 0.1557 & 0.0840 & 0.0076 & 300.0 & 435.00 & 92.6  & 66.47  & 426.9 \\
+C  & 93  & 0.3914 & 0.2829 & 0.1438 & 0.0190 & 307.0 & 438.03 & 89.5  & 235.26 & 831.6 \\
+D  & 122 & 0.2026 & 0.0945 & 0.0562 & 0.0076 & 300.0 & 433.93 & 92.0  & 51.15  & 541.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The columns follow the definitions in the docstring of \texttt{tools/analyse.py}:
+$A_{300}$, $A_{350}$, $A_{400}$ and $A_{800}$ are the measured absorbances on the 1~nm
+grid; $\lambda_{\mathrm{abs,max}}$ is the wavelength of maximum absorbance over 300--800~nm
+(no smoothing, no blank subtraction); for the PL columns the baseline is the mean intensity
+at wavelengths $\geq 650$~nm, subtracted from each spectrum, and the peak position, peak
+intensity and FWHM are taken from a five-point moving average of the corrected spectrum.
+The FWHM half-maximum crossings are linearly interpolated between adjacent grid samples,
+and $I_{\mathrm{peak}}/A_{350}$ is the unrounded peak intensity divided by $A_{350}$. No
+replicates were measured ($n = 1$).
+
+\section{Dynamic light scattering}
+
+Figure~S2 plots the DLS Z-average diameter with the PdI labelled, and Table~S3 summarises
+the instrument reports for tubes B, C and D. A and C0 were not measured by DLS.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{fig4_dls.png}
+\caption{DLS Z-average diameter (nm) against microwave on-time for B, C and D (75, 93 and
+122~s), with PdI labelled, measured on a Malvern Zetasizer in water at 25~$^\circ$C; $n = 1$
+per sample. A and C0 were not measured. C was measured at a cell position of 1.05~mm
+against 4.65~mm for B and D, so the comparison of C with B and D carries that confound.}
+\label{fig:s2}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{DLS summary from the Size Distribution Reports (records 645, 648 and 650), as
+transcribed in \texttt{data/2026-12-12-dls/log.md}. Peaks are those of the intensity
+distribution, given as size (percentage); $n = 1$ per sample.}
+\label{tab:s3}
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Sample (export) & Record & \shortstack{Z-average\\(d.nm)} & PdI &
+\shortstack{Count rate\\(kcps)} & \shortstack{Peaks by intensity,\\d.nm (\%)} &
+\shortstack{Position\\(mm)} \\
+\midrule
+B = b75  & 645 & 2261 & 0.645 & 207.7 & 981.8 (84.5) + 5457 (15.5) & 4.65 \\
+C = c93  & 648 & 1892 & 0.137 & 214.2 & 1980 (100.0) & 1.05 \\
+D = d122 & 650 & 1427 & 0.112 & 192.9 & 1558 (100.0) & 4.65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The archived reports are three analysis passes (by intensity, number and volume) on one
+measurement per sample; the record number, Z-average, PdI, count rate and measurement
+position are identical across the three passes. The source \texttt{.dts} file holds a
+second record per sample (646, 647, 649) that is not among the nine archived PDFs; only one
+measurement per sample is archived here.
+
+\section{Instrument settings}
+
+\textbf{UV-Vis.} GENESYS 10S UV-Vis, serial 2L9T304213; 300--800~nm at a 1~nm step (501
+data rows, 300 to 800~nm inclusive); absorbance column \texttt{A}. Five exports recorded on
+10 December 2026 between 11:18:10 and 11:18:34. No blank spectrum is among the exports;
+whether a solvent blank was measured is not recorded. Sample path length and dilution are
+not recorded.
+
+\textbf{Photoluminescence.} Cary Eclipse, serial MY15320001 (Scan Software Version
+1.2(147)); emission scan from 360 to 700~nm with excitation at 350~nm, excitation and
+emission slits 5~nm, scan rate 600~nm/min, data interval 1~nm, averaging time 0.1~s,
+excitation and emission filters Auto, PMT voltage Medium, corrected spectra off. Five scans
+recorded on 10 December 2026 between 11:10:26 and 11:16:20. Baseline: mean intensity at
+wavelengths $\geq 650$~nm subtracted; smoothing: five-point moving average; FWHM: linear
+interpolation between the adjacent grid samples straddling the half-maximum; ratio
+$I_{\mathrm{peak}}/A_{350}$ computed from unrounded values.
+
+\textbf{DLS.} Malvern Zetasizer, Zetasizer Ver.~8.02 (serial MAL1075092; Size Distribution
+Report v2.2); dispersant water, refractive index 1.330, viscosity 0.8872~cP; system
+temperature 25.0~$^\circ$C; material refractive index 1.70, material absorption 0.010;
+disposable sizing cuvette; measurement duration 70~s; attenuator 7. Measurements on
+12 December 2026 at 14:07 (b75), 14:16 (c93) and 14:24 (d122). Dilution, sample preparation
+and replicate measurements are not recorded ($n = 1$ per sample).
+
+\section{Synthesis record and deviations}
+
+\textbf{Microwave and heating.} Synthesis was at home in an Ar\c{c}elik MD 820 domestic
+microwave (1200~W draw, 800~W output, 2450~MHz; dial settings 160/320/480/640/800~W),
+operated at 800~W. Each tube was heated in bursts of 10~s on and 10~s off with the door
+shut throughout and the magnetron paused with STOP, one uncapped 4~mL polypropylene sample
+tube at a time, centred on the turntable. The stopwatch ran only while the magnetron did.
+
+\textbf{Failed 12.00~mL runs.} Before the 4~mL tube design, a 12.00~mL charge
+(6.60~mL juice mix + 5.40~mL water, no ammonia) in a thin soda-lime household glass tumbler
+($\sim$60~g) was heated at 320~W continuously: $t_{\mathrm{d}} = 230$~s, planned on-time
+12:00 (3.12 $\times$ $t_{\mathrm{d}}$), and the glass fractured at 11:50, 10~s before the
+planned stop. The replacement vessel, an 8~cm $\times$ 12~cm household glass weighing
+330~g, also fractured; the time and setting of that failure are not recorded. Both charges
+were discarded.
+
+\textbf{Drying time and on-times.} On C0, the visible liquid was present at 20~s and gone
+at 30~s, giving $t_{\mathrm{d}} = 30$~s bracketed over 20--30~s by the 10~s burst
+resolution. The planned on-time was 3.12 $\times$ 30 = 93.6~s and the delivered on-time
+was 93~s, with 63~s of dry-hot time; the C0 tube survived intact. A, B, C and D were heated
+for 56, 75, 93 and 122~s (1.87, 2.50, 3.12 and 4.06 $\times$ $t_{\mathrm{d}}$). All four
+ammonia tubes survived at the stated on-times. The operator reports that no run ran short
+or long; the seconds were not written down independently as each run finished, so the
+on-times are an operator report and not a stopwatch trace. The drying time was not observed
+on any of A to D.
+
+\textbf{Deviations.} No centrifuge and no 0.22~$\mu$m syringe filter were available, and
+dialysis was skipped by decision, so the work-up was a quarter of a pre-wetted paper coffee
+filter into a labelled tube (syringe, pipette or slow pour) and settling at 4~$^\circ$C for
+13--15~h as written in the procedure; no evaporation was performed and the samples are
+crude and undialysed. The transfer tool, settle time and recovered volume were not recorded.
+Run order was A, B, C, D rather than the planned C, A, B, D, and the drying time was not
+observed on A--D. About 3.0~mL of ultra-pure water was added to each of A--D after heating,
+against the planned 3.5~mL. Whether the four tubes were charged individually or from one
+bulk mix (8.000~mL = 4.400 juice + 1.990 water + 1.610 ammonia, or the 9.000~mL version) is
+not recorded and is unresolved. The ammonia dosing was arithmetic from the stock label at
+an assumed 31.5~\% w/w; the assay on the bottle was never read. At the 2.000~mL charge the
+0.4025~mL dose delivers 6.34~mmol NH$_3$ ($-4.8$\%) from a 30~\% stock and 6.97~mmol NH$_3$
+($+4.8$\%) from a 33~\% stock.
+
+\textbf{Not recorded.} Room temperature, cuvette path length, dilution, solvent blank,
+operator name on the exports, tube identifiers, colour, foam and smoke at the end of a run,
+filtrate clarity, recovery volumes, settle time, time into the fridge and the transfer
+tool are not recorded. With no colour, foam or smoke recorded and no $t_{\mathrm{d}}$ on
+A--D, the log contains no observational evidence that charring increased from A to D. The
+5.0~mL of water reported for C0 cannot fit in a 4~mL tube; that figure belongs to the
+12~mL large-vessel work-up and is unresolved for C0, so the volume actually added to C0
+was not confirmed.
+
+\section{Figures and source files}
+
+The figures are generated by the committed script
+\texttt{figures/make\_figures.py} from the committed data: the five UV-Vis exports and
+\texttt{mert.csv} in \texttt{data/2026-12-10-uv-vis-pl/}, the derived values in
+\texttt{figures/numbers.csv} (produced by \texttt{tools/analyse.py}), and the DLS table
+parsed from \texttt{data/2026-12-12-dls/log.md}, all under
+\texttt{project-carbon-dots/}. The copies of Figure~S1 and Figure~S2 in \texttt{paper/}
+(\texttt{fig1\_uvvis.png} and \texttt{fig4\_dls.png}) are byte-identical to
+\texttt{figures/fig1\_uvvis.png} and \texttt{figures/fig4\_dls.png}. The PL spectra and the
+PL peak-intensity plot are Figures~1 and~2 of the main article.
+
+\end{document}
