@@ -15,8 +15,10 @@ bibliography entries are `paper/references.bib`.
 - DOI: 10.1016/j.jpha.2019.02.003
 - Found with: OpenAlex, "microwave synthesis of carbon dots from lemon juice"
 - Reports: one-step microwave-assisted carbonization of lemon and onion juice; quantum yield 23.6 %;
-  size 4.23-8.22 nm, mean 6.15 nm; UV-Vis, PL, FTIR, XRD, TEM; FRET to riboflavin.
-- Does not report: the effect of microwave time or power on the optical properties.
+  size 4.23-8.22 nm, mean 6.15 nm; UV-Vis, PL, FTIR, XRD, TEM; FRET to riboflavin; a quantum-yield
+  optimum at a microwave radiation time of 6 min (1450 W, 40 mL; Fig. 2B).
+- Does not report: emission spectra, peak position or band width across the radiation-time series,
+  and no ammonia-free control.
 - Used for: the microwave route is feasible on a household precursor, and the size and yield to
   expect.
 
