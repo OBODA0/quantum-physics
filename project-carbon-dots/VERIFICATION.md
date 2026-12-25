@@ -2,6 +2,62 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-25 - analysis script and numbers table from the UV-Vis/PL exports (#10)
+
+- Commit: `ba630274f1d64a728baba477d9639cba52daebd1` (the commit carrying `tools/analyse.py` and
+  `figures/numbers.csv`; this finishing commit on `mo/p1-analysis` adds only this entry and
+  releases `claims/mo-p1-analysis.md`).
+- Ran, from the repository root: `python3 project-carbon-dots/tools/analyse.py` -> rc 0,
+  `wrote project-carbon-dots/figures/numbers.csv (5 samples, n=1 each)` (run after deleting the
+  previous output, so the file was regenerated from the committed exports alone). Output file
+  sha256 `4d168bd4038bb2d63c3cfc6bfa087c8f13365589c8fbd37d54b6b651f53e705d`:
+
+```
+sample,on_time_s,A300,A350,A400,A800,lam_abs_max_nm,pl_peak_nm,pl_fwhm_nm,pl_peak_int,ratio_peak_over_A350
+C0,93,0.2763,0.1534,0.0949,0.0045,300.0,438.93,104.3,20.16,131.5
+A,56,0.3625,0.2242,0.1066,0.0071,300.0,438.93,89.0,197.46,880.7
+B,75,0.4227,0.1557,0.0840,0.0076,300.0,435.00,92.6,66.47,426.9
+C,93,0.3914,0.2829,0.1438,0.0190,307.0,438.03,89.5,235.26,831.6
+D,122,0.2026,0.0945,0.0562,0.0076,300.0,433.93,92.0,51.15,541.3
+```
+
+- Conventions are in the module docstring: UV-Vis values are exact 1 nm grid samples (350 nm is
+  a grid point in all five files); `lam_abs_max_nm` is the raw maximum over 300-800 nm with no
+  smoothing and no blank subtraction; PL baseline is the mean of the scan at >= 650 nm, subtracted
+  before a 5-point moving average; the peak is the smoothed grid maximum; FWHM is the
+  half-maximum level with linear interpolation between the bracketing grid samples. n = 1 per
+  sample, so no mean or standard deviation is computed.
+- Calibration against the teammate's class comparison CSV (`student=Mert` rows): A350 matches to
+  the printed 3 decimals on all five tubes; PL peak, FWHM, intensity and ratio agree within 0.5 %
+  (e.g. C0 FWHM 104.3 vs 104.0, ratio 131.5 vs 130.9; D FWHM 92.0 vs 91.8). The teammate's
+  `lam_abs_nm` matches (300, 300, 307, 300, 300) but its `A_peak` is slightly lower than the raw
+  maximum on four tubes (e.g. b75 0.412 vs the export's 0.4227 at 300 nm); the script reports the
+  raw export value and was not tuned to the comparison file, which it does not read.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> rc 1:
+
+```
+placeholders  ok    0 open
+abstract      FAIL  no abstract environment
+citations     ok    0 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    5 sections
+tables        ok    no generated tables yet
+
+1 check(s) failed; the page count is verified on Overleaf, not here.
+```
+
+- Ran: `python3 project-carbon-dots/tools/build_day_plan.py --check` -> `fresh: pdf 99747 bytes,
+  md 50959 chars, md sha256 87a0232907010a15 stamped in the PDF`, rc 0.
+- Proves: one committed, standard-library-only script regenerates every UV-Vis/PL number in
+  `figures/numbers.csv` from the committed exports in `data/2026-12-10-uv-vis-pl/` with no manual
+  path or constant edits, and destroys and rebuilds the file identically.
+- Not verified: whether the class-comparison `A_peak` discrepancy is a smoothing or window
+  difference in the teammate's script (their script was not read or run); whether a solvent blank
+  was measured (not recorded, none in the exports, no blank subtraction performed); the
+  instrument's own resolution/accuracy beyond the recorded data interval; DLS numbers (not in this
+  table - transcribed separately in `data/2026-12-12-dls/log.md`; A and C0 were not measured by
+  DLS); and any paper sentence, since this PR adds no prose.
+
 ## 2026-12-25 - RSC article template lands as `paper/main.tex` and compiles locally (#36)
 
 - Commit: `6423a53adeb412c4a636d03c7c92afc1878e6dfd` (the template commit the compile ran on;
