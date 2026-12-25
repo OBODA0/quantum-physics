@@ -2,6 +2,59 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-25 - fix the two citation overclaims flagged by #32 (#225)
+
+- Commit: `5c7b660f681fd17ab81d32a5ebd2c00861fdaa6e` (the commit carrying `paper/main.tex` and
+  `literature/notes.md`; this finishing commit adds only this entry and deletes
+  `claims/mo-p1-citefix.md`). `paper/main.tex` sha256
+  `e6b7020ad66278d2f1298afef918be6956e6e3df64efc8bcc1538111475ac42c`.
+- What changed, and what did not:
+  - Quantum yield: the sentence no longer says Fery-Forgues states "standards and matched
+    absorbances in the dilute limit"; it credits the source only with "the relative fluorescence
+    quantum yield procedure and its pitfalls", and the 0.05 inner-filter limit stands as a stated
+    working limit with the A350 values (0.0945 to 0.2829) as the reason the samples are not in the
+    dilute limit a relative comparison needs. Citation kept.
+  - `gu2019tailoring` (N-doped graphene and graphitic carbon nitride quantum dots, not carbon dots):
+    the Introduction now separates the single-carbon-dot excitation-dependence claim
+    (`vandam2017single,dhenadhayalan2016states`) from "is likewise reported for nitrogen-doped
+    graphene and carbon nitride quantum dots" (`gu2019tailoring`), and the Mechanism paragraph says
+    "other quantum dots" instead of "other carbon dots". `literature/notes.md` heading and report
+    line corrected to name the two materials.
+  - Optional multiplier wording: "The on-times were planned as 1.87, 2.50, 3.12 and 4.06 times the
+    drying time t_d measured on C0 (30 s, bracketed 20 to 30 s by the 10 s burst resolution),
+    delivered as 56, 75, 93 and 122 s; C is 93 s to match C0." This follows `experiment-steps.md`
+    lines 78-81 (targets 56.1 / 75.0 / 93.6 / 121.8 s, counted as 56 / 75 / 93 / 122 s; C is 93 s to
+    match C0) and drops the false "93 s on-time is 3.12 t_d".
+  - No other sentence changed; numbers unchanged; 11 citation keys before and after; abstract 48
+    words; template preamble unchanged; `references.bib` untouched.
+- Ran, in `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode main.tex` (pass 1, rc 0);
+  `bibtex main` (rc 2, the three pre-existing `pages is a missing field` notices for
+  `ding2020surface`, `he2018lemon`, `vandam2017single`; the .bbl carries all 11 references);
+  `pdflatex -interaction=nonstopmode main.tex` (pass 2, rc 0); `pdflatex -interaction=nonstopmode
+  main.tex` (pass 3, rc 0); no undefined citation or reference in pass 3.
+- Output tail, pass 3: `Output written on main.pdf (3 pages, 1164780 bytes).` and
+  `Transcript written on main.log.`
+- `pdfinfo main.pdf | grep Pages` -> `Pages:           3`.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> rc 0:
+
+```
+placeholders  ok    0 open
+abstract      ok    48 words (limit 50)
+citations     ok    11 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    8 sections
+tables        ok    no generated tables yet
+
+all checks passed; verify the page count from the compiled PDF (VERIFICATION.md).
+```
+
+- Not verified: no human review of the reworded sentences yet; the 3-page count is the local TeX
+  Live 2026 build, not an Overleaf build; `feryforgues1999quantum` is still read abstract-only (the
+  abstract was re-read on OpenAlex on 2026-12-25 and describes a general relative-QY procedure and
+  pitfalls, not the inner-filter limit); `gu2019tailoring` abstract re-read on OpenAlex the same day
+  confirms NGQDs and g-C3N4 CNQDs; `bibtex` rc 2 is the pre-existing missing `pages` fields in the
+  bib, unchanged in this PR; `main.pdf` is not committed.
+
 ## 2026-12-25 - supporting information document (#31)
 
 - Commit: this commit on `mo/p1-si` (parent `94e4a76`). `paper/supporting-information.tex`

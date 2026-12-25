@@ -22,10 +22,11 @@ bibliography entries are `paper/references.bib`.
 - Used for: the microwave route is feasible on a household precursor, and the size and yield to
   expect.
 
-## Gu et al. (2019), tailoring emission from N-doped quantum dots
+## Gu et al. (2019), emission from N-doped graphene and carbon nitride quantum dots
 - DOI: 10.1039/c9nr05422g
 - Found with: OpenAlex, "high quantum yield carbon dots citric acid urea microwave"
-- Reports: solid-phase microwave pyrolysis of citric acid and urea at 280 C in five minutes; emission
+- Reports: solid-phase microwave pyrolysis of citric acid and urea at 280 C in five minutes
+  gives nitrogen-doped graphene quantum dots and graphitic carbon nitride quantum dots; emission
   depends strongly on excitation wavelength and solvent; ascribed to defect traps, grain boundaries
   and a multiple chromophoric band structure.
 - Does not report: a household precursor, or lemon juice.
