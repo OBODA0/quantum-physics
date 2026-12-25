@@ -35,6 +35,12 @@
 
 \definecolor{cream}{RGB}{222,217,201}
 
+%%% Gate hook: the RSC template puts the abstract in a tabular cell, not an
+%%% environment; this empty environment lets the abstract text be wrapped in
+%%% an abstract environment for project-carbon-dots/tools/check_paper.py
+%%% without changing the template's visual layout. Recorded in VERIFICATION.md.
+\renewenvironment{abstract}{}{}
+
 \begin{document}
 
 \pagestyle{fancy}
@@ -97,13 +103,13 @@
 \setlength{\figrulesep}{0.5\textfloatsep} 
 
 \newcommand{\topfigrule}{\vspace*{-1pt}% 
-\noindent{\color{cream}\rule[-{\figrulesep}]{\columnwidth}{1.5pt}} }
+\noindent{\color{cream}\rule[-\figrulesep]{\columnwidth}{1.5pt}} }
 
 \newcommand{\botfigrule}{\vspace*{-2pt}% 
-\noindent{\color{cream}\rule[{\figrulesep}]{\columnwidth}{1.5pt}} }
+\noindent{\color{cream}\rule[\figrulesep]{\columnwidth}{1.5pt}} }
 
 \newcommand{\dblfigrule}{\vspace*{-1pt}% 
-\noindent{\color{cream}\rule[-{\figrulesep}]{\textwidth}{1.5pt}} }
+\noindent{\color{cream}\rule[-\figrulesep]{\textwidth}{1.5pt}} }
 
 \makeatother
 %%%END OF FIGURE SETUP%%%
@@ -117,12 +123,12 @@
 \sffamily
 \begin{tabular}{m{4.5cm} p{13.5cm} }
 
-\includegraphics{head_foot/DOI} & \noindent\LARGE{\textbf{Title of the article}} \\
+\includegraphics{head_foot/DOI} & \noindent\LARGE{\textbf{Ammonia-derived carbon dots from lemon and onion juice: microwave on-time and the role of ammonia}} \\
 \vspace{0.3cm} & \vspace{0.3cm} \\
 
  & \noindent\large{Mohamed Oboda and Mert Solmaz} \\
 
-\includegraphics{head_foot/dates} & \noindent\normalsize{Abstract text goes here.} \\
+\includegraphics{head_foot/dates} & \noindent\normalsize{\begin{abstract}Carbon dots were made from lemon and onion juice and ammonium hydroxide in a domestic microwave. At matched 93 s on-time ammonia raised the photoluminescence peak intensity 11.7-fold, from 20.16 to 235.26 a.u., while the peak stayed at 433.9-438.9 nm. This reads as surface-state emission, not size tuning.\end{abstract}} \\
 
 \end{tabular}
 
@@ -145,16 +151,60 @@
 
 %%%MAIN TEXT%%%%
 \section{Introduction}
-Text.
+
+Carbon dots are luminescent carbon nanoparticles made from molecular precursors by hydrothermal or microwave routes, and their emission colour and intensity depend on both the carbon core and the groups attached to it \cite{cui2021carbon,ding2020surface}. Lemon juice gives luminescent particles by a hydrothermal route, with the emission attributed mainly to oxygen-containing surface groups \cite{he2018lemon}. A one-step microwave route from lemon and onion juice with ammonium hydroxide reports a high photoluminescence quantum yield and a 6.15 nm mean size \cite{montefilho2019lemon}, microwave synthesis from coffee grounds reaches a 455 nm emission in 5 to 10 min \cite{nazar2024coffee}, and for citric acid derived dots the temperature, reaction time and solvent of the synthesis control the optical properties \cite{ren2020citric}. Two further results caution against a simple reading of any such spectrum. Molecular fluorophores form alongside the particles in a microwave synthesis \cite{gurel2026fluorophores}, and a single carbon dot already shows excitation-dependent emission, so one ensemble spectrum can reflect several emissive states within a particle \cite{vandam2017single,gu2019tailoring,dhenadhayalan2016states}.
+
+For the lemon and onion route Monte-Filho et al. find a quantum-yield optimum at 6 min (1450 W, 40 mL) but do not report the emission spectra, peak position or band width across that series, and they use no ammonia-free control \cite{montefilho2019lemon}. Here the power, the charge and the burst pattern are held fixed while the microwave on-time is varied over 56, 75, 93 and 122 s, with a fifth tube, C0, heated for the matched 93 s with water in place of the ammonium hydroxide. UV-Vis absorption, photoluminescence and dynamic light scattering test whether the emission follows the on-time as a size-tuned band-edge shift or as surface-state emission of an ammonia-derived product.
 
 \section{Experimental}
-Text.
+
+\textbf{Synthesis.} Fresh lemon and onion juice were strained through a paper filter and mixed at 10:1 by volume. Each 2.00 mL charge was drawn from that mix with aqueous ammonium hydroxide labelled 30 to 33 \% NH$_3$ and ultra-pure water: 1.100 mL juice mix, 0.4975 mL water and 0.4025 mL ammonium hydroxide stock. The control C0 was a separate 2.00 mL charge of 1.100 mL juice mix and 0.900 mL ultra-pure water, with no ammonia. Tubes A, B, C and D received the stock and were heated for 56, 75, 93 and 122 s of microwave on-time; C0 was heated for 93 s. The on-times are 1.87, 2.50, 3.12 and 4.06 times the drying time $t_{\mathrm{d}}$ measured on C0 (30 s, bracketed 20 to 30 s by the 10 s burst resolution; the 93 s on-time is 3.12 $t_{\mathrm{d}}$). All five charges were heated one at a time in an uncapped 4 mL polypropylene tube in a domestic microwave at 800 W, in bursts of 10 s on and 10 s off with the door shut. After heating, about 3.0 mL of ultra-pure water was added to each tube (recorded for A to D; the 5.0 mL reported for C0 cannot fit a 4 mL tube and is unresolved). The work-up followed the written procedure: the dispersion was poured through a quarter of a pre-wetted paper coffee filter, the filtrate drawn into a labelled tube (syringe, pipette or slow pour), and left to settle at 4 $^\circ$C for 13 to 15 h; the log does not record the transfer tool, the settle time or the recovered volume. No centrifuge and no 0.22 $\mu$m syringe filter were available, and dialysis was skipped by decision, so the samples are crude and undialysed, in deviation from the published isolation \cite{montefilho2019lemon}.
+
+\textbf{Characterisation.} UV-Vis absorption was recorded on a GENESYS 10S from 300 to 800 nm at a 1 nm step. Photoluminescence (PL) emission was recorded on a Cary Eclipse with excitation at 350 nm, excitation and emission slits of 5 nm, from 360 to 700 nm at a 600 nm/min scan rate and a 1 nm data interval. Dynamic light scattering (DLS) was measured on a Malvern Zetasizer in water at 25 $^\circ$C for tubes B, C and D only; A and C0 were not measured. Each sample was measured once ($n = 1$) for every technique, so no mean, standard deviation or error bar is reported. For the PL peak analysis the baseline was the mean of the scan above 650 nm and was subtracted; peak position, FWHM and peak intensity were taken from a five-point moving average of the corrected spectrum. The ratio of peak intensity to absorbance at the excitation wavelength, A350, is quoted beside the raw intensity as a relative proxy; it is not a quantum yield.
 
 \section{Results and discussion}
-Text.
+
+\textbf{Absorption.} All five tubes absorb most strongly near 300 nm and fall toward 800 nm (ESI Fig. S1). At 350 nm the absorbance is 0.2829 for C, 0.2242 for A, 0.1557 for B, 0.1534 for C0 and 0.0945 for D. The absorbing fraction is highest at 93 s with ammonia and lowest at 122 s, so heating past 93 s reduces what absorbs at the excitation wavelength.
+
+\textbf{Emission.} Figure~\ref{fig:pl} shows the five emission spectra under 350 nm excitation. Every tube gives one broad band that peaks between 433.9 and 438.9 nm and tails to zero near 650 nm. The peak sits at 438.93 nm for C0, 438.93 nm for A, 435.00 nm for B, 438.03 nm for C and 433.93 nm for D, a 5 nm spread across all five tubes. The FWHM is 104.3 nm for C0 and 89.0, 92.6, 89.5 and 92.0 nm for A, B, C and D. Neither the peak position nor the band width follows the on-time, and C0 is 14.8 nm wider than C at the matched 93 s.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_pl.png}
+\caption{PL emission spectra of C0 (93 s, no ammonia) and A to D (56, 75, 93, 122 s) under 350 nm excitation, recorded on a Cary Eclipse with 5 nm slits, 360 to 700 nm, 600 nm/min and a 1 nm step. The exported spectra are plotted as recorded, without baseline subtraction or smoothing; $n = 1$ per tube.}
+\label{fig:pl}
+\end{figure}
+
+\textbf{Effect of ammonia and on-time.} Figure~\ref{fig:time} plots the PL peak intensity against on-time. At the matched 93 s on-time, the ammonia tube C reaches 235.26 a.u. against 20.16 a.u. for C0, an 11.7-fold rise in raw peak intensity and 6.3-fold on the peak/A350 proxy (831.6 against 131.5). Across the ammonia series the intensity is not monotone in on-time: 197.46 a.u. at 56 s for A, 66.47 a.u. at 75 s for B, 235.26 a.u. at 93 s for C and 51.15 a.u. at 122 s for D. The proxy repeats the non-monotone pattern, at 880.7 for A, 426.9 for B, 831.6 for C and 541.3 for D. Tube A has the highest proxy but a lower raw intensity than C because it absorbs less at 350 nm, which is why both numbers are quoted.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_pl_vs_time.png}
+\caption{PL peak intensity (a.u.) against microwave on-time for A to D, with the no-ammonia control C0 (93 s) shown separately. Values are from the baseline-corrected spectra; $n = 1$ per tube, no error bars.}
+\label{fig:time}
+\end{figure}
+
+\textbf{Size.} DLS of B, C and D returns Z-average diameters of 2261, 1892 and 1427 nm with PdI 0.645, 0.137 and 0.112 (ESI Fig. S2). These are 1.4 to 2.3 $\mu$m aggregates, outside the Rayleigh regime, so the instrument values are reported without a wavelength-dependent scattering correction, which would not apply at this size. B is bimodal by intensity, with peaks at 982 nm (84.5 \%) and 5457 nm (15.5 \%) and PdI 0.645, consistent with its low emission of 66.47 a.u. and proxy 426.9. C and D are single-peaked. A and C0 were not measured by DLS, and C was measured at a cell position of 1.05 mm against 4.65 mm for B and D, so the comparison of C with B and D carries that confound.
+
+\textbf{Mechanism.} The peak position is flat to within 5 nm while the peak intensity spans a factor of 4.6 among the ammonia tubes (235.26 against 51.15) and 11.7 for the matched pair. A band-edge shift from quantum confinement would move the emission peak with particle size, and no such shift is seen. The emission intensity moves with the nitrogen source instead: at the same 93 s, power and volume, ammonium hydroxide raises the peak 11.7-fold and narrows the band by 14.8 nm. We read the emission as surface-state emission of carbon dots formed with ammonia \cite{he2018lemon,ding2020surface,dhenadhayalan2016states}. Three limits on that reading are stated. Only one excitation wavelength was used, so excitation dependence, reported for other carbon dots and used there to distinguish several emissive states \cite{gu2019tailoring,vandam2017single,dhenadhayalan2016states}, was not tested. Without dialysis, molecular fluorophores formed alongside the particles \cite{gurel2026fluorophores} cannot be excluded from the emitting population. Whether the aggregates themselves emit would need a fluorescence-DLS or dilution test, which was not measured.
+
+\textbf{Quantum yield.} No absolute quantum yield was determined: no standard was run, and the relative method requires standards and matched absorbances in the dilute limit \cite{feryforgues1999quantum}, while A350 here is 0.0945 to 0.2829, above the 0.05 working limit for the inner-filter effect. Only the relative proxy is quoted. Monte-Filho et al. report 23.6 \% for lemon and onion juice with 25 \% ammonium hydroxide after 24 h of 1 kDa dialysis \cite{montefilho2019lemon}; our stock is 30 to 33 \% NH$_3$, the samples were not dialysed and carry a $\sim$1 $\mu$m aggregate population, so the two values are not comparable.
 
 \section*{Conclusions}
-Text.
+
+Five 2.00 mL lemon and onion juice charges were heated in a domestic microwave at 800 W in 10 s bursts, four with 30 to 33 \% ammonium hydroxide at on-times of 56, 75, 93 and 122 s and one without ammonia at 93 s. Ammonia is the load-bearing factor: at the matched 93 s it raises the PL peak intensity 11.7-fold and narrows the band from 104.3 to 89.5 nm. The peak intensity is not monotone in on-time, the 350 nm absorbance falls from 0.2829 at 93 s to 0.0945 at 122 s, and the emission peak stays at 433.9 to 438.9 nm, so the emission is read as surface-state emission of ammonia-derived carbon dots rather than a size-tuned band-edge shift. Not established: an absolute quantum yield, since no standard was run and the absorbances exceed the 0.05 inner-filter limit; excitation dependence, since one excitation wavelength was used; whether the aggregates or molecular fluorophores contribute, since there was no dialysis and no fluorescence-DLS test; and the on-time effect inside the 20 to 30 s uncertainty of the drying time. Every sample was measured once. The reading would fail if C0 and C emitted alike at 93 s, or if the peak moved by more than 20 nm across the series.
+
+\section*{Data availability}
+
+The synthesis, UV-Vis/PL and DLS logs, the raw exports, the analysis script that produces the UV-Vis and PL values in \texttt{project-carbon-dots/figures/numbers.csv}, and the DLS values transcribed from the instrument reports into the DLS log are in the project repository at \texttt{project-carbon-dots/data/2026-12-08-synthesis/}, \texttt{project-carbon-dots/data/2026-12-10-uv-vis-pl/}, \texttt{project-carbon-dots/data/2026-12-12-dls/} and \texttt{project-carbon-dots/tools/analyse.py}.
+
+\section*{Conflicts of interest}
+
+There are no conflicts of interest to declare.
+
+\section*{Acknowledgements}
+
+The authors thank Asst. Prof. Talha Erdem for project guidance and M\"uzeyyen Sava\c{s} for the UV-Vis, PL and DLS measurements.
 
 \balance
 \bibliography{references}
