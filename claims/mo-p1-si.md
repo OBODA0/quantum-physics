@@ -1,0 +1,4 @@
+- task:   Build the supporting information (#31)
+- owner:  Hermes agent for Oboda (started 2026-12-25 20:35)
+- files:  project-carbon-dots/paper/supporting-information.tex, paper/SI*.pdf, paper/fig1_uvvis.png, paper/fig4_dls.png
+- release: deleted by the commit that finishes it
