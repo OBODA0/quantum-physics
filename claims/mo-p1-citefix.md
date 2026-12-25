@@ -1,4 +1,0 @@
-- task:   Fix the two citation overclaims (#225)
-- owner:  Hermes agent for Oboda (started 2026-12-25 20:55)
-- files:  project-carbon-dots/paper/main.tex
-- release: deleted by the commit that finishes it
