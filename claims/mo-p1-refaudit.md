@@ -1,4 +1,0 @@
-- task:   Reference audit pass (#32)
-- owner:  Hermes agent for Oboda (started 2026-12-25 20:40)
-- files:  project-carbon-dots/literature/AUDIT.md, project-carbon-dots/paper/references.bib
-- release: deleted by the commit that finishes it
