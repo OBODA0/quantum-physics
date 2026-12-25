@@ -2,6 +2,166 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-25 - page-by-page final read of the printed PDFs and internal-review record (#28, #35)
+
+- Scope: visual read of all 7 pages of the frozen PDFs in `project-carbon-dots/paper/`:
+  `main.pdf` (3 pages, US letter 612 x 792 pts, sha256
+  `e47a2e8219ff32e9fcb697d61924da79bf4d043703e096f4fd36709cfe5f0dfe`) and
+  `supporting-information.pdf` (4 pages, A4 595.276 x 841.89 pts, sha256
+  `c0a7dcc6556dc1471e0a3f48424c44bd8afaf572ca19a7346b105c9b078170d8`). No source changed in
+  this pass: `paper/main.tex` sha256
+  `e6b7020ad66278d2f1298afef918be6956e6e3df64efc8bcc1538111475ac42c`,
+  `paper/supporting-information.tex` sha256
+  `b6205b5b9845fb9a270cdca2c0e8c9abb28ee0ef72b49b225abd064d4cba7fbd`, `paper/references.bib`
+  sha256 `a66140d67ad79f64f725bfee6cba283bb8b550362c4cf4a4d92cd1f7bbf2ba27`, all identical to
+  the freeze entry. The PDFs are byte-identical to the frozen files built from base commit
+  `141ab9728b6011e84ff761f7adb7a58bb3800f7e` (#34, #11, #13). The finishing commit adds only
+  this entry and deletes `claims/mo-p1-finalread.md`.
+- Ran: `mkdir -p /home/oboda/.hermes/cache/scratch/finalread && pdftoppm -r 150 -png
+  project-carbon-dots/paper/main.pdf /home/oboda/.hermes/cache/scratch/finalread/main &&
+  pdftoppm -r 150 -png project-carbon-dots/paper/supporting-information.pdf
+  /home/oboda/.hermes/cache/scratch/finalread/si` -> 7 PNGs (`main-1..3`, `si-1..4`); every page
+  read with `vision_analyze`, with 300-400 dpi crops of the title block, all three footers,
+  Fig. 1, Fig. 2, Fig. S1, Fig. S2, Table S1, Table S2 and Table S3. `pdfinfo`: main `Pages: 3`,
+  `Page size: 612 x 792 pts (letter)`, Creator `LaTeX with hyperref`, Producer `pdfTeX-1.40.29`,
+  CreationDate `Fri Dec 25 21:00:51 2026 +03`, empty Title/Author; SI `Pages: 4`, `Page size:
+  595.276 x 841.89 pts (A4)`, Creator `TeX`, Producer `pdfTeX-1.40.29`, CreationDate
+  `Fri Dec 25 21:00:58 2026 +03`, no Title. `sha256sum` of both PDFs matches the hashes above.
+  `pdftotext -layout` read for the reference list (11 entries, numbered 1-11) and the three SI
+  tables.
+- Page-by-page findings (defects: none; every page clean):
+  - Main p.1: header `Journal Name` / `ARTICLE TYPE`, title "Ammonia-derived carbon dots from
+    lemon and onion juice: microwave on-time and the role of ammonia", authors "Mohamed Oboda
+    and Mert Solmaz", affiliation footnote "a Department of Electrical and Electronics
+    Engineering, Abdullah Gul University, Kayseri, Turkiye."; abstract 48 words, readable, in
+    one paragraph; headings `1 Introduction`, `2 Experimental` with run-in `Synthesis.` and
+    `Characterisation.`; no figure/table; columns end mid-sentence and continue on p.2; footer
+    `Journal Name, [year], [vol.], 1–3 | 1`. Checked the footer at 400 dpi: it is `1–3`, not
+    `1–?` (the 150 dpi read had misread the en dash).
+  - Main p.2: `3 Results and discussion` with run-in `Absorption.`, `Emission.`, `Effect of
+    ammonia and on-time.`, `Size.`, `Mechanism.`, `Quantum yield.`. Fig. 1 (PL emission spectra
+    C0/A/B/C/D) and Fig. 2 (PL peak intensity vs microwave on-time) sit at the top of the two
+    columns; axes and units legible (`Wavelength (nm)`, `PL intensity (a.u.)`, ticks 400-700 and
+    0-200; `Microwave on-time (s)`, `PL peak intensity (a.u.)`, ticks 56/75/93/122 and 0-250);
+    legends inside the plots do not cover the curves; both captions complete and unclipped; text
+    flows correctly between columns; footer `2 | Journal Name, [year], [vol.], 1–3`.
+  - Main p.3: `Conclusions`, `Data availability`, `Conflicts of interest`, `Acknowledgements`,
+    `Notes and references`; references 1-11 all present and numbered 1-11, none clipped or cut
+    at the margin (entry 11 wraps to a second line and ends "1999, 76, 1260."); no figures or
+    tables; footer `Journal Name, [year], [vol.], 1–3 | 3`; lower half blank.
+  - SI p.1: title block matches the paper (title, authors, department), `1 Samples and synthesis
+    charges` with Table S1 (5 rows, 6 columns), `2 UV-Vis absorption and photoluminescence` with
+    Table S2 (5 rows, 11 columns); both tables fit within the margins, headers aligned, no
+    clipped or overlapping cells; text continues to p.2 after "peak position, peak intensity".
+  - SI p.2: Fig. S1 at top with caption below; axes `Wavelength (nm)` (300-800) and `Absorbance`
+    (0.00-0.40), legend legible, no clipping or overlap; continuation paragraph; `3 Dynamic
+    light scattering` with Table S3 (3 rows, 7 columns) complete inside the margins; `4
+    Instrument settings` starts and continues on p.3.
+  - SI p.3: Fig. S2 at top with caption below; axes `Microwave on-time (s)` (ticks 75/93/122)
+    and `Z-average (nm)` (0-2500), PdI labels 0.645/0.137/0.112 and `DLS, n = 1 per sample`
+    legible, no clipping or overlap; `UV-Vis.` continuation, `Photoluminescence.`, `DLS.`, `5
+    Synthesis record and deviations` (`Microwave and heating.`, `Failed 12.00 mL runs.`); ends
+    "Both charges were" and continues on p.4.
+  - SI p.4: opens with the continuation `discarded.`; `Drying time and on-times.`,
+    `Deviations.`, `Not recorded.`, `6 Figures and source files`; no figures or tables; all text
+    within margins; page number 4 centered at the bottom.
+- Accepted observations (not defects, answered in writing):
+  - The RSC template's own header/footer artwork prints `Journal Name`, `ARTICLE TYPE`,
+    `Cite this: DOI: 00.0000/xxxxxxxxxx`, `Received Date`/`Accepted Date` and
+    `Journal Name, [year], [vol.]`. These are the supplied template placeholders, not body
+    placeholders (`TODO`/`⟨FILL`/`⟨MEASURE`/`??` count is 0 by the gate); there is no journal
+    name or DOI for a course submission, and the template preamble is kept as supplied.
+  - `hyperref` draws thin coloured link boxes around citation numbers, figure references and the
+    `LastPage` page-range digit (`3`). This is the template's default `\usepackage{hyperref}`
+    behaviour (the preamble says not to disable packages); text remains legible; accepted
+    without editing the template preamble.
+  - The author line has no superscript `a` while the affiliation footnote carries marker `a`.
+    Both authors share the single affiliation and the footnote is present; the same author line
+    was in the supplied template commit and no content is missing; accepted.
+  - Main is US letter (612 x 792 pts) because the template uses the default `article` class
+    paper size; SI is A4 (595.276 x 841.89 pts) because `supporting-information.tex` sets
+    `a4paper`. Neither is a defect of the template as supplied.
+  - Neither PDF has a Title/Author string in its metadata (`main.pdf` has empty Title/Author,
+    `supporting-information.pdf` has no Title line). Creation dates are 2026-12-25 21:00:51 and
+    21:00:58 +03; metadata is not set by either source and this does not affect printing or the
+    page count; accepted.
+  - `pdftotext -layout` extracts the footer's `Journal Name, [year], [vol.], 1–3` glyphs in a
+    vertical/odd order because the footer is the supplied `head_foot/RF.pdf` graphic; the 400
+    dpi render shows a clean single horizontal line on every page. Extraction artefact only;
+    accepted.
+  - Figure legends print `NH3` (not a subscript) in Fig. 1, Fig. 2 and Fig. S1; cosmetic, from
+    `figures/make_figures.py`, labels legible; accepted.
+  - Fig. 2's `C` label sits near the top frame and `C0` near the bottom axis; both are inside
+    the axes and legible; accepted.
+  - SI Table S1's `Multiple of t_d` column prints the planned multipliers (1.87 / 2.50 / 3.12 /
+    4.06 x 30 s = 56.1 / 75.0 / 93.6 / 121.8 s, delivered as 56 / 75 / 93 / 122 s); the caption
+    says "on-time as a multiple" and "by the 10 s burst" (main adds "resolution"). Main
+    Experimental states planned vs delivered, and the multipliers come from
+    `experiment-steps.md`; left as written because changing a numeric caption needs the author
+    and no number is wrong; accepted.
+  - SI p.4 opens with the single-word continuation `discarded.` from the p.3 sentence; no
+    content lost; accepted as normal page-break flow.
+  - Main p.3 `Data availability` justified lines have wide word spacing around the long
+    `\texttt{project-carbon-dots/...}` paths; text stays within the column, legible; accepted.
+- Claims check for #35: every number in the paper traces to `figures/numbers.csv` or the three
+  session logs (plus `experiment-steps.md` for the planned multipliers). Verified counts:
+  Table S2 has 50/50 numeric cells identical to `figures/numbers.csv` (programmatic cell-by-cell
+  check: 5 rows x 10 numeric columns, 0 mismatches); Table S1 has 24 numeric cells matching
+  `data/2026-12-08-synthesis/log.md` and `experiment-steps.md`; Table S3 has 23 numeric values
+  matching `data/2026-12-12-dls/log.md`; the main text carries 42 distinct measured/derived
+  result values (5 A350, 5 PL peak positions, 5 FWHM, 5 PL peak intensities, 5 peak/A350
+  proxies, 5 derived folds/spreads 11.7 / 6.3 / 14.8 / 4.6 / 5.0, 3 Z-average diameters, 3 PdI,
+  4 DLS peak size/% values, 2 cell positions), each traced to `figures/numbers.csv` or the DLS
+  log; the synthesis, instrument-setting and process numbers trace to the three logs and
+  `experiment-steps.md` (computed folds re-checked: 235.26/20.16 = 11.7, 831.6/131.5 = 6.3,
+  104.3-89.5 = 14.8 nm, 235.26/51.15 = 4.6, 438.93-433.93 = 5.0 nm, 1427/1000 = 1.4 and
+  2261/1000 = 2.3 um). These were verified by the fresh-agent reviewers on #220 (`0dabcc27`,
+  regenerated `numbers.csv` and spot-checked raw exports), #222 (`b50cf9e0`, checked every
+  number against `numbers.csv`, the three logs and `experiment-steps.md`), #223 (`04691019`,
+  Table S2 cell-by-cell against `numbers.csv` plus S1/S3/settings), #226 (`8142ec9c`, confirmed
+  no number changed and multipliers match `experiment-steps.md`), #227 (`6379638a`, re-traced
+  S1/S3 values and units), and #228 (`303658f5`, verified the committed PDFs are the compile
+  of the base sources); #219 (`1f6c73d3`) verified the data copies/logs and #224 (`76bdc3ac`)
+  audited the 11 references. This final read re-ran the Table S2 check (50/50) and the
+  arithmetic folds above.
+- Internal review record for #35 (not a teammate read; recorded as answered in writing):
+  - Fresh-agent reviews on the PRs this session, each at its head sha with verdict:
+    #218 `d2b1107b` PASS (after block at `6423a53a`); #219 `1f6c73d3` PASS (after block at
+    `43d25ba9`); #220 `0dabcc27` PASS; #221 `cae8f071` PASS; #222 `b50cf9e0` PASS (after block
+    at `b0c25633`); #223 `04691019` PASS; #224 `76bdc3ac` PASS (pass at `33a39f67`,
+    blocked at `4fb220f0` on VERIFICATION ordering, passed again at `76bdc3ac`);
+    #226 `8142ec9c` PASS; #227 `6379638a` PASS; #228 `303658f5` PASS.
+  - Claims check: recorded above (every number traced to `figures/numbers.csv` and the logs;
+    counts and reviewers named).
+  - Human teammate cold read: NOT recorded. No human teammate read has been recorded for this
+    paper; the cold read required by #35 is outstanding and is not claimed here. The only reads
+    on record are the fresh-agent reviews above and the automated/agent page reads.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` at the finishing tree before
+  committing -> rc 0:
+
+```
+placeholders  ok    0 open
+abstract      ok    48 words (limit 50)
+citations     ok    11 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    8 sections
+tables        ok    no generated tables yet
+
+all checks passed; verify the page count from the compiled PDF (VERIFICATION.md).
+```
+
+- Proves: all 7 printed pages (3 main + 4 SI) were looked at at 100% (with zooms on the
+  title block, footers, figures and tables) and contain no defect: figures legible with units
+  and readable ticks, captions and tables unclipped, references 1-11 complete, no body
+  placeholder text, nothing overlapping or cut at the margins; page counts and sha256s match
+  the frozen build from `141ab9728b6011e84ff761f7adb7a58bb3800f7e`; the gate passes; and the
+  internal-review record names each fresh-agent verdict and states that the human cold read is
+  not recorded.
+- Not verified: no human teammate cold read exists (outstanding, #35 stays open); the 3-page
+  and 4-page counts are the local TeX Live 2026 build, not an Overleaf build (no Overleaf
+  account, #125); PDF Title/Author metadata is empty; the PDFs were not rebuilt in this pass
+  because no source changed.
+
 ## 2026-12-25 - freeze: gate at the base commit, compile main and SI, record the PDFs (#34, #11, #13)
 
 - Base commit: `141ab9728b6011e84ff761f7adb7a58bb3800f7e` on `mo/p1-build` (also `main` at the time
