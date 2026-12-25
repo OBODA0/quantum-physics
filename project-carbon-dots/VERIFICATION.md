@@ -2,6 +2,59 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-25 - reference audit pass: 11 citations checked against sources, audit rows and bib fields corrected (#32)
+
+- Commit: `0a2c61178b167a2ca36209d498129025fb903888` on `mo/p1-refaudit` (the commit carrying
+  `literature/AUDIT.md` and `paper/references.bib`; this finishing commit adds only this entry and
+  deletes `claims/mo-p1-refaudit.md`). `paper/main.tex` sha256
+  `d786bf97594d6c4e906be9808fb89565face486f22e4d8fbf3012dd10d80d85a` (unchanged).
+- What changed: `literature/AUDIT.md` re-checked every DOI on 2026-12-25 (all 11 `doi.org` 302 to
+  the publisher; Crossref metadata for all 11; publisher pages 403 for ACS/AIP/Wiley/RSC, 503 for
+  Springer, 200 for Elsevier/MDPI). `he2018lemon` and `montefilho2019lemon` are now marked full text
+  read with their committed files (`literature/pdfs/lemon/he2018_Material-and-Optical-Propert.txt` and
+  `.../montefilho2019_Synthesis-of-highly-fluoresc.txt`); the other nine stay abstract-only and say
+  so. Each row's `supports` names the paper section and what the sentence relies on. `nazar2024coffee`
+  row records that DLS 10.12 nm and QY 6.01 % are in the abstract but are not quoted in main.tex;
+  the `ren2020citric` sentence matches the abstract. `references.bib`: added article-number `pages`
+  from Crossref/OpenAlex for `he2018lemon` (175), `ding2020surface` (231101) and `vandam2017single`
+  (1702098), and the missing `number = {9}` for `feryforgues1999quantum`. Year, journal, volume,
+  pages, DOI, title and author list matched Crossref for all 11 entries; no other field changed.
+- Citation sentences checked: 11 keys / 13 `\cite` sites in `paper/main.tex`. No key is cited
+  without a bib entry and no bib entry is uncited (11 cited keys = 11 entries). Full-text rows
+  (`he2018lemon`, `montefilho2019lemon`) match their sentences, including the 6 min / 1450 W / 40 mL
+  optimum and 24 h 1 kDa dialysis. Two limits reported for the author, main.tex not edited:
+  `feryforgues1999quantum` is cited for "standards and matched absorbances in the dilute limit" and
+  sits beside the 0.05 inner-filter limit, none of which is in its abstract (its abstract only
+  describes a general relative-QY procedure and pitfalls; no full text is committed); and
+  `gu2019tailoring` is N-doped graphene and graphitic carbon nitride quantum dots, not carbon dots,
+  though its abstract supports excitation-dependent emission.
+- Ran, in `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode main.tex` (pass 1, rc 0);
+  `bibtex main` (rc 0, no missing-pages warning and no error); `pdflatex -interaction=nonstopmode
+  main.tex` (pass 2, rc 0); `pdflatex -interaction=nonstopmode main.tex` (pass 3, rc 0); no undefined
+  citation or reference in pass 3 (0 matching warnings).
+- Output tail, pass 3: `Output written on main.pdf (3 pages, 1164563 bytes).` and
+  `Transcript written on main.log.`; `pdfinfo main.pdf | grep Pages` -> `Pages:           3`.
+- `pdftotext main.pdf - | tail -120` read: "Notes and references" lists 11 entries numbered 1-11;
+  refs 2, 3 and 8 now print article numbers 231101, 175 and 1702098 instead of the `year` placeholder
+  the missing-pages warning produced.
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> rc 0:
+
+```
+placeholders  ok    0 open
+abstract      ok    48 words (limit 50)
+citations     ok    11 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    8 sections
+tables        ok    no generated tables yet
+
+all checks passed; verify the page count from the compiled PDF (VERIFICATION.md).
+```
+
+- Not verified: nine of the eleven sources were read at abstract level only (no full text committed
+  in `literature/pdfs/`); publisher landing pages were not read behind the 403/503 bot walls; the
+  feryforgues and gu2019 sentence limits above wait on the author; the 3-page count is the local
+  TeX Live 2026 build, not an Overleaf build; `main.pdf` is not committed.
+
 ## 2026-12-25 - finalise figures and tables (#29)
 
 - Commit: `4096e9145bc3fa3ea033e34eb60216d75f399527` (the commit carrying
