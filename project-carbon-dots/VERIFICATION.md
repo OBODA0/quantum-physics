@@ -2,6 +2,70 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-25 - the paper sections drafted in the RSC template (#27)
+
+- Commit: `7eaaab90dcd3fd1c6b800ee3951237292c0f6876` (the last text commit on `mo/p1-draft`;
+  this finishing commit adds only this entry and deletes `claims/mo-p1-draft.md`).
+  `paper/main.tex` sha256 `14f4eca9cb69c86a5279d054f7b6cb92705cd979da979cadf56e7958c15e56d0`.
+  The preamble is the template's verbatim except two documented touches: the no-op abstract
+  environment below, and the `\rule[-{\figrulesep}]`/`\rule[{\figrulesep}]` braces removed in the three
+  `\topfigrule`/`\botfigrule`/`\dblfigrule` definitions, which the template carried and which
+  `calc.sty` on TeX Live 2026 rejects (`! Package calc Error: \figrulesep invalid at this point`),
+  aborting every compile until removed; no geometry, font, spacing or package was changed.
+- Ran, in `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode main.tex` (pass 1, rc 0);
+  `bibtex main` (rc 2, three `pages is a missing field` notices for `ding2020surface`,
+  `he2018lemon`, `vandam2017single` - the `.bbl` carries all 11 references and the `pages` field is
+  absent in the bib, unchanged); `pdflatex -interaction=nonstopmode main.tex` (pass 2, rc 0);
+  `pdflatex -interaction=nonstopmode main.tex` (pass 3, rc 0); no undefined citation or reference in
+  pass 3.
+- Output tail, pass 3: `Output written on main.pdf (3 pages, 1163299 bytes).` and
+  `Transcript written on main.log.`
+- `pdfinfo main.pdf | grep Pages` -> `Pages:           3` (letter, 1163299 bytes).
+- Ran: `python3 project-carbon-dots/tools/check_paper.py` -> rc 0:
+
+```
+placeholders  ok    0 open
+abstract      ok    48 words (limit 50)
+citations     ok    11 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    8 sections
+tables        ok    no generated tables yet
+
+all checks passed; verify the page count from the compiled PDF (VERIFICATION.md).
+```
+
+- Abstract environment choice: the RSC template's title block puts the abstract in a `tabular` cell
+  as plain text, so the gate's `\begin{abstract}...\end{abstract}` regex finds nothing. The
+  template's preamble loads `article` at 9 pt with two columns, so LaTeX's built-in `abstract`
+  environment already exists; the preamble adds `\renewenvironment{abstract}{}{}` (an empty
+  environment) after the packages and before `\begin{document}`, and the abstract text inside the
+  tabular cell is wrapped in `\begin{abstract}...\end{abstract}`. The visual layout is the template's
+  (no heading, same cell, same font); the gate counts 48 words.
+- Figures: `paper/fig2_pl.png` (sha256 `21522e1f...8bbe`) and `paper/fig3_pl_vs_time.png` (sha256
+  `89df2c30...7e37e`) are byte-identical copies of the committed `figures/` PNGs; `fig1_uvvis.png`
+  and `fig4_dls.png` are moved to the supporting information (#31) and are cited in the text as ESI
+  Fig. S1 and S2. Captions carry the units, settings and `n = 1, no error bars`.
+- Keys cited (all 11, each for what `literature/AUDIT.md` supports): `cui2021carbon` (framing),
+  `ding2020surface` (surface states dominate), `he2018lemon` (lemon precursor, oxygen surface
+  groups), `montefilho2019lemon` (microwave lemon/onion route, 23.6 %, 6.15 nm, dialysis),
+  `nazar2024coffee` (microwave 5-10 min, 455 nm), `ren2020citric` (time/temperature/solvent control
+  properties), `gurel2026fluorophores` (molecular fluorophores alongside particles),
+  `vandam2017single`, `gu2019tailoring` and `dhenadhayalan2016states` (excitation-dependent emission /
+  distinct emissive states), `feryforgues1999quantum` (relative QY
+  method with standards). No new bib entry, `references.bib` unchanged.
+- Numbers: every value in the text is from `figures/numbers.csv` (commit 11bfcc8) or
+  `data/2026-12-12-dls/log.md`; derived folds computed: 235.26/20.16 = 11.67, 831.6/131.5 = 6.32,
+  104.3 - 89.5 = 14.8 nm, 235.26/51.15 = 4.60, peak spread 438.93 - 433.93 = 5.0 nm.
+- Proves: the four required sections plus the abstract exist in the RSC template, compile to a
+  3-page PDF with all 11 audited references resolved, the gate passes, and the abstract is 48 words.
+- Not verified: no human review of the draft prose or of the compiled pages yet (only an automated
+  read of the rendered pages); the 3-page count is this local TeX Live build, not an Overleaf build
+  (no Overleaf URL exists yet); the 20-30 s bracket on the drying time `t_d` inherited from the
+  synthesis log is stated in the text but the on-times are operator reports, not stopwatch traces;
+  `main.pdf` is not committed (the build step #13 records it per the template PR precedent).
+- Claim: `claims/mo-p1-draft.md` did not name `VERIFICATION.md`; it was added after review and the
+  claim is deleted in the same commit.
+
 ## 2026-12-25 - figures from the committed data and numbers (#12)
 
 - Commit: `eec9c47a6262fee4d028905a7b2d3a349bfd0373` (the commit carrying `figures/make_figures.py`
