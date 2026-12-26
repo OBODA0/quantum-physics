@@ -119,7 +119,7 @@
 \includegraphics{head_foot/DOI} & \noindent\LARGE{\textbf{Effect of microwave heating time and ammonia addition on crude carbon dots synthesised from lemon and onion juices$^\dag$}} \\
 \vspace{0.3cm} & \vspace{0.3cm} \\
 
- & \noindent\large{Mert Solmaz,\textit{$^{a}$} and Mohamed Oboda\textit{$^{a}$}} \\
+ & \noindent\large{Mert Solmaz\textit{$^{a}$} and Mohamed Oboda\textit{$^{a}$}} \\
 
 \includegraphics{head_foot/dates} & \begin{abstract}Crude carbon dots were synthesised from lemon and onion juices in an 800~W microwave (56--122~s), with an ammonia-free control (93~s). Ammonia raised absorbance-corrected photoluminescence efficiency sixfold at 93~s, whereas doped emission peaks stayed within 432--438~nm and paper filtration left micron-scale DLS aggregates.\end{abstract} \\
 
@@ -161,6 +161,14 @@ To match the 3.33~M \ce{NH3} concentration of the 40~mL reference recipe (on a w
 Control C0 replaced ammonia with water (1.100~mL juice mix and 0.900~mL water).
 
 Heating used an Ar\c{c}elik MD~820 microwave (1200~W draw, 800~W output, 2450~MHz).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/fig1_uvvis_pl.png}
+  \caption{(a) Measured UV-Vis absorbance spectra (300--700~nm) of the five crude dispersions; the dotted line marks $\lambda_{\mathrm{ex}} = 350$~nm. (b) Measured PL emission spectra ($\lambda_{\mathrm{ex}} = 350$~nm) under identical settings. Sample A is labelled \texttt{a96} in the raw exports.}
+  \label{fig:uvvis_pl}
+\end{figure*}
+
 Boiling tests with 100~mL water showed only 57\% delivery at 320~W and 67--78\% at 800~W, so heating times were calibrated to the measured drying endpoint $t_{\mathrm{d}}$ rather than nominal wattage.\cite{montefilho2019lemon}
 Two preliminary 12.00~mL runs at 320~W in household soda-lime glasses fractured from thermal shock during dry charring (ESI,\dag\ Fig.~S1 and Table~S1).
 All reported samples were therefore heated one at a time in uncapped 4~mL teaching-lab glass vials at 800~W in 10~s on / 10~s off bursts with the door closed.
@@ -186,20 +194,6 @@ All five crude dispersions absorb strongly below 350~nm with a smooth tail into 
 Samples C (93~s, $A_{350} = 0.283$) and A (\texttt{a96}, $A_{350} = 0.224$) show a shoulder near 307--335~nm, characteristic of $n \to \pi^*$ transitions of \ce{C=O} and \ce{C=N} groups in citric-acid carbon dots.\cite{he2018lemon,montefilho2019lemon,ding2020surface}
 Sample D (122~s) has the lowest absorbance ($A_{350} = 0.095$), consistent with insoluble over-carbonization reducing dispersible chromophores.
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.95\textwidth]{../figures/fig1_uvvis_pl.png}
-  \caption{(a) Measured UV-Vis absorbance spectra (300--700~nm) of the five crude dispersions; the dotted line marks $\lambda_{\mathrm{ex}} = 350$~nm. (b) Measured PL emission spectra ($\lambda_{\mathrm{ex}} = 350$~nm) under identical settings. Sample A is labelled \texttt{a96} in the raw exports.}
-  \label{fig:uvvis_pl}
-\end{figure*}
-
-Under 350~nm excitation, all samples emit a broad blue band at 432.0--441.1~nm (2.87--2.81~eV, Fig.~\ref{fig:uvvis_pl}b), with FWHM 89--92~nm for doped samples and 103~nm for C0 (Fig.~S2).
-The matched pair C0 vs.\ C at 93~s isolates ammonia addition directly: ammonia raises raw peak PL 11.2-fold (21.1 to 237.2~a.u.) and integrated area 9.8-fold (2410 to 23\,506~a.u.).
-Normalising by $1 - 10^{-A_{350}}$ yields an inferred relative PL efficiency 6.06 times C0 (5.29 times using $I_{\mathrm{int}}/A_{350}$), confirming strong radiative enhancement from nitrogen doping.\cite{gu2019tailoring,montefilho2019lemon}
-Because $A_{350}$ exceeds 0.1 in C (0.283), primary and secondary inner-filter attenuation ($10^{(A_{350}+A_{\mathrm{em}})/2} = 1.55$ for C vs.\ 1.27 for C0) depresses raw emission; applying this correction raises C's inferred efficiency to 7.42 times C0 and separates it clearly above A (6.67 times C0, Table~S3).
-In CIE~1931 chromaticity space, all four doped samples lock onto deep blue at $(0.161\text{--}0.163, 0.118\text{--}0.124)$, whereas C0 shifts toward cyan-white at $(0.177, 0.165)$ due to its broader 103~nm bandwidth.
-Because the dispersion is crude and undialysed without a dye standard, these relative efficiencies are not comparable to the 23.6\% dialysed quantum yield of Monte-Filho et al.\cite{montefilho2019lemon}
-
 \begin{table*}[t]
   \centering
   \small
@@ -210,6 +204,20 @@ Because the dispersion is crude and undialysed without a dye standard, these rel
   {\footnotesize $^a$Exported as \texttt{a96} in raw files (planned on-time 56~s). $^b$Inferred $I_{\mathrm{int}}/(1 - 10^{-A_{350}})$ normalised to C0 (1.00).}
 \end{table*}
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/fig2_trends_dls.png}
+  \caption{(a) Inferred relative PL efficiency (left, normalised to C0) and measured PL peak $\lambda_{\mathrm{em}}$ (right) vs.\ microwave on-time under raw exported labels. (b) Measured DLS cumulant $Z$-average, PdI, and intensity Peak~1 ($\pm$ SD) for paper-filtered B, C, and D.}
+  \label{fig:trends_dls}
+\end{figure*}
+
+Under 350~nm excitation, all samples emit a broad blue band at 432.0--441.1~nm (2.87--2.81~eV, Fig.~\ref{fig:uvvis_pl}b), with FWHM 89--92~nm for doped samples and 103~nm for C0 (Fig.~S2).
+The matched pair C0 vs.\ C at 93~s isolates ammonia addition directly: ammonia raises raw peak PL 11.2-fold (21.1 to 237.2~a.u.) and integrated area 9.8-fold (2410 to 23\,506~a.u.).
+Normalising by $1 - 10^{-A_{350}}$ yields an inferred relative PL efficiency 6.06 times C0 (5.29 times using $I_{\mathrm{int}}/A_{350}$), confirming strong radiative enhancement from nitrogen doping.\cite{gu2019tailoring,montefilho2019lemon}
+Because $A_{350}$ exceeds 0.1 in C (0.283), primary and secondary inner-filter attenuation ($10^{(A_{350}+A_{\mathrm{em}})/2} = 1.55$ for C vs.\ 1.27 for C0) depresses raw emission; applying this correction raises C's inferred efficiency to 7.42 times C0 and separates it clearly above A (6.67 times C0, Table~S3).
+In CIE~1931 chromaticity space, all four doped samples lock onto deep blue at $(0.161\text{--}0.163, 0.118\text{--}0.124)$, whereas C0 shifts toward cyan-white at $(0.177, 0.165)$ due to its broader 103~nm bandwidth.
+Because the dispersion is crude and undialysed without a dye standard, these relative efficiencies are not comparable to the 23.6\% dialysed quantum yield of Monte-Filho et al.\cite{montefilho2019lemon}
+
 \subsection{Heating time and label ambiguity}
 Under the exported labels, inferred relative PL efficiency is non-monotonic (Fig.~\ref{fig:trends_dls}a): 6.03$\times$ at 56~s (\texttt{a96}), 2.82$\times$ at 75~s (B), 6.06$\times$ at 93~s (C), and 3.34$\times$ at 122~s (D).
 The drop at 122~s reflects over-carbonization, where extended dry charring degrades emissive groups into non-radiative domains.\cite{ren2020citric}
@@ -217,13 +225,6 @@ The dip at 75~s relative to 56~s admits two plausible explanations.
 First, the vials or handwritten paper labels for A (56~s) and B (75~s) may have been swapped during transfer or measurement, consistent with the \texttt{a96} filename transcription; under a swap, raw peak PL forms a unimodal curve (67.6, 199.0, 237.2, and 51.6~a.u.) peaking at the 3.12\,$t_{\mathrm{d}}$ target (93~s, ESI,\dag\ Section~S4).
 Second, if no swap occurred, single-batch ($n = 1$) variability from uneven microwave coupling in 2.00~mL loads, partial \ce{NH3} volatilization between runs, or differing filter holdup could depress B relative to A.
 Without an independent vial audit or replicates, we keep the raw labels and treat the 56--75~s ordering as unverified; the 93~s maximum and 122~s decline hold either way.
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.95\textwidth]{../figures/fig2_trends_dls.png}
-  \caption{(a) Inferred relative PL efficiency (left, normalised to C0) and measured PL peak $\lambda_{\mathrm{em}}$ (right) vs.\ microwave on-time under raw exported labels. (b) Measured DLS cumulant $Z$-average, PdI, and intensity Peak~1 ($\pm$ SD) for paper-filtered B, C, and D.}
-  \label{fig:trends_dls}
-\end{figure*}
 
 \subsection{DLS sizing and isolation limits}
 DLS on B, C, and D gives micron-scale cumulant $Z$-average diameters of 2261~nm (PdI 0.645), 1892~nm (PdI 0.137), and 1427~nm (PdI 0.112), respectively (Fig.~\ref{fig:trends_dls}b; Table~S2, Fig.~S3), all carrying a \emph{Refer to quality report} warning.
