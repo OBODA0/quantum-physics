@@ -18,12 +18,14 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 - Wrote `project-carbon-dots/paper/main.tex` (RSC two-column template, <= 50-word abstract, 11/11
   audited references cited) and `project-carbon-dots/paper/si.tex` (Supporting Information).
 - Ran: `python project-carbon-dots/tools/check_paper.py` -> all 6 checks passed (0 open
-  placeholders, abstract <= 50 words, 11/11 citations resolve, 11/11 bib entries audited, 4/4
+  placeholders, abstract 47 words, 11/11 citations resolve, 11/11 bib entries audited, 4/4
   required sections + references, all generated tables name existing sources).
-- Not verified: compiled PDF page count (no local LaTeX toolchain installed; must compile
-  `paper/main.tex` and `paper/si.tex` on Overleaf, verify main article <= 3 pages, and download
-  the compiled PDFs into `project-carbon-dots/paper/`). Also unverified: whether vials A and B were
-  swapped prior to UV-Vis/PL measurement (reported transparently under raw exported labels).
+- Compiled `paper/main.tex` on Overleaf (pdfLaTeX + BibTeX) -> `paper/main.pdf`, **3 pages**
+  (567,755 bytes), 11/11 references rendered with Crossref-verified article numbers; visually
+  inspected pages 1–3 (Table 1 footnote centered below table, all figures crisp, zero overflow).
+- Not verified: `paper/si.pdf` (Supporting Information Overleaf compile pending); whether vials A
+  and B were swapped prior to UV-Vis/PL measurement (reported transparently under raw exported
+  labels).
 
 ## 2026-12-09 04:30 - scope: one commit edited `route-1` outside the claim it held
 
