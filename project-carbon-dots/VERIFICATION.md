@@ -2,6 +2,26 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-26 22:55 - main.pdf and si.pdf rebuilt on full TeX Live (Type 1 fonts)
+
+- Rebuilt `project-carbon-dots/paper/main.tex` (`pdflatex` x2, `bibtex main`, `pdflatex` x2) and
+  `si.tex` (`pdflatex` x2) on the full TeX Live 2026 (Arch) install instead of TinyTeX.
+  Reason: the TinyTeX build had fallen back to **Type 3 bitmap fonts** for the sans face
+  (`droidsans`: title, author line, abstract, all section headings), which render soft when zoomed
+  and lose the `ff`/`fi`/`fl` ligatures in the text layer (pdftotext returned "Eect", "eciency",
+  "ltration"). On full TeX Live the same package loads its Type 1 SFSS fonts.
+- Checked: `pdffonts main.pdf` -> all Type 1 / CID TrueType (SFSS1440, SFSS1000, SFSS0900,
+  SFSS1200, SFSS0800, CharterBT, NimbusRomNo9L, SFTT0800/SFTT0900, CM, ArialMT, MyriadPro), no
+  Type 3; `pdffonts si.pdf` -> all Type 1 CM. `pdftotext main.pdf` now returns "Effect of microwave",
+  "efficiency", "filtration" intact. `pdfinfo`: main **3 pages** (612 x 792 pt), si **4 pages** (A4).
+- Gate: `python3 project-carbon-dots/tools/check_paper.py` -> all 6 checks passed (0 open
+  placeholders, abstract 47 words, 11/11 citations, 11/11 bib entries, 5/4 sections, tables name
+  existing sources).
+- sha256: `main.pdf` `b7cc70e71e4a82fea5a3e207a773a17bddb07fb69bc1bd318b9721ffefd14061` (1608623 B);
+  `si.pdf` `e1647b24c50b84163b81dc180d008221cb30198e96632ceb3607215534500d17` (2884756 B).
+- Page 1 rendered and inspected after rebuild: header/logo/title/abstract/columns unchanged and
+  sharp.
+- Not verified: visual read of pages 2-3 and of si.pdf after this rebuild (only page 1 checked).
 ## 2026-12-26 - raw data ingested, figures/tables generated, RSC paper and SI drafted
 
 - Added raw instrument exports under `project-carbon-dots/data/`:
