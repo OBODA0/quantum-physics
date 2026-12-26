@@ -210,13 +210,12 @@ Because $A_{350}$ exceeds 0.1 in C (0.283), primary and secondary inner-filter a
 In CIE~1931 chromaticity space, all four doped samples lock onto deep blue at $(0.161\text{--}0.163, 0.118\text{--}0.124)$, whereas C0 shifts toward cyan-white at $(0.177, 0.165)$ due to its broader 103~nm bandwidth.
 Because the dispersion is crude and undialysed without a dye standard, these relative efficiencies are not comparable to the 23.6\% dialysed quantum yield of Monte-Filho et al.\cite{montefilho2019lemon}
 
-\subsection{Heating time and label ambiguity}
+\subsection{Heating time and sample-tracking limits}
 Under the exported labels, inferred relative PL efficiency is non-monotonic (Fig.~\ref{fig:trends_dls}a): 6.03$\times$ at 56~s (\texttt{a96}), 2.82$\times$ at 75~s (B), 6.06$\times$ at 93~s (C), and 3.34$\times$ at 122~s (D).
 The drop at 122~s reflects over-carbonization, where extended dry charring degrades emissive groups into non-radiative domains.\cite{ren2020citric}
-The dip at 75~s relative to 56~s admits two plausible explanations.
-First, the vials or handwritten paper labels for A (56~s) and B (75~s) may have been swapped, consistent with the \texttt{a96} filename; under a swap, raw peak PL forms a unimodal curve (67.6, 199.0, 237.2, and 51.6~a.u.) peaking at 93~s (ESI,\dag\ Section~S4).
-Second, if no swap occurred, single-batch ($n = 1$) variability from uneven microwave coupling, partial \ce{NH3} loss, or filter holdup could depress B.
-Without an independent audit or replicates, we keep raw labels and treat the 56--75~s ordering as unverified; the 93~s peak and 122~s decline hold either way.
+The lower efficiency at 75~s relative to 56~s can arise from single-batch ($n = 1$) experimental variability, including non-uniform microwave coupling in 2.00~mL loads, partial \ce{NH3} volatilization between runs, or differing paper-filter holdup.
+As an additional provenance limitation, the 56~s file was exported as \texttt{a96}, so an unrecorded label or vial exchange between A and B cannot be excluded without replicates or a chain-of-custody audit (ESI,\dag\ Section~S4).
+We therefore retain the raw labels and treat the 56--75~s ordering as unverified; the 93~s maximum and 122~s decline hold regardless.
 
 \subsection{DLS sizing and isolation limits}
 DLS on B, C, and D gives micron-scale cumulant $Z$-average diameters of 2261~nm (PdI 0.645), 1892~nm (PdI 0.137), and 1427~nm (PdI 0.112), respectively (Fig.~\ref{fig:trends_dls}b; Table~S2, Fig.~S3), all carrying a \emph{Refer to quality report} warning.
@@ -235,7 +234,7 @@ Because these dispersions were neither dialysed nor scanned across multiple exci
 \section{Conclusions}
 Crude blue-emitting carbon dots were synthesised from lemon juice, onion juice, and ammonia in an 800~W microwave (2.00~mL in 4~mL vials, 56--122~s).
 At 93~s, ammonia raised raw PL peak intensity 11.2-fold and absorbance-corrected efficiency 6.06-fold (7.42-fold IFE-corrected) over control C0.
-Over-heating to 122~s cut absorbance ($A_{350} = 0.095$) and efficiency (3.34$\times$), while the 56--75~s ordering remains unverified (\texttt{a96} label and suspected A/B swap).
+Over-heating to 122~s cut absorbance ($A_{350} = 0.095$) and efficiency (3.34$\times$), while the 56--75~s ordering remains unverified due to $n = 1$ variability and the \texttt{a96} sample-tracking discrepancy.
 DLS measured micron-scale aggregates (1427--2261~nm), proving paper filtration alone cannot isolate nanometre dots.
 Weak wavelength shift, broad Urbach tails, and strong ammonia gain support nitrogen-related surface states or molecular fluorophores over size confinement, pending dialysis and multi-excitation PL.
 
