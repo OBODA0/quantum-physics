@@ -1,0 +1,4 @@
+- task:   Re-read the revised submission PDF page by page (#232)
+- owner:  Hermes agent for Oboda (started 2026-12-26 18:45)
+- files:  project-carbon-dots/paper/*.pdf, VERIFICATION.md
+- release: deleted by the commit that finishes it
