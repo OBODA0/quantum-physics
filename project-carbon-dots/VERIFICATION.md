@@ -18,14 +18,16 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 - Wrote `project-carbon-dots/paper/main.tex` (RSC two-column template, <= 50-word abstract, 11/11
   audited references cited) and `project-carbon-dots/paper/si.tex` (Supporting Information).
 - Ran: `python project-carbon-dots/tools/check_paper.py` -> all 6 checks passed (0 open
-  placeholders, abstract 47 words, 11/11 citations resolve, 11/11 bib entries audited, 4/4
+  placeholders, abstract 47 words, 11/11 citations resolve, 11/11 bib entries audited, 5/4
   required sections + references, all generated tables name existing sources).
-- Compiled `paper/main.tex` on Overleaf (pdfLaTeX + BibTeX) -> `paper/main.pdf`, **3 pages**
-  (567,755 bytes), 11/11 references rendered with Crossref-verified article numbers; visually
-  inspected pages 1–3 (Table 1 footnote centered below table, all figures crisp, zero overflow).
-- Not verified: `paper/si.pdf` (Supporting Information Overleaf compile pending); whether vials A
-  and B were swapped prior to UV-Vis/PL measurement (reported transparently under raw exported
-  labels).
+- Compiled `paper/main.tex` and `paper/si.tex` locally with TinyTeX (TeX Live 2026, `pdflatex` +
+  `bibtex`, official RSC Journals template with `head_foot/*.pdf` assets):
+  - `paper/main.pdf`: **3 pages** (`1–3`), 11/11 RSC references with Crossref-verified article
+    numbers; visually inspected pages 1–3 (Table 1 footnote centered, all figures crisp, balanced
+    columns, zero overflow).
+  - `paper/si.pdf`: **4 pages**, all 4 SI figures and 3 SI tables compiled cleanly.
+- Not verified: whether vials A and B were swapped prior to UV-Vis/PL measurement (reported
+  transparently under raw exported labels in both main article and SI Section S4).
 
 ## 2026-12-09 04:30 - scope: one commit edited `route-1` outside the claim it held
 
