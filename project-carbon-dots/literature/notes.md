@@ -6,21 +6,31 @@ bibliography entries are `paper/references.bib`.
 ## He et al. (2018), lemon juice carbon quantum dots by hydrothermal reaction
 - DOI: 10.1186/s11671-018-2581-7
 - Found with: OpenAlex, "microwave synthesis of carbon dots from lemon juice"
-- Reports: lemon juice, hydrothermal, average size 3.1 nm, blue-green emission, crystalline; the
-  fluorescence is attributed mainly to oxygen-containing groups on the surface and edge.
-- Does not report: a microwave route, a parameter series, or quantum yield.
-- Used for: lemon as a documented precursor, and the surface-state reading of the emission.
+- Reports: lemon juice (80 mL, pulp-free) with ethanol (60 mL), hydrothermal 120 C for 3 h;
+  washed with dichloromethane 2-3 times and centrifuged at 10000 rpm 15 min; average size 3.1 nm
+  (range 2.0-4.5 nm, TEM), crystalline; UV-Vis absorption maximum 283 nm; blue-green emission,
+  excitation-dependent, emission maximum 482 nm at 410 nm excitation, shifting from 430 to 530 nm
+  as excitation runs from 330 to 490 nm; fluorescence quantum yield 16.7 % at 410 nm excitation
+  against quinine sulfate; the fluorescence is attributed mainly to oxygen-containing groups on the
+  surface and edge.
+- Does not report: a microwave route, a time series across a parameter, or an ammonia-free control.
+- Used for: lemon as a documented precursor, the surface-state reading of the emission, and the
+  full-text lemon-juice size, absorption, emission and yield comparison in SI Table S4.
 
 ## Monte-Filho et al. (2019), lemon and onion juice carbon dots, one-step microwave
 - DOI: 10.1016/j.jpha.2019.02.003
 - Found with: OpenAlex, "microwave synthesis of carbon dots from lemon juice"
-- Reports: one-step microwave-assisted carbonization of lemon and onion juice; quantum yield 23.6 %;
-  size 4.23-8.22 nm, mean 6.15 nm; UV-Vis, PL, FTIR, XRD, TEM; FRET to riboflavin; a quantum-yield
-  optimum at a microwave radiation time of 6 min (1450 W, 40 mL; Fig. 2B).
+- Reports: one-step microwave-assisted carbonization of lemon and onion juice (20.0 mL lemon and
+  2.0 mL onion with 25 % (v/v) ammonium hydroxide, 1450 W, 6 min, 40 mL); quantum yield 23.6 %;
+  size 4.23-8.22 nm, mean 6.15 nm (TEM); UV-Vis absorption maximum 340 nm (shoulder at 280 nm);
+  excitation-dependent emission, most intense at 425 nm under 340 nm excitation, with 440 nm
+  recorded at 380 nm excitation in the riboflavin assay; UV-Vis, PL, FTIR, XRD, TEM; FRET to
+  riboflavin; centrifugation 6000 rpm 30 min and 24 h dialysis (1 kDa); a quantum-yield optimum at
+  a microwave radiation time of 6 min (1450 W, 40 mL; Fig. 2B).
 - Does not report: emission spectra, peak position or band width across the radiation-time series,
   and no ammonia-free control.
-- Used for: the microwave route is feasible on a household precursor, and the size and yield to
-  expect.
+- Used for: the microwave route is feasible on a household precursor, and the size, yield and
+  emission position to expect.
 
 ## Gu et al. (2019), emission from N-doped graphene and carbon nitride quantum dots
 - DOI: 10.1039/c9nr05422g

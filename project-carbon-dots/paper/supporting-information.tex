@@ -6,6 +6,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{caption}
+\usepackage{float}
 \usepackage{microtype}
 \usepackage[english]{babel}
 
@@ -228,6 +229,54 @@ A--D, the log contains no observational evidence that charring increased from A 
 5.0~mL of water reported for C0 cannot fit in a 4~mL tube; that figure belongs to the
 12~mL large-vessel work-up and is unresolved for C0, so the volume actually added to C0
 was not confirmed.
+
+\section{Literature comparison}
+
+Table~S4 places the present synthesis and emission band beside the sources discussed in the article.
+
+% source: project-carbon-dots/literature/notes.md; project-carbon-dots/literature/AUDIT.md; project-carbon-dots/literature/pdfs/lemon/montefilho2019_Synthesis-of-highly-fluoresc.txt; project-carbon-dots/literature/pdfs/lemon/he2018_Material-and-Optical-Propert.txt
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Literature comparison. Precursor, heating, additives, purification, size and optical
+values are as stated in the committed notes and audit (\texttt{literature/notes.md},
+\texttt{literature/AUDIT.md}) and, where marked by the source line, the committed full texts of
+Monte-Filho et al.\ and He et al.; Nazar et al.\ and Ren et al.\ were read at abstract level.
+n.r., not reported in the source. Emission maxima are quoted at the excitation stated.}
+\label{tab:s4}
+\begin{tabular}{@{}p{1.45cm}p{1.9cm}p{2.2cm}p{1.9cm}p{2.35cm}p{2.05cm}p{3.0cm}@{}}
+\toprule
+Study & Precursor & Heating & Additives & Purification & Size & Absorption;\newline emission, QY \\
+\midrule
+Monte-Filho 2019 & Lemon and onion juice (20:2 v/v) & Domestic microwave, 1450 W,
+6 min optimum (40 mL) & 25 \% (v/v) NH$_4$OH & Centrifuge 6000 rpm 30 min;
+dialysis 1 kDa 24 h & 6.15 nm mean (4.23--8.22 nm), TEM & Abs.\ max 340 nm; emission max
+425 nm at ex 340 nm (440 nm used at ex 380 nm); QY 23.6 \% \\
+He 2018 & Lemon juice (pulp-free) & Hydrothermal, 120 $^\circ$C, 3 h &
+Ethanol, 60 mL per 80 mL juice & CH$_2$Cl$_2$ wash 2--3$\times$; centrifuge 10000 rpm 15 min &
+3.1 nm mean (2.0--4.5 nm), TEM & Abs.\ max 283 nm; emission max 482 nm at ex 410 nm
+(430--530 nm over ex 330--490 nm); QY 16.7 \% (ex 410 nm) \\
+Nazar 2024 & Arabica coffee grounds & Microwave, 5--10 min & n.r. & n.r. & 10.12 nm (DLS) &
+Absorption n.r.; emission 455 nm at ex 365 nm; QY 6.01 \% \\
+Ren 2020 (review) & Citric acid & Temperature and time control the optics (review) &
+Solvent controls the optics (review) & n.r. & n.r. & n.r. (review) \\
+This work & Lemon and onion juice 10:1 (1.100 mL mix per 2.00 mL charge) &
+Domestic microwave 800 W, 10 s on/10 s off, 56--122 s (C0 93 s) & NH$_4$OH 30--33 \%,
+0.4025 mL; none in C0 & Paper coffee filter, settle 4 $^\circ$C 13--15 h; no centrifuge,
+0.22 $\mu$m filter or dialysis & 1.4--2.3 $\mu$m aggregates by DLS (B--D); A, C0 and dot
+size not measured & UV-Vis from 300 nm (max 300--307 nm); emission 433.9--438.9 nm at
+ex 350 nm; no absolute QY, proxy only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Where the committed sources state a peak, our 433.9--438.9 nm band at 350 nm excitation lies
+9 to 14 nm above the 425 nm emission maximum Monte-Filho et al.\ report at 340 nm excitation
+(1 to 6 nm below the 440 nm wavelength they use at 380 nm excitation), 16 to 21 nm below the
+455 nm Nazar et al.\ report at 365 nm, and inside the 430--530 nm emission range He et al.\
+report as excitation runs from 330 to 490 nm, so the agreement is in emission wavelength only,
+at different excitation wavelengths.
 
 \section{Figures and source files}
 

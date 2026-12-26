@@ -2,6 +2,139 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-26 - tighten the article: normalised-proxy lead, de-audit, SI Table S4, merged submission PDF (#230)
+
+- Branch `mo/p1-revise`, worktree `/home/oboda/Projects/quantum-physics-wt/revise`; content commit
+  `cc95b24` on top of `main` `f62f922`; review follow-up commit `4d07d60` on the same branch; this
+  closing commit adds only this entry (the claim was deleted in `1ab07b3`). Final tree:
+  `main.tex` sha256 `0a9ecf7795813534d0b3628330c66ecb27868e5579465671e90be586aa2d0ff6`,
+  `supporting-information.tex` sha256
+  `231d3248c8d36ea075f0cc3b56e6bc081ab21cb1cbf93cfbaf944236b55e79da`, `main.pdf` sha256
+  `01c88209fb98251ba53cd7620e59c2d35b4bec32635de3cc523f7c50aa8a623f` (3 pages, 1164982 bytes),
+  `supporting-information.pdf` sha256
+  `17fdc2459d60210b52b806021827d31f71f8ad151162d7895d5c7db7e9455454` (5 pages, 448042 bytes),
+  `submission.pdf` sha256
+  `ab078bea7bfe133185ab02752bb9387802cbf5c89ac9c93b15d73f032a0462f7` (8 pages).
+- Review follow-up (`4d07d60`, addressing `REVIEW: block 1ab07b3` on PR #231): (a) `literature/notes.md`
+  He 2018 corrected against the committed full text — Reports now carries hydrothermal 120 C 3 h,
+  ethanol/dichloromethane work-up and 10000 rpm 15 min, 3.1 nm mean (2.0-4.5 nm), abs max 283 nm,
+  emission max 482 nm at ex 410 nm (430-530 nm over ex 330-490 nm) and QY 16.7 % at ex 410 nm
+  (quinine sulfate); "Does not report" now says no microwave route, no time series, no ammonia-free
+  control; Monte-Filho notes likewise record the 340 nm abs max, 425 nm at ex 340 nm and 440 nm at
+  ex 380 nm facts; (b) `literature/AUDIT.md` `he2018lemon` row `supports` extended to cover those
+  full-text values the way the gate parses it (row format unchanged; `key in audit` still holds);
+  (c) SI Table S4 Ren 2020 optical cell changed from "Review; emission origin discussed; no primary
+  spectra or QY" (an inference) to `n.r. (review)`; (d) `main.tex` Mechanism sentence now reads "at
+  the same 93 s, power and volume, ammonium hydroxide raises the peak/A350 proxy 6.3-fold (831.6
+  against 131.5; raw peak 11.7-fold, with A350 0.2829 against 0.1534) and narrows the band by
+  14.8 nm." Numbers unchanged. Rebuilt and re-recorded: main 3 pages, SI 5 pages, submission 8
+  pages; gate re-run rc 0 with the same output; `pdfinfo submission.pdf` Pages 8; no undefined
+  citation/reference in `main.log`; no overfull box in the SI log.
+- What changed in the article (`project-carbon-dots/paper/main.tex`, sha256 before the follow-up
+  `f465a1ac14f6dc568f15dc945704d2fdf5ca725f1102ce3f779af740a67c0e95`):
+  1. Abstract now 46 words (gate: `abstract ok 46 words (limit 50)`), leads with the proxy:
+     "Carbon dots were made from lemon and onion juice and ammonium hydroxide in a domestic
+     microwave. At matched 93 s on-time ammonia raised the photoluminescence peak/A350 proxy
+     6.3-fold, 131.5 to 831.6, while the peak stayed at 433.9-438.9 nm. This reads as surface-state
+     emission, not size tuning." Before: "…At matched 93 s on-time ammonia raised the
+     photoluminescence peak intensity 11.7-fold, from 20.16 to 235.26 a.u., while the peak stayed at
+     433.9-438.9 nm…" The raw pair is dropped from the abstract (does not fit the 50-word limit beside
+     the A350 values).
+  2. Results `Effect of ammonia and on-time.` leads with the matched-pair proxy (C 831.6 vs C0
+     131.5, 6.3-fold) and quotes the raw 235.26 vs 20.16 a.u. (11.7-fold) beside A350 0.2829 vs
+     0.1534 with the one-sentence caveat that the 1.84-fold absorbance difference makes the raw ratio
+     partly absorbance and the proxy the matched comparison. No number deleted; proxy and raw series
+     each listed non-monotone (A 880.7, B 426.9, C 831.6, D 541.3; raw 197.46, 66.47, 235.26, 51.15).
+  3. Conclusions: "at the matched 93 s the peak/A350 proxy (831.6 against 131.5) rises 6.3-fold and
+     the band narrows from 104.3 to 89.5 nm; on raw peaks, whose absorbances differ, the rise is
+     11.7-fold." Falsification sentence kept unchanged.
+  4. Experimental `Synthesis.`: removed both audit parentheticals ("(recorded for A to D; the 5.0 mL
+     reported for C0 cannot fit a 4 mL tube and is unresolved)" and "the log does not record the
+     transfer tool, the settle time or the recovered volume") and replaced with the final sentence
+     "Per-tube volumes, the transfer tool and the settle time were not recorded." Kept "about 3.0 mL
+     of ultra-pure water", "13 to 15 h at 4 C" as the written procedure, and the no-centrifuge /
+     no-filter / dialysis-skipped deviation sentence. The removed details stay in SI §5
+     (`Synthesis record and deviations`): verified there — `Not recorded.` lists transfer tool,
+     settle time and recovery volumes and states the 5.0 mL C0 figure cannot fit a 4 mL tube and is
+     unresolved, and `Deviations.` repeats the transfer tool/settle time/recovered volume sentence.
+  5. Size paragraph: added "With one run per sample, a size change cannot be separated from settling
+     during the measurement." No number added.
+- SI (`project-carbon-dots/paper/supporting-information.tex`, sha256
+  `eecb6d324bf0d0154fb23101b7293c1d412b4b20f8fca33b049a28204be44351`): new section
+  `6 Literature comparison` after §5 and before `Figures and source files`, with Table S4 and a
+  `% source:` line naming `literature/notes.md`, `literature/AUDIT.md` and the two committed full
+  texts. `\usepackage{float}` and `[H]` placement added so the table and its agreement sentence stay
+  together on one page (the SI has no page limit; the new page count is 5).
+  Table S4 rows and sources: Monte-Filho 2019 (lemon+onion 20:2 v/v, 1450 W domestic microwave 6 min
+  optimum 40 mL, 25 % v/v NH4OH, 6000 rpm 30 min + 1 kDa dialysis 24 h, mean 6.15 nm 4.23-8.22 nm
+  TEM, abs max 340 nm, emission max 425 nm at ex 340 nm, 440 nm used at ex 380 nm, QY 23.6 % — all
+  from notes.md/AUDIT.md and the committed full text); He 2018 (lemon juice, hydrothermal 120 C 3 h,
+  ethanol 60 mL per 80 mL juice, CH2Cl2 wash 2-3x + 10000 rpm 15 min, 3.1 nm mean 2.0-4.5 nm TEM,
+  abs max 283 nm, emission max 482 nm at ex 410 nm, 430-530 nm over ex 330-490 nm, QY 16.7 % at ex
+  410 nm — notes.md/AUDIT.md and the committed full text; notes.md's earlier "no QY reported" line is
+  overridden by the committed full text); Nazar 2024 (Arabica coffee grounds, microwave 5-10 min,
+  additives/purification n.r., DLS 10.12 nm, emission 455 nm at ex 365 nm, QY 6.01 %, absorption n.r.
+  — notes.md/AUDIT.md, abstract level); Ren 2020 review (citric acid, temperature/time/solvent
+  control the optics, n.r. elsewhere — notes.md/AUDIT.md, abstract level); This work (lemon+onion
+  10:1, 800 W domestic microwave 10 s bursts 56-122 s, NH4OH 30-33 %, paper filter + 4 C settle
+  13-15 h, no centrifuge/0.22 um filter/dialysis, DLS 1.4-2.3 um aggregates B-D with A/C0 not
+  measured, UV-Vis from 300 nm max 300-307 nm, emission 433.9-438.9 nm at ex 350 nm, no absolute QY,
+  proxy only — figures/numbers.csv and main.tex). `n.r.` cells are defined in the caption. The
+  sentence after the table quantifies agreement only from stated peaks: our 433.9-438.9 nm band is
+  9-14 nm above Monte-Filho's 425 nm maximum at 340 nm excitation (1-6 nm below the 440 nm they use
+  at 380 nm), 16-21 nm below Nazar's 455 nm at 365 nm, and inside He's 430-530 nm range over ex
+  330-490 nm; agreement is in wavelength only, at different excitation wavelengths. Differences
+  computed: 433.9-425 = 8.9, 438.9-425 = 13.9, 440-438.9 = 1.1, 440-433.9 = 6.1, 455-438.9 = 16.1,
+  455-433.9 = 21.1, 430 <= 433.9 <= 438.9 <= 530.
+- New script `project-carbon-dots/tools/build_submission.py` (stdlib only; sha256
+  `61ac0d76229106bcb1fc6b4676876b13695081a498bb3b73a191cf20f690914b`): checks both inputs exist,
+  reports `pdfinfo` page counts, merges article-then-SI with `/usr/sbin/pdfunite` (qpdf
+  `--empty --pages` fallback), verifies the output page count equals the sum, prints the output
+  page count and sha256, exits non-zero on a missing input or tool failure.
+- Ran (worktree root), main build in `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode
+  main.tex` (pass 1, rc 0); `bibtex main` (rc 0, `rsc 2016/08/22 v3.1f`); `pdflatex
+  -interaction=nonstopmode main.tex` (pass 2, rc 0); pass 3 (rc 0), no undefined citation or
+  reference; final pass output `Output written on main.pdf (3 pages, 1164982 bytes).`,
+  `Transcript written on main.log.`; `pdfinfo main.pdf` -> `Pages: 3`. Main article: **3 pages**
+  (limit 3); sha256 `01c88209fb98251ba53cd7620e59c2d35b4bec32635de3cc523f7c50aa8a623f`.
+- Ran, SI: `pdflatex -interaction=nonstopmode supporting-information.tex` twice (rc 0 both),
+  final pass output `Output written on supporting-information.pdf (5 pages, 448042 bytes).`,
+  `Transcript written on supporting-information.log.`, no overfull box and no undefined reference;
+  `pdfinfo supporting-information.pdf` -> `Pages: 5`. SI: **5 pages** (no page limit);
+  sha256 `17fdc2459d60210b52b806021827d31f71f8ad151162d7895d5c7db7e9455454`. Build byproducts
+  removed; only the PDFs added under `paper/`.
+- Ran: `python3 project-carbon-dots/tools/build_submission.py` -> rc 0, printed `main.pdf: 3 pages`,
+  `supporting-information.pdf: 5 pages`, `submission.pdf: 8 pages`, sha256
+  `ab078bea7bfe133185ab02752bb9387802cbf5c89ac9c93b15d73f032a0462f7`; `pdfinfo
+  paper/submission.pdf` -> `Pages: 8`, `Page size: 612 x 792 pts (letter)`; `pdftotext -f 1 -l 1`
+  contains the title "Ammonia-derived carbon dots from lemon and onion juice: microwave on-time and
+  the role of ammonia" and the new abstract; `pdftotext -f 4 -l 4` opens `Supporting information`;
+  p.8 carries Table S4. Submission: **8 pages** (3 + 5).
+- Page images read with vision (`pdftoppm -r 130`, scratch `rev230`): main p.2/p.3 and SI p.4/p.5 —
+  new Results sentence fits the column, Conclusions intact with 11 references, Table S4 clean inside
+  the margins with the caption, agreement sentence and §7 on SI p.5, no clipping or overlap. Two
+  drafts earlier in this pass are superseded: 4-page SI without `[H]` split Table S4 from its
+  caption; an interim sentence said "within 6 nm of 440 nm" and was corrected to "1 to 6 nm below".
+- Gate, from the worktree root at the content tree (`python3 project-carbon-dots/tools/check_paper.py`)
+  -> rc 0:
+
+```
+placeholders  ok    0 open
+abstract      ok    46 words (limit 50)
+citations     ok    11 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    8 sections
+tables        ok    no generated tables yet
+
+all checks passed; verify the page count from the compiled PDF (VERIFICATION.md).
+```
+
+- Not verified: 8 pages is the local TeX Live 2026 `pdfunite` merge (no Overleaf build, #125); the
+  merged PDF has not been submitted or read by a human; the SI table cites notes.md/AUDIT.md facts
+  for Nazar and Ren at abstract level only (no full text committed for either); the gate does not
+  check the new script or page count. `build_submission.py` exits 1 on a missing input (code path
+  checked by reading; the missing-input branch was not executed against a real deletion).
+
 ## 2026-12-25 - page-by-page final read of the printed PDFs and internal-review record (#28, #35)
 
 - Scope: visual read of all 7 pages of the frozen PDFs in `project-carbon-dots/paper/`:

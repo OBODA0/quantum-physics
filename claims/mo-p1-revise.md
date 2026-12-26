@@ -1,4 +1,0 @@
-- task:   Tighten the article and merge the submission PDF (#230)
-- owner:  Hermes agent for Oboda (started 2026-12-26 18:20)
-- files:  project-carbon-dots/paper/main.tex, supporting-information.tex, tools/build_submission.py, paper/submission.pdf, VERIFICATION.md
-- release: deleted by the commit that finishes it
