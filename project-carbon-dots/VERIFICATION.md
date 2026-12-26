@@ -5,9 +5,32 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 ## 2026-12-26 - tighten the article: normalised-proxy lead, de-audit, SI Table S4, merged submission PDF (#230)
 
 - Branch `mo/p1-revise`, worktree `/home/oboda/Projects/quantum-physics-wt/revise`; content commit
-  `cc95b24` on top of `main` `f62f922`. This finishing commit adds only this entry and deletes
-  `claims/mo-p1-revise.md`.
-- What changed in the article (`project-carbon-dots/paper/main.tex`, sha256
+  `cc95b24` on top of `main` `f62f922`; review follow-up commit `4d07d60` on the same branch; this
+  closing commit adds only this entry (the claim was deleted in `1ab07b3`). Final tree:
+  `main.tex` sha256 `0a9ecf7795813534d0b3628330c66ecb27868e5579465671e90be586aa2d0ff6`,
+  `supporting-information.tex` sha256
+  `231d3248c8d36ea075f0cc3b56e6bc081ab21cb1cbf93cfbaf944236b55e79da`, `main.pdf` sha256
+  `01c88209fb98251ba53cd7620e59c2d35b4bec32635de3cc523f7c50aa8a623f` (3 pages, 1164982 bytes),
+  `supporting-information.pdf` sha256
+  `17fdc2459d60210b52b806021827d31f71f8ad151162d7895d5c7db7e9455454` (5 pages, 448042 bytes),
+  `submission.pdf` sha256
+  `ab078bea7bfe133185ab02752bb9387802cbf5c89ac9c93b15d73f032a0462f7` (8 pages).
+- Review follow-up (`4d07d60`, addressing `REVIEW: block 1ab07b3` on PR #231): (a) `literature/notes.md`
+  He 2018 corrected against the committed full text — Reports now carries hydrothermal 120 C 3 h,
+  ethanol/dichloromethane work-up and 10000 rpm 15 min, 3.1 nm mean (2.0-4.5 nm), abs max 283 nm,
+  emission max 482 nm at ex 410 nm (430-530 nm over ex 330-490 nm) and QY 16.7 % at ex 410 nm
+  (quinine sulfate); "Does not report" now says no microwave route, no time series, no ammonia-free
+  control; Monte-Filho notes likewise record the 340 nm abs max, 425 nm at ex 340 nm and 440 nm at
+  ex 380 nm facts; (b) `literature/AUDIT.md` `he2018lemon` row `supports` extended to cover those
+  full-text values the way the gate parses it (row format unchanged; `key in audit` still holds);
+  (c) SI Table S4 Ren 2020 optical cell changed from "Review; emission origin discussed; no primary
+  spectra or QY" (an inference) to `n.r. (review)`; (d) `main.tex` Mechanism sentence now reads "at
+  the same 93 s, power and volume, ammonium hydroxide raises the peak/A350 proxy 6.3-fold (831.6
+  against 131.5; raw peak 11.7-fold, with A350 0.2829 against 0.1534) and narrows the band by
+  14.8 nm." Numbers unchanged. Rebuilt and re-recorded: main 3 pages, SI 5 pages, submission 8
+  pages; gate re-run rc 0 with the same output; `pdfinfo submission.pdf` Pages 8; no undefined
+  citation/reference in `main.log`; no overfull box in the SI log.
+- What changed in the article (`project-carbon-dots/paper/main.tex`, sha256 before the follow-up
   `f465a1ac14f6dc568f15dc945704d2fdf5ca725f1102ce3f779af740a67c0e95`):
   1. Abstract now 46 words (gate: `abstract ok 46 words (limit 50)`), leads with the proxy:
      "Carbon dots were made from lemon and onion juice and ammonium hydroxide in a domestic
@@ -71,18 +94,18 @@ What was run, what it proves, what is not verified. One entry per close-out, new
 - Ran (worktree root), main build in `project-carbon-dots/paper/`: `pdflatex -interaction=nonstopmode
   main.tex` (pass 1, rc 0); `bibtex main` (rc 0, `rsc 2016/08/22 v3.1f`); `pdflatex
   -interaction=nonstopmode main.tex` (pass 2, rc 0); pass 3 (rc 0), no undefined citation or
-  reference; pass 3 output `Output written on main.pdf (3 pages, 1164944 bytes).`,
+  reference; final pass output `Output written on main.pdf (3 pages, 1164982 bytes).`,
   `Transcript written on main.log.`; `pdfinfo main.pdf` -> `Pages: 3`. Main article: **3 pages**
-  (limit 3); sha256 `c188cf23b2d119cb61acfc8539f1405a352ef78a092d989ff1874cdcca64b2ea`.
+  (limit 3); sha256 `01c88209fb98251ba53cd7620e59c2d35b4bec32635de3cc523f7c50aa8a623f`.
 - Ran, SI: `pdflatex -interaction=nonstopmode supporting-information.tex` twice (rc 0 both),
-  pass 2 output `Output written on supporting-information.pdf (5 pages, 448101 bytes).`,
+  final pass output `Output written on supporting-information.pdf (5 pages, 448042 bytes).`,
   `Transcript written on supporting-information.log.`, no overfull box and no undefined reference;
   `pdfinfo supporting-information.pdf` -> `Pages: 5`. SI: **5 pages** (no page limit);
-  sha256 `8e2af29049ea81b88c280126b24fcdb0f7f577dfe27addb497763c1e89bbd7de`. Build byproducts
+  sha256 `17fdc2459d60210b52b806021827d31f71f8ad151162d7895d5c7db7e9455454`. Build byproducts
   removed; only the PDFs added under `paper/`.
 - Ran: `python3 project-carbon-dots/tools/build_submission.py` -> rc 0, printed `main.pdf: 3 pages`,
   `supporting-information.pdf: 5 pages`, `submission.pdf: 8 pages`, sha256
-  `505a7298c550bb63898840ebed5674ce47de4c03b8a8e1560f94e3b52a71e762`; `pdfinfo
+  `ab078bea7bfe133185ab02752bb9387802cbf5c89ac9c93b15d73f032a0462f7`; `pdfinfo
   paper/submission.pdf` -> `Pages: 8`, `Page size: 612 x 792 pts (letter)`; `pdftotext -f 1 -l 1`
   contains the title "Ammonia-derived carbon dots from lemon and onion juice: microwave on-time and
   the role of ammonia" and the new abstract; `pdftotext -f 4 -l 4` opens `Supporting information`;
