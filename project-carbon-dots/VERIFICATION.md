@@ -2,6 +2,120 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-26 - page-by-page read of the revised submission PDF (#232)
+
+- Branch `mo/p1-reread`, worktree `/home/oboda/Projects/quantum-physics-wt/reread`, base `main`
+  `f72d175`; no source changed and no PDF rebuilt in this pass. The committed PDFs are
+  byte-identical to the #230 record: `paper/main.tex` sha256
+  `0a9ecf7795813534d0b3628330c66ecb27868e5579465671e90be586aa2d0ff6`,
+  `paper/supporting-information.tex` sha256
+  `231d3248c8d36ea075f0cc3b56e6bc081ab21cb1cbf93cfbaf944236b55e79da`, `paper/main.pdf` sha256
+  `01c88209fb98251ba53cd7620e59c2d35b4bec32635de3cc523f7c50aa8a623f` (3 pages),
+  `paper/supporting-information.pdf` sha256
+  `17fdc2459d60210b52b806021827d31f71f8ad151162d7895d5c7db7e9455454` (5 pages),
+  `paper/submission.pdf` sha256
+  `ab078bea7bfe133185ab02752bb9387802cbf5c89ac9c93b15d73f032a0462f7` (8 pages). The finishing
+  commit adds only this entry and deletes `claims/mo-p1-reread.md`.
+- Ran: `mkdir -p /home/oboda/.hermes/cache/scratch/reread && pdftoppm -r 150 -png
+  project-carbon-dots/paper/submission.pdf /home/oboda/.hermes/cache/scratch/reread/page` -> 8 PNGs
+  (`page-1..8`); every page read at 100% with `vision_analyze`, plus 300 dpi crops of the p.1 title
+  block and abstract, the p.1 footer, Figs 1-2 and captions, Table S2, Fig. S1 caption, Table S3,
+  Fig. S2 caption, Table S4 and the agreement sentence below it. `pdfinfo`: `main.pdf` 3 pages
+  (612 x 792 pts, letter), `supporting-information.pdf` 5 pages (595.276 x 841.89 pts, A4),
+  `submission.pdf` 8 pages (612 x 792 pts, letter); `sha256sum` of all five files matches the #230
+  entry. `pdftotext` checks: abstract 46 words; body token count for `TODO`, `FILL`, `MEASURE`, `⟨`,
+  `??` all 0; p.1 carries `Per-tube volumes, the transfer tool and the settle time were not
+  recorded.` and no `unresolved` or `5.0 mL` audit parenthetical in Experimental; p.2 carries
+  `With one run per sample, a size change cannot be separated from settling during the
+  measurement.`; p.3 `Notes and references` lists entries 1-11.
+- Page-by-page findings (defects: none; every page clean):
+  - Submission p.1 (article p.1): template header `Journal Name` / `ARTICLE TYPE`, title
+    "Ammonia-derived carbon dots from lemon and onion juice: microwave on-time and the role of
+    ammonia", authors "Mohamed Oboda and Mert Solmaz", affiliation footnote intact; abstract 46
+    words, readable in one block, leads "At matched 93 s on-time ammonia raised the
+    photoluminescence peak/A350 proxy 6.3-fold, 131.5 to 831.6, while the peak stayed at
+    433.9-438.9 nm. This reads as surface-state emission, not size tuning."; `1 Introduction` and
+    `2 Experimental` with run-in `Synthesis.` and `Characterisation.`; Experimental ends the
+    synthesis paragraph with "Per-tube volumes, the transfer tool and the settle time were not
+    recorded." and has no leftover audit parentheticals; columns and footer clear, footer reads
+    `Journal Name, [year], [vol.], 1–3 | 1` at 300 dpi (the page-range `3` sits in a hyperref box).
+  - Submission p.2 (article p.2): Fig. 1 (PL emission spectra C0/A/B/C/D, axes `Wavelength (nm)`
+    400-700 and `PL intensity (a.u.)` 0-200, legends inside the plot) and Fig. 2 (PL peak
+    intensity vs microwave on-time, axes 56/75/93/122 s and 0-250, C0 open square) sit at the top
+    of the two columns, both captions complete and unclipped at 300 dpi; `3 Results and
+    discussion` with `Absorption.`, `Emission.`, `Effect of ammonia and on-time.`, `Size.`,
+    `Mechanism.`, `Quantum yield.`; the Size paragraph carries the one-run/settling sentence;
+    footer `2 | Journal Name, [year], [vol.], 1–3`.
+  - Submission p.3 (article p.3): `Conclusions`, `Data availability` (wide `\texttt` path spacing
+    stays inside the column), `Conflicts of interest`, `Acknowledgements`, `Notes and references`
+    1-11 all present and unclipped (entry 11 ends `1999, 76, 1260.`); footer `Journal Name,
+    [year], [vol.], 1–3 | 3`; article ends on p.3, lower half blank.
+  - Submission p.4 (SI p.1): opens `Supporting information` with the matching title, authors and
+    department; `1 Samples and synthesis charges` with Table S1 (5 rows x 6 columns) and `2 UV-Vis
+    absorption and photoluminescence` with Table S2 (5 rows x 11 columns), both complete inside the
+    margins and legible at 300 dpi; page number `1` centred at the bottom.
+  - Submission p.5 (SI p.2): Fig. S1 (UV-Vis 300-800 nm, `Absorbance` 0.00-0.40, legend C0/A/B/C/D)
+    with complete caption below; `3 Dynamic light scattering` with Table S3 (3 rows x 7 columns)
+    inside the margins and legible at 300 dpi; `4 Instrument settings` starts; page number `2`.
+  - Submission p.6 (SI p.3): Fig. S2 (Z-average 0-2500 nm vs on-time 75/93/122 s, PdI labels
+    0.645/0.137/0.112, `DLS, n = 1 per sample`) with complete caption; `Photoluminescence.` and
+    `DLS.` continuations; `5 Synthesis record and deviations` with `Microwave and heating.` and
+    `Failed 12.00 mL runs.`; ends "Both charges were"; page number `3`.
+  - Submission p.7 (SI p.4): opens with `discarded.`; `Drying time and on-times.`, `Deviations.`,
+    `Not recorded.`; `6 Literature comparison` heading and its one-sentence intro; lower half blank
+    because Table S4 is kept together on p.8; page number `4`.
+  - Submission p.8 (SI p.5): Table S4 caption, all 7 columns and 5 rows inside the margins and
+    legible at 300 dpi (`Study`, `Precursor`, `Heating`, `Additives`, `Purification`, `Size`,
+    `Absorption; emission, QY`; rows Monte-Filho 2019, He 2018, Nazar 2024, Ren 2020 (review),
+    This work); agreement sentence below complete; `7 Figures and source files` ends complete;
+    page number `5`.
+- Accepted observations (cosmetic, not defects, same reasons as the #28 and #230 entries):
+  - The RSC template's supplied header/footer artwork prints `Journal Name`, `ARTICLE TYPE`,
+    `Cite this: DOI: 00.0000/xxxxxxxxxx`, `Received Date`/`Accepted Date` and `Journal Name,
+    [year], [vol.]`; body placeholder count is 0 by the gate and there is no journal/DOI for a
+    course submission.
+  - `hyperref` boxes around citation numbers and the page-range `3` in `1–3` (template default).
+  - Author line has no superscript `a` while the affiliation footnote carries `a` (unchanged from
+    the supplied template).
+  - Main is US letter and SI is A4 (template defaults); the merged `submission.pdf` therefore
+    holds letter pages 1-3 and A4 pages 4-8 (pdfinfo reports the first page's 612 x 792 pts); the
+    `pdfunite` merge of the two committed PDFs is intended and both sizes print inside their
+    margins.
+  - Fig. 1, Fig. 2 and Fig. S1 legends print `NH3` without a subscript; Fig. 2's `C0` label sits
+    inside the frame near the bottom axis; both legible.
+  - SI p.4 opens with the single-word continuation `discarded.` and leaves its lower half blank
+    because Table S4 uses `[H]` to stay with its agreement sentence on p.5; layout choice made in
+    #230, no content lost.
+  - Table S4's 7 narrow columns hyphenate/wrap words (`Domestic mi-/crowave`, `dial-/ysis`) and
+    leave wide gaps in short cells; every cell is inside the margins and legible at 300 dpi, no
+    overlap and no clipped glyphs.
+  - `Data availability` justified lines have wide word spacing around the long `\texttt` paths;
+    text stays within the column.
+  - PDF metadata Title/Author empty (not set by either source); does not affect printing.
+- Gate, from the worktree root at the content tree (`python3 project-carbon-dots/tools/check_paper.py`)
+  -> rc 0:
+
+```
+placeholders  ok    0 open
+abstract      ok    46 words (limit 50)
+citations     ok    11 cited keys resolve
+bib entries   ok    11 entries with doi/url and audit row
+sections      ok    8 sections
+tables        ok    no generated tables yet
+
+all checks passed; verify the page count from the compiled PDF (VERIFICATION.md).
+```
+
+- Proves: all 8 pages of the revised submission PDF (3 article + 5 SI) were looked at at 100% with
+  crops on the title block, footers, figures and all four tables, and contain no defect: new
+  abstract readable and correct, Experimental de-audited, Size one-run/settling sentence present,
+  Tables S1-S4 and Figs S1-S2 inside margins and legible, page breaks correct (article ends p.3,
+  SI opens p.4), footers/page numbers present, no placeholder tokens, nothing overlapping or cut
+  at the margins; page counts 3 / 5 / 8 and all sha256s match the #230 record; the gate passes.
+- Not verified: no human teammate cold read in this pass and no Overleaf build (same local TeX
+  Live merge recorded in #230; no Overleaf account, #125); PDFs were not rebuilt because no
+  source changed; the gate cannot check page count.
+
 ## 2026-12-26 - tighten the article: normalised-proxy lead, de-audit, SI Table S4, merged submission PDF (#230)
 
 - Branch `mo/p1-revise`, worktree `/home/oboda/Projects/quantum-physics-wt/revise`; content commit
