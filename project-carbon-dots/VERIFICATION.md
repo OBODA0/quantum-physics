@@ -2,6 +2,29 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-26 - raw data ingested, figures/tables generated, RSC paper and SI drafted
+
+- Added raw instrument exports under `project-carbon-dots/data/`:
+  - `2026-12-10-uvvis/` (5 GENESYS 10S UV-Vis CSVs + `log.md`)
+  - `2026-12-10-pl/` (Cary Eclipse `mert.csv`, `mert.FBSW` + `log.md`)
+  - `2026-12-12-dls/` (9 Malvern Zetasizer PDFs for B75, C93, D122 + `log.md`)
+  - `2026-12-08-synthesis/photos/` (7 key synthesis workflow photographs)
+- Ran: `python project-carbon-dots/figures/make_all_figures.py` -> generated `fig1_uvvis_pl.png`,
+  `fig2_trends_dls.png`, `figS1_synthesis_photos.png`, `figS2_normalized_pl.png`,
+  `figS3_dls_reports.png`, `computed_metrics.json`, `paper/tables/optical_dls_summary.tex`, and
+  `paper/tables/dls_full_table.tex`. Visually inspected `fig1_uvvis_pl.png`, `fig2_trends_dls.png`,
+  `figS1_synthesis_photos.png`, and `figS3_dls_reports.png` at 300 dpi (fixed minor legend overlap
+  on Fig. 2a and top crop on Fig. S1f).
+- Wrote `project-carbon-dots/paper/main.tex` (RSC two-column template, <= 50-word abstract, 11/11
+  audited references cited) and `project-carbon-dots/paper/si.tex` (Supporting Information).
+- Ran: `python project-carbon-dots/tools/check_paper.py` -> all 6 checks passed (0 open
+  placeholders, abstract <= 50 words, 11/11 citations resolve, 11/11 bib entries audited, 4/4
+  required sections + references, all generated tables name existing sources).
+- Not verified: compiled PDF page count (no local LaTeX toolchain installed; must compile
+  `paper/main.tex` and `paper/si.tex` on Overleaf, verify main article <= 3 pages, and download
+  the compiled PDFs into `project-carbon-dots/paper/`). Also unverified: whether vials A and B were
+  swapped prior to UV-Vis/PL measurement (reported transparently under raw exported labels).
+
 ## 2026-12-09 04:30 - scope: one commit edited `route-1` outside the claim it held
 
 - Commit: `083c64b5`, 2026-12-08 22:21, "Design of record: 12.00 mL at 320 W, five samples, C0 as the

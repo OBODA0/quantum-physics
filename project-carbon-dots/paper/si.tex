@@ -1,0 +1,123 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% EE4005 Nano- and Micro-Scale System Design (Fall 2026) — Project I
+% Supporting Information (no page limit)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[version=3]{mhchem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\title{\textbf{Supporting Information}\\[6pt]
+\large Effect of microwave heating time and ammonia addition on crude carbon dots synthesised from lemon and onion juices}
+\author{Mert Solmaz (2311011039) and Mohamed Oboda (2111011090)\\
+\small Department of Electrical and Electronics Engineering, Abdullah G\"{u}l University, Kayseri, T\"{u}rkiye}
+\date{EE4005 Nano- and Micro-Scale System Design, Fall 2026}
+
+\begin{document}
+\maketitle
+
+\section{Synthesis design evolution and photographic record}
+The synthesis procedure evolved across two laboratory-to-household scaling steps recorded in the project verification ledger (\texttt{VERIFICATION.md}) and session log (\texttt{data/2026-12-08-synthesis/log.md}).
+Before synthesis, two boiling tests were performed on the Ar\c{c}elik MD~820 domestic microwave (1200~W electrical draw, 800~W rated output, 2450~MHz) using 100~mL water loads: 3~min at 320~W produced vapour without a rolling boil ($\sim$0.18~kW delivered, 57\% of dial), whereas 800~W reached a rolling boil at 1~min~10~s ($\sim$0.54--0.63~kW delivered, 67--78\% of dial).
+
+Two preliminary 12.00~mL runs at 320~W in household soda-lime glass vessels fractured during dry charring (first fracture at 11~min~50~s of a planned 12~min run, roughly 8~min after the measured drying time $t_{\mathrm{d}} = 230$~s; second fracture time not recorded).
+To avoid thermal shock and match the five 4~mL glass vials supplied by the teaching assistant, the charge was scaled to 2.00~mL at 800~W in 10~s on / 10~s off bursts (Table~\ref{tab:evolution}).
+Figure~\ref{fig:photos} documents the filtration, vessel fracture, ventilated microwave setup, dispersed product, and five handed-over vials.
+
+\begin{table}[h]
+  \centering
+  \small
+  \caption{Summary of synthesis iterations, oven calibration, and recorded deviations.}
+  \label{tab:evolution}
+  \begin{tabular}{@{}p{2.7cm}p{2.8cm}p{3.0cm}p{5.5cm}@{}}
+    \toprule
+    Stage & Charge / Vessel & Heating protocol & Outcome / recorded status \\
+    \midrule
+    Reference (Monte-Filho 2019) & 40~mL (20:2:8:10 lemon:onion:water:25\% \ce{NH3}) & 1450~W, 6~min continuous & 6.15~nm (TEM), 23.6\% QY after 6000~rpm centrifugation and 24~h 1~kDa dialysis. \\
+    Preliminary home run (failed) & 12.00~mL (no \ce{NH3}) in household soda-lime glass & 320~W continuous ($t_{\mathrm{d}} = 230$~s) & Fractured at 11:50; replacement heavy glass also fractured. Samples discarded. \\
+    Control C0 (run of record) & 2.00~mL (1.100~mL juice + 0.900~mL water), 4~mL TA vial & 800~W, 10~s on / 10~s off; 93~s total ($t_{\mathrm{d}} = 30$~s, bracket 20--30~s) & Vial survived intact (63~s dry-hot). Paper-filtered, stored at 4~$^\circ$C. \\
+    Doped series A--D (run of record) & 2.00~mL (1.100~mL juice + 0.4975~mL water + 0.4025~mL 30--33\% \ce{NH3}), 4~mL TA vials & 800~W, 10~s on / 10~s off; 56, 75, 93, 122~s & All four vials survived. Deviations: run order A--B--C--D; $t_{\mathrm{d}}$ not re-observed in sunlight; $\sim$3.0~mL water added; bottle assay not read; bulk vs.\ per-tube charging unrecorded. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/figS1_synthesis_photos.png}
+  \caption{Photographic record of the household synthesis workflow: (a) paper filtration of freshly pressed lemon and onion juice; (b) first soda-lime glass vessel fractured at 11~min~50~s during the 12.00~mL / 320~W run; (c) uncapped 4~mL teaching-lab vial centred on the microwave turntable; (d) ventilated balcony synthesis setup with the Ar\c{c}elik MD~820 oven; (e) amber-brown aqueous dispersion inside a 4~mL vial held to white light; (f) all five labelled vials packaged for handover to the teaching assistant.}
+  \label{fig:photos}
+\end{figure}
+
+\section{Peak-normalised PL and logarithmic UV-Vis spectra}
+Figure~\ref{fig:norm_pl}a overlays the peak-normalised PL emission spectra ($\lambda_{\mathrm{ex}} = 350$~nm) for all five samples.
+The four ammonia-doped samples share nearly identical spectral envelopes (FWHM 89.0--92.0~nm, peak 432.0--438.0~nm), whereas the ammonia-free control C0 is slightly broader (FWHM 103.5~nm) and red-shifted to 441.1~nm.
+Figure~\ref{fig:norm_pl}b plots the UV-Vis absorbance on a logarithmic scale, highlighting the smooth long-wavelength scattering and absorption tail extending past 600~nm in all five crude dispersions.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/figS2_normalized_pl.png}
+  \caption{(a) Peak-normalised PL emission spectra ($\lambda_{\mathrm{ex}} = 350$~nm) illustrating the consistent bandwidth (89--92~nm) across doped samples and slight broadening in C0 (104~nm). (b) UV-Vis absorbance spectra on a logarithmic scale showing the long-wavelength tail from 300 to 650~nm.}
+  \label{fig:norm_pl}
+\end{figure}
+
+\section{Complete DLS reports and quality assessment}
+Table~\ref{tab:dls_full} compiles all intensity-, number-, and volume-weighted peak parameters extracted from the nine Malvern Zetasizer PDF reports (\texttt{data/2026-12-12-dls/}), and Figure~\ref{fig:dls_reports} reproduces the intensity-weighted size distribution curves directly from the instrument exports.
+Every record carried a red \emph{Refer to quality report} warning.
+Sample B (75~s) showed a bimodal intensity distribution (982~nm at 84.5\% and 5457~nm at 15.5\%, PdI 0.645), whereas C (93~s) and D (122~s) showed single micron-scale modes at 1980~nm and 1558~nm, respectively.
+Because paper coffee filters retain only coarse solids and allow micrometre-scale char particulates and cellulose fibres to pass, DLS on these crude dispersions measures macroscopic suspended aggregates rather than individual nanometre-scale carbon dots.
+
+\begin{table}[h]
+  \centering
+  \scriptsize
+  \caption{Complete Malvern Zetasizer DLS parameters for paper-filtered samples B, C, and D (25.0~$^\circ$C, water dispersant, attenuator 7, duration 70~s). All three records carried a \emph{Refer to quality report} flag.}
+  \label{tab:dls_full}
+  \input{tables/dls_full_table.tex}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/figS3_dls_reports.png}
+  \caption{Malvern Zetasizer intensity-weighted hydrodynamic diameter distributions reproduced from the raw PDF reports for (a) B (75~s, records 645/646), (b) C (93~s, records 647/648), and (c) D (122~s, records 649/650).}
+  \label{fig:dls_reports}
+\end{figure}
+
+\section{Label-ambiguity sensitivity note (\texttt{a96} vs.\ \texttt{b75})}
+In both the GENESYS~10S UV-Vis exports (\texttt{mert a96.csv}, \texttt{mert b75.csv}) and the Cary Eclipse PL export (\texttt{mert.csv}), the 56~s doped sample is named \texttt{a96}.
+This is consistent with misreading a handwritten ``56'' as ``96'' on the 4~mL vial label.
+In addition, the team suspected after receiving the Canvas data files that vials A (56~s) and B (75~s) may have been interchanged during sample transfer or cuvette loading.
+Under the raw exported labels (56, 75, 93, 122~s), raw peak PL intensity follows $199.0 \to 67.6 \to 237.2 \to 51.6$~a.u., and absorbance-corrected relative PL efficiency follows $6.03\times \to 2.82\times \to 6.06\times \to 3.34\times$.
+If \texttt{a96} and \texttt{b75} were swapped, raw peak intensity would follow a unimodal bell curve ($67.6 \to 199.0 \to 237.2 \to 51.6$~a.u.) and peak emission wavelength would shift smoothly ($433.9 \to 437.0 \to 438.0 \to 432.0$~nm), peaking at the 93~s target (C).
+Because no independent laboratory audit proves a swap, the main article reports all data strictly under the exported labels and flags the 56--75~s ordering as unverified.
+
+\section{Urbach tail analysis, Jacobian energy-space PL, inner-filter correction, and CIE~1931 chromaticity}
+To extract deeper physical constraints from the measured UV-Vis and PL spectra without additional assumptions, four quantitative analyses were computed directly from the raw CSV exports by \texttt{figures/make\_all\_figures.py} (Table~\ref{tab:adv} and Fig.~\ref{fig:urbach_jac}):
+\begin{enumerate}
+  \item \textbf{Urbach absorption tail:} Fitting $\ln(A)$ against photon energy $E = hc/\lambda$ across 350--500~nm (2.48--3.54~eV) yields exponential tails with Urbach energies $E_U = 564$--852~meV ($R^2 = 0.9963$--0.9996 across all doped samples). The maximum $E_U = 852$~meV at D (122~s) quantifies increased energetic and structural disorder under over-carbonization.
+  \item \textbf{Jacobian energy-space PL:} Converting $I(\lambda)$ to energy-space spectral density via $I(E) \propto \lambda^2 I(\lambda)$ shifts peak energies by $\sim$45--75~meV (to 2.786--2.818~eV for doped samples and 2.737~eV for C0) and yields true linewidths $\Delta E_{\mathrm{FWHM}} = 0.580$--0.675~eV ($>$22\,$k_{\mathrm{B}}T$ at 300~K).
+  \item \textbf{Inner-filter effect (IFE) check:} Because $A_{350}$ reaches 0.283 in C (93~s), applying the standard cuvette-centre correction $10^{(A_{350} + A_{\mathrm{em}})/2}$ yields an inferred efficiency gain of 7.42$\times$ over C0 (vs.\ 6.06$\times$ uncorrected) and separates C (7.42$\times$) cleanly above A (6.67$\times$).
+  \item \textbf{CIE~1931 chromaticity:} Integrating the PL spectra against the CIE~1931 $2^\circ$ standard observer functions places all four doped samples tightly in deep blue at $(0.161\text{--}0.163, 0.118\text{--}0.124)$, whereas C0 lies at $(0.177, 0.165)$.
+\end{enumerate}
+
+\begin{table}[h]
+  \centering
+  \small
+  \caption{Quantitative spectroscopic parameters derived from raw UV-Vis and PL exports: Jacobian energy-space peak $E_{\mathrm{peak}}^{\mathrm{Jac}}$ and linewidth $\Delta E_{\mathrm{FWHM}}$, CIE~1931 chromaticity $(x,y)$, inner-filter factor $10^{(A_{350}+A_{\mathrm{em}})/2}$, IFE-corrected relative PL efficiency, and Urbach tail energy $E_U$ (350--500~nm).}
+  \label{tab:adv}
+  \input{tables/advanced_spectroscopy.tex}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/figS4_urbach_jacobian.png}
+  \caption{(a) Logarithmic UV-Vis absorbance $\ln(A)$ vs.\ photon energy $E$ (350--500~nm) showing exponential Urbach tails ($E_U = 564$--852~meV, $R^2 = 0.996$--0.9996 for doped samples). (b) Peak-normalised Jacobian-converted PL spectra $I(E) \propto \lambda^2 I(\lambda)$ with CIE~1931 $(x,y)$ coordinates listed in the legend.}
+  \label{fig:urbach_jac}
+\end{figure}
+
+\end{document}
