@@ -3,14 +3,12 @@
 % Royal Society of Chemistry (RSC) two-column article template
 % Ready for direct compilation on Overleaf (pdfLaTeX + BibTeX).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\documentclass[twoside,twocolumn,9pt]{article}
-\usepackage{extsizes}
+\documentclass[twoside,twocolumn,9pt]{extarticle}
 \usepackage[super,sort&compress,comma]{natbib}
 \usepackage[version=3]{mhchem}
 \usepackage[left=1.5cm, right=1.5cm, top=1.785cm, bottom=2.0cm]{geometry}
 \usepackage{balance}
 \usepackage{mathptmx}
-\usepackage{sectsty}
 \usepackage{graphicx}
 \usepackage{lastpage}
 \usepackage[format=plain,justification=justified,singlelinecheck=false,font={stretch=1.125,small,sf},labelfont=bf,labelsep=space]{caption}
@@ -21,7 +19,7 @@
 \usepackage{array}
 \usepackage{charter}
 \usepackage[T1]{fontenc}
-\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[dvipsnames]{xcolor}
 \usepackage{setspace}
 \usepackage[compact]{titlesec}
 \usepackage{hyperref}
@@ -41,29 +39,28 @@
 \fancyhead[RO]{\footnotesize\sffamily EE4005 Project I (Fall 2026) \quad|\quad \thepage--\pageref{LastPage}}
 \fancyhead[LE]{\footnotesize\sffamily \thepage--\pageref{LastPage} \quad|\quad Microwave-assisted lemon--onion carbon dots}
 
-\sectionfont{\large\sffamily\bfseries\color{rscblue}}
-\subsectionfont{\normalsize\sffamily\bfseries}
+\titleformat{\section}{\large\sffamily\bfseries\color{rscblue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries}{\thesubsection}{0.5em}{}
 \setlength{\columnsep}{0.65cm}
 
 \begin{document}
 
-\twocolumn[
+\twocolumn[{
 \begin{@twocolumnfalse}
-\noindent\rule{\textwidth}{1.5pt}\\[4pt]
-{\sffamily\footnotesize\color{rscblue}\textbf{COMMUNICATION} \hfill EE4005 Nano- and Micro-Scale System Design, Fall 2026}\\[6pt]
-{\LARGE\sffamily\bfseries Effect of microwave heating time and ammonia addition on crude carbon dots synthesised from lemon and onion juices}\\[8pt]
-{\large\sffamily Mert Solmaz$^{a}$ and Mohamed Oboda$^{a}$}\\[4pt]
-{\footnotesize\sffamily $^{a}$Department of Electrical and Electronics Engineering, Abdullah G\"{u}l University, Kayseri, T\"{u}rkiye. Student IDs: 2311011039 (M.S.), 2111011090 (M.O.).}\\[6pt]
-\noindent\rule{\textwidth}{0.5pt}\\[6pt]
+\noindent\rule{\textwidth}{1.5pt}\par\vspace{4pt}
+\noindent{\sffamily\footnotesize\color{rscblue}\textbf{COMMUNICATION} \hfill EE4005 Nano- and Micro-Scale System Design, Fall 2026}\par\vspace{6pt}
+\noindent{\LARGE\sffamily\bfseries Effect of microwave heating time and ammonia addition on crude carbon dots synthesised from lemon and onion juices\par}\vspace{8pt}
+\noindent{\large\sffamily Mert Solmaz$^{a}$ and Mohamed Oboda$^{a}$}\par\vspace{4pt}
+\noindent{\footnotesize\sffamily $^{a}$Department of Electrical and Electronics Engineering, Abdullah G\"{u}l University, Kayseri, T\"{u}rkiye. Student IDs: 2311011039 (M.S.), 2111011090 (M.O.).}\par\vspace{6pt}
+\noindent\rule{\textwidth}{0.5pt}\par\vspace{4pt}
 \begin{abstract}
 \noindent\sffamily\small
 Crude carbon dots were synthesised from lemon and onion juices in an 800~W microwave (56--122~s), with an ammonia-free control (93~s). Ammonia raised absorbance-corrected photoluminescence efficiency sixfold at 93~s, whereas doped emission peaks stayed within 432--438~nm and paper filtration left micron-scale DLS aggregates.
 \end{abstract}
 \vspace{4pt}
-\noindent\rule{\textwidth}{0.5pt}
-\vspace{8pt}
+\noindent\rule{\textwidth}{0.5pt}\par\vspace{10pt}
 \end{@twocolumnfalse}
-]
+}]
 
 \section{Introduction}
 Carbon dots are water-dispersible carbon nanomaterials prepared from low-cost biomass precursors.\cite{cui2021carbon}
