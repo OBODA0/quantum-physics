@@ -2,6 +2,28 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+
+## 2026-12-27 (follow-up) - post-audit polish after the first rebuild
+
+Found while re-reading the rebuilt PDFs against the audits:
+- Fig. S3 was 3 stacked panels at \textwidth = taller than the A4 text block: LaTeX logged
+  "Float too large for page by 105.68 pt" and the caption fell off (no "Figure S3" text in
+  si.pdf at ae6c83d). Constrained the graphic with height=0.84\textheight, keepaspectratio; the
+  caption is back and the float warning is gone.
+- Table S2 and S3 overflowed the right margin (overfull hbox 62.8 pt and 30.3 pt; words up to
+  x = 589 pt on a 595 pt page with a 533 pt text edge). Set \tabcolsep 2.2 pt / 3 pt; no overfull
+  boxes remain in si.pdf.
+- SI CIE line overflowed (36.98 pt) -> math range rewritten; \emergencystretch 1.5em added; two
+  long \texttt dataless paths in S1 allowbreaks so the overfull hbox there is gone.
+- "vial(s)" -> "tube(s)" for the 4 mL polypropylene containers in si.tex (5 places) and
+  main.tex:217 ("label or tube exchange"), keeping "glass vessel" for the preliminary 12 mL
+  runs, which were soda-lime glass.
+- main.tex: overfull 7.21 pt at line 129 unchanged (template furniture); 17 Type 1 + 1 CID
+  TrueType + 2 CID Type 0C, 0 Type 3; si.pdf all Type 1.
+- Gate: all checks passed. pdfinfo: main 3 pp (letter), si 6 pp (A4).
+- sha256: main.pdf ce38d703461af716171f66ff00232fc40a70bfd37a6ae9c529a7e05101d94010 (1611342 B);
+  si.pdf fd49dbe1a9d53f9704d033fe03a74a44b8f3644918671b18790baf433a70f07b (3117691 B).
+
 ## 2026-12-27 - audit fixes (#234-#241) applied, figures/tables regenerated, main/si rebuilt
 
 Applied the findings of the eight audit comments (#234-#241) on branch `ms/p1-carbon-dots-report`
