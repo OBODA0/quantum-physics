@@ -2,6 +2,48 @@
 
 What was run, what it proves, what is not verified. One entry per close-out, newest first.
 
+## 2026-12-27 - audit fixes (#234-#241) applied, figures/tables regenerated, main/si rebuilt
+
+Applied the findings of the eight audit comments (#234-#241) on branch `ms/p1-carbon-dots-report`
+(head base f5268e4) in one commit on a worktree:
+- Text/citation fixes in `paper/main.tex`: hyperref `hidelinks`; intro rewritten so every citation
+  supports its sentence (cui2021carbon, he2018lemon, montefilho2019lemon, gurel2026fluorophores,
+  ren2020citric, ding2020surface); 3.33 M NH3 stated as a w/w target inferred from the 25 % v/v
+  reference ammonia (which reports no molarity) and per-tube volumes marked as not recorded;
+  boiling-test sentence no longer cites Monte-Filho; preliminary runs say second power unrecorded;
+  tubes (not glass vials) named correctly; C0 5.0 mL flagged as exceeding the 4 mL tube; PL scan
+  rate 600 nm/min added; DLS cell positions and single-record (n = 1) caveats added; DLS record
+  pairs (645/646, 647/648, 649/650) disclosed; C=N removed from the n->pi* assignment;
+  "confirming" -> "consistent with"; ren2020citric no longer cited for the over-carbonization or
+  quantum-confinement claims; 93 s maximum margin over 56 s stated as 0.65 %; "cannot isolate" ->
+  "does not isolate"; CIE range fixed to <= 0.007, lambda_em spread to 6.1 nm, shift to 3.0 nm;
+  Urbach range split (doped 607-852 meV, R^2 0.9963-0.9996; C0 564 meV, R^2 0.978) with the
+  aggregate-scattering caveat; "true linewidths" -> "apparent linewidths (uncorrected detector
+  response)"; Fig. 2 caption SD definition fixed; conclusions add 0.22 um filtration.
+- `paper/si.tex`: Fig. S1(f) caption (two visible labels), C0 103 nm (was 104), section no longer
+  says "Complete" DLS report, DLS record-pair note, Table S2 caption (records 645/648/650, St Dev
+  clarification, B Peak 2 num/vol values), Urbach split in text + Fig. S4 caption, Jacobian shift
+  39-74 meV, "apparent linewidths", approximate CIE standard observer wording, Table S1 column
+  widths and "4 mL sample tubes".
+- `figures/make_all_figures.py`: "A*" -> "A" everywhere, Fig. 2a C0 lambda_em legend key added,
+  C0 annotation removed, legend "± peak-width St Dev", Fig. 1b x range to 700 nm, Fig. S3 relaid
+  as three stacked full-width panels (report text now readable at print size), docstring corrected
+  (DLS numbers are transcribed literals in DLS_DATA, not parsed from the PDFs), output list complete.
+- Copied the corrected records from `main`: `literature/notes.md`, `literature/AUDIT.md`,
+  `data/2026-12-08-synthesis/log.md` (A-D run of record) and `experiment-steps.md`.
+- Regenerated all figures/tables with `/usr/bin/python3 figures/make_all_figures.py` (rc 0);
+  regenerated tables match `computed_metrics.json`; spot checks against table values unchanged.
+- Compiled with full TeX Live 2026: main.pdf **3 pages** (612 x 792 pt; `pdflatex` x2 + `bibtex
+  main` + `pdflatex` x2), si.pdf **6 pages** (A4, `pdflatex` x2; grew from 4 because Fig. S3 is now
+  three stacked panels). Fonts: main 17 Type 1 + 1 CID TrueType (ArialMT) + 2 CID Type 0C
+  (MyriadPro header art), 0 Type 3; si all Type 1.
+- Gate: `python3 project-carbon-dots/tools/check_paper.py` -> all checks passed (abstract 47 words,
+  11 cited keys resolve, 11 bib entries with audit rows, 5 sections, tables name existing sources).
+- sha256: `main.pdf` `24350fa0bf1456bbaad41e1ad39fcd0ca8531bfeddbd3304667e7ae74475176a` (1611341 B);
+  `si.pdf` `a847f22ebf85529d86dc49fa36d21dfd3d9ee4061b08d5b6084217d93942f5a8` (3117681 B).
+- Not verified: full visual read of every page after rebuild; the DLS record-selection rationale
+  (records 645/648/650 only) is not documented anywhere beyond the exported parameter tables.
+
 ## 2026-12-26 22:55 - main.pdf and si.pdf rebuilt on full TeX Live (Type 1 fonts)
 
 - Rebuilt `project-carbon-dots/paper/main.tex` (`pdflatex` x2, `bibtex main`, `pdflatex` x2) and
@@ -10,15 +52,18 @@ What was run, what it proves, what is not verified. One entry per close-out, new
   (`droidsans`: title, author line, abstract, all section headings), which render soft when zoomed
   and lose the `ff`/`fi`/`fl` ligatures in the text layer (pdftotext returned "Eect", "eciency",
   "ltration"). On full TeX Live the same package loads its Type 1 SFSS fonts.
-- Checked: `pdffonts main.pdf` -> all Type 1 / CID TrueType (SFSS1440, SFSS1000, SFSS0900,
-  SFSS1200, SFSS0800, CharterBT, NimbusRomNo9L, SFTT0800/SFTT0900, CM, ArialMT, MyriadPro), no
-  Type 3; `pdffonts si.pdf` -> all Type 1 CM. `pdftotext main.pdf` now returns "Effect of microwave",
-  "efficiency", "filtration" intact. `pdfinfo`: main **3 pages** (612 x 792 pt), si **4 pages** (A4).
+- Checked: `pdffonts main.pdf` -> 17 Type 1 (SFSS1440, SFSS1000, SFSS0900, SFSS1200, SFSS0800,
+  CharterBT, NimbusRomNo9L, SFTT0800/SFTT0900, CM) plus 1 CID TrueType (ArialMT) and 2 CID Type 0C
+  (MyriadPro, from the header art), no Type 3; `pdffonts si.pdf` -> all Type 1 CM. `pdftotext main.pdf`
+  now returns "Effect of microwave", "efficiency", "filtration" intact. `pdfinfo`: main **3 pages**
+  (612 x 792 pt), si **4 pages** (A4).
 - Gate: `python3 project-carbon-dots/tools/check_paper.py` -> all 6 checks passed (0 open
   placeholders, abstract 47 words, 11/11 citations, 11/11 bib entries, 5/4 sections, tables name
   existing sources).
-- sha256: `main.pdf` `b7cc70e71e4a82fea5a3e207a773a17bddb07fb69bc1bd318b9721ffefd14061` (1608623 B);
+- sha256 at this build: `main.pdf` `b7cc70e71e4a82fea5a3e207a773a17bddb07fb69bc1bd318b9721ffefd14061` (1608623 B);
   `si.pdf` `e1647b24c50b84163b81dc180d008221cb30198e96632ceb3607215534500d17` (2884756 B).
+  (Both were superseded by the f5268e4 rebuild, which committed main.pdf a5bc59e0... 1608846 B and
+  si.pdf 2884695 B without a VERIFICATION entry; superseded again by the 2026-12-27 entry below.)
 - Page 1 rendered and inspected after rebuild: header/logo/title/abstract/columns unchanged and
   sharp.
 - Not verified: visual read of pages 2-3 and of si.pdf after this rebuild (only page 1 checked).

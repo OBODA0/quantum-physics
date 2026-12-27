@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Generate all analysis numbers, publication figures, and LaTeX tables for Project I.
 
-Reads raw data exclusively from project-carbon-dots/data/.
+UV-Vis and PL are read from the raw exports in project-carbon-dots/data/; the DLS
+parameters are transcribed from the Malvern Zetasizer PDF reports in
+data/2026-12-12-dls/ and held as literals in DLS_DATA below (values equal to the
+report tables; the PDFs themselves are not parsed).
 Outputs:
   - project-carbon-dots/figures/fig1_uvvis_pl.png
   - project-carbon-dots/figures/fig2_trends_dls.png
   - project-carbon-dots/figures/figS1_synthesis_photos.png
   - project-carbon-dots/figures/figS2_normalized_pl.png
   - project-carbon-dots/figures/figS3_dls_reports.png
+  - project-carbon-dots/figures/figS4_urbach_jacobian.png
   - project-carbon-dots/paper/tables/optical_dls_summary.tex
   - project-carbon-dots/paper/tables/dls_full_table.tex
+  - project-carbon-dots/paper/tables/advanced_spectroscopy.tex
+  - project-carbon-dots/figures/computed_metrics.json
 """
 
 from __future__ import annotations
@@ -41,7 +47,7 @@ TAB_DIR.mkdir(parents=True, exist_ok=True)
 SAMPLES = [
     {"key": "co ref", "label": "C0 (93 s, no NH$_3$)", "short": "C0", "time": 93, "doped": False,
      "uv_file": "co ref.csv", "color": "#555555", "ls": "--", "marker": "s"},
-    {"key": "a96", "label": "A (56 s; file a96)", "short": "A*", "time": 56, "doped": True,
+    {"key": "a96", "label": "A (56 s; file a96)", "short": "A", "time": 56, "doped": True,
      "uv_file": "mert a96.csv", "color": "#0072B2", "ls": "-", "marker": "o"},
     {"key": "b75", "label": "B (75 s)", "short": "B", "time": 75, "doped": True,
      "uv_file": "mert b75.csv", "color": "#E69F00", "ls": "-.", "marker": "^"},
@@ -284,7 +290,7 @@ def main() -> None:
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
-    ax2.set_xlim(360, 680)
+    ax2.set_xlim(360, 700)
     ax2.set_ylim(0, 260)
     ax2.set_xlabel("Emission wavelength (nm)")
     ax2.set_ylabel("PL intensity (a.u.)")
@@ -313,8 +319,7 @@ def main() -> None:
     # Plot C0 at 93 s
     l2 = ax1.scatter([93], [metrics["co ref"]["rel_qy_absfrac"]], color="#555555", marker="s",
                      s=42, zorder=5, label="C0 (no NH$_3$)")
-    ax1.annotate("C0 (1.0×)", xy=(93, 1.0), xytext=(98, 0.75), fontsize=7.2, color="#444444")
-    ax1.annotate("A* (a96)", xy=(56, eff_vals[0]), xytext=(50, eff_vals[0] + 0.55), fontsize=7.2, color="#0072B2")
+    ax1.annotate("A (a96)", xy=(56, eff_vals[0]), xytext=(50, eff_vals[0] + 0.55), fontsize=7.2, color="#0072B2")
     ax1.annotate("B", xy=(75, eff_vals[1]), xytext=(77.5, eff_vals[1] - 0.55), fontsize=7.2, color="#0072B2")
     ax1.annotate("C", xy=(93, eff_vals[2]), xytext=(95, eff_vals[2] + 0.45), fontsize=7.2, color="#0072B2")
     ax1.annotate("D", xy=(122, eff_vals[3]), xytext=(116, eff_vals[3] + 0.55), fontsize=7.2, color="#0072B2")
@@ -330,17 +335,17 @@ def main() -> None:
     ax1b = ax1.twinx()
     l3 = ax1b.plot(t_vals, peak_vals, color="#D55E00", marker="^", ms=5, lw=1.2, ls="--",
                    label="$\\lambda_{\\mathrm{em}}$ (doped)")
-    ax1b.scatter([93], [metrics["co ref"]["peak_nm"]], color="#D55E00", marker="s",
-                 facecolors="none", s=40, lw=1.2)
+    l4 = ax1b.scatter([93], [metrics["co ref"]["peak_nm"]], color="#D55E00", marker="s",
+                     facecolors="none", s=40, lw=1.2, label="$\\lambda_{\\mathrm{em}}$ (C0)")
     ax1b.set_ylim(425, 448)
     ax1b.set_ylabel("Emission peak $\\lambda_{\\mathrm{em}}$ (nm)", color="#D55E00")
     ax1b.tick_params(axis="y", labelcolor="#D55E00")
     ax1b.spines["top"].set_visible(False)
 
     # Combined legend inside ax1 lower-left
-    lines = l1 + [l2] + l3
+    lines = l1 + [l2] + l3 + [l4]
     labels = [l.get_label() for l in lines]
-    ax1.legend(lines, labels, frameon=False, loc="lower left", fontsize=6.8)
+    ax1.legend(lines, labels, frameon=False, loc="lower left", fontsize=6.4)
 
     # Panel (b): DLS Z-average & Peak 1 (Intensity)
     dls_keys = ["b75", "c93", "d122"]
@@ -355,7 +360,7 @@ def main() -> None:
     ax2.bar(x_pos - w / 2, z_avgs, width=w, color="#009E73", edgecolor="#222222", lw=0.7,
             label="Cumulant Z-average")
     ax2.bar(x_pos + w / 2, p1_sizes, width=w, yerr=p1_stds, capsize=3, color="#E69F00",
-            edgecolor="#222222", lw=0.7, hatch="//", label="Intensity Peak 1 (± SD)")
+            edgecolor="#222222", lw=0.7, hatch="//", label="Intensity Peak 1 (± peak-width St Dev)")
     for i, (zv, pdi) in enumerate(zip(z_avgs, pdis)):
         ax2.text(i - w / 2, zv + 70, f"PdI\n{pdi:.3f}", ha="center", va="bottom", fontsize=7.0)
 
@@ -445,7 +450,7 @@ def main() -> None:
     # -------------------------------------------------------------------------
     # Figure S3: Rendered Malvern DLS intensity distribution plots (b75, c93, d122)
     # -------------------------------------------------------------------------
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.8))
+    fig, axes = plt.subplots(3, 1, figsize=(6.5, 8.4))
     for ax, (fname, title) in zip(
         axes,
         [("b75-1.pdf", "(a) B (75 s) — Rec. 645/646"),
@@ -456,15 +461,15 @@ def main() -> None:
         page = doc[0]
         # Crop around the plot box in the lower half of the Malvern report
         rect = page.rect
-        clip = pymupdf.Rect(rect.width * 0.12, rect.height * 0.60, rect.width * 0.88, rect.height * 0.89)
-        pix = page.get_pixmap(clip=clip, dpi=220)
+        clip = pymupdf.Rect(rect.width * 0.12, rect.height * 0.607, rect.width * 0.88, rect.height * 0.882)
+        pix = page.get_pixmap(clip=clip, dpi=300)
         im = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
         ax.imshow(im)
         ax.set_xticks([])
         ax.set_yticks([])
-        ax.set_xlabel(title, fontsize=8, labelpad=3)
-    fig.tight_layout(w_pad=0.6)
-    fig.savefig(FIG_DIR / "figS3_dls_reports.png", dpi=250, bbox_inches="tight")
+        ax.set_xlabel(title, fontsize=9, labelpad=3)
+    fig.tight_layout(h_pad=0.3)
+    fig.savefig(FIG_DIR / "figS3_dls_reports.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
     # -------------------------------------------------------------------------

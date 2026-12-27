@@ -70,18 +70,80 @@ failure is *not recorded*.
 about 2.6–2.9 mL out. The C0 tube's delivered volume should be measured and written into a later row
 rather than assumed.
 
-## A · B · C · D — not yet run
+## A · B · C · D — run 9 December 2026
 
-Charges and on-times are on the bench card, `project-carbon-dots/experiment-steps.md`. Run order
-**C, A, B, D**. Four tubes remain and there is no spare.
+**Provenance.** Written from the operator's account at the bench after the runs, not from an
+instrument export. Every field the operator did not state is marked *not recorded* rather than
+reconstructed. This block is the account of record for these four samples and no second account
+exists.
 
-| run | on-time | status |
-|---|---|---|
-| C | 93 s | not run |
-| A | 56 s | not run |
-| B | 75 s | not run |
-| D | 122 s | not run |
+**Three deviations the operator stated, and a fourth that is unresolved:**
 
-Each row is added when the run finishes, with the `t_d` read on that tube, the actual on-time
-delivered to the second, the colour, the foam, the water added, the volume recovered and the fridge
-time.
+1. **Run order was A, B, C, D**, not the card's **C, A, B, D**. A was first.
+2. **`t_d` was not observed on any of the four tubes.** The liquid's disappearance happened in
+   sunlight and could not be seen. **C0's 30 s therefore remains the only `t_d` reading in this
+   file**, and its 20–30 s bracket is unchanged. The card had asked for the second reading on every
+   tube precisely because it was the only thing that would tighten that bracket; it was not taken.
+3. **~3.0 mL of ultra-pure water was added after heating**, not the card's 3.5 mL.
+4. **How the tubes were charged is unresolved, and this is the one that matters.** The card charges
+   each tube separately — 1.100 mL juice mix + 0.4975 mL water + 0.4025 mL ammonia, **ammonia last**,
+   never onto undiluted juice (`experiment-steps.md:97,108`). Before the run the operator asked for a
+   **bulk-mix ratio** instead (8.000 mL = 4.400 juice + 1.990 water + 1.610 ammonia; 9.000 mL =
+   4.950 + 2.239 + 1.811), which implies one mix drawn down into four 2.00 mL charges. **Whether that
+   is what happened, and the volumes actually measured into it, are *not recorded*.** If it did, it is
+   a fourth deviation and the card forbids it; if it did not, the charge was per the card. This file
+   does not settle it.
+
+**The assay on the bottle was never read.** The card requires it (`:113-114`), the stock is labelled
+30–33 %, and the 0.4025 mL dose assumes **31.5 %**. Dosing 0.4025 mL of a 30 % stock delivers
+**6.34 mmol NH₃ (−4.8 %)** and of a 33 % stock **6.97 mmol (+4.8 %)**. The **charge** differs from C0 only in ammonia —
+the runs do not, since A, B and D are 56 / 75 / 122 s against C0's 93 s and only C is the matched
+pair. On that charge, the C0↔C match rests on a number this file does not contain.
+
+**On-times were as planned — the operator reports no run ran short or long.** The seconds were not
+written down independently as each run finished, so "as planned" is his statement, not a stopwatch
+trace.
+
+**Heating, per tube** — every column is a field the card's log spec names (`experiment-steps.md:162-165`):
+
+| run | tube | charge as measured | assay on bottle | `t_d` on this tube | planned on-time | delivered | colour / foam / smoke | door openings |
+|---|---|---|---|---|---|---|---|---|
+| A | *not recorded* | *not recorded* | *not read* | *not observed* | 56 s | as planned | *not recorded* | *not recorded* |
+| B | *not recorded* | *not recorded* | *not read* | *not observed* | 75 s | as planned | *not recorded* | *not recorded* |
+| C | *not recorded* | *not recorded* | *not read* | *not observed* | 93 s | as planned | *not recorded* | *not recorded* |
+| D | *not recorded* | *not recorded* | *not read* | *not observed* | 122 s | as planned | *not recorded* | *not recorded* |
+
+**Work-up, per tube:**
+
+| run | water added | volume recovered | filtrate clear | time into the fridge |
+|---|---|---|---|---|
+| A | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* |
+| B | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* |
+| C | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* |
+| D | ~3.0 mL | *not recorded* | *not recorded* | *not recorded* |
+
+Samples were worked up and handed in on 9 December 2026. Filtration outcome, settle time, filtrate
+clarity, storage time at 4 °C and the handover clock time are *not recorded* in this file.
+
+**Decision, recorded rather than left implicit.** The section this block replaces on `main` is
+`## A · B · C · D — not yet run`, with four `not run` rows and a planned order of C, A, B, D. That
+was a **plan state, not an observation**, and every value in it is restated below, so it is replaced
+in place rather than left standing behind a supersession marker. `log.md:3` says a wrong *row* is
+superseded, never edited; no row here was wrong — the plan simply came true, in a different order,
+and that order is deviation 1. Flagging it because the strict append-only reading would have kept it.
+
+**One row above is superseded by this block.** C0's `vessel outcome` line says it is "the only vessel
+that has survived a full run". That was true at the time of C0 and it stands as written — this block,
+not an edit to it, is what replaces it: **all four of A–D survived**, D at 122 s included.
+
+**What these four rows do not support.** With no colour, no foam, no smoke and no `t_d` on any of the
+four, this file contains **no observational evidence that charring increased from A to D**. The
+series still varies exactly one thing — on-time — and **the tubes all survived**, but the claim "D is
+darker / more carbonised than A" cannot be made from the log. It has to come from the optical
+measurement, or not be made.
+
+
+**Expected recovery at 3.0 mL of water.** The card's 2.6–2.9 mL assumed 3.5 mL in. At 3.0 mL, with
+the same rough cake (0.15 mL) and paper (0.6 mL) holdup, expect about **2.25 mL** — and that is an
+estimate built on two estimates. The volume actually recovered was not measured into this file.
+

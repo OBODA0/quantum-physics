@@ -26,7 +26,7 @@
 \usepackage[dvipsnames]{xcolor}
 \usepackage{setspace}
 \usepackage[compact]{titlesec}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 \definecolor{cream}{RGB}{222,217,201}
 
@@ -137,14 +137,14 @@
 
 %%%FOOTNOTES%%%
 \footnotetext{\textit{$^{a}$~Department of Electrical and Electronics Engineering, Abdullah G\"{u}l University, Kayseri, T\"{u}rkiye. EE4005 Nano- and Micro-Scale System Design (Fall 2026), Project I. Student IDs: 2311011039 (M.S.), 2111011090 (M.O.).}}
-\footnotetext{\dag~Electronic Supplementary Information (ESI) available: synthesis design evolution and photographs (Fig.~S1, Table~S1), peak-normalised PL and log UV-Vis (Fig.~S2), full DLS reports (Table~S2, Fig.~S3), label-ambiguity note (Section~S4), and Urbach/Jacobian/IFE/CIE~1931 analyses (Table~S3, Fig.~S4).}
+\footnotetext{\dag~Electronic Supplementary Information (ESI) available: synthesis design and photographs (Fig.~S1, Table~S1), peak-normalised PL and log UV-Vis (Fig.~S2), full DLS reports (Table~S2, Fig.~S3), label-ambiguity note (Section~S4), and Urbach/Jacobian/IFE/CIE~1931 analyses (Table~S3, Fig.~S4).}
 %%%END OF FOOTNOTES%%%
 
 %%%MAIN TEXT%%%
 \section{Introduction}
-Carbon dots are water-dispersible nanomaterials made from low-cost biomass.\cite{cui2021carbon}
+Carbon dots are carbon-based nanomaterials with widely reviewed synthesis routes, optical properties, and applications.\cite{cui2021carbon}
 Unlike semiconductor quantum dots governed by core quantum confinement, carbon-dot luminescence is often controlled by surface groups, heteroatom doping, and defect states.\cite{ding2020surface,dhenadhayalan2016states,gu2019tailoring}
-In citric-acid-rich lemon juice, hydrothermal and microwave routes yield blue-emitting particles linked to oxygen- and nitrogen-containing surface states,\cite{he2018lemon,montefilho2019lemon} though short nitrogen-doped syntheses can also co-produce molecular fluorophores that persist without dialysis.\cite{gurel2026fluorophores}
+In citric-acid-rich lemon juice, hydrothermal and microwave routes yield blue-emitting particles linked to surface states, with oxygen-containing surface groups identified for lemon-derived dots,\cite{he2018lemon,montefilho2019lemon} though short nitrogen-doped syntheses can also co-produce a large quantity of molecular fluorophores.\cite{gurel2026fluorophores}
 
 Domestic microwaves drive carbonization in minutes,\cite{montefilho2019lemon,nazar2024coffee} with heating time and nitrogen addition tuning optical properties.\cite{ren2020citric,gu2019tailoring}
 Monte-Filho et al.\cite{montefilho2019lemon} heated lemon juice, onion juice, and 25\% ammonia (1450~W, 6~min) to obtain 6.15~nm dots (23.6\% QY) after centrifugation and 24~h dialysis (1~kDa).
@@ -155,7 +155,7 @@ Here, we adapt this route to an 800~W microwave across four doped on-times (56--
 \subsection{Materials and synthesis}
 Fresh lemons and yellow onions were pressed and strained through paper coffee filters into a 10:1 (v/v) juice stock.
 Deionised water and 30--33\% w/w aqueous ammonia (teaching lab) were used as received.
-To match the 3.33~M \ce{NH3} of the 40~mL reference (w/w basis),\cite{montefilho2019lemon} each 2.00~mL doped charge used 1.100~mL juice mix, 0.4975~mL water, and 0.4025~mL ammonia (0.40~mL by 1~mL syringe at the 31.5\% midpoint; bottle assay unread, $\pm 4.8\%$ \ce{NH3} uncertainty).
+Each 2.00~mL doped charge targeted 3.33~M \ce{NH3} (w/w basis, from the 25\% v/v ammonia of the 40~mL reference; no molarity reported):\cite{montefilho2019lemon} 1.100~mL juice mix, 0.4975~mL water, and 0.4025~mL ammonia (31.5\% midpoint assumed; assay unread, $\pm 4.8\%$ \ce{NH3}). Per-tube volumes were not recorded.
 Control C0 replaced ammonia with water (1.100~mL juice, 0.900~mL water).
 
 Heating used an Ar\c{c}elik MD~820 microwave (1200~W draw, 800~W output, 2450~MHz).
@@ -167,29 +167,29 @@ Heating used an Ar\c{c}elik MD~820 microwave (1200~W draw, 800~W output, 2450~MH
   \label{fig:uvvis_pl}
 \end{figure*}
 
-Boiling tests (100~mL water) showed 57\% delivery at 320~W and 67--78\% at 800~W, so on-times were calibrated to the drying endpoint $t_{\mathrm{d}}$ rather than nominal wattage.\cite{montefilho2019lemon}
-Two preliminary 12.00~mL runs at 320~W in household soda-lime glasses fractured from thermal shock during dry charring (ESI,\dag\ Fig.~S1, Table~S1).
-All reported samples were heated individually in uncapped 4~mL teaching-lab glass vials at 800~W (10~s on / 10~s off, door closed).
+Boiling tests (100~mL water) showed 57\% delivery at 320~W and 67--78\% at 800~W, so on-times were calibrated to the drying endpoint $t_{\mathrm{d}}$ rather than wattage.
+Two preliminary 12.00~mL runs in household soda-lime glasses fractured from thermal shock during dry charring (first at 320~W; second's power unrecorded; ESI,\dag\ Fig.~S1, Table~S1).
+All reported samples were heated individually in uncapped 4~mL teaching-lab polypropylene sample tubes at 800~W (10~s on / 10~s off, door closed).
 Drying time $t_{\mathrm{d}} = 30$~s (20--30~s bracket) was read on C0; doped rungs scaled $t_{\mathrm{d}}$ by 1.87, 2.50, 3.12, and 4.06: A (56~s), B (75~s), C (93~s), and D (122~s), run in order A--D ($t_{\mathrm{d}}$ not re-observed in sunlight).
 C0 stopped at 93~s to match C.
-Cooled residues were dispersed in deionised water ($\sim$3.0~mL for A--D; 5.0~mL reported for C0), filtered once through a quarter paper coffee filter without squeezing, and stored at 4~$^\circ$C (no centrifugation, 0.22~$\mu$m filtration, or dialysis; $n = 1$).
+Cooled residues were dispersed in deionised water ($\sim$3.0~mL for A--D; 5.0~mL reported for C0, which exceeds the 4~mL tube volume and is unresolved), filtered once through a paper coffee filter without squeezing, and stored at 4~$^\circ$C (no centrifugation, 0.22~$\mu$m filtration, or dialysis; $n = 1$).
 
 \subsection{Characterisation and analysis}
-UV-Vis (300--800~nm, 1~nm step; Thermo Scientific GENESYS~10S, water blank) and PL emission (360--700~nm, $\lambda_{\mathrm{ex}} = 350$~nm, 5~nm slits, medium PMT, uncorrected; Agilent Cary Eclipse; no excitation scans) were measured on 10~December~2026.
-DLS on B, C, and D used a Malvern Zetasizer (Ver.~8.02, 25.0~$^\circ$C, water RI 1.330, 0.8872~cP, material RI 1.70, attenuator 7) on 12~December~2026; C0 and A were not measured.
+UV-Vis (300--800~nm, 1~nm step; Thermo Scientific GENESYS~10S, water blank) and PL emission (360--700~nm, $\lambda_{\mathrm{ex}} = 350$~nm, 5~nm slits, medium PMT, 600~nm/min scan, uncorrected; Agilent Cary Eclipse; no excitation scans) were measured on 10~December~2026.
+DLS on B, C, and D used a Malvern Zetasizer (Ver.~8.02, 25.0~$^\circ$C, water RI 1.330, 0.8872~cP, material RI 1.70, attenuator 7; cell position 4.65~mm for B and D, 1.05~mm for C) on 12~December~2026; C0 and A were not measured; each value is a single record ($n = 1$).
 A committed Python script processed raw exports, normalising integrated PL $I_{\mathrm{int}}$ (360--700~nm) by absorbed fraction $1 - 10^{-A_{350}}$ relative to C0.\cite{feryforgues1999quantum}
 Both exports name the 56~s file \texttt{a96} (likely misread 56), and a possible A/B swap was flagged; raw labels are kept verbatim.
 
 \section{Results and discussion}
 \subsection{UV-Vis absorbance and photoluminescence}
 All five crude dispersions absorb strongly below 350~nm with a smooth tail into the visible (Fig.~\ref{fig:uvvis_pl}a, Table~\ref{tab:summary}).
-Samples C (93~s, $A_{350} = 0.283$) and A (\texttt{a96}, $A_{350} = 0.224$) show a shoulder near 307--335~nm, characteristic of $n \to \pi^*$ transitions of \ce{C=O} and \ce{C=N} groups in citric-acid carbon dots.\cite{he2018lemon,montefilho2019lemon,ding2020surface}
+Samples C (93~s, $A_{350} = 0.283$) and A (\texttt{a96}, $A_{350} = 0.224$) show a shoulder near 307--335~nm, characteristic of $n \to \pi^*$ \ce{C=O} transitions in citric-acid dots.\cite{he2018lemon,montefilho2019lemon}
 Sample D (122~s) has the lowest absorbance ($A_{350} = 0.095$), consistent with insoluble over-carbonization reducing dispersible chromophores.
 
 \begin{table*}[t]
   \centering
   \small
-  \caption{Measured optical parameters (UV-Vis, PL at $\lambda_{\mathrm{ex}} = 350$~nm), inferred relative PL efficiency, and DLS cumulant results for the crude dispersions.}
+  \caption{Measured optical parameters (UV-Vis, PL at $\lambda_{\mathrm{ex}} = 350$~nm), inferred relative PL efficiency, and DLS cumulant results.}
   \label{tab:summary}
   \input{tables/optical_dls_summary.tex}
   \par\vspace{3pt}
@@ -199,44 +199,44 @@ Sample D (122~s) has the lowest absorbance ($A_{350} = 0.095$), consistent with 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.78\textwidth]{../figures/fig2_trends_dls.png}
-  \caption{(a) Inferred relative PL efficiency (left, normalised to C0) and measured PL peak $\lambda_{\mathrm{em}}$ (right) vs.\ microwave on-time under raw labels. (b) Measured DLS cumulant $Z$-average, PdI, and intensity Peak~1 ($\pm$ SD) for paper-filtered B, C, and D.}
+  \caption{(a) Inferred relative PL efficiency (left, normalised to C0) and PL peak $\lambda_{\mathrm{em}}$ (right) vs.\ on-time under raw labels. (b) DLS $Z$-average, PdI, and intensity Peak~1 for paper-filtered B, C, and D (bars: instrument peak-width St Dev, not replicate SD; $n = 1$).}
   \label{fig:trends_dls}
 \end{figure*}
 
-Under 350~nm excitation, all samples emit a broad blue band at 432.0--441.1~nm (2.87--2.81~eV, Fig.~\ref{fig:uvvis_pl}b), with FWHM 89--92~nm for doped samples and 103~nm for C0 (Fig.~S2).
-The matched pair C0 vs.\ C at 93~s isolates ammonia addition directly: ammonia raises raw peak PL 11.2-fold (21.1 to 237.2~a.u.) and integrated area 9.8-fold (2410 to 23\,506~a.u.).
-Normalising by $1 - 10^{-A_{350}}$ yields an inferred relative PL efficiency 6.06 times C0 (5.29 times using $I_{\mathrm{int}}/A_{350}$), confirming strong radiative enhancement from nitrogen doping.\cite{gu2019tailoring,montefilho2019lemon}
-Because $A_{350}$ exceeds 0.1 in C (0.283), primary and secondary inner-filter attenuation ($10^{(A_{350}+A_{\mathrm{em}})/2} = 1.55$ for C vs.\ 1.27 for C0) depresses raw emission; applying this correction raises C's inferred efficiency to 7.42 times C0 and separates it clearly above A (6.67 times C0, Table~S3).
-In CIE~1931 chromaticity space, all four doped samples lock onto deep blue at $(0.161\text{--}0.163, 0.118\text{--}0.124)$, whereas C0 shifts toward cyan-white at $(0.177, 0.165)$ due to its broader 103~nm bandwidth.
-Because the dispersion is crude and undialysed without a dye standard, these relative efficiencies are not comparable to the 23.6\% dialysed quantum yield of Monte-Filho et al.\cite{montefilho2019lemon}
+Under 350~nm excitation, all samples emit a broad blue band at 432.0--441.1~nm (2.87--2.81~eV, Fig.~\ref{fig:uvvis_pl}b), with FWHM 89--92~nm (doped) and 103~nm (C0) (Fig.~S2).
+The matched pair C0 vs.\ C at 93~s differs only in ammonia addition: ammonia raises raw peak PL 11.2-fold (21.1 to 237.2~a.u.) and integrated area 9.8-fold (2410 to 23\,506~a.u.).
+Normalising by $1 - 10^{-A_{350}}$ yields an inferred relative PL efficiency 6.06 times C0 (5.29 times using $I_{\mathrm{int}}/A_{350}$), consistent with strong radiative enhancement from nitrogen doping.\cite{gu2019tailoring}
+Because $A_{350}$ exceeds 0.1 in C (0.283), inner-filter attenuation ($10^{(A_{350}+A_{\mathrm{em}})/2} = 1.55$ for C vs.\ 1.27 for C0) depresses raw emission; applying this correction raises C's inferred efficiency to 7.42 times C0 and separates it clearly above A (6.67 times C0, Table~S3).
+In CIE~1931 space all four doped samples lock onto deep blue at $(0.161\text{--}0.163, 0.118\text{--}0.124)$, whereas C0 shifts to cyan-white at $(0.177, 0.165)$ with its broader 103~nm band.
+Because the dispersions are crude, undialysed and lack a dye standard, these relative efficiencies are not comparable to the 23.6\% dialysed quantum yield of Monte-Filho et al.\cite{montefilho2019lemon}
 
 \subsection{Heating time and sample-tracking limits}
-Under the exported labels, inferred relative PL efficiency is non-monotonic (Fig.~\ref{fig:trends_dls}a): 6.03$\times$ at 56~s (\texttt{a96}), 2.82$\times$ at 75~s (B), 6.06$\times$ at 93~s (C), and 3.34$\times$ at 122~s (D).
-The drop at 122~s reflects over-carbonization, where extended dry charring degrades emissive groups into non-radiative domains.\cite{ren2020citric}
-The lower efficiency at 75~s relative to 56~s can arise from single-batch ($n = 1$) experimental variability, including non-uniform microwave coupling in 2.00~mL loads, partial \ce{NH3} volatilization between runs, or differing paper-filter holdup.
-As an additional provenance limitation, the 56~s file was exported as \texttt{a96}, so an unrecorded label or vial exchange between A and B cannot be excluded without replicates or a chain-of-custody audit (ESI,\dag\ Section~S4).
-We therefore retain the raw labels and treat the 56--75~s ordering as unverified; the 93~s maximum and 122~s decline hold regardless.
+Under the exported labels, inferred relative PL efficiency is non-monotonic (Fig.~\ref{fig:trends_dls}a): 6.03$\times$ (56~s, \texttt{a96}), 2.82$\times$ (75~s, B), 6.06$\times$ (93~s, C), and 3.34$\times$ (122~s, D).
+The drop at 122~s is consistent with over-carbonization: extended dry charring can degrade emissive groups into non-radiative domains.
+The lower efficiency at 75~s than 56~s can arise from single-batch ($n = 1$) variability: non-uniform microwave coupling, partial \ce{NH3} volatilization between runs, or differing paper-filter holdup.
+The 56~s file was exported as \texttt{a96}, so an unrecorded label or vial exchange between A and B cannot be excluded without replicates or a chain-of-custody audit (ESI,\dag\ Section~S4).
+We therefore retain the raw labels and treat the 56--75~s ordering as unverified; the 122~s decline holds regardless, while the 93~s maximum exceeds 56~s by only 0.65\%.
 
 \subsection{DLS sizing and isolation limits}
-DLS on B, C, and D gives micron-scale cumulant $Z$-average diameters of 2261~nm (PdI 0.645), 1892~nm (PdI 0.137), and 1427~nm (PdI 0.112), respectively (Fig.~\ref{fig:trends_dls}b; Table~S2, Fig.~S3), all carrying a \emph{Refer to quality report} warning.
-Because Rayleigh scattering scales as $d^6$, a single 1892~nm aggregate scatters $(1892/6.15)^6 \approx 8.5 \times 10^{14}$ times more light in the Rayleigh limit than a 6.15~nm dot; trace micrometre char fragments or paper fibres passing a coffee filter therefore dominate the correlation function and mask sub-10~nm dots.
-Unlike Monte-Filho et al.\cite{montefilho2019lemon} (6.15~nm by TEM after 6000~rpm centrifugation and 1~kDa dialysis), paper-only filtration cannot isolate nanometre-scale dots for DLS.
+DLS on B, C, and D gives micron-scale cumulant $Z$-average diameters of 2261~nm (PdI 0.645), 1892~nm (PdI 0.137), and 1427~nm (PdI 0.112) (Fig.~\ref{fig:trends_dls}b; Table~S2, Fig.~S3), all carrying a \emph{Refer to quality report} warning. Reports overlay two records per sample (B 645/646, C 647/648, D 649/650); quoted values are records 645, 648 and 650, the only ones with parameter tables.
+Because Rayleigh scattering scales as $d^6$, a single 1892~nm aggregate scatters $(1892/6.15)^6 \approx 8.5 \times 10^{14}$ times more light than a 6.15~nm dot; so trace char fragments or paper fibres passing the filter dominate the correlation function and mask sub-10~nm dots.
+Unlike Monte-Filho et al.\cite{montefilho2019lemon} (6.15~nm by TEM after 6000~rpm centrifugation and 1~kDa dialysis), paper-only filtration does not isolate nanometre-scale dots for DLS.
 
 \subsection{Luminescence mechanism}
-A PL peak is an emission energy (2.81--2.87~eV in wavelength space), not a direct band-gap measurement.
+A PL peak is an emission energy (2.81--2.87~eV), not a direct band-gap measurement.
 Four quantitative findings constrain the mechanism.
-First, $\lambda_{\mathrm{em}}$ stays within 6.0~nm (432.0--438.0~nm) and CIE~1931 coordinates vary by $\le 0.006$ across a 2.2-fold increase in heating time, rather than red-shifting monotonically as expected from core quantum confinement during growth.\cite{ding2020surface,ren2020citric}
-Second, Jacobian conversion to photon-energy space ($I(E) \propto \lambda^2 I(\lambda)$) gives true energetic linewidths $\Delta E_{\mathrm{FWHM}} = 0.58\text{--}0.62$~eV (doped) and 0.68~eV (C0), over twenty times $k_{\mathrm{B}}T$ (26~meV), ruling out a single narrow excitonic transition (Fig.~S4b).
-Third, $\ln A$ vs.\ $E$ across 350--500~nm follows an exponential Urbach tail with $E_U = 564\text{--}852$~meV ($R^2 = 0.996\text{--}0.9996$ in all doped samples, peaking at 852~meV in over-charred D; Fig.~S4a), demonstrating broad energetic disorder characteristic of localized surface and defect states rather than a sharp crystalline band edge.\cite{dhenadhayalan2016states,ding2020surface}
-Fourth, ammonia addition at 93~s raises IFE-corrected PL efficiency 7.42-fold while shifting $\lambda_{\mathrm{em}}$ by only 3.1~nm and tightening chromaticity, pointing to nitrogen-related surface states or co-formed molecular fluorophores.\cite{gu2019tailoring,gurel2026fluorophores}
-Because these dispersions were neither dialysed nor scanned across multiple excitation wavelengths (which test surface-state heterogeneity),\cite{vandam2017single,gurel2026fluorophores} separating particle-bound surface states from molecular fluorophores requires 0.22~$\mu$m filtration, 1~kDa dialysis, and multi-excitation PL.
+First, $\lambda_{\mathrm{em}}$ stays within 6.1~nm (432.0--438.0~nm) and CIE~1931 coordinates vary by $\le 0.007$ across a 2.2-fold increase in heating time, rather than red-shifting monotonically as expected from core quantum confinement during growth.\cite{ding2020surface}
+Second, Jacobian conversion to photon energy ($I(E) \propto \lambda^2 I(\lambda)$) gives apparent linewidths (uncorrected detector response) $\Delta E_{\mathrm{FWHM}} = 0.58\text{--}0.62$~eV (doped), 0.68~eV (C0), over twenty times $k_{\mathrm{B}}T$, ruling out a single narrow excitonic transition (Fig.~S4b).
+Third, $\ln A$ vs.\ $E$ across 350--500~nm follows an exponential Urbach tail with $E_U = 607\text{--}852$~meV ($R^2 = 0.9963\text{--}0.9996$ in the doped samples, peaking at 852~meV in over-charred D; C0 gives 564~meV at $R^2 = 0.978$; Fig.~S4a), consistent with localized surface and defect states rather than a sharp crystalline band edge, though the absorbance includes aggregate scattering.\cite{dhenadhayalan2016states,ding2020surface}
+Fourth, ammonia addition at 93~s raises IFE-corrected PL efficiency 7.42-fold while shifting $\lambda_{\mathrm{em}}$ by only 3.0~nm and tightening chromaticity, pointing to nitrogen-related surface states or co-formed molecular fluorophores.\cite{gu2019tailoring,gurel2026fluorophores}
+Because these dispersions were neither dialysed nor scanned at multiple excitation wavelengths,\cite{vandam2017single,gurel2026fluorophores} separating surface states from molecular fluorophores requires 0.22~$\mu$m filtration, dialysis, and multi-excitation PL.
 
 \section{Conclusions}
-Crude blue-emitting carbon dots were synthesised from lemon juice, onion juice, and ammonia in an 800~W microwave (2.00~mL in 4~mL vials, 56--122~s).
+Crude blue-emitting carbon dots were synthesised from lemon juice, onion juice, and ammonia in an 800~W microwave (2.00~mL in 4~mL tubes, 56--122~s).
 At 93~s, ammonia raised raw PL peak intensity 11.2-fold and absorbance-corrected efficiency 6.06-fold (7.42-fold IFE-corrected) over control C0.
 Over-heating to 122~s cut absorbance ($A_{350} = 0.095$) and efficiency (3.34$\times$), while the 56--75~s ordering remains unverified due to $n = 1$ variability and the \texttt{a96} sample-tracking discrepancy.
-DLS measured micron-scale aggregates (1427--2261~nm), proving paper filtration alone cannot isolate nanometre dots.
-Weak wavelength shift, broad Urbach tails, and strong ammonia gain support nitrogen-related surface states or molecular fluorophores over size confinement, pending dialysis and multi-excitation PL.
+DLS measured micron-scale aggregates (1427--2261~nm), showing that paper filtration alone does not isolate nanometre-scale dots.
+Weak wavelength shift, broad Urbach tails, and strong ammonia gain support nitrogen-related surface states or molecular fluorophores over size confinement, pending 0.22~$\mu$m filtration, dialysis, and multi-excitation PL.
 
 \balance
 \bibliographystyle{rsc}
