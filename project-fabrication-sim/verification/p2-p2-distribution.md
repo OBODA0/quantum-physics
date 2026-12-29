@@ -104,11 +104,11 @@ The spec writes a launcher into a temporary directory because PyInstaller runs
 an entry script without package context and `fabsim/__main__.py` uses a
 relative import. The launcher calls `fabsim.cli:main`. The spec uses
 `tempfile.TemporaryDirectory` and `atexit` cleanup; no `fabsim-launcher-*`
-directory remained in `/tmp` after the build. The default `--out-dir` is
-`Path(tempfile.gettempdir()) / "fabsim-bundles"`, outside the repository, and
-resolved to `/home/oboda/.hermes/cache/scratch/fabsim-bundles` on this host.
-PyInstaller 6.22.3 used Python 3.14.9 and the tkinter hook; the bundle includes
-the tcl/tk files.
+directory remained in `tempfile.gettempdir()` after the build. The default
+`--out-dir` is `Path(tempfile.gettempdir()) / "fabsim-bundles"`, outside the
+repository, and resolved to `/home/oboda/.hermes/cache/scratch/fabsim-bundles`
+on this host. PyInstaller 6.22.3 used Python 3.14.9 and the tkinter hook; the
+bundle includes the tcl/tk files.
 
 Build summary:
 
