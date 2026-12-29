@@ -19,6 +19,7 @@ kernels.  A 100-point sweep stays far below one second of compute.
 from __future__ import annotations
 
 import csv
+import json
 import math
 import numbers
 from collections.abc import Mapping, Sequence
@@ -30,7 +31,7 @@ from typing import Any
 from .diffusion import CONSTANT_SOURCE_REGIME, diffusivity, predeposition
 from .drivein import drivein, thermal_budget
 from .oxidation import OxidationStep, run_oxidation_sequence
-from .recipe import Recipe
+from .recipe import SCHEMA_VERSION, Recipe
 
 try:  # #249 adds __version__; stay usable on origin/main before that merge.
     from fabsim import __version__ as VERSION
@@ -534,12 +535,280 @@ def compare(
     }
 
 
+MODEL_DESCRIPTION = (
+    "Deal-Grove thermal oxidation; constant-source erfc predeposition; "
+    "limited-source Gaussian drive-in; intrinsic Arrhenius diffusivity "
+    "and thermal budget"
+)
+
+MODEL_UNITS = {
+    "oxidation_temperature_c": "degC",
+    "oxidation_time_h": "h",
+    "diffusion_temperature_c": "degC",
+    "diffusion_time_s": "s",
+    "concentration_cm3": "cm^-3",
+    "oxide_thickness_nm": "nm",
+    "junction_depth_nm": "nm",
+}
+
+
+def sweep_values(start: float, stop: float, steps: int) -> list[float]:
+    """Return `steps` evenly spaced positive values from start to stop."""
+    if isinstance(steps, bool) or not isinstance(steps, int):
+        raise ValueError(f"sweep steps must be an integer; got {steps!r}")
+    if steps < 1:
+        raise ValueError(f"sweep steps must be at least 1; got {steps!r}")
+    first = _positive_sweep_value("sweep", start)
+    last = _positive_sweep_value("sweep", stop)
+    if steps == 1:
+        return [first]
+    return [first + (last - first) * index / (steps - 1) for index in range(steps)]
+
+
+def parse_sweep_spec(text: str) -> dict[str, Any]:
+    """Parse `TARGET:START:STOP:STEPS` into a canonical sweep specification."""
+    if not isinstance(text, str):
+        raise ValueError(f"sweep spec must be a string; got {text!r}")
+    parts = text.split(":")
+    if len(parts) != 4:
+        raise ValueError(
+            f"--sweep wants TARGET:START:STOP:STEPS; got {text!r}"
+        )
+    target_text, start_text, stop_text, steps_text = (
+        part.strip() for part in parts
+    )
+    canonical = _resolve_target(target_text)
+    try:
+        start = float(start_text)
+        stop = float(stop_text)
+        steps_float = float(steps_text)
+    except ValueError as exc:
+        raise ValueError(
+            f"--sweep START, STOP and STEPS must be numbers; got {text!r}"
+        ) from exc
+    if not math.isfinite(steps_float) or steps_float != int(steps_float):
+        raise ValueError(
+            f"--sweep STEPS must be a positive integer; got {steps_text!r}"
+        )
+    steps = int(steps_float)
+    values = sweep_values(start, stop, steps)
+    return {
+        "target": canonical,
+        "requested_target": target_text,
+        "start": values[0],
+        "stop": values[-1],
+        "steps": steps,
+        "values": values,
+    }
+
+
+def write_json(data: Any, path: str | Path) -> Path:
+    """Write deterministic JSON (sorted keys, two-space indent) and return path."""
+    target = Path(path)
+    if target.parent and not target.parent.exists():
+        target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        json.dumps(data, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return target
+
+
+def collect_sources(outputs: Mapping[str, Any]) -> list[str]:
+    """Return the sorted unique source strings anywhere in an outputs tree."""
+    found: set[str] = set()
+
+    def walk(item: Any) -> None:
+        if isinstance(item, Mapping):
+            for key, value in item.items():
+                if key in {"source", "sources"} and isinstance(value, str):
+                    found.add(value)
+                else:
+                    walk(value)
+        elif isinstance(item, (list, tuple)):
+            for element in item:
+                walk(element)
+
+    walk(outputs)
+    return sorted(found)
+
+
+def build_sweep_manifest(
+    recipe: Recipe,
+    target: str,
+    values: Sequence[float],
+    rows: Sequence[Mapping[str, Any]],
+    *,
+    sweep_spec: Mapping[str, Any] | None = None,
+    files: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    """Build the JSON manifest written next to a sweep CSV."""
+    canonical = _resolve_target(target)
+    checked = [float(value) for value in values]
+    result = run_recipe(recipe)
+    columns: set[str] = set()
+    for row in rows:
+        columns.update(str(key) for key in row.keys())
+    sweep_block: dict[str, Any] = {
+        "target": canonical,
+        "start": checked[0] if checked else None,
+        "stop": checked[-1] if checked else None,
+        "steps": len(checked),
+        "values": checked,
+    }
+    if sweep_spec is not None:
+        sweep_block["requested_target"] = sweep_spec.get("requested_target")
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "version": VERSION,
+        "timestamp_utc": result["timestamp_utc"],
+        "model": {
+            "name": "fabsim",
+            "description": MODEL_DESCRIPTION,
+            "rate_model": recipe.rate_model,
+            "units": MODEL_UNITS,
+        },
+        "inputs": {
+            "recipe": recipe.to_dict(),
+            "sweep": sweep_block,
+        },
+        "sources": collect_sources(result["outputs"]),
+        "row_count": len(rows),
+        "columns": sorted(columns),
+        "files": list(files or []),
+    }
+
+
+def format_result_text(result: Mapping[str, Any]) -> str:
+    """Format one `run_recipe` result as plain text."""
+    inputs = result.get("inputs", {})
+    outputs = result.get("outputs", {})
+    lines = [
+        f"Recipe: {inputs.get('name', '(unnamed)')}",
+        f"Version: {result.get('version')}",
+        f"Timestamp (UTC): {result.get('timestamp_utc')}",
+        f"Rate model: {result.get('rate_model')}",
+        f"Inputs: {json.dumps(inputs, sort_keys=True)}",
+        "",
+        "Outputs:",
+    ]
+    oxidation = outputs.get("oxidation") if isinstance(outputs, Mapping) else None
+    if oxidation is not None:
+        lines.append(
+            f"  Oxidation final thickness: "
+            f"{oxidation['final_thickness_nm']:.6f} nm in "
+            f"{oxidation['total_time_h']:g} h"
+        )
+        for index, leg in enumerate(oxidation["legs"], start=1):
+            lines.append(
+                f"  Leg {index}: {leg['ambient']} at {leg['temperature_c']:g} C "
+                f"for {leg['time_h']:g} h, "
+                f"{leg['start_thickness_nm']:.4f} to "
+                f"{leg['thickness_nm']:.4f} nm, tau {leg['tau_h']:g} h, "
+                f"{leg['rate_model']} ({leg['regime']})"
+            )
+            lines.append(f"    source: {leg['source']}")
+    else:
+        lines.append("  Oxidation: none")
+    predep = outputs.get("predeposition") if isinstance(outputs, Mapping) else None
+    if predep is not None:
+        lines.append(
+            f"  Predeposition: {predep['species']} at "
+            f"{predep['temperature_c']:g} C for {predep['time_s']:g} s, "
+            f"D = {predep['diffusivity_cm2_per_s']:.6e} cm^2/s"
+        )
+        if predep.get("dose_cm2") is not None:
+            lines.append(
+                f"    Q = {predep['dose_cm2']:.6e} cm^-2, "
+                f"junction depth = {predep['junction_depth_nm']:.4f} nm"
+            )
+        lines.append(f"    source: {predep['source']}")
+    else:
+        lines.append("  Predeposition: none")
+    drive = outputs.get("drivein") if isinstance(outputs, Mapping) else None
+    if drive is not None:
+        lines.append(
+            f"  Drive-in: {drive['species']} at {drive['temperature_c']:g} C "
+            f"for {drive['time_s']:g} s, D = "
+            f"{drive['diffusivity_cm2_per_s']:.6e} cm^2/s, "
+            f"C(0,t) = {drive['surface_cm3']:.6e} cm^-3, "
+            f"junction depth = {drive['junction_depth_nm']:.4f} nm"
+        )
+        lines.append(f"    source: {drive['source']}")
+    else:
+        lines.append("  Drive-in: none")
+    budget = outputs.get("thermal_budget") if isinstance(outputs, Mapping) else None
+    if budget is not None:
+        lines.append(
+            f"  Thermal budget: {budget['species']} (Dt)_eff = "
+            f"{budget['dt_eff_cm2']:.6e} cm^2, sqrt((Dt)_eff) = "
+            f"{budget['sqrt_dt_nm']:.4f} nm"
+        )
+        lines.append(f"    source: {budget['source']}")
+    else:
+        lines.append("  Thermal budget: none")
+    return "\n".join(lines)
+
+
+def format_compare_text(diff: Mapping[str, Any]) -> str:
+    """Format a `compare` dictionary as a plain-text table."""
+    meta_a = diff.get("a", {})
+    meta_b = diff.get("b", {})
+    lines = [
+        "Compare A vs B",
+        f"A: version={meta_a.get('version')} timestamp={meta_a.get('timestamp_utc')} "
+        f"rate_model={meta_a.get('rate_model')}",
+        f"B: version={meta_b.get('version')} timestamp={meta_b.get('timestamp_utc')} "
+        f"rate_model={meta_b.get('rate_model')}",
+        f"Identical: {diff.get('identical')}",
+        f"Max abs diff: {diff.get('max_abs_diff'):.6g}",
+    ]
+    changed = diff.get("changed", [])
+    lines.append(f"Changed outputs: {len(changed)}")
+    if changed:
+        lines.append("path | a | b | diff | relative_diff")
+        for path in changed:
+            entry = diff["differences"][path]
+            lines.append(
+                f"{path} | {entry['a']} | {entry['b']} | {entry['diff']} | "
+                f"{entry['relative_diff']}"
+            )
+    else:
+        lines.append("No output differences.")
+    return "\n".join(lines)
+
+
+def provenance_text(result: Mapping[str, Any]) -> str:
+    """Return version, timestamp, inputs, model and sources for a result."""
+    lines = [
+        f"Version: {result.get('version')}",
+        f"Timestamp (UTC): {result.get('timestamp_utc')}",
+        f"Rate model: {result.get('rate_model')}",
+        f"Model: {MODEL_DESCRIPTION}",
+        "Inputs:",
+        json.dumps(result.get("inputs", {}), indent=2, sort_keys=True),
+        "Sources:",
+    ]
+    lines.extend(f"- {source}" for source in collect_sources(result.get("outputs", {})))
+    return "\n".join(lines)
+
+
 __all__ = [
+    "MODEL_DESCRIPTION",
+    "MODEL_UNITS",
     "SWEEP_TARGETS",
     "VERSION",
+    "build_sweep_manifest",
+    "collect_sources",
     "compare",
     "flatten_outputs",
+    "format_compare_text",
+    "format_result_text",
+    "parse_sweep_spec",
+    "provenance_text",
     "run_recipe",
     "sweep",
+    "sweep_values",
     "write_csv",
+    "write_json",
 ]

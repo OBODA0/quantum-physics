@@ -1,4 +1,0 @@
-- task:   Phase 1B workflow wiring (#252): CLI run/sweep/compare/presets, GUI step table/sweep/compare/export/provenance, plot exports, docs and verification
-- owner:  Oboda (started 2026-12-29 19:42)
-- files:  project-fabrication-sim/fabsim/cli.py, project-fabrication-sim/fabsim/gui.py, project-fabrication-sim/fabsim/study.py, project-fabrication-sim/fabsim/plotting.py, project-fabrication-sim/tests/test_workflow_cli.py, project-fabrication-sim/tests/test_workflow_gui.py, project-fabrication-sim/tests/test_workflow_plot.py, project-fabrication-sim/README.md, project-fabrication-sim/verification/p2-p1-workflow.md, docs/user-guide.md, claims/mo-p1-workflow.md
-- release: deleted by the commit that finishes it

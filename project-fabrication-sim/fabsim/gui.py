@@ -25,8 +25,13 @@ module or running `python -m fabsim --help` works without a display.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import math
+from pathlib import Path
+import queue
 import sys
+import threading
+from typing import Any
 
 from . import __version__
 from .diffusion import (
@@ -51,13 +56,35 @@ from .oxidation import (
     oxidize_step,
     run_oxidation_sequence,
 )
+from .recipe import (
+    AMBIENTS,
+    DriveIn,
+    OxidationLeg,
+    Predeposition,
+    Recipe,
+    SPECIES,
+)
+from .study import (
+    SWEEP_TARGETS,
+    build_sweep_manifest,
+    compare,
+    format_compare_text,
+    format_result_text,
+    provenance_text,
+    run_recipe,
+    sweep as study_sweep,
+    write_csv,
+    write_json,
+)
 
 try:  # Tkinter is optional so the compute path works on a headless machine.
     import tkinter as tk
+    from tkinter import filedialog
     from tkinter import font as tkfont
     from tkinter import ttk
 except ImportError:  # pragma: no cover - exercised by the blocked-import test
     tk = None
+    filedialog = None
     tkfont = None
     ttk = None
 
@@ -172,6 +199,175 @@ class GuiInputs:
 
 
 @dataclass(frozen=True)
+class StepRow:
+    """One oxidation leg in the GUI step table."""
+
+    ambient: str
+    temperature_c: float
+    time_h: float
+
+
+def build_recipe(
+    *,
+    name: str = "gui_recipe",
+    oxidation_steps: tuple[StepRow, ...] = (),
+    predeposition: Predeposition | None = None,
+    drivein: DriveIn | None = None,
+    background_cm3: float = 1.0e16,
+    orientation: str = "100",
+    rate_model: str = "table",
+    initial_oxide_nm: float = 0.0,
+    tau_override_h: float | None = None,
+) -> Recipe:
+    """Build a validated Recipe from GUI step-table values."""
+    legs = tuple(
+        OxidationLeg(row.ambient, row.temperature_c, row.time_h)
+        for row in oxidation_steps
+    )
+    return Recipe(
+        name=name,
+        oxidation_steps=legs,
+        predeposition=predeposition,
+        drivein=drivein,
+        background_cm3=background_cm3,
+        orientation=orientation,
+        rate_model=rate_model,
+        initial_oxide_nm=initial_oxide_nm,
+        tau_override_h=tau_override_h,
+    )
+
+
+def run_gui_recipe(recipe: Recipe) -> dict[str, Any]:
+    """Run a Recipe through the same study path as the CLI."""
+    return run_recipe(recipe)
+
+
+def format_recipe_card(result: dict[str, Any]) -> tuple[str, str]:
+    """Return a headline and one sentence for a workflow run result."""
+    outputs = result["outputs"]
+    oxidation = outputs.get("oxidation")
+    if oxidation is not None:
+        thickness = oxidation["final_thickness_nm"]
+        headline = f"{thickness:.1f} nm"
+        sentence = (
+            f"Recipe {result['inputs']['name']} grows {thickness:.1f} nm of "
+            f"oxide in {oxidation['total_time_h']:g} h on "
+            f"({result['inputs']['orientation']}) silicon."
+        )
+        return headline, typeset_text(sentence)
+    drive = outputs.get("drivein")
+    if drive is not None:
+        headline = f"{drive['junction_depth_nm']:.1f} nm"
+        sentence = (
+            f"Recipe {result['inputs']['name']} gives a drive-in junction depth "
+            f"of {drive['junction_depth_nm']:.1f} nm at "
+            f"C_B = {result['inputs']['background_cm3']:.3e} cm^-3."
+        )
+        return headline, typeset_text(sentence)
+    predep = outputs.get("predeposition")
+    if predep is not None:
+        headline = f"{predep['diffusivity_cm2_per_s']:.3e} cm^2/s"
+        sentence = (
+            f"Recipe {result['inputs']['name']} gives a predeposition "
+            f"diffusivity of {predep['diffusivity_cm2_per_s']:.3e} cm^2/s."
+        )
+        return headline, typeset_text(sentence)
+    return "—", "Recipe has no oxidation or diffusion steps."
+
+
+def format_recipe_panels(result: dict[str, Any]) -> dict[str, str]:
+    """Return the four GUI panels for a workflow run result."""
+    outputs = result["outputs"]
+    oxidation = outputs.get("oxidation")
+    if oxidation is not None:
+        oxide_lines = [
+            f"{oxidation['final_thickness_nm']:.4f} nm after "
+            f"{oxidation['total_time_h']:g} h",
+            f"Regime: {oxidation['regime']}",
+        ]
+        for index, leg in enumerate(oxidation["legs"], start=1):
+            oxide_lines.append(
+                f"Step {index}: {leg['ambient']} at "
+                f"{leg['temperature_c']:g} C for {leg['time_h']:g} h, "
+                f"{leg['start_thickness_nm']:.2f} to "
+                f"{leg['thickness_nm']:.2f} nm, tau {leg['tau_h']:g} h"
+            )
+            oxide_lines.append(f"Source: {leg['source']}")
+    else:
+        oxide_lines = ["Not in recipe."]
+
+    predep = outputs.get("predeposition")
+    if predep is not None:
+        profile_lines = [
+            f"Species: {predep['species']}",
+            f"Predeposition: {predep['temperature_c']:g} C for "
+            f"{predep['time_s']:g} s",
+            f"D = {predep['diffusivity_cm2_per_s']:.3e} cm^2/s",
+            f"Regime: {predep['regime']}",
+            f"Source: {predep['source']}",
+        ]
+        if predep.get("surface_cm3") is not None:
+            profile_lines.insert(
+                2, f"Surface C_s = {predep['surface_cm3']:.3e} cm^-3"
+            )
+        if predep.get("dose_cm2") is not None:
+            profile_lines.append(f"Q = {predep['dose_cm2']:.3e} cm^-2")
+    else:
+        profile_lines = ["Not in recipe."]
+
+    drive = outputs.get("drivein")
+    if drive is not None:
+        junction_lines = [
+            f"{drive['junction_depth_nm']:.2f} nm",
+            f"where C(x) = C_B = {result['inputs']['background_cm3']:.3e} cm^-3",
+            f"Drive-in: {drive['temperature_c']:g} C for {drive['time_s']:g} s",
+            f"C(0,t) = {drive['surface_cm3']:.3e} cm^-3",
+            f"Source: {drive['source']}",
+        ]
+    elif predep is not None and predep.get("junction_depth_nm") is not None:
+        junction_lines = [
+            f"{predep['junction_depth_nm']:.2f} nm",
+            f"where C(x) = C_B = {result['inputs']['background_cm3']:.3e} cm^-3",
+            f"Source: {predep['source']}",
+        ]
+    else:
+        junction_lines = ["Not in recipe."]
+
+    budget = outputs.get("thermal_budget")
+    if budget is not None:
+        budget_lines = [
+            f"(Dt)_eff = {budget['dt_eff_cm2']:.4e} cm^2",
+            f"sqrt((Dt)_eff) = {budget['sqrt_dt_nm']:.2f} nm",
+            f"Species: {budget['species']}",
+            f"Source: {budget['source']}",
+        ]
+    else:
+        budget_lines = ["Not in recipe."]
+
+    sections = {
+        "Oxide thickness": "\n".join(oxide_lines),
+        "Dopant profile": "\n".join(profile_lines),
+        "Junction depth": "\n".join(junction_lines),
+        "Thermal budget": "\n".join(budget_lines),
+    }
+    for heading, line in PANEL_VALIDITY.items():
+        sections[heading] = f"{sections[heading]}\n{line}"
+    return sections
+
+
+def _load_run_or_recipe_file(path: str | Path) -> dict[str, Any]:
+    """Load a recipe or saved run JSON as a run_recipe result."""
+    source = Path(path)
+    try:
+        data = json.loads(source.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"invalid JSON in {source}: {exc}") from exc
+    if isinstance(data, dict) and "outputs" in data and "inputs" in data:
+        return data
+    return run_recipe(Recipe.from_dict(data))
+
+
+@dataclass(frozen=True)
 class ProfileSample:
     """One row of the displayed dopant profile."""
 
@@ -254,6 +450,13 @@ def _parse_sequence(text: str) -> tuple[_ThermalLeg, ...]:
     if not legs:
         raise ValueError("sequence is empty")
     return tuple(legs)
+
+
+def _format_leg_number(value: float) -> str:
+    """Format a leg temperature or time without dropping input digits."""
+    if float(value).is_integer() and abs(value) < 1e15:
+        return str(int(value))
+    return f"{value:.15g}"
 
 
 def _thermal_legs(inputs: GuiInputs) -> tuple[_ThermalLeg, ...]:
@@ -438,6 +641,14 @@ DEFAULT_INPUT_VALUES = {
     "background": "1e16",
     "initial_oxide": "",
     "tau": "",
+    "predep_enabled": False,
+    "predep_species": "B",
+    "predep_temp": "900",
+    "predep_time": "600",
+    "predep_surface": "1.3e20",
+    "drivein_enabled": False,
+    "drivein_temp": "1100",
+    "drivein_time": "3600",
 }
 
 DRY_100NM_NAME = "Dry oxidation 100 nm at 1000 °C (100)"
@@ -472,6 +683,14 @@ PRESET_VALUES = {
         "species": "B",
         "background": "1e16",
         "sequence": "dry 900 0.1666667; dry 1100 1",
+        "predep_enabled": True,
+        "predep_species": "B",
+        "predep_temp": "900",
+        "predep_time": "600",
+        "predep_surface": "1.3e20",
+        "drivein_enabled": True,
+        "drivein_temp": "1100",
+        "drivein_time": "3600",
     },
 }
 
@@ -577,6 +796,14 @@ class FabricationGUI:
         self.background_var = tk.StringVar(value="1e16")
         self.initial_oxide_var = tk.StringVar(value="")
         self.tau_var = tk.StringVar(value="")
+        self.predep_enabled_var = tk.BooleanVar(value=False)
+        self.predep_species_var = tk.StringVar(value="B")
+        self.predep_temp_var = tk.StringVar(value="900")
+        self.predep_time_var = tk.StringVar(value="600")
+        self.predep_surface_var = tk.StringVar(value="1.3e20")
+        self.drivein_enabled_var = tk.BooleanVar(value=False)
+        self.drivein_temp_var = tk.StringVar(value="1100")
+        self.drivein_time_var = tk.StringVar(value="3600")
         self.error_var = tk.StringVar(value="")
         self.status_var = tk.StringVar(value="")
         self.headline_var = tk.StringVar(value="")
@@ -586,11 +813,29 @@ class FabricationGUI:
         self.tooltips: list[Tooltip] = []
         self.menus: dict[str, "tk.Menu"] = {}
         self.last_result: GuiResult | None = None
+        self.last_recipe: Recipe | None = None
+        self.last_run_result: dict[str, Any] | None = None
         self.dialog: "tk.Toplevel | None" = None
         self.dialog_text_widget: "ttk.Label | None" = None
+        self.oxidation_rows: list[dict[str, Any]] = []
+        self.table_dirty = False
+        self.recipe_name = "gui_recipe"
+        self._syncing = False
+        self._sequence_error: str | None = None
+        self.sweep_dialog: "SweepDialog | None" = None
         self._build_layout()
         self._build_menubar()
         self._bind_shortcuts()
+        for variable in (
+            self.temperature_var,
+            self.duration_var,
+            self.ambient_var,
+        ):
+            variable.trace_add("write", self._sync_row0_from_legacy)
+        self.sequence_var.trace_add("write", self._on_sequence_edit)
+        self.set_oxidation_rows(
+            [("dry", self.temperature_var.get(), self.duration_var.get())]
+        )
         self.update_outputs()
         self.root.after_idle(self._focus_first_input)
 
@@ -732,6 +977,85 @@ class FabricationGUI:
             self.sequence_entry,
             "Multi-step oxidation sequence, for example wet 920 1; dry 1000 1.",
         )
+
+        # 2b. Editable oxidation step table.
+        group = add_group("2b. Oxidation step table")
+        ttk.Label(
+            group,
+            text="Ambient   T (°C)    t (h)",
+            font=self.ui_small_font,
+        ).pack(anchor="w")
+        self.oxidation_rows_frame = ttk.Frame(group)
+        self.oxidation_rows_frame.pack(fill=tk.X)
+        self.add_step_button = ttk.Button(
+            group,
+            text="Add oxidation step",
+            command=lambda: self.add_oxidation_row(),
+        )
+        self.add_step_button.pack(fill=tk.X, pady=(2, 0))
+        self._add_tooltip(
+            self.add_step_button,
+            "Append another oxidation leg row to the step table.",
+        )
+
+        # 2c. Explicit predeposition and drive-in rows.
+        group = add_group("2c. Predeposition and drive-in")
+        self.predep_enabled_check = ttk.Checkbutton(
+            group,
+            text="Include predeposition",
+            variable=self.predep_enabled_var,
+            command=self._on_workflow_edit,
+        )
+        self.predep_enabled_check.pack(anchor="w")
+        predep_row = ttk.Frame(group)
+        predep_row.pack(fill=tk.X)
+        self.predep_species_combo = ttk.Combobox(
+            predep_row,
+            textvariable=self.predep_species_var,
+            values=list(SPECIES),
+            state="readonly",
+            width=4,
+        )
+        self.predep_species_combo.pack(side=tk.LEFT)
+        self.predep_temp_entry = ttk.Entry(
+            predep_row, textvariable=self.predep_temp_var, width=6
+        )
+        self.predep_temp_entry.pack(side=tk.LEFT, padx=(2, 0))
+        self.predep_time_entry = ttk.Entry(
+            predep_row, textvariable=self.predep_time_var, width=7
+        )
+        self.predep_time_entry.pack(side=tk.LEFT, padx=(2, 0))
+        self.predep_surface_entry = ttk.Entry(
+            predep_row, textvariable=self.predep_surface_var, width=8
+        )
+        self.predep_surface_entry.pack(side=tk.LEFT, padx=(2, 0))
+        ttk.Label(
+            group,
+            text="species, T (°C), t (s), C_s (cm^-3)",
+            font=self.ui_small_font,
+        ).pack(anchor="w")
+        self.drivein_enabled_check = ttk.Checkbutton(
+            group,
+            text="Include drive-in",
+            variable=self.drivein_enabled_var,
+            command=self._on_workflow_edit,
+        )
+        self.drivein_enabled_check.pack(anchor="w")
+        drivein_row = ttk.Frame(group)
+        drivein_row.pack(fill=tk.X)
+        self.drivein_temp_entry = ttk.Entry(
+            drivein_row, textvariable=self.drivein_temp_var, width=6
+        )
+        self.drivein_temp_entry.pack(side=tk.LEFT)
+        self.drivein_time_entry = ttk.Entry(
+            drivein_row, textvariable=self.drivein_time_var, width=7
+        )
+        self.drivein_time_entry.pack(side=tk.LEFT, padx=(2, 0))
+        ttk.Label(
+            group,
+            text="drive-in T (°C), t (s)",
+            font=self.ui_small_font,
+        ).pack(anchor="w")
 
         # 3. Ambient.
         group = add_group("3. Ambient")
@@ -935,6 +1259,32 @@ class FabricationGUI:
             accelerator="Ctrl+Shift+C",
             command=self.copy_report,
         )
+        file_menu.add_separator()
+        file_menu.add_command(
+            label="Save recipe...", command=lambda: self.save_recipe()
+        )
+        file_menu.add_command(
+            label="Load recipe...", command=lambda: self.load_recipe()
+        )
+        file_menu.add_command(label="Copy JSON", command=self.copy_json)
+        file_menu.add_command(
+            label="Export JSON...", command=lambda: self.export_json()
+        )
+        file_menu.add_command(
+            label="Export oxidation plot...",
+            command=lambda: self.export_plot("oxidation"),
+        )
+        file_menu.add_command(
+            label="Export profile plot...",
+            command=lambda: self.export_plot("profile"),
+        )
+        file_menu.add_command(
+            label="Sweep...", command=lambda: self.open_sweep_dialog()
+        )
+        file_menu.add_command(
+            label="Compare recipes...", command=self.compare_dialog
+        )
+        file_menu.add_separator()
         file_menu.add_command(
             label="Reset", accelerator="Ctrl+R", command=self.reset_inputs
         )
@@ -980,6 +1330,9 @@ class FabricationGUI:
         )
         help_menu.add_command(label="Shortcuts", command=self.show_shortcuts)
         help_menu.add_command(label="About", command=self.show_about)
+        help_menu.add_command(
+            label="Provenance", command=self.show_provenance
+        )
         menubar.add_cascade(label="Help", menu=help_menu, underline=0)
 
         self.root.configure(menu=menubar)
@@ -1078,6 +1431,524 @@ class FabricationGUI:
             sequence=self.sequence_var.get(),
         )
 
+    def _parse_text_float(
+        self,
+        text: str,
+        label: str,
+        *,
+        optional: bool = False,
+    ) -> float | None:
+        cleaned = text.strip()
+        if not cleaned:
+            if optional:
+                return None
+            raise ValueError(f"{label} is required")
+        try:
+            value = float(cleaned)
+        except ValueError:
+            raise ValueError(f"{label} must be a number; got {cleaned!r}") from None
+        if not math.isfinite(value):
+            raise ValueError(f"{label} must be a finite number; got {cleaned!r}")
+        return value
+
+    def _sync_row0_from_legacy(self, *_args: Any) -> None:
+        if self._syncing or len(self.oxidation_rows) != 1:
+            return
+        row = self.oxidation_rows[0]
+        self._syncing = True
+        try:
+            row["ambient_var"].set(self.ambient_var.get())
+            row["temp_var"].set(self.temperature_var.get())
+            row["time_var"].set(self.duration_var.get())
+        finally:
+            self._syncing = False
+        self._sequence_error = None
+        self._sync_sequence_from_rows()
+
+    def _format_sequence(self) -> str:
+        return "; ".join(
+            f"{row['ambient_var'].get().strip()} "
+            f"{row['temp_var'].get().strip()} "
+            f"{row['time_var'].get().strip()}"
+            for row in self.oxidation_rows
+        )
+
+    def _sync_sequence_from_rows(self) -> None:
+        """Write the step table legs into the sequence box."""
+        text = self._format_sequence()
+        if len(self.oxidation_rows) < 2 and not self.sequence_var.get().strip():
+            text = ""
+        if self.sequence_var.get() == text:
+            return
+        self._syncing = True
+        try:
+            self.sequence_var.set(text)
+        finally:
+            self._syncing = False
+
+    def _on_sequence_edit(self, *_args: Any) -> None:
+        if self._syncing:
+            return
+        text = self.sequence_var.get().strip()
+        if not text:
+            self._sequence_error = None
+            self.set_oxidation_rows(
+                [
+                    (
+                        self.ambient_var.get(),
+                        self.temperature_var.get(),
+                        self.duration_var.get(),
+                    )
+                ]
+            )
+            self.status_var.set(
+                "Sequence cleared; using the single-step fields."
+            )
+            return
+        try:
+            legs = _parse_sequence(text)
+        except ValueError as exc:
+            self._sequence_error = str(exc)
+            self.status_var.set(
+                "Sequence text is not valid yet; fix it or edit the step table."
+            )
+            return
+        self._sequence_error = None
+        rows = [
+            (
+                leg.ambient,
+                _format_leg_number(leg.temperature_c),
+                _format_leg_number(leg.duration_h),
+            )
+            for leg in legs
+        ]
+        self.set_oxidation_rows(rows)
+        self._sync_sequence_from_rows()
+        self.table_dirty = True
+        self.status_var.set("Sequence edited; press Compute to run the recipe.")
+
+    def _on_row_edit(self, *_args: Any) -> None:
+        if self._syncing:
+            return
+        self.table_dirty = True
+        self._sequence_error = None
+        self._sync_sequence_from_rows()
+        self.status_var.set("Step table edited; press Compute to run the recipe.")
+
+    def _on_workflow_edit(self) -> None:
+        if self._syncing:
+            return
+        self.table_dirty = True
+        self.status_var.set("Recipe inputs edited; press Compute to run the recipe.")
+
+    def set_oxidation_rows(
+        self,
+        rows: list[tuple[str, str, str]],
+    ) -> None:
+        """Replace the oxidation step table without marking it dirty."""
+        for row in self.oxidation_rows:
+            row["frame"].destroy()
+        self.oxidation_rows = []
+        self._syncing = True
+        try:
+            for ambient, temperature, time_h in rows:
+                self.add_oxidation_row(
+                    ambient=ambient,
+                    temperature=temperature,
+                    time_h=time_h,
+                    mark_dirty=False,
+                )
+        finally:
+            self._syncing = False
+        self.table_dirty = False
+
+    def add_oxidation_row(
+        self,
+        ambient: str = "dry",
+        temperature: str = "1000",
+        time_h: str = "1",
+        *,
+        mark_dirty: bool = True,
+    ) -> None:
+        """Append one editable oxidation leg row to the step table."""
+        if tk is None or ttk is None:  # pragma: no cover - GUI only
+            raise RuntimeError("Tkinter is not available")
+        frame = ttk.Frame(self.oxidation_rows_frame)
+        frame.pack(fill=tk.X, pady=(1, 0))
+        ambient_var = tk.StringVar(value=ambient)
+        temp_var = tk.StringVar(value=str(temperature))
+        time_var = tk.StringVar(value=str(time_h))
+        combo = ttk.Combobox(
+            frame,
+            textvariable=ambient_var,
+            values=list(AMBIENTS),
+            state="readonly",
+            width=4,
+        )
+        combo.pack(side=tk.LEFT)
+        temp_entry = ttk.Entry(frame, textvariable=temp_var, width=7)
+        temp_entry.pack(side=tk.LEFT, padx=(2, 0))
+        time_entry = ttk.Entry(frame, textvariable=time_var, width=7)
+        time_entry.pack(side=tk.LEFT, padx=(2, 0))
+        remove = ttk.Button(
+            frame,
+            text="x",
+            width=2,
+            command=lambda: self.remove_oxidation_row(
+                self.oxidation_rows.index(row_record)
+            ),
+        )
+        remove.pack(side=tk.LEFT, padx=(2, 0))
+        row_record: dict[str, Any] = {
+            "frame": frame,
+            "ambient_var": ambient_var,
+            "temp_var": temp_var,
+            "time_var": time_var,
+            "ambient_combo": combo,
+            "temp_entry": temp_entry,
+            "time_entry": time_entry,
+            "remove_button": remove,
+        }
+        self.oxidation_rows.append(row_record)
+        ambient_var.trace_add("write", self._on_row_edit)
+        temp_var.trace_add("write", self._on_row_edit)
+        time_var.trace_add("write", self._on_row_edit)
+        if mark_dirty and not self._syncing:
+            self.table_dirty = True
+            self._sequence_error = None
+            self._sync_sequence_from_rows()
+
+    def remove_oxidation_row(self, index: int) -> None:
+        """Remove one oxidation row by index."""
+        if not (0 <= index < len(self.oxidation_rows)):
+            return
+        row = self.oxidation_rows.pop(index)
+        row["frame"].destroy()
+        if not self._syncing:
+            self.table_dirty = True
+            self._sequence_error = None
+            self._sync_sequence_from_rows()
+
+    def get_oxidation_rows(self) -> tuple[StepRow, ...]:
+        """Read and validate the oxidation step table rows."""
+        rows: list[StepRow] = []
+        for index, row in enumerate(self.oxidation_rows, start=1):
+            ambient = row["ambient_var"].get()
+            temperature = self._parse_text_float(
+                row["temp_var"].get(), f"Step {index} temperature"
+            )
+            time_h = self._parse_text_float(
+                row["time_var"].get(), f"Step {index} time"
+            )
+            assert temperature is not None and time_h is not None
+            rows.append(StepRow(ambient, temperature, time_h))
+        return tuple(rows)
+
+    def _workflow_active(self) -> bool:
+        return (
+            self.table_dirty
+            or bool(self.predep_enabled_var.get())
+            or bool(self.drivein_enabled_var.get())
+        )
+
+    def current_recipe(self, name: str | None = None) -> Recipe:
+        """Build the current GUI state as a validated Recipe."""
+        if self._sequence_error:
+            raise ValueError(self._sequence_error)
+        legs = tuple(
+            OxidationLeg(row.ambient, row.temperature_c, row.time_h)
+            for row in self.get_oxidation_rows()
+        )
+        predeposition = None
+        if self.predep_enabled_var.get():
+            surface_text = self.predep_surface_var.get().strip()
+            surface = (
+                None
+                if not surface_text
+                else self._parse_text_float(
+                    surface_text, "Predeposition surface C_s"
+                )
+            )
+            predep_temp = self._read_float(
+                self.predep_temp_var, "Predeposition temperature"
+            )
+            predep_time = self._read_float(
+                self.predep_time_var, "Predeposition time"
+            )
+            assert predep_temp is not None and predep_time is not None
+            predeposition = Predeposition(
+                self.predep_species_var.get(),
+                predep_temp,
+                predep_time,
+                surface,
+            )
+        drivein = None
+        if self.drivein_enabled_var.get():
+            drive_temp = self._read_float(
+                self.drivein_temp_var, "Drive-in temperature"
+            )
+            drive_time = self._read_float(
+                self.drivein_time_var, "Drive-in time"
+            )
+            assert drive_temp is not None and drive_time is not None
+            drivein = DriveIn(drive_temp, drive_time)
+        background = self._read_float(
+            self.background_var, "Background C_B (cm^-3)"
+        )
+        assert background is not None
+        initial_oxide = self._read_float(
+            self.initial_oxide_var,
+            "Initial oxide x_i (nm)",
+            optional=True,
+        )
+        tau = self._read_float(
+            self.tau_var, "tau (h)", optional=True
+        )
+        return build_recipe(
+            name=name or self.recipe_name,
+            oxidation_steps=tuple(
+                StepRow(leg.ambient, leg.temperature_c, leg.time_h)
+                for leg in legs
+            ),
+            predeposition=predeposition,
+            drivein=drivein,
+            background_cm3=background,
+            orientation=self.orientation_var.get(),
+            rate_model=self.rate_model_var.get(),
+            initial_oxide_nm=0.0 if initial_oxide is None else initial_oxide,
+            tau_override_h=tau,
+        )
+
+    def apply_recipe(self, recipe: Recipe) -> None:
+        """Load a Recipe into the GUI form and step table."""
+        if not isinstance(recipe, Recipe):
+            raise ValueError(
+                f"recipe must be a fabsim.recipe.Recipe; got {type(recipe).__name__}"
+            )
+        self.recipe_name = recipe.name
+        self._syncing = True
+        try:
+            self.orientation_var.set(recipe.orientation)
+            self.rate_model_var.set(recipe.rate_model)
+            self.background_var.set(f"{recipe.background_cm3:g}")
+            self.initial_oxide_var.set(
+                "" if recipe.initial_oxide_nm == 0.0 else f"{recipe.initial_oxide_nm:g}"
+            )
+            self.tau_var.set(
+                "" if recipe.tau_override_h is None else f"{recipe.tau_override_h:g}"
+            )
+            if recipe.oxidation_steps:
+                first = recipe.oxidation_steps[0]
+                self.temperature_var.set(f"{first.temperature_c:g}")
+                self.duration_var.set(f"{first.time_h:g}")
+                self.ambient_var.set(first.ambient)
+                if len(recipe.oxidation_steps) > 1:
+                    self.sequence_var.set(
+                        "; ".join(
+                            f"{leg.ambient} {_format_leg_number(leg.temperature_c)} "
+                            f"{_format_leg_number(leg.time_h)}"
+                            for leg in recipe.oxidation_steps
+                        )
+                    )
+                else:
+                    self.sequence_var.set("")
+            else:
+                self.sequence_var.set("")
+            predep = recipe.predeposition
+            self.predep_enabled_var.set(predep is not None)
+            if predep is not None:
+                self.predep_species_var.set(predep.species)
+                self.predep_temp_var.set(f"{predep.temperature_c:g}")
+                self.predep_time_var.set(f"{predep.time_s:g}")
+                self.predep_surface_var.set(
+                    "" if predep.surface_cm3 is None else f"{predep.surface_cm3:g}"
+                )
+                self.species_var.set(predep.species)
+            drive = recipe.drivein
+            self.drivein_enabled_var.set(drive is not None)
+            if drive is not None:
+                self.drivein_temp_var.set(f"{drive.temperature_c:g}")
+                self.drivein_time_var.set(f"{drive.time_s:g}")
+        finally:
+            self._syncing = False
+        self.set_oxidation_rows(
+            [
+                (
+                    leg.ambient,
+                    _format_leg_number(leg.temperature_c),
+                    _format_leg_number(leg.time_h),
+                )
+                for leg in recipe.oxidation_steps
+            ]
+        )
+        self.table_dirty = True
+
+    def save_recipe(self, path: str | Path | None = None) -> Path | None:
+        """Save the current GUI state as a recipe JSON file."""
+        if path is None:
+            if filedialog is None:  # pragma: no cover - GUI only
+                raise RuntimeError("Tkinter is not available")
+            selected = filedialog.asksaveasfilename(
+                title="Save recipe",
+                defaultextension=".json",
+                filetypes=[("Recipe JSON", "*.json"), ("All files", "*")],
+            )
+            if not selected:
+                return None
+            path = selected
+        recipe = self.current_recipe(self.recipe_name)
+        written = recipe.save(path)
+        self.last_recipe = recipe
+        self.status_var.set(f"Saved recipe to {written}.")
+        return written
+
+    def load_recipe(self, path: str | Path | None = None) -> Recipe | None:
+        """Load a recipe JSON file into the form and recompute."""
+        if path is None:
+            if filedialog is None:  # pragma: no cover - GUI only
+                raise RuntimeError("Tkinter is not available")
+            selected = filedialog.askopenfilename(
+                title="Load recipe",
+                filetypes=[("Recipe JSON", "*.json"), ("All files", "*")],
+            )
+            if not selected:
+                return None
+            path = selected
+        recipe = Recipe.load(path)
+        self.apply_recipe(recipe)
+        self.update_outputs()
+        self.status_var.set(f"Loaded recipe from {path}.")
+        return recipe
+
+    def export_json(self, path: str | Path | None = None) -> Path | None:
+        """Run the current recipe and export its JSON result."""
+        if path is None:
+            if filedialog is None:  # pragma: no cover - GUI only
+                raise RuntimeError("Tkinter is not available")
+            selected = filedialog.asksaveasfilename(
+                title="Export run JSON",
+                defaultextension=".json",
+                filetypes=[("Run JSON", "*.json"), ("All files", "*")],
+            )
+            if not selected:
+                return None
+            path = selected
+        recipe = self.current_recipe(self.recipe_name)
+        result = run_gui_recipe(recipe)
+        written = write_json(result, path)
+        self.last_recipe = recipe
+        self.last_run_result = result
+        self.status_var.set(f"Exported JSON to {written}.")
+        return written
+
+    def copy_json(self) -> None:
+        """Copy the current recipe run result as JSON to the clipboard."""
+        try:
+            recipe = self.current_recipe(self.recipe_name)
+            result = run_gui_recipe(recipe)
+        except ValueError as exc:
+            self.error_var.set(f"error: {typeset_text(str(exc))}")
+            return
+        self.last_recipe = recipe
+        self.last_run_result = result
+        text = json.dumps(result, indent=2, sort_keys=True)
+        self.root.clipboard_clear()
+        self.root.clipboard_append(text)
+        self.root.update_idletasks()
+        self.root.update()
+        self.status_var.set("Run JSON copied to clipboard.")
+
+    def export_plot(
+        self,
+        kind: str,
+        path: str | Path | None = None,
+    ) -> Path | None:
+        """Export the current recipe's oxidation or profile plot."""
+        if path is None:
+            if filedialog is None:  # pragma: no cover - GUI only
+                raise RuntimeError("Tkinter is not available")
+            selected = filedialog.asksaveasfilename(
+                title=f"Export {kind} plot",
+                defaultextension=".png",
+                filetypes=[
+                    ("PNG image", "*.png"),
+                    ("PDF document", "*.pdf"),
+                    ("All files", "*"),
+                ],
+            )
+            if not selected:
+                return None
+            path = selected
+        recipe = self.current_recipe(self.recipe_name)
+        from .plotting import export_plot as _export_plot
+
+        written = _export_plot(recipe, kind, path)
+        if written.suffix.lower() == ".txt":
+            self.status_var.set(
+                f"Matplotlib unavailable; wrote text fallback {written}."
+            )
+        else:
+            self.status_var.set(f"Exported {kind} plot to {written}.")
+        return written
+
+    def compare_files(
+        self,
+        a_path: str | Path,
+        b_path: str | Path,
+    ) -> dict[str, Any]:
+        """Compare two recipe or run JSON files and show the diff dialog."""
+        result_a = _load_run_or_recipe_file(a_path)
+        result_b = _load_run_or_recipe_file(b_path)
+        diff = compare(result_a, result_b)
+        self._show_dialog("Compare", format_compare_text(diff))
+        self.status_var.set(
+            "Compared two recipes: "
+            + ("identical." if diff["identical"] else f"{len(diff['changed'])} changed outputs.")
+        )
+        return diff
+
+    def compare_dialog(self) -> None:
+        if filedialog is None:  # pragma: no cover - GUI only
+            raise RuntimeError("Tkinter is not available")
+        first = filedialog.askopenfilename(
+            title="Compare: choose A",
+            filetypes=[("Recipe or run JSON", "*.json"), ("All files", "*")],
+        )
+        if not first:
+            return
+        second = filedialog.askopenfilename(
+            title="Compare: choose B",
+            filetypes=[("Recipe or run JSON", "*.json"), ("All files", "*")],
+        )
+        if not second:
+            return
+        self.compare_files(first, second)
+
+    def open_sweep_dialog(self, recipe: Recipe | None = None) -> "SweepDialog":
+        """Open the sweep dialog for the current recipe."""
+        if self.sweep_dialog is not None:
+            try:
+                self.sweep_dialog.window.destroy()
+            except tk.TclError:  # pragma: no cover - already closed
+                pass
+        self.sweep_dialog = SweepDialog(
+            self, recipe if recipe is not None else self.current_recipe(self.recipe_name)
+        )
+        return self.sweep_dialog
+
+    def provenance_text(self) -> str:
+        """Return provenance for the current recipe or last run."""
+        result = self.last_run_result
+        if result is None:
+            try:
+                recipe = self.current_recipe(self.recipe_name)
+                result = run_gui_recipe(recipe)
+            except ValueError:
+                result = None
+        if result is None:
+            return f"fabsim {__version__}\nNo current result."
+        return provenance_text(result)
+
     def _clear_outputs(self) -> None:
         self.headline_var.set("—")
         self.sentence_var.set(
@@ -1092,10 +1963,38 @@ class FabricationGUI:
     def update_outputs(self) -> None:
         """Recompute and refresh the result card and four output panels."""
         try:
+            if self._workflow_active():
+                recipe = self.current_recipe(self.recipe_name)
+                result = run_gui_recipe(recipe)
+                self.last_recipe = recipe
+                self.last_run_result = result
+                self.last_result = None
+                self.error_var.set("")
+                self.status_var.set("Recipe run.")
+                headline, sentence = format_recipe_card(result)
+                self.headline_var.set(headline)
+                self.sentence_var.set(sentence)
+                self.details_var.set(
+                    typeset_text(
+                        f"Version {result['version']} | rate model "
+                        f"{result['rate_model']} | UTC {result['timestamp_utc']}"
+                    )
+                )
+                sections = format_recipe_panels(result)
+                for heading, text_widget in self.section_texts.items():
+                    text_widget.configure(state="normal")
+                    text_widget.delete("1.0", tk.END)
+                    _insert_typeset(
+                        text_widget, sections[heading], greek=self.greek
+                    )
+                    text_widget.configure(state="disabled")
+                return
             inputs = self.current_inputs()
             result = compute(inputs)
         except ValueError as exc:
             self.last_result = None
+            self.last_recipe = None
+            self.last_run_result = None
             self._clear_outputs()
             self.error_var.set(f"error: {typeset_text(str(exc))}")
             self.status_var.set("Old outputs cleared after failed compute.")
@@ -1103,6 +2002,8 @@ class FabricationGUI:
         self.error_var.set("")
         self.status_var.set("")
         self.last_result = result
+        self.last_recipe = None
+        self.last_run_result = None
         headline, sentence = format_result_card(result, inputs)
         self.headline_var.set(headline)
         self.sentence_var.set(sentence)
@@ -1114,17 +2015,71 @@ class FabricationGUI:
             _insert_typeset(text_widget, sections[heading], greek=self.greek)
             text_widget.configure(state="disabled")
 
-    def _set_input_values(self, values: dict[str, str]) -> None:
-        self.temperature_var.set(values["temperature"])
-        self.duration_var.set(values["duration"])
-        self.sequence_var.set(values["sequence"])
-        self.ambient_var.set(values["ambient"])
-        self.orientation_var.set(values["orientation"])
-        self.rate_model_var.set(values["rate_model"])
-        self.species_var.set(values["species"])
-        self.background_var.set(values["background"])
-        self.initial_oxide_var.set(values["initial_oxide"])
-        self.tau_var.set(values["tau"])
+    def _set_input_values(self, values: dict[str, Any]) -> None:
+        self._syncing = True
+        try:
+            self.temperature_var.set(values["temperature"])
+            self.duration_var.set(values["duration"])
+            self.sequence_var.set(values["sequence"])
+            self.ambient_var.set(values["ambient"])
+            self.orientation_var.set(values["orientation"])
+            self.rate_model_var.set(values["rate_model"])
+            self.species_var.set(values["species"])
+            self.background_var.set(values["background"])
+            self.initial_oxide_var.set(values["initial_oxide"])
+            self.tau_var.set(values["tau"])
+            self.predep_enabled_var.set(
+                bool(values.get("predep_enabled", False))
+            )
+            self.predep_species_var.set(
+                str(values.get("predep_species", "B"))
+            )
+            self.predep_temp_var.set(str(values.get("predep_temp", "900")))
+            self.predep_time_var.set(str(values.get("predep_time", "600")))
+            self.predep_surface_var.set(
+                str(values.get("predep_surface", "1.3e20"))
+            )
+            self.drivein_enabled_var.set(
+                bool(values.get("drivein_enabled", False))
+            )
+            self.drivein_temp_var.set(
+                str(values.get("drivein_temp", "1100"))
+            )
+            self.drivein_time_var.set(
+                str(values.get("drivein_time", "3600"))
+            )
+        finally:
+            self._syncing = False
+        self.recipe_name = "gui_recipe"
+        sequence = str(values["sequence"]).strip()
+        if sequence:
+            try:
+                parsed = _parse_sequence(sequence)
+                rows = [
+                    (
+                        leg.ambient,
+                        _format_leg_number(leg.temperature_c),
+                        _format_leg_number(leg.duration_h),
+                    )
+                    for leg in parsed
+                ]
+            except ValueError:
+                rows = [
+                    (
+                        values["ambient"],
+                        values["temperature"],
+                        values["duration"],
+                    )
+                ]
+        else:
+            rows = [
+                (
+                    values["ambient"],
+                    values["temperature"],
+                    values["duration"],
+                )
+            ]
+        self.set_oxidation_rows(rows)
 
     def apply_preset(self, name: str) -> None:
         """Load a named preset or example and recompute."""
@@ -1141,10 +2096,13 @@ class FabricationGUI:
 
     def copy_report(self) -> None:
         """Copy the current result's format_report text to the clipboard."""
-        if self.last_result is None:
+        if self.last_result is not None:
+            text = format_report(self.last_result)
+        elif self.last_run_result is not None:
+            text = format_result_text(self.last_run_result)
+        else:
             self.error_var.set("error: no current result to copy")
             return
-        text = format_report(self.last_result)
         self.root.clipboard_clear()
         self.root.clipboard_append(text)
         self.root.update_idletasks()
@@ -1174,7 +2132,7 @@ class FabricationGUI:
         )
 
     def about_text(self) -> str:
-        return (
+        base = (
             f"fabsim {__version__}\n\n"
             "Models and sources:\n"
             "- Deal-Grove thermal oxidation: Deal & Grove 1965, "
@@ -1184,6 +2142,7 @@ class FabricationGUI:
             "- Thermal budget: D05 s22; Plummer et al. 2000, Table 7.3.\n\n"
             "Full constants and references: constants.md and references.md."
         )
+        return base + "\n\nCurrent provenance:\n" + self.provenance_text()
 
     def _show_dialog(self, title: str, text: str) -> "tk.Toplevel":
         if tk is None or ttk is None:  # pragma: no cover - GUI only
@@ -1221,6 +2180,250 @@ class FabricationGUI:
 
     def show_about(self) -> "tk.Toplevel":
         return self._show_dialog("About fabsim", self.about_text())
+
+    def show_provenance(self) -> "tk.Toplevel":
+        return self._show_dialog("Provenance", self.provenance_text())
+
+
+class SweepDialog:
+    """Tkinter sweep dialog that runs a recipe sweep in a background thread."""
+
+    def __init__(self, app: FabricationGUI, recipe: Recipe) -> None:
+        if tk is None or ttk is None:  # pragma: no cover - GUI only
+            raise RuntimeError("Tkinter is not available")
+        self.app = app
+        self.recipe = recipe
+        self.window = tk.Toplevel(app.root)
+        self.window.title(f"Sweep: {recipe.name}")
+        self.window.transient(app.root)
+        self.done = False
+        self.error: str | None = None
+        self.rows: list[dict[str, Any]] | None = None
+        self.manifest: dict[str, Any] | None = None
+        self.spec: dict[str, Any] | None = None
+        self._queue: queue.Queue[tuple[str, Any, Any]] = queue.Queue()
+        self._thread: threading.Thread | None = None
+
+        target, start, stop = self._defaults(recipe)
+        self.target_var = tk.StringVar(value=target)
+        self.start_var = tk.StringVar(value=f"{start:g}")
+        self.stop_var = tk.StringVar(value=f"{stop:g}")
+        self.steps_var = tk.StringVar(value="10")
+        self.progress_var = tk.DoubleVar(value=0.0)
+        self.status_var = tk.StringVar(value="Ready.")
+
+        frame = ttk.Frame(self.window, padding=10)
+        frame.pack(fill=tk.BOTH, expand=True)
+        row = ttk.Frame(frame)
+        row.pack(fill=tk.X)
+        ttk.Label(row, text="Target").pack(side=tk.LEFT)
+        self.target_combo = ttk.Combobox(
+            row,
+            textvariable=self.target_var,
+            values=list(SWEEP_TARGETS),
+            state="readonly",
+            width=24,
+        )
+        self.target_combo.pack(side=tk.LEFT, padx=(4, 8))
+        ttk.Label(row, text="Start").pack(side=tk.LEFT)
+        self.start_entry = ttk.Entry(row, textvariable=self.start_var, width=10)
+        self.start_entry.pack(side=tk.LEFT, padx=(4, 8))
+        ttk.Label(row, text="Stop").pack(side=tk.LEFT)
+        self.stop_entry = ttk.Entry(row, textvariable=self.stop_var, width=10)
+        self.stop_entry.pack(side=tk.LEFT, padx=(4, 8))
+        ttk.Label(row, text="Steps").pack(side=tk.LEFT)
+        self.steps_entry = ttk.Entry(row, textvariable=self.steps_var, width=6)
+        self.steps_entry.pack(side=tk.LEFT, padx=(4, 8))
+
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill=tk.X, pady=(8, 4))
+        self.run_button = ttk.Button(buttons, text="Run sweep", command=self.run)
+        self.run_button.pack(side=tk.LEFT)
+        self.export_button = ttk.Button(
+            buttons,
+            text="Export CSV...",
+            command=lambda: self.export_csv(),
+            state="disabled",
+        )
+        self.export_button.pack(side=tk.LEFT, padx=(6, 0))
+
+        self.progress = ttk.Progressbar(
+            frame,
+            variable=self.progress_var,
+            maximum=100.0,
+        )
+        self.progress.pack(fill=tk.X, pady=(4, 4))
+        ttk.Label(frame, textvariable=self.status_var).pack(anchor="w")
+        self.result_text = tk.Text(frame, height=12, width=78, wrap="word")
+        self.result_text.pack(fill=tk.BOTH, expand=True, pady=(4, 0))
+        self.result_text.configure(state="disabled")
+
+    @staticmethod
+    def _defaults(recipe: Recipe) -> tuple[str, float, float]:
+        if recipe.oxidation_steps:
+            temp = recipe.oxidation_steps[0].temperature_c
+            return (
+                "oxidation_temperature_c",
+                max(700.0, temp - 100.0),
+                min(1200.0, temp + 100.0),
+            )
+        if recipe.predeposition is not None:
+            temp = recipe.predeposition.temperature_c
+            return (
+                "predep_temperature_c",
+                max(700.0, temp - 50.0),
+                min(1200.0, temp + 50.0),
+            )
+        if recipe.drivein is not None:
+            temp = recipe.drivein.temperature_c
+            return (
+                "drivein_temperature_c",
+                max(700.0, temp - 50.0),
+                min(1200.0, temp + 50.0),
+            )
+        return ("background_cm3", 1.0e15, 1.0e17)
+
+    def _set_result_text(self, text: str) -> None:
+        self.result_text.configure(state="normal")
+        self.result_text.delete("1.0", tk.END)
+        self.result_text.insert("1.0", text)
+        self.result_text.configure(state="disabled")
+
+    def run(self) -> None:
+        """Start the sweep in a background thread."""
+        if self._thread is not None and self._thread.is_alive():
+            return
+        try:
+            target = self.target_var.get().strip()
+            start = float(self.start_var.get())
+            stop = float(self.stop_var.get())
+            steps = int(self.steps_var.get())
+            from .study import parse_sweep_spec
+
+            spec = parse_sweep_spec(f"{target}:{start:g}:{stop:g}:{steps}")
+        except (ValueError, TypeError) as exc:
+            self.error = str(exc)
+            self.status_var.set(f"error: {exc}")
+            self._set_result_text(f"error: {exc}")
+            return
+        self.spec = spec
+        self.done = False
+        self.error = None
+        self.rows = None
+        self.manifest = None
+        self.progress_var.set(0.0)
+        self.export_button.configure(state="disabled")
+        self.run_button.configure(state="disabled")
+        self.status_var.set("Running sweep...")
+        self._set_result_text("")
+        self._thread = threading.Thread(
+            target=self._worker,
+            args=(spec["target"], spec["values"]),
+            daemon=True,
+        )
+        self._thread.start()
+        self.window.after(20, self._poll)
+
+    def _worker(self, target: str, values: list[float]) -> None:
+        try:
+            rows: list[dict[str, Any]] = []
+            for index, value in enumerate(values):
+                row = study_sweep(self.recipe, target, [value])[0]
+                rows.append(row)
+                self._queue.put(("progress", index + 1, len(values)))
+            self._queue.put(("done", rows, None))
+        except Exception as exc:  # pragma: no cover - surfaced in dialog
+            self._queue.put(("error", str(exc), None))
+
+    def _poll(self) -> None:
+        finished = False
+        try:
+            while True:
+                kind, first, second = self._queue.get_nowait()
+                if kind == "progress":
+                    total = second or 1
+                    self.progress_var.set(100.0 * first / total)
+                    self.status_var.set(f"Running sweep: {first}/{total}")
+                elif kind == "done":
+                    rows = first
+                    assert self.spec is not None
+                    self.rows = rows
+                    self.manifest = build_sweep_manifest(
+                        self.recipe,
+                        self.spec["target"],
+                        self.spec["values"],
+                        rows,
+                        sweep_spec=self.spec,
+                        files=["sweep.csv", "manifest.json"],
+                    )
+                    self.progress_var.set(100.0)
+                    self.status_var.set(f"Done: {len(rows)} rows.")
+                    lines = [
+                        f"Target: {self.spec['target']}",
+                        f"Rows: {len(rows)}",
+                        f"First: {rows[0]}",
+                        f"Last: {rows[-1]}",
+                    ]
+                    self._set_result_text("\n".join(lines))
+                    self.export_button.configure(state="normal")
+                    self.run_button.configure(state="normal")
+                    self.done = True
+                    self.app.status_var.set(
+                        f"Sweep finished: {len(rows)} rows."
+                    )
+                    finished = True
+                elif kind == "error":
+                    self.error = first
+                    self.status_var.set(f"error: {first}")
+                    self._set_result_text(f"error: {first}")
+                    self.run_button.configure(state="normal")
+                    self.done = True
+                    finished = True
+        except queue.Empty:
+            pass
+        if not finished and not self.done:
+            self.window.after(20, self._poll)
+
+    def wait(self, timeout: float = 5.0) -> None:
+        """Process Tk events until the worker finishes (for tests/scripts)."""
+        import time
+
+        deadline = time.monotonic() + timeout
+        while not self.done and time.monotonic() < deadline:
+            try:
+                self.app.root.update()
+            except tk.TclError:  # pragma: no cover - window closed
+                break
+            time.sleep(0.005)
+        if not self.done:
+            raise TimeoutError("sweep dialog did not finish in time")
+
+    def export_csv(self, out_dir: str | Path | None = None) -> Path | None:
+        """Write sweep.csv and manifest.json for the completed sweep."""
+        if self.rows is None or self.spec is None:
+            raise ValueError("run the sweep before exporting CSV")
+        if out_dir is None:
+            if filedialog is None:  # pragma: no cover - GUI only
+                raise RuntimeError("Tkinter is not available")
+            selected = filedialog.askdirectory(title="Export sweep CSV")
+            if not selected:
+                return None
+            out_dir = selected
+        target_dir = Path(out_dir)
+        target_dir.mkdir(parents=True, exist_ok=True)
+        write_csv(self.rows, target_dir / "sweep.csv")
+        self.manifest = build_sweep_manifest(
+            self.recipe,
+            self.spec["target"],
+            self.spec["values"],
+            self.rows,
+            sweep_spec=self.spec,
+            files=["sweep.csv", "manifest.json"],
+        )
+        write_json(self.manifest, target_dir / "manifest.json")
+        self.status_var.set(f"Exported sweep to {target_dir}.")
+        self.app.status_var.set(f"Exported sweep to {target_dir}.")
+        return target_dir
 
 
 def launch_gui() -> int:
