@@ -11,7 +11,9 @@ No report, presentation, packaging, constants or reference file changed.
   Compare, Report) in a `ttk.Notebook`. The Recipe tab keeps the original
   inputs, step table, predeposition and drive-in rows, Compute, result card,
   details row, four output panels, presets, Help and About, themes, font scale,
-  validity lines and shortcuts. The Sweep tab adds target, range, steps,
+  validity lines and shortcuts. Notebook packing and tab content widths are
+  capped so the requested width fits 1280 px at 100, 125 and 150 percent font
+  scale. The Sweep tab adds target, range, steps,
   background-thread progress, table, CSV export and PNG/PDF sweep export. The
   Compare tab compares two saved runs, recipe or run JSON files, or the current
   recipe with numeric `a`, `b`, `diff` and `relative_diff`. The Report tab shows
@@ -177,6 +179,21 @@ error: bundle .../extra_member.zip has members absent from manifest.json: evil.t
 `verify_bundle` and `open_bundle` raise `ValueError` for the same archive, and
 `tests/test_bundle.py::test_bundle_rejects_member_absent_from_manifest` covers
 both the API and the CLI.
+
+## CI
+
+Workflow `ci` on head `87dde9055a6feb51c2de0d137b69f6b5af4b54e3`:
+
+- Run 52598496102 (push), ubuntu-latest / Python 3.11 pass, ubuntu-latest /
+  Python 3.13 pass. Ubuntu pytest lines: `356 passed, 39 skipped in 10.56s`
+  then `395 passed in 15.15s` (Python 3.11); `356 passed, 39 skipped in 10.13s`
+  then `395 passed in 14.34s` (Python 3.13).
+- Run 52598506212 (pull_request), ubuntu-latest / Python 3.11 pass and
+  ubuntu-latest / Python 3.13 pass.
+- macOS and Windows jobs remain red on the same platform-specific tests as the
+  base branch (`test_detect_system_theme_falls_back_to_light`,
+  `test_font_scale_no_clipping_at_two_resolutions` where the runner clamps the
+  root window to 1024 px, and keyboard focus tests). `ci.yml` was not edited.
 
 ## Not run or not verified
 
