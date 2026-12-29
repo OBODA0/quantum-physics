@@ -1,0 +1,4 @@
+- task:   Fix macOS/Windows CI failures in the 6-job matrix (#265)
+- owner:  Oboda (started 2026-12-29 22:48)
+- files:  .github/workflows/ci.yml, project-fabrication-sim/tests/test_accessibility.py, project-fabrication-sim/tests/test_gui_quickwins.py, project-fabrication-sim/tests/test_workflow_gui.py, project-fabrication-sim/verification/p2-ci-matrix.md
+- release: deleted by the commit that finishes it
