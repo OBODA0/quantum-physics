@@ -1,0 +1,4 @@
+- task:   Add fabsim launchers: Windows fabsim.bat and Linux fabsim.desktop (#242)
+- owner:  Oboda (started 2026-12-29 05:41)
+- files:  project-fabrication-sim/fabsim.bat, project-fabrication-sim/fabsim.desktop, project-fabrication-sim/README.md, project-fabrication-sim/verification/p2-launchers.md
+- release: deleted by the commit that finishes it
