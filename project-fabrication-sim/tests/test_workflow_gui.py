@@ -120,6 +120,179 @@ def test_step_table_is_editable_and_drives_recipe_run(tk_root) -> None:
     )
 
 
+def test_sequence_edit_after_load_updates_table_and_compute(tk_root) -> None:
+    window = _make_gui(tk_root)
+    loaded = Recipe(
+        name="two_leg",
+        oxidation_steps=(
+            OxidationLeg("wet", 920.0, 1.0),
+            OxidationLeg("dry", 1000.0, 1.0),
+        ),
+        predeposition=None,
+        drivein=None,
+        background_cm3=1.0e16,
+    )
+    window.apply_recipe(loaded)
+    window.update_outputs()
+    assert window.sequence_var.get() == "wet 920 1; dry 1000 1"
+    assert len(window.oxidation_rows) == 2
+
+    window.sequence_var.set("dry 1100 2")
+    window.update_outputs()
+    assert window.error_var.get() == ""
+    assert window.sequence_var.get() == "dry 1100 2"
+    assert window.get_oxidation_rows() == (StepRow("dry", 1100.0, 2.0),)
+    assert len(window.oxidation_rows) == 1
+    result = window.last_run_result
+    assert result is not None
+    legs = result["outputs"]["oxidation"]["legs"]
+    assert [
+        (leg["ambient"], leg["temperature_c"], leg["time_h"]) for leg in legs
+    ] == [("dry", 1100.0, 2.0)]
+    assert result["outputs"]["oxidation"]["total_time_h"] == pytest.approx(2.0)
+    expected = run_recipe(
+        Recipe(
+            name="two_leg",
+            oxidation_steps=(OxidationLeg("dry", 1100.0, 2.0),),
+            predeposition=None,
+            drivein=None,
+            background_cm3=1.0e16,
+        )
+    )
+    assert result["outputs"]["oxidation"][
+        "final_thickness_nm"
+    ] == pytest.approx(
+        expected["outputs"]["oxidation"]["final_thickness_nm"], rel=1e-12
+    )
+
+
+def test_row_edit_after_load_updates_sequence_and_compute(tk_root) -> None:
+    window = _make_gui(tk_root)
+    loaded = Recipe(
+        name="two_leg",
+        oxidation_steps=(
+            OxidationLeg("wet", 920.0, 1.0),
+            OxidationLeg("dry", 1000.0, 1.0),
+        ),
+        predeposition=None,
+        drivein=None,
+        background_cm3=1.0e16,
+    )
+    window.apply_recipe(loaded)
+    window.update_outputs()
+
+    window.oxidation_rows[1]["temp_var"].set("1100")
+    window.update_outputs()
+    assert window.error_var.get() == ""
+    assert window.sequence_var.get() == "wet 920 1; dry 1100 1"
+    assert window.get_oxidation_rows() == (
+        StepRow("wet", 920.0, 1.0),
+        StepRow("dry", 1100.0, 1.0),
+    )
+    result = window.last_run_result
+    assert result is not None
+    legs = result["outputs"]["oxidation"]["legs"]
+    assert [
+        (leg["ambient"], leg["temperature_c"], leg["time_h"]) for leg in legs
+    ] == [("wet", 920.0, 1.0), ("dry", 1100.0, 1.0)]
+    expected = run_recipe(
+        Recipe(
+            name="two_leg",
+            oxidation_steps=(
+                OxidationLeg("wet", 920.0, 1.0),
+                OxidationLeg("dry", 1100.0, 1.0),
+            ),
+            predeposition=None,
+            drivein=None,
+            background_cm3=1.0e16,
+        )
+    )
+    assert result["outputs"]["oxidation"][
+        "final_thickness_nm"
+    ] == pytest.approx(
+        expected["outputs"]["oxidation"]["final_thickness_nm"], rel=1e-12
+    )
+
+
+def test_preset_sequence_edit_then_row_edit_no_silent_discard(tk_root) -> None:
+    window = _make_gui(tk_root)
+    window.apply_preset(DECK05_NAME)
+    window.update_outputs()
+    assert window.sequence_var.get() == "dry 900 0.1666667; dry 1100 1"
+    assert len(window.oxidation_rows) == 2
+
+    window.sequence_var.set("dry 1000 1")
+    window.update_outputs()
+    assert window.error_var.get() == ""
+    assert window.sequence_var.get() == "dry 1000 1"
+    assert len(window.oxidation_rows) == 1
+    assert window.get_oxidation_rows() == (StepRow("dry", 1000.0, 1.0),)
+    result = window.last_run_result
+    assert result is not None
+    assert result["outputs"]["oxidation"]["total_time_h"] == pytest.approx(1.0)
+    assert [
+        (leg["ambient"], leg["temperature_c"], leg["time_h"])
+        for leg in result["outputs"]["oxidation"]["legs"]
+    ] == [("dry", 1000.0, 1.0)]
+
+    window.oxidation_rows[0]["temp_var"].set("1100")
+    window.update_outputs()
+    assert window.error_var.get() == ""
+    assert window.sequence_var.get() == "dry 1100 1"
+    assert window.get_oxidation_rows() == (StepRow("dry", 1100.0, 1.0),)
+    result = window.last_run_result
+    assert result is not None
+    assert [
+        (leg["ambient"], leg["temperature_c"], leg["time_h"])
+        for leg in result["outputs"]["oxidation"]["legs"]
+    ] == [("dry", 1100.0, 1.0)]
+
+
+def test_invalid_sequence_blocks_compute_until_fixed(tk_root) -> None:
+    window = _make_gui(tk_root)
+    window.apply_recipe(
+        Recipe(
+            name="two_leg",
+            oxidation_steps=(
+                OxidationLeg("wet", 920.0, 1.0),
+                OxidationLeg("dry", 1000.0, 1.0),
+            ),
+            predeposition=None,
+            drivein=None,
+            background_cm3=1.0e16,
+        )
+    )
+    window.update_outputs()
+
+    window.sequence_var.set("dry 1100")
+    window.update_outputs()
+    assert "sequence must list" in window.error_var.get()
+    assert window.last_run_result is None
+    assert len(window.oxidation_rows) == 2
+
+    window.sequence_var.set("dry 1100 2")
+    window.update_outputs()
+    assert window.error_var.get() == ""
+    assert window.get_oxidation_rows() == (StepRow("dry", 1100.0, 2.0),)
+    assert window.last_run_result is not None
+
+
+def test_clearing_sequence_returns_to_single_step_fields(tk_root) -> None:
+    window = _make_gui(tk_root)
+    window.sequence_var.set("wet 920 1; dry 1000 1")
+    window.update_outputs()
+    assert len(window.oxidation_rows) == 2
+    assert window.last_run_result is not None
+
+    window.sequence_var.set("")
+    window.update_outputs()
+    assert window.error_var.get() == ""
+    assert window.sequence_var.get() == ""
+    assert window.get_oxidation_rows() == (StepRow("dry", 1000.0, 1.0),)
+    assert window.last_result is not None
+    assert window.headline_var.get() == "49.1 nm"
+
+
 def test_explicit_predeposition_and_drivein_rows(tk_root) -> None:
     window = _make_gui(tk_root)
     window.apply_preset(DECK05_NAME)

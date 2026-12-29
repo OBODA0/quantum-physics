@@ -1,6 +1,6 @@
 # Phase 1B workflow wiring (#252)
 
-State on 2026-12-29. Worktree `/home/oboda/.hermes/cache/scratch/w252`, branch `work/p2-p1-workflow` from `origin/main` at `3c404ad` plus claim commit `b4b0bd2`. Python 3.14.9, Matplotlib 3.11.2, `uv`. No physics constant, kernel equation, report file, presentation file or submitted document changed.
+State on 2026-12-29. Worktree `/home/oboda/.hermes/cache/scratch/w252`, branch `work/p2-p1-workflow` from `origin/main` at `94b9592a689203603393e59c78fca0489fb9fedb` ("Claim: narrow p2 phase 1B workflow file list"). The earlier claim commit `b4b0bd2` is an ancestor. Python 3.14.9, Matplotlib 3.11.2, `uv`. No physics constant, kernel equation, report file, presentation file or submitted document changed.
 
 ## Test runs
 
@@ -8,19 +8,19 @@ From `project-fabrication-sim/`:
 
 ```text
 $ uv run pytest -q
-319 passed, 21 skipped in 7.32s
+319 passed, 26 skipped in 7.03s
 
 $ xvfb-run -a uv run pytest -q
-340 passed in 13.37s
+345 passed in 15.75s
 ```
 
-The 21 skipped tests are the Tk GUI tests, which skip cleanly without a display. The Xvfb run executes all 340 tests. The 305 tests on `origin/main` at `3c404ad` still pass; the branch adds 35 tests.
+The 26 skipped tests are the Tk GUI tests, which skip cleanly without a display. The Xvfb run executes all 345 tests. The 305 tests on `origin/main` at `3c404ad` still pass; the branch adds 40 tests.
 
 New test files:
 
 - `tests/test_workflow_cli.py`: round-trip, CLI run/sweep/compare/presets/plot, error exits, 10-case CLI/GUI parity, 100-point benchmark.
 - `tests/test_workflow_plot.py`: lazy Matplotlib import, PNG/PDF determinism, text fallback without Matplotlib, curve data.
-- `tests/test_workflow_gui.py`: Xvfb tests for step table, predeposition and drive-in rows, save/load, threaded sweep dialog, compare view, JSON export, copy JSON, provenance/About, plots, 10-case GUI parity and legacy compute.
+- `tests/test_workflow_gui.py`: Xvfb tests for step table, sequence and table sync, predeposition and drive-in rows, save/load, threaded sweep dialog, compare view, JSON export, copy JSON, provenance/About, plots, 10-case GUI parity and legacy compute.
 
 ## JSON round-trip
 
@@ -104,12 +104,17 @@ Command:
 
 ```text
 $ xvfb-run -a uv run pytest -q tests/test_workflow_gui.py -v
-9 passed in 4.40s
+14 passed in 7.72s
 ```
 
 Tests cover:
 
 - `test_step_table_is_editable_and_drives_recipe_run`: add, remove and edit oxidation rows, then compare with `run_recipe`.
+- `test_sequence_edit_after_load_updates_table_and_compute`: load a two-leg recipe, edit the sequence to `dry 1100 2`, and confirm the table has one row and Compute runs `dry 1100 2`.
+- `test_row_edit_after_load_updates_sequence_and_compute`: load a two-leg recipe, edit row 2 to 1100 C, and confirm the sequence box reads `wet 920 1; dry 1100 1` and Compute runs both edited legs.
+- `test_preset_sequence_edit_then_row_edit_no_silent_discard`: Deck 05 preset, sequence edit to `dry 1000 1`, then row edit to 1100 C; the result has one leg `dry 1100 1` and the sequence box matches it.
+- `test_invalid_sequence_blocks_compute_until_fixed`: an incomplete sequence reports `sequence must list` and clears the result instead of running stale rows; a valid edit recovers.
+- `test_clearing_sequence_returns_to_single_step_fields`: clearing the sequence box restores the single-step temperature, duration and ambient row.
 - `test_explicit_predeposition_and_drivein_rows`: Deck 05 preset through the explicit predeposition and drive-in controls, junction 1077.806 nm.
 - `test_save_and_load_recipe_round_trip`: save, reset, load and compare within 1e-9.
 - `test_sweep_dialog_runs_in_thread_and_exports_csv`: background thread, 5 rows, progress 100, CSV and manifest export.
@@ -121,9 +126,24 @@ Tests cover:
 
 The existing `tests/test_gui_quickwins.py` and `tests/test_gui.py` also pass under Xvfb.
 
+## Sequence and step table sync
+
+The step table is the single source of truth for oxidation legs. The sequence box is a second editor for the same rows. A valid sequence edit replaces the table rows. A row edit rewrites the sequence text. Clearing the sequence box restores the single-step temperature, duration and ambient row. An invalid sequence sets `_sequence_error`, and `current_recipe` raises it so Compute shows the parse error instead of running stale rows. Row edits clear `_sequence_error` and rewrite the sequence text.
+
+Fixed probe output under `xvfb-run`:
+
+```text
+after load: sequence 'wet 920 1; dry 1000 1' dirty True rows 2
+after seq edit post-load: sequence 'dry 1100 2' dirty True rows 1 [('dry', '1100', '2')]
+  legs [('dry', 1100.0, 2.0)] total 2.0 err ''
+preset: sequence 'dry 900 0.1666667; dry 1100 1' dirty False rows 2 total 1.1666667
+after seq edit: rows 1 total 1.0 seq 'dry 1000 1' table [('dry', '1000', '1')]
+after row edit: legs [('dry', 1100.0, 1.0)] seq 'dry 1100 1' table [('dry', '1100', '1')] err ''
+```
+
 ## Not verified
 
-- No interactive desktop session or screenshot was taken; all GUI checks ran under `xvfb-run`.
+- No interactive desktop session or screenshot was taken; all GUI checks ran under `xvfb-run`. Sequence and table sync tests set Tk variables directly and did not send keyboard events.
 - The GUI uses export-only plots; no embedded Matplotlib canvas was added.
 - Windows and macOS launchers were not run.
 - The sweep dialog's progress was observed through the final 100 percent value and status text; intermediate frames were not captured as images.

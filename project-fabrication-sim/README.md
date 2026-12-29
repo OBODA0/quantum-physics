@@ -118,7 +118,9 @@ guarded, so `--help` and the other command line paths work when Tkinter is missi
 report formatting live in `fabsim/format.py`; `fabsim/cli.py` does not import `fabsim.gui`.
 
 Use the sequence field for a multi-step recipe, for example `wet 920 1; dry 1000 1`. Each leg lists
-ambient, temperature in °C and duration in hours. The dopant profile uses the constant-source erfc
+ambient, temperature in °C and duration in hours. The sequence field and the oxidation step table
+stay in sync: a valid sequence edit replaces the table rows and a row edit rewrites the sequence
+text. The dopant profile uses the constant-source erfc
 predeposition branch at C<sub>s</sub> = 1.3e20 cm⁻³, evaluated at the accumulated thermal budget and
 the last leg's temperature.
 

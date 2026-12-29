@@ -452,6 +452,13 @@ def _parse_sequence(text: str) -> tuple[_ThermalLeg, ...]:
     return tuple(legs)
 
 
+def _format_leg_number(value: float) -> str:
+    """Format a leg temperature or time without dropping input digits."""
+    if float(value).is_integer() and abs(value) < 1e15:
+        return str(int(value))
+    return f"{value:.15g}"
+
+
 def _thermal_legs(inputs: GuiInputs) -> tuple[_ThermalLeg, ...]:
     """Return the single-step leg or the parsed multi-step sequence."""
     if inputs.sequence.strip():
@@ -814,6 +821,7 @@ class FabricationGUI:
         self.table_dirty = False
         self.recipe_name = "gui_recipe"
         self._syncing = False
+        self._sequence_error: str | None = None
         self.sweep_dialog: "SweepDialog | None" = None
         self._build_layout()
         self._build_menubar()
@@ -824,6 +832,7 @@ class FabricationGUI:
             self.ambient_var,
         ):
             variable.trace_add("write", self._sync_row0_from_legacy)
+        self.sequence_var.trace_add("write", self._on_sequence_edit)
         self.set_oxidation_rows(
             [("dry", self.temperature_var.get(), self.duration_var.get())]
         )
@@ -1443,7 +1452,7 @@ class FabricationGUI:
         return value
 
     def _sync_row0_from_legacy(self, *_args: Any) -> None:
-        if self._syncing or self.table_dirty or len(self.oxidation_rows) != 1:
+        if self._syncing or len(self.oxidation_rows) != 1:
             return
         row = self.oxidation_rows[0]
         self._syncing = True
@@ -1453,11 +1462,77 @@ class FabricationGUI:
             row["time_var"].set(self.duration_var.get())
         finally:
             self._syncing = False
+        self._sequence_error = None
+        self._sync_sequence_from_rows()
+
+    def _format_sequence(self) -> str:
+        return "; ".join(
+            f"{row['ambient_var'].get().strip()} "
+            f"{row['temp_var'].get().strip()} "
+            f"{row['time_var'].get().strip()}"
+            for row in self.oxidation_rows
+        )
+
+    def _sync_sequence_from_rows(self) -> None:
+        """Write the step table legs into the sequence box."""
+        text = self._format_sequence()
+        if len(self.oxidation_rows) < 2 and not self.sequence_var.get().strip():
+            text = ""
+        if self.sequence_var.get() == text:
+            return
+        self._syncing = True
+        try:
+            self.sequence_var.set(text)
+        finally:
+            self._syncing = False
+
+    def _on_sequence_edit(self, *_args: Any) -> None:
+        if self._syncing:
+            return
+        text = self.sequence_var.get().strip()
+        if not text:
+            self._sequence_error = None
+            self.set_oxidation_rows(
+                [
+                    (
+                        self.ambient_var.get(),
+                        self.temperature_var.get(),
+                        self.duration_var.get(),
+                    )
+                ]
+            )
+            self.status_var.set(
+                "Sequence cleared; using the single-step fields."
+            )
+            return
+        try:
+            legs = _parse_sequence(text)
+        except ValueError as exc:
+            self._sequence_error = str(exc)
+            self.status_var.set(
+                "Sequence text is not valid yet; fix it or edit the step table."
+            )
+            return
+        self._sequence_error = None
+        rows = [
+            (
+                leg.ambient,
+                _format_leg_number(leg.temperature_c),
+                _format_leg_number(leg.duration_h),
+            )
+            for leg in legs
+        ]
+        self.set_oxidation_rows(rows)
+        self._sync_sequence_from_rows()
+        self.table_dirty = True
+        self.status_var.set("Sequence edited; press Compute to run the recipe.")
 
     def _on_row_edit(self, *_args: Any) -> None:
         if self._syncing:
             return
         self.table_dirty = True
+        self._sequence_error = None
+        self._sync_sequence_from_rows()
         self.status_var.set("Step table edited; press Compute to run the recipe.")
 
     def _on_workflow_edit(self) -> None:
@@ -1540,6 +1615,8 @@ class FabricationGUI:
         time_var.trace_add("write", self._on_row_edit)
         if mark_dirty and not self._syncing:
             self.table_dirty = True
+            self._sequence_error = None
+            self._sync_sequence_from_rows()
 
     def remove_oxidation_row(self, index: int) -> None:
         """Remove one oxidation row by index."""
@@ -1549,6 +1626,8 @@ class FabricationGUI:
         row["frame"].destroy()
         if not self._syncing:
             self.table_dirty = True
+            self._sequence_error = None
+            self._sync_sequence_from_rows()
 
     def get_oxidation_rows(self) -> tuple[StepRow, ...]:
         """Read and validate the oxidation step table rows."""
@@ -1574,34 +1653,12 @@ class FabricationGUI:
 
     def current_recipe(self, name: str | None = None) -> Recipe:
         """Build the current GUI state as a validated Recipe."""
-        if self.table_dirty:
-            legs = tuple(
-                OxidationLeg(row.ambient, row.temperature_c, row.time_h)
-                for row in self.get_oxidation_rows()
-            )
-        else:
-            sequence = self.sequence_var.get().strip()
-            if sequence:
-                parsed = _parse_sequence(sequence)
-                legs = tuple(
-                    OxidationLeg(
-                        leg.ambient, leg.temperature_c, leg.duration_h
-                    )
-                    for leg in parsed
-                )
-            else:
-                temperature = self._read_float(
-                    self.temperature_var, "Temperature T (°C)"
-                )
-                duration = self._read_float(
-                    self.duration_var, "Duration t (h)"
-                )
-                assert temperature is not None and duration is not None
-                legs = (
-                    OxidationLeg(
-                        self.ambient_var.get(), temperature, duration
-                    ),
-                )
+        if self._sequence_error:
+            raise ValueError(self._sequence_error)
+        legs = tuple(
+            OxidationLeg(row.ambient, row.temperature_c, row.time_h)
+            for row in self.get_oxidation_rows()
+        )
         predeposition = None
         if self.predep_enabled_var.get():
             surface_text = self.predep_surface_var.get().strip()
@@ -1688,7 +1745,8 @@ class FabricationGUI:
                 if len(recipe.oxidation_steps) > 1:
                     self.sequence_var.set(
                         "; ".join(
-                            f"{leg.ambient} {leg.temperature_c:g} {leg.time_h:g}"
+                            f"{leg.ambient} {_format_leg_number(leg.temperature_c)} "
+                            f"{_format_leg_number(leg.time_h)}"
                             for leg in recipe.oxidation_steps
                         )
                     )
@@ -1717,8 +1775,8 @@ class FabricationGUI:
             [
                 (
                     leg.ambient,
-                    f"{leg.temperature_c:g}",
-                    f"{leg.time_h:g}",
+                    _format_leg_number(leg.temperature_c),
+                    _format_leg_number(leg.time_h),
                 )
                 for leg in recipe.oxidation_steps
             ]
@@ -2000,8 +2058,8 @@ class FabricationGUI:
                 rows = [
                     (
                         leg.ambient,
-                        f"{leg.temperature_c:g}",
-                        f"{leg.duration_h:g}",
+                        _format_leg_number(leg.temperature_c),
+                        _format_leg_number(leg.duration_h),
                     )
                     for leg in parsed
                 ]

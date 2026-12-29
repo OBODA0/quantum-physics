@@ -119,7 +119,7 @@ Start the window with `uv run fabsim-gui` or `uv run python -m fabsim --gui`.
 
 The left panel keeps the original six input groups and adds two workflow groups:
 
-- `2b. Oxidation step table` has one editable row per oxidation leg with ambient, temperature and time, plus Add and remove controls. Editing a row switches Compute to the recipe path.
+- `2b. Oxidation step table` has one editable row per oxidation leg with ambient, temperature and time, plus Add and remove controls. Editing a row switches Compute to the recipe path. The sequence box and the step table edit the same leg list: a valid sequence edit replaces the table rows and a row edit rewrites the sequence text. Clearing the sequence box returns the table to the single-step temperature, duration and ambient fields. An invalid sequence text reports a parse error instead of running the stale rows.
 - `2c. Predeposition and drive-in` has explicit include checkboxes and rows for species, temperature, time and surface concentration, and for drive-in temperature and time.
 
 The right panel keeps the result card, details row and four output panels: oxide thickness, dopant profile, junction depth and thermal budget. The existing Presets, Load example, View font controls, Copy report and Help dialogs still work.
@@ -175,6 +175,6 @@ export_plot(loaded, "oxidation", "/tmp/wet.png")
 - `tkinter is not available`: install a Python build with Tk support.
 - Matplotlib is missing: `export_plot` writes a `.txt` table next to the requested path and prints that path. The CLI and GUI report the fallback.
 - A sweep target fails with `requires recipe.oxidation_steps` or `requires recipe.predeposition`: choose a target present in that recipe.
-- Edited the GUI step table and the headline did not change: press Compute or Return. Row edits mark the table dirty and the next Compute runs the recipe path.
+- Edited the GUI step table or sequence and the headline did not change: press Compute or Return. Row and sequence edits mark the table dirty and the next Compute runs the recipe path.
 - Old JSON recipe fails with `unsupported schema_version`: this build reads schema version 1 only.
 - Full test run: `uv run pytest -q` on a headless machine skips the Tk tests. `xvfb-run -a uv run pytest -q` runs them.
