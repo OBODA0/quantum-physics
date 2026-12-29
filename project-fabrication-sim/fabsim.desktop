@@ -1,0 +1,11 @@
+# Linux launcher for fabsim. The Exec line holds the absolute path of this
+# machine's checkout; edit that path if the repository lives elsewhere.
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=fabsim
+Comment=Silicon thermal-budget simulator (Deal-Grove oxidation and two-step dopant diffusion)
+Exec=bash -c "cd '/home/oboda/Projects/Nano capsule/quantum-physics/project-fabrication-sim' && uv run python -m fabsim --gui"
+Icon=applications-science
+Terminal=false
+Categories=Science;Education;
