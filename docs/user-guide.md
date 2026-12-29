@@ -127,8 +127,8 @@ The workspace has four tabs: Recipe, Sweep, Compare and Report. The toolbar and 
 
 The Recipe tab keeps the original single-window workflow. The left panel keeps the original six input groups and adds two workflow groups:
 
-- `2b. Oxidation step table` has one editable row per oxidation leg with ambient, temperature and time, plus Add and remove controls. Editing a row switches Compute to the recipe path. The sequence box and the step table edit the same leg list: a valid sequence edit replaces the table rows and a row edit rewrites the sequence text. Clearing the sequence box returns the table to the single-step temperature, duration and ambient fields. An invalid sequence text reports a parse error instead of running the stale rows.
-- `2c. Predeposition and drive-in` has explicit include checkboxes and rows for species, temperature, time and surface concentration, and for drive-in temperature and time.
+- `2b. Oxidation steps` has one editable row per oxidation leg with ambient, temperature and time, plus Add and remove controls. Editing a row switches Compute to the recipe path. The sequence box and the step table edit the same leg list: a valid sequence edit replaces the table rows and a row edit rewrites the sequence text. Clearing the sequence box returns the table to the single-step temperature, duration and ambient fields. An invalid sequence text reports a parse error instead of running the stale rows.
+- `2c. Predeposition, drive-in` has explicit include checkboxes and rows for species, temperature, time and surface concentration, and for drive-in temperature and time.
 
 The right panel keeps the result card, details row and four output panels: oxide thickness, dopant profile, junction depth and thermal budget. The existing Presets, Load example, View font controls, Copy report and Help dialogs still work.
 

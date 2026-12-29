@@ -156,6 +156,23 @@ def _configure_typography_tags(
     widget.tag_configure("sup", font=small_font, offset=3)
 
 
+def _fit_rich_label(label: "tk.Text", text: str, font: "tkfont.Font") -> None:
+    """Size a rich Text label to at most about 240 px at the current font."""
+    char_width = max(1, font.measure("0"))
+    max_chars = max(12, min(36, int(240 / char_width)))
+    natural = int(font.measure(text) / char_width) + 2
+    width_chars = max(12, min(max_chars, natural))
+    lines = max(
+        1,
+        min(3, math.ceil(font.measure(text) / max(1, width_chars * char_width))),
+    )
+    label.configure(
+        width=width_chars,
+        height=lines,
+        wrap="word" if lines > 1 else "none",
+    )
+
+
 def _rich_label(
     parent: "tk.Widget",
     text: str,
@@ -172,14 +189,10 @@ def _rich_label(
     background = style.lookup("TFrame", "background") or parent.winfo_toplevel().cget(
         "background"
     )
-    char_width = max(1, font.measure("0"))
-    width_chars = max(
-        16, min(36, int(font.measure(text) / char_width) + 2)
-    )
     label = tk.Text(
         parent,
         height=1,
-        width=width_chars,
+        width=16,
         wrap="word" if wraplength else "none",
         font=font,
         borderwidth=0,
@@ -193,6 +206,8 @@ def _rich_label(
         spacing2=0,
         spacing3=0,
     )
+    label._rich_text = text  # type: ignore[attr-defined]
+    _fit_rich_label(label, text, font)
     _configure_typography_tags(label, small_font)
     _insert_typeset(label, text, greek=greek)
     label.configure(state="disabled")
@@ -1268,6 +1283,12 @@ class FabricationGUI:
                 size = max(6, BASE_FONT_SIZES[base_key] + step)
             getattr(self, attr).configure(size=size)
         self._configure_styles()
+        for widget in getattr(self, "rich_labels", []):
+            _fit_rich_label(
+                widget,
+                getattr(widget, "_rich_text", widget.get("1.0", "end-1c")),
+                self.ui_font,
+            )
         if hasattr(self, "font_scale_label"):
             label = (
                 f"{self.font_scale_percent}%"
@@ -1402,13 +1423,15 @@ class FabricationGUI:
                 self.rich_labels.append(widget)
                 widget.accessible_name = text  # type: ignore[attr-defined]
             else:
-                widget = ttk.Label(parent, text=text, takefocus=0)
+                widget = ttk.Label(
+                    parent, text=text, wraplength=250, takefocus=0
+                )
             widget.pack(anchor="w", pady=(2, 0))
             self._add_tooltip(widget, tip)
             return widget
 
         # 1. Temperature and rate model.
-        group = add_group("1. Temperature and rate model")
+        group = add_group("1. Temperature, rate")
         add_label(
             group,
             "Temperature T (°C)",
@@ -1444,7 +1467,7 @@ class FabricationGUI:
         )
 
         # 2. Duration or multi-step sequence.
-        group = add_group("2. Duration or sequence")
+        group = add_group("2. Duration, sequence")
         add_label(
             group,
             "Duration t (h)",
@@ -1473,11 +1496,12 @@ class FabricationGUI:
         )
 
         # 2b. Editable oxidation step table.
-        group = add_group("2b. Oxidation step table")
+        group = add_group("2b. Oxidation steps")
         ttk.Label(
             group,
             text="Ambient   T (°C)    t (h)",
             font=self.ui_small_font,
+            wraplength=240,
             takefocus=0,
         ).pack(anchor="w")
         self.oxidation_rows_frame = ttk.Frame(group)
@@ -1494,7 +1518,7 @@ class FabricationGUI:
         )
 
         # 2c. Explicit predeposition and drive-in rows.
-        group = add_group("2c. Predeposition and drive-in")
+        group = add_group("2c. Predeposition, drive-in")
         self.predep_enabled_check = ttk.Checkbutton(
             group,
             text="Include predeposition",
@@ -1528,6 +1552,7 @@ class FabricationGUI:
             group,
             text="species, T (°C), t (s), C_s (cm^-3)",
             font=self.ui_small_font,
+            wraplength=240,
             takefocus=0,
         ).pack(anchor="w")
         self.drivein_enabled_check = ttk.Checkbutton(
@@ -1551,6 +1576,7 @@ class FabricationGUI:
             group,
             text="drive-in T (°C), t (s)",
             font=self.ui_small_font,
+            wraplength=240,
             takefocus=0,
         ).pack(anchor="w")
 
@@ -1593,7 +1619,7 @@ class FabricationGUI:
         )
 
         # 5. Dopant species and background concentration.
-        group = add_group("5. Dopant species and background")
+        group = add_group("5. Dopant, background")
         add_label(
             group,
             "Species",
@@ -1626,7 +1652,7 @@ class FabricationGUI:
         )
 
         # 6. Initial oxide or time shift.
-        group = add_group("6. Initial oxide or time shift")
+        group = add_group("6. Initial oxide, tau")
         add_label(
             group,
             "x_i (nm), blank to skip",
@@ -1661,11 +1687,11 @@ class FabricationGUI:
         self.compute_button = ttk.Button(
             button_row, text="Compute", command=self.update_outputs
         )
-        self.compute_button.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 4))
+        self.compute_button.pack(fill=tk.X, pady=(0, 4))
         self.reset_button = ttk.Button(
             button_row, text="Reset", command=self.reset_inputs
         )
-        self.reset_button.pack(side=tk.LEFT)
+        self.reset_button.pack(fill=tk.X)
         self.copy_button = ttk.Button(
             inputs, text="Copy report", command=self.copy_report
         )
@@ -1689,11 +1715,11 @@ class FabricationGUI:
 
         right = ttk.Frame(recipe_tab)
         self.right_frame = right
-        right.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True, padx=6, pady=8)
+        right.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True, padx=6, pady=4)
         right.bind("<Configure>", self._on_right_configure)
 
-        card = ttk.LabelFrame(right, text="Result", padding=(12, 8))
-        card.pack(fill=tk.X, pady=(0, 6))
+        card = ttk.LabelFrame(right, text="Result", padding=(12, 4))
+        card.pack(fill=tk.X, pady=(0, 4))
         self.headline_label = ttk.Label(
             card,
             textvariable=self.headline_var,
@@ -1704,18 +1730,18 @@ class FabricationGUI:
         self.sentence_label = ttk.Label(
             card,
             textvariable=self.sentence_var,
-            wraplength=700,
+            wraplength=780,
             justify="left",
             takefocus=0,
         )
         self.sentence_label.pack(anchor="w", pady=(2, 0))
 
-        details = ttk.LabelFrame(right, text="Details", padding=(8, 4))
-        details.pack(fill=tk.X, pady=(0, 6))
+        details = ttk.LabelFrame(right, text="Details", padding=(8, 2))
+        details.pack(fill=tk.X, pady=(0, 4))
         self.details_label = ttk.Label(
             details,
             textvariable=self.details_var,
-            wraplength=700,
+            wraplength=780,
             justify="left",
             takefocus=0,
         )
@@ -1746,7 +1772,7 @@ class FabricationGUI:
             text = tk.Text(
                 frame,
                 width=1,
-                height=4,
+                height=3,
                 wrap="word",
                 font=self.mono_font,
                 takefocus=0,
@@ -1904,7 +1930,7 @@ class FabricationGUI:
             textvariable=self.compare_a_var,
             values=["Current Recipe tab"],
             state="readonly",
-            width=64,
+            width=28,
         )
         self.compare_a_combo.pack(side=tk.LEFT, padx=(4, 6))
         self.compare_a_button = ttk.Button(
@@ -1921,7 +1947,7 @@ class FabricationGUI:
             textvariable=self.compare_b_var,
             values=["Current Recipe tab"],
             state="readonly",
-            width=64,
+            width=28,
         )
         self.compare_b_combo.pack(side=tk.LEFT, padx=(4, 6))
         self.compare_b_button = ttk.Button(
@@ -1987,7 +2013,7 @@ class FabricationGUI:
             textvariable=self.recent_runs_var,
             values=[],
             state="readonly",
-            width=64,
+            width=28,
         )
         self.recent_runs_combo.pack(side=tk.LEFT, padx=(4, 6))
         self.recent_refresh_button = ttk.Button(
@@ -2517,7 +2543,7 @@ class FabricationGUI:
             self.status_label.configure(wraplength=wrap)
 
     def _on_right_configure(self, event: "tk.Event") -> None:
-        wrap = min(700, max(240, event.width - 48))
+        wrap = min(780, max(240, event.width - 48))
         if hasattr(self, "sentence_label"):
             self.sentence_label.configure(wraplength=wrap)
             self.details_label.configure(wraplength=wrap)

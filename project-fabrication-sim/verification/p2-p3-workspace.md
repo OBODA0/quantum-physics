@@ -58,7 +58,7 @@ uv run pytest -q
 Exact output:
 
 ```text
-356 passed, 39 skipped in 42.28s
+356 passed, 39 skipped in 51.26s
 ```
 
 The 39 skipped tests are Tk display tests on the headless run.
@@ -72,7 +72,7 @@ xvfb-run -a uv run pytest -q
 Exact output:
 
 ```text
-395 passed in 84.06s (0:01:24)
+395 passed in 45.43s
 ```
 
 New tests only, headless:
@@ -82,7 +82,7 @@ uv run pytest -q tests/test_bundle.py
 ```
 
 ```text
-10 passed in 22.51s
+10 passed in 14.73s
 ```
 
 New tests only, Xvfb:
@@ -92,7 +92,7 @@ xvfb-run -a uv run pytest -q tests/test_bundle.py tests/test_workspace_gui.py
 ```
 
 ```text
-14 passed in 35.46s
+14 passed in 19.72s
 ```
 
 ## Bundle round-trip hash check
@@ -135,22 +135,35 @@ figure members, and its manifest differs only in `timestamp_utc`.
 
 ## Notebook geometry probe
 
-The notebook packs with `padx=0`, the Recipe panels use `padx=6`, and the
-result and details wraplength is capped at 700 px so the requested width stays
-independent of the allocated width. Probe under `xvfb-run -a`:
+The notebook packs with `padx=0`, the Recipe panels use `padx=6` (pady 4),
+input labels wrap at 240 or 250 px, rich Text labels cap near 240 px and
+refit on font-scale changes, Compare and Report combos use width 28, the
+Compute and Reset buttons stack, and the result and details wraplength is
+capped at 780 px. Probe under `xvfb-run -a uv run python`:
 
 ```text
-1280x800 scale=100 notebook_alloc=1280x763 notebook_req=1065x415 margin=215
-  Recipe: alloc=1276x732 req=1061x384
-1280x800 scale=125 notebook_alloc=1280x763 notebook_req=1065x415 margin=215
-1280x800 scale=150 notebook_alloc=1280x763 notebook_req=1065x415 margin=215
-1920x1080 scale=100 notebook_alloc=1920x1043 notebook_req=1065x415 margin=855
-1920x1080 scale=125 notebook_alloc=1920x1043 notebook_req=1065x415 margin=855
-1920x1080 scale=150 notebook_alloc=1920x1043 notebook_req=1065x415 margin=855
+1280x800 scale=100 notebook_alloc=1280x763 notebook_req=1167x408 margin=113
+1280x800 scale=125 notebook_alloc=1280x763 notebook_req=1167x408 margin=113
+1280x800 scale=150 notebook_alloc=1280x763 notebook_req=1167x408 margin=113
+1920x1080 scale=100 notebook_alloc=1920x1043 notebook_req=1167x408 margin=753
+1920x1080 scale=125 notebook_alloc=1920x1043 notebook_req=1167x408 margin=753
+1920x1080 scale=150 notebook_alloc=1920x1043 notebook_req=1167x408 margin=753
+```
+
+A second probe with the system Python's Tk 8.6 and DejaVu Sans (the CI
+Ubuntu font setup, where Tk 9's local fallback font does not scale) gives:
+
+```text
+1280x800 scale=100 notebook_alloc=1280x757 notebook_req=1150x508 margin=130
+1280x800 scale=125 notebook_alloc=1280x752 notebook_req=1149x618 margin=131
+1280x800 scale=150 notebook_alloc=1280x748 notebook_req=1181x707 margin=99
+1920x1080 scale=100 notebook_alloc=1920x1037 notebook_req=1150x508 margin=770
+1920x1080 scale=125 notebook_alloc=1920x1032 notebook_req=1149x618 margin=771
+1920x1080 scale=150 notebook_alloc=1920x1028 notebook_req=1181x707 margin=739
 ```
 
 The existing `tests/test_accessibility.py::test_font_scale_no_clipping_at_two_resolutions`
-passes at all six geometry and scale combinations.
+passes at all six geometry and scale combinations on both Tk builds.
 
 ## Extra-member rejection probe
 
