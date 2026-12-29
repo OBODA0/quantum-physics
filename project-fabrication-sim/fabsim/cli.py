@@ -24,6 +24,7 @@ from .oxidation import (
     time_to_thickness_h,
 )
 from .recipe import PRESET_KEYS, Recipe, presets
+from .registry import registry_to_dict
 from .study import (
     build_sweep_manifest,
     compare,
@@ -107,7 +108,8 @@ def build_parser() -> argparse.ArgumentParser:
             "Recipe commands: fabsim run RECIPE.json, fabsim sweep RECIPE.json "
             "--sweep TARGET:START:STOP:STEPS --out DIR, fabsim compare A.json "
             "B.json, fabsim presets [NAME], fabsim plot RECIPE.json --kind "
-            "oxidation|profile --out PATH."
+            "oxidation|profile --out PATH, fabsim models, fabsim constants "
+            "[--json]."
         ),
     )
     parser.add_argument(
@@ -738,6 +740,42 @@ def _build_workflow_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional sample count override.",
     )
+
+    models_parser = subparsers.add_parser(
+        "models", help="List registered models and their metadata."
+    )
+    models_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the model registry view as JSON.",
+    )
+    models_parser.add_argument(
+        "--out",
+        metavar="PATH",
+        default=None,
+        help="Write the JSON model registry view to PATH.",
+    )
+
+    constants_parser = subparsers.add_parser(
+        "constants", help="List registered constants and their metadata."
+    )
+    constants_parser.add_argument(
+        "name",
+        nargs="?",
+        default=None,
+        help="Optional constant name to print one entry.",
+    )
+    constants_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the constant registry view as JSON.",
+    )
+    constants_parser.add_argument(
+        "--out",
+        metavar="PATH",
+        default=None,
+        help="Write the JSON constant registry view to PATH.",
+    )
     return parser
 
 
@@ -847,6 +885,87 @@ def _run_workflow_command(argv: Sequence[str]) -> int:
             else:
                 print(f"Wrote {args.kind} plot: {written}")
             return 0
+        if args.command == "models":
+            data = registry_to_dict()
+            payload = {
+                "schema_version": data["schema_version"],
+                "entry_point_group": data["entry_point_group"],
+                "plugins": data["plugins"],
+                "models": data["models"],
+            }
+            if args.out is not None:
+                write_json(payload, args.out)
+            if args.json:
+                print(json.dumps(payload, indent=2, sort_keys=True))
+            else:
+                print(
+                    f"fabsim models (schema {payload['schema_version']}, "
+                    f"entry point group {payload['entry_point_group']}, "
+                    f"plugins: {', '.join(payload['plugins']) or 'none'})"
+                )
+                for model in payload["models"]:
+                    status = "" if model["implemented"] else " [not implemented]"
+                    print(f"{model['name']}{status}: {model['title']}")
+                    print(
+                        "  units: "
+                        + ", ".join(
+                            f"{key}={value}"
+                            for key, value in sorted(model["units"].items())
+                        )
+                    )
+                    print(f"  validity: {model['validity']}")
+                    print(
+                        "  source: "
+                        + model["source"]
+                        + " ["
+                        + ", ".join(model["citation_keys"])
+                        + "]"
+                    )
+            return 0
+        if args.command == "constants":
+            data = registry_to_dict()
+            constants = data["constants"]
+            if args.name is not None:
+                constants = [
+                    entry for entry in constants if entry["name"] == args.name
+                ]
+                if not constants:
+                    raise ValueError(
+                        f"unknown constant {args.name!r}; run "
+                        "'fabsim constants --json' for the available names"
+                    )
+            payload = {
+                "schema_version": data["schema_version"],
+                "entry_point_group": data["entry_point_group"],
+                "plugins": data["plugins"],
+                "constants": constants,
+                "citations": data["citations"],
+            }
+            if args.out is not None:
+                write_json(payload, args.out)
+            if args.json:
+                print(json.dumps(payload, indent=2, sort_keys=True))
+            else:
+                print(
+                    f"fabsim constants (schema {payload['schema_version']}, "
+                    f"entry point group {payload['entry_point_group']}, "
+                    f"plugins: {', '.join(payload['plugins']) or 'none'})"
+                )
+                for entry in constants:
+                    status = "" if entry["implemented"] else " [not implemented]"
+                    print(
+                        f"{entry['name']}{status} = {entry['value']} "
+                        f"{entry['units']}"
+                    )
+                    print(f"  validity: {entry['validity']}")
+                    print(
+                        "  source: "
+                        + entry["source"]
+                        + " ["
+                        + ", ".join(entry["citation_keys"])
+                        + "]"
+                    )
+            return 0
     except (ValueError, OSError) as exc:
         print(f"error: {typeset_text(str(exc))}", file=sys.stderr)
         return 2
@@ -856,7 +975,15 @@ def _run_workflow_command(argv: Sequence[str]) -> int:
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI and return a process exit status."""
     raw_argv = list(sys.argv[1:] if argv is None else argv)
-    if raw_argv and raw_argv[0] in {"run", "sweep", "compare", "presets", "plot"}:
+    if raw_argv and raw_argv[0] in {
+        "run",
+        "sweep",
+        "compare",
+        "presets",
+        "plot",
+        "models",
+        "constants",
+    }:
         return _run_workflow_command(raw_argv)
 
     parser = build_parser()
