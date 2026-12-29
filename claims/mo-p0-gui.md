@@ -1,0 +1,4 @@
+- task:   Phase 0B GUI quick wins (#251): result card, trust fixes, workflow, onboarding, accessibility
+- owner:  Oboda (started 2026-12-29 19:27)
+- files:  project-fabrication-sim/fabsim/gui.py, project-fabrication-sim/tests/test_gui_quickwins.py, project-fabrication-sim/verification/p2-p0-gui.md, project-fabrication-sim/verification/p2-p0-gui.png
+- release: deleted by the commit that finishes it
