@@ -45,6 +45,19 @@ def _make_gui(root):
     return window
 
 
+def _focus(root, widget, purpose: str):
+    widget.focus_set()
+    root.update()
+    focused = root.focus_get()
+    if focused is None:
+        pytest.skip(
+            "Tk focus_get() is None: hosted runner has no focusable desktop "
+            f"for {purpose}"
+        )
+    assert focused is widget
+    return focused
+
+
 def test_gui_widgets_and_menus_exist(tk_root) -> None:
     window = _make_gui(tk_root)
     assert window.headline_label.winfo_exists()
@@ -95,9 +108,7 @@ def test_return_triggers_compute(tk_root) -> None:
     assert window.headline_var.get() == "49.1 nm"
     window.temperature_var.set("1100")
     window.duration_var.set("1")
-    tk_root.update()
-    window.temperature_entry.focus_set()
-    tk_root.update()
+    _focus(tk_root, window.temperature_entry, "Return compute shortcut")
     tk_root.event_generate("<Return>")
     tk_root.update()
     expected = compute(
@@ -233,6 +244,12 @@ def test_font_scale_changes_font(tk_root) -> None:
 
 
 def test_launch_gui_without_display_is_one_clean_line() -> None:
+    if sys.platform != "linux":
+        pytest.skip(
+            f"no-display startup is Linux/X11-specific; {sys.platform} "
+            "runners provide a window server so unsetting DISPLAY cannot "
+            "simulate a missing display"
+        )
     env = dict(os.environ)
     env.pop("DISPLAY", None)
     result = subprocess.run(
