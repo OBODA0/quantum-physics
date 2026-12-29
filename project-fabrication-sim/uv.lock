@@ -194,12 +194,16 @@ wheels = [
 
 [[package]]
 name = "fabrication-simulator"
-version = "0.1.0"
-source = { virtual = "." }
+version = "0.2.0"
+source = { editable = "." }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+
+[package.optional-dependencies]
+report = [
     { name = "pypdf" },
     { name = "python-docx" },
     { name = "python-pptx" },
@@ -214,10 +218,11 @@ dev = [
 requires-dist = [
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "numpy", specifier = ">=2.0" },
-    { name = "pypdf", specifier = ">=7.4.2" },
-    { name = "python-docx", specifier = ">=1.2.0" },
-    { name = "python-pptx", specifier = ">=1.0.2" },
+    { name = "pypdf", marker = "extra == 'report'", specifier = ">=7.4.2" },
+    { name = "python-docx", marker = "extra == 'report'", specifier = ">=1.2.0" },
+    { name = "python-pptx", marker = "extra == 'report'", specifier = ">=1.0.2" },
 ]
+provides-extras = ["report"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=8" }]

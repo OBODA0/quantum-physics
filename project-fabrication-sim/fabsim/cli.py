@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Sequence
 
+from . import __version__
 from .diffusion import predeposition
 from .drivein import drivein, thermal_budget
-from .gui import typeset_text
+from .format import typeset_text
 from .oxidation import (
     NM_PER_UM,
     OxidationStep,
@@ -92,6 +96,22 @@ def build_parser() -> argparse.ArgumentParser:
         "--gui",
         action="store_true",
         help="Open the Tkinter GUI window instead of running a CLI calculation.",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the result as JSON instead of plain text.",
+    )
+    parser.add_argument(
+        "--out",
+        metavar="PATH",
+        default=None,
+        help="Write the same JSON result to PATH, creating parent directories.",
     )
 
     oxidation = parser.add_argument_group("oxidation parameters")
@@ -245,7 +265,7 @@ def build_parser() -> argparse.ArgumentParser:
 def _run_single_oxidation(
     parser: argparse.ArgumentParser,
     args: argparse.Namespace,
-) -> list[str]:
+) -> tuple[list[str], dict]:
     if args.ambient is None:
         parser.error("--ambient is required for a single-step oxidation")
     if args.temperature_c is None:
@@ -277,6 +297,12 @@ def _run_single_oxidation(
         f"tau: {tau_h:g} h",
         f"Constants: {consts.source}",
     ]
+    outputs: dict = {
+        "B_um2_per_h": consts.B_um2_per_h,
+        "A_um": consts.A_um,
+        "tau_h": tau_h,
+        "source": consts.source,
+    }
     if args.thickness_nm is not None:
         x_um = args.thickness_nm / NM_PER_UM
         t_h = time_to_thickness_h(
@@ -287,6 +313,8 @@ def _run_single_oxidation(
         )
         lines.insert(4, f"Target thickness: {args.thickness_nm:g} nm")
         lines.append(f"Time: {t_h:.2f} h")
+        outputs["time_h"] = t_h
+        outputs["thickness_nm"] = args.thickness_nm
     else:
         x_um = thickness_after_time_h(
             args.time_h,
@@ -296,10 +324,27 @@ def _run_single_oxidation(
         )
         lines.insert(4, f"Time: {args.time_h:g} h")
         lines.append(f"Thickness: {x_um * NM_PER_UM:.1f} nm")
-    return lines
+        outputs["time_h"] = args.time_h
+        outputs["thickness_nm"] = x_um * NM_PER_UM
+    payload = {
+        "mode": "single_oxidation",
+        "model": "Deal-Grove thermal oxidation",
+        "rate_model": consts.rate_model,
+        "inputs": {
+            "ambient": args.ambient,
+            "temperature_c": args.temperature_c,
+            "orientation": args.orientation,
+            "rate_model": args.rate_model,
+            "initial_oxide_nm": args.initial_oxide_nm,
+            "thickness_nm": args.thickness_nm,
+            "time_h": args.time_h,
+        },
+        "outputs": outputs,
+    }
+    return lines, payload
 
 
-def _run_sequence(args: argparse.Namespace) -> list[str]:
+def _run_sequence(args: argparse.Namespace) -> tuple[list[str], dict]:
     if args.temperature_c is not None or args.ambient is not None:
         raise ValueError(
             "sequence mode takes ambient and temperature from each --step leg; "
@@ -336,10 +381,48 @@ def _run_sequence(args: argparse.Namespace) -> list[str]:
         lines.append(f"Step {index} constants: {step_result.constants.source}")
     lines.append(f"Final thickness: {result.final_thickness_um * NM_PER_UM:.1f} nm")
     lines.append(f"Total time: {result.total_time_h:g} h")
-    return lines
+    payload = {
+        "mode": "sequence",
+        "model": "Deal-Grove thermal oxidation (multi-step)",
+        "rate_model": args.rate_model,
+        "inputs": {
+            "orientation": args.orientation,
+            "rate_model": args.rate_model,
+            "initial_oxide_nm": args.initial_oxide_nm,
+            "steps": [
+                {
+                    "ambient": step.ambient,
+                    "temperature_c": step.temperature_c,
+                    "duration_h": step.duration_h,
+                }
+                for step in steps
+            ],
+        },
+        "outputs": {
+            "final_thickness_nm": result.final_thickness_um * NM_PER_UM,
+            "total_time_h": result.total_time_h,
+            "regime": result.regime,
+            "steps": [
+                {
+                    "ambient": step_result.step.ambient,
+                    "temperature_c": step_result.constants.temperature_c,
+                    "duration_h": step_result.step.duration_h,
+                    "elapsed_h": step_result.elapsed_h,
+                    "start_thickness_nm": step_result.start_thickness_um * NM_PER_UM,
+                    "end_thickness_nm": step_result.end_thickness_um * NM_PER_UM,
+                    "tau_h": step_result.tau_h,
+                    "rate_model": step_result.constants.rate_model,
+                    "source": step_result.constants.source,
+                    "regime": step_result.regime,
+                }
+                for step_result in result.steps
+            ],
+        },
+    }
+    return lines, payload
 
 
-def _run_dopant(args: argparse.Namespace) -> list[str]:
+def _run_dopant(args: argparse.Namespace) -> tuple[list[str], dict]:
     if args.species is None:
         raise ValueError("--species is required with dopant or budget flags")
     has_predep = any(
@@ -395,6 +478,8 @@ def _run_dopant(args: argparse.Namespace) -> list[str]:
     if args.background_cm3 is not None:
         lines.append(f"Background C_B: {args.background_cm3:g} cm^-3")
 
+    outputs: dict = {}
+    parsed_budget_steps: list[tuple[float, float]] = []
     dose_cm2 = args.dose_cm2
     if has_predep:
         predep = predeposition(
@@ -415,9 +500,20 @@ def _run_dopant(args: argparse.Namespace) -> list[str]:
                 f"Source: {predep.source}",
             ]
         )
+        predep_outputs = {
+            "temperature_c": predep.temperature_c,
+            "time_s": predep.time_s,
+            "surface_concentration_cm3": predep.surface_concentration_cm3,
+            "D_cm2_per_s": predep.D_cm2_per_s,
+            "Q_cm2": predep.Q_cm2,
+            "regime": predep.regime,
+            "source": predep.source,
+        }
         if args.background_cm3 is not None:
             x_j_cm = predep.profile.junction_depth_cm(args.background_cm3)
             lines.append(f"Predep junction x_j: {x_j_cm * 1e7:.1f} nm")
+            predep_outputs["junction_depth_nm"] = x_j_cm * 1e7
+        outputs["predeposition"] = predep_outputs
 
     if has_drivein:
         assert dose_cm2 is not None
@@ -438,13 +534,26 @@ def _run_dopant(args: argparse.Namespace) -> list[str]:
                 f"Source: {drive.source}",
             ]
         )
+        drive_outputs = {
+            "temperature_c": drive.temperature_c,
+            "time_s": drive.time_s,
+            "dose_cm2": drive.dose_cm2,
+            "D_cm2_per_s": drive.D_cm2_per_s,
+            "surface_concentration_cm3": drive.surface_concentration_cm3,
+            "regime": drive.regime,
+            "source": drive.source,
+        }
         if args.background_cm3 is not None:
             x_j_cm = drive.profile.junction_depth_cm(args.background_cm3)
             lines.append(f"Drive-in junction x_j: {x_j_cm * 1e4:.4f} um")
+            drive_outputs["junction_depth_nm"] = x_j_cm * 1e7
+        outputs["drivein"] = drive_outputs
 
     if has_budget:
-        budget_steps = [_parse_budget_steps(text) for text in args.budget_step]
-        budget = thermal_budget(args.species, budget_steps)
+        parsed_budget_steps = [
+            _parse_budget_steps(text) for text in args.budget_step
+        ]
+        budget = thermal_budget(args.species, parsed_budget_steps)
         lines.extend(["", f"Thermal budget: {len(budget.steps)} steps"])
         for index, budget_step in enumerate(budget.steps, start=1):
             lines.append(
@@ -458,7 +567,46 @@ def _run_dopant(args: argparse.Namespace) -> list[str]:
             f"{budget.diffusion_length_cm * 1e7:.1f} nm"
         )
         lines.append(f"Source: {budget.source}")
-    return lines
+        outputs["thermal_budget"] = {
+            "steps": [
+                {
+                    "temperature_c": budget_step.temperature_c,
+                    "time_s": budget_step.time_s,
+                    "D_cm2_per_s": budget_step.D_cm2_per_s,
+                    "Dt_cm2": budget_step.Dt_cm2,
+                }
+                for budget_step in budget.steps
+            ],
+            "Dt_cm2": budget.Dt_cm2,
+            "diffusion_length_nm": budget.diffusion_length_cm * 1e7,
+            "source": budget.source,
+        }
+    payload = {
+        "mode": "dopant",
+        "model": "intrinsic diffusivity Arrhenius (D05 s20; Plummer Table 7.3)",
+        "rate_model": "arrhenius",
+        "inputs": {
+            "species": args.species,
+            "background_cm3": args.background_cm3,
+            "surface_cm3": args.surface_cm3,
+            "predep_temp_c": args.predep_temp_c,
+            "predep_time_s": args.predep_time_s,
+            "drivein_temp_c": args.drivein_temp_c,
+            "drivein_time_s": args.drivein_time_s,
+            "dose_cm2": args.dose_cm2,
+            "budget_steps": [
+                {"temperature_c": temperature_c, "time_s": time_s}
+                for temperature_c, time_s in parsed_budget_steps
+            ],
+        },
+        "outputs": outputs,
+    }
+    return lines, payload
+
+
+def _utc_timestamp() -> str:
+    """Return the current UTC time as an ISO 8601 second-resolution string."""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -493,7 +641,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     "choose either an oxidation sequence (--step) or dopant "
                     "diffusion flags, not both"
                 )
-            lines = _run_sequence(args)
+            lines, payload = _run_sequence(args)
         elif diff_flags_given:
             if (
                 args.ambient is not None
@@ -505,12 +653,32 @@ def main(argv: Sequence[str] | None = None) -> int:
                     "choose either oxidation flags or dopant diffusion flags, "
                     "not both"
                 )
-            lines = _run_dopant(args)
+            lines, payload = _run_dopant(args)
         else:
-            lines = _run_single_oxidation(parser, args)
+            lines, payload = _run_single_oxidation(parser, args)
     except ValueError as exc:
-        print(f"error: {typeset_text(str(exc))}", file=sys.stderr)
+        message = str(exc)
+        if "not tabulated" in message:
+            message = (
+                f"{message}; choose rate model 'arrhenius' or a tabulated temperature"
+            )
+        print(f"error: {typeset_text(message)}", file=sys.stderr)
         return 2
 
-    print(typeset_text("\n".join(lines)))
+    json_text: str | None = None
+    if args.json or args.out:
+        payload = {
+            "version": __version__,
+            "timestamp_utc": _utc_timestamp(),
+            **payload,
+        }
+        json_text = json.dumps(payload, indent=2)
+    if args.out is not None:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json_text + "\n", encoding="utf-8")
+    if args.json:
+        print(json_text)
+    else:
+        print(typeset_text("\n".join(lines)))
     return 0

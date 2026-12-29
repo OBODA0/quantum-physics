@@ -1,18 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "fabrication-simulator"
-version = "0.1.0"
+version = "0.2.0"
 description = "Silicon thermal-budget simulator: Deal-Grove thermal oxidation and two-step dopant diffusion (Project II)."
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.0",
     "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+report = [
     "python-docx>=1.2.0",
     "pypdf>=7.4.2",
     "python-pptx>=1.0.2",
 ]
 
-[tool.uv]
-package = false
+[project.scripts]
+fabsim = "fabsim.cli:main"
+
+[project.gui-scripts]
+fabsim-gui = "fabsim.gui:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fabsim"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

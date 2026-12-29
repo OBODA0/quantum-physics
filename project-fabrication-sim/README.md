@@ -42,10 +42,12 @@ project-fabrication-sim/
   plan.md            plan of record: decided topic, open questions, dates
   topic-plan.docx    the plan submitted on Canvas 2844 (graded 2/2, 14 Dec 2026)
   topics.md          the 61-candidate long list the topic was chosen from (PR #146)
-  pyproject.toml     uv project, pytest settings and dependency groups
+  pyproject.toml     uv project, package metadata, scripts, pytest settings and dependency groups
   uv.lock            frozen dependency lock for clean-environment runs
-  fabsim/            package: oxidation and dopant kernels, CLI and Tkinter GUI
-  tests/             pytest suite for the kernels, CLI, GUI compute path and headless tests
+  constants.md       constants table and closed-form checks copied from research/p2-constants
+  references.md      report references table copied from research/p2-references
+  fabsim/            package: oxidation and dopant kernels, formatters, CLI and Tkinter GUI
+  tests/             pytest suite for the kernels, formatters, CLI, GUI compute path and parity
   figures/           generated figures, sweep tables and the GUI screenshot
   verification/      per-ticket evidence rows waiting for consolidation
 ```
@@ -55,20 +57,39 @@ created by the ticket that first needs them, so the tree never carries an empty 
 plan's package layout (Python 3, NumPy/Matplotlib, CLI, Tkinter GUI, pytest) is fixed by
 `topic-plan.docx`.
 
+## Install and run
+
+Run from `project-fabrication-sim/`:
+
+```bash
+uv sync
+uv run fabsim --help
+uv run fabsim --version
+uv run fabsim-gui
+uv sync --extra report
+```
+
+`uv sync` installs the package and the `fabsim` and `fabsim-gui` scripts. `uv run python -m fabsim`
+still works. `uv sync --extra report` adds `python-docx`, `pypdf` and `python-pptx` for the report
+build scripts; the simulator and its tests do not need them. `uv run fabsim --json` prints a machine
+readable result with inputs, outputs, the rate model, the tool version and a UTC timestamp;
+`--out PATH` writes the same JSON to a file and creates parent directories.
+
 ## Package quick start
 
 Run from `project-fabrication-sim/`:
 
 ```bash
-uv run python -m fabsim --help
-uv run python -m fabsim --ambient dry --temperature-c 1000 --orientation 100 --thickness-nm 100
+uv run fabsim --help
+uv run fabsim --ambient dry --temperature-c 1000 --orientation 100 --thickness-nm 100
 uv run pytest -q
 ```
 
-The dry oxidation command prints `Time: 2.85 h`. That is the hand check in section 4.1 of the
-constants table on `research/p2-constants` (`project-fabrication-sim/constants.md`). The wet 500 nm
-case at 1100 C prints `Time: 0.67 h` (section 4.2). Code comments beside each tabulated constant
-name the slide and table it comes from.
+The dry oxidation command prints `Time: 2.85 h`. That is the hand check in section 4.1 of
+`constants.md` (`project-fabrication-sim/constants.md`, copied from `research/p2-constants`). The wet
+500 nm case at 1100 C prints `Time: 0.67 h` (section 4.2). Code comments beside each tabulated
+constant name the slide and table it comes from. The reference table is `references.md`, copied from
+`research/p2-references`.
 
 ## Tkinter GUI
 
@@ -82,9 +103,9 @@ panels show oxide thickness, a dopant profile table, junction depth and thermal 
 The screenshot shows the default dry oxidation at 1000 °C for 1 h on (100) silicon with boron and
 C<sub>B</sub> = 1e16 cm⁻³. Labels and the result panels use Unicode sub/superscripts where the
 font has them and Tk Text tags with a smaller font and a baseline offset for the rest. The compute
-and format functions in `fabsim/gui.py` do not import Tkinter, so the tests run without a display;
-the Tkinter import is guarded, so `--help` and the other command line paths work when Tkinter is
-missing.
+and format functions do not import Tkinter, so the tests run without a display; the Tkinter import is
+guarded, so `--help` and the other command line paths work when Tkinter is missing. Typography and
+report formatting live in `fabsim/format.py`; `fabsim/cli.py` does not import `fabsim.gui`.
 
 Use the sequence field for a multi-step recipe, for example `wet 920 1; dry 1000 1`. Each leg lists
 ambient, temperature in °C and duration in hours. The dopant profile uses the constant-source erfc
