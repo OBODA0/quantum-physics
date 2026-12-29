@@ -1,0 +1,4 @@
+- task:   Phase 2A distribution (#256): CI matrix, PyInstaller bundle recipe and Linux smoke test
+- owner:  Oboda (started 2026-12-29 19:38)
+- files:  .github/workflows/ci.yml, project-fabrication-sim/packaging/fabsim.spec, project-fabrication-sim/packaging/README.md, project-fabrication-sim/scripts/build_bundles.py, project-fabrication-sim/verification/p2-p2-distribution.md
+- release: deleted by the commit that finishes it
