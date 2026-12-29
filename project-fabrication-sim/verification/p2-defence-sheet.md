@@ -4,6 +4,8 @@ Checked on 2026-12-21 in the worktree `/home/oboda/.hermes/cache/scratch/w210`, 
 `work/p2-defence-sheet`, based on `main` at `292edae`. The deliverable is
 `project-fabrication-sim/presentation/defence-sheet.md`; this file is its evidence.
 
+Updated 2026-12-29 in #245: the sheet marks (110) as tabulated background not implemented, and quotes the report's 1.8 % instead of 1.7 %. The two affected rows below were updated; the four fixes and checks are in `verification/p2-truth-fixes.md`.
+
 Sources read, with the commit each was taken from:
 
 - `project-fabrication-sim/report/manuscript.md`, `VERIFICATION.md`, `report/tables/table_handcheck.md`, `report/tables/table_parameters.md`, `figures/oxidation_results.md`, `figures/diffusion_results.md` and `figures/sensitivity_results.md`: worktree at `292edae`.
@@ -19,7 +21,7 @@ Line numbers below are from the files read on 2026-12-21.
 | Sheet value or claim | Source file, line or row | What was checked |
 |:---|:---|:---|
 | Oxidation x₀²/B + x₀/(B/A) = t + τ; τ = (xᵢ² + A xᵢ)/B | `report/manuscript.md` L11, L13, L31; `constants.md` L141-151, L165-168; `references.md` row DG65 L8 | Equation and initial-oxide form match the report and constants table. |
-| (B/A)₁₁₁ = 1.68 (B/A)₁₀₀; (B/A)₁₁₀ = 1.45 (B/A)₁₀₀; B and τ unchanged | `report/manuscript.md` L13, L31; `constants.md` L54-55, L161-163; `references.md` row DECK04 L9 | Factors, slides s16 to s17 and unchanged B and τ checked. |
+| (B/A)₁₁₁ = 1.68 (B/A)₁₀₀; (B/A)₁₁₀ = 1.45 (B/A)₁₀₀; B and τ unchanged | `report/manuscript.md` L13, L31; `constants.md` L54-55, L161-163; `references.md` row DECK04 L9 | Factors, slides s16 to s17 and unchanged B and τ checked. The tool implements (100) and (111) only; (110) is tabulated background. |
 | Multi-leg recipes chain each leg's thickness into the next | `report/manuscript.md` L13, L35; `constants.md` L165-168 | Equivalent-time chaining matches §a and §c. |
 | Predeposition C(x,t) = C_s erfc[x/(2√(Dt))], Q = 2C_s√(Dt/π), C_B/C_s = erfc[x_j/(2√(Dt))] | `report/manuscript.md` L15, L39; `constants.md` L181-192 | Forms match §a, §c and constants table. |
 | Drive-in C(x,t) = Q/√(πDt) exp[-(x/(2√(Dt)))²] | `report/manuscript.md` L15, L41; `constants.md` L194-208 | Gaussian form matches §a, §c and constants table. |
@@ -57,7 +59,7 @@ Line numbers below are from the files read on 2026-12-21.
 | 1100 °C leg carries 99.9 % of the budget | `constants.md` L436-437; `figures/diffusion_results.md` L25 | Share checked as 0.99892. |
 | D04 s13 table vs s16 Arrhenius fits: inferred 5 to 15 % spread | `report/manuscript.md` L33, L47, L85, L128; `constants.md` §5 item 3 L483-487; `verification/p2-report-audit.md` F2 L103-113 | Text matches; the audit marks the range as inferred because no script computes it. |
 | At 1000 °C dry: 2.8539 h table, 2.80 h fit | `report/manuscript.md` L85; `figures/oxidation_results.md` rows L37, L39; `constants.md` L295-297 | Both values checked in results table. |
-| Report says 1.7 %; exact 1.75 % rounds to 1.8 %, audit F1 | `report/manuscript.md` L85; `constants.md` L296; `verification/p2-report-audit.md` F1 L89-101 | Recomputed (2.85 − 2.80)/2.85 = 1.754 %; F1 proposes 1.8 %. |
+| Sheet and report state 1.8 %; exact 1.75 % rounds to 1.8 %, audit F1 | `report/manuscript.md` L85; `constants.md` L296; `verification/p2-report-audit.md` F1 L89-101 | Recomputed (2.85 − 2.80)/2.85 = 1.754 %; F1 proposed 1.8 %, applied in #245. |
 | C_s(B, 900 °C) 1.3e20 Deck 05 vs 1.20e20 Fig. 7.4; with 1.20e20 x_j = 41.6 nm and Q = 1.01e14 cm⁻² | `constants.md` L477-482; `report/manuscript.md` L25, L39; `figures/diffusion_results.md` L32, L36 | Split and alternative outputs checked; constants §5 item 2 gives 41.6 nm and 1.01e14 cm⁻². |
 | ICW #4 design is one admissible solution, not a key; no script produces its values | `report/manuscript.md` L23; `constants.md` L439-469; `references.md` row ICW4 L11 and note L18; `verification/p2-report-audit.md` F7 L171-178 | Report wording, missing key and audit F7 checked. |
 | As predeposition at 1100 °C; no lower As C_s on Fig. 7.4; delta-source ratios 0.130, 0.03283 B, 0.02884 P | `report/manuscript.md` L39, L128; `constants.md` L120, L493-495; `figures/diffusion_results.md` L32, L38, L40; `report/tables/table_parameters.md` row L14 | Values and reason checked. |

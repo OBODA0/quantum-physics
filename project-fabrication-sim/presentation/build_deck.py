@@ -417,7 +417,7 @@ add_bullets(
     [
         "Deal-Grove linear-parabolic relation: B is the parabolic rate constant, B/A is the linear rate constant, A = B/(B/A), and τ is the initial-oxide offset.",
         "Arrhenius rate constants: B = C1 exp(-E1/kT) and B/A = C2 exp(-E2/kT), with k = 8.62e-5 eV/K and T in kelvin.",
-        "Orientation: (B/A)_111 = 1.68 (B/A)_100 and (B/A)_110 = 1.45 (B/A)_100. B and τ do not change with orientation.",
+        "Orientation: (B/A)_111 = 1.68 (B/A)_100 and (B/A)_110 = 1.45 (B/A)_100. B and τ do not change with orientation. The tool implements (100) and (111) only.",
         "Small x0 is reaction-limited, x0 ≈ (B/A)(t + τ). Large x0 is diffusion-limited, x0 ≈ √(B(t + τ)).",
     ],
     Inches(0.65),
@@ -436,7 +436,7 @@ add_notes(
     "silicon the linear constant is 1.68 times the (100) value, while B and τ stay unchanged. "
     "That raises the thin-oxide branch. For small x0 the relation is reaction-limited and for "
     "large x0 it is diffusion-limited. The kernel uses the D04 slide 13 table rows and the "
-    "slide 16 Arrhenius fits, and records the 5 to 15 % spread between them.",
+    "slide 16 Arrhenius fits, and records the inferred 5 to 15 % spread between them.",
 )
 
 # 4. Theory: diffusion and budget
@@ -555,6 +555,7 @@ add_bullets(
         "Diffusion flags: --species, --background-cm3, --surface-cm3, --predep-temp-c, --predep-time-s, --drivein-temp-c, --drivein-time-s, --dose-cm2.",
         "Thermal budget: --budget-step TEMP_C:TIME_S, repeatable.",
         "GUI: python -m fabsim --gui opens a Tkinter window with six input groups and four outputs: oxide thickness, profile table, junction depth and thermal budget.",
+        "GUI dopant panel: fixed C_s = 1.3e20 cm^-3 erfc predeposition profile at the last leg temperature, not a two-step Gaussian drive-in.",
         "Suite: 220 tests pass with uv run pytest -q.",
     ],
     Inches(0.6),
@@ -605,7 +606,7 @@ for line in code_lines:
     run.font.name = MONO
     run.font.size = Pt(11)
     run.font.color.rgb = INK if not line.startswith("#") else MUTED
-add_footer(slide, 6, "Source: report section d; pytest run in this branch")
+add_footer(slide, 6, "Source: report section d; README Tkinter GUI; pytest run in this branch")
 add_notes(
     slide,
     6,
@@ -616,7 +617,9 @@ add_notes(
     "takes --species, --background-cm3, --predep-temp-c, --predep-time-s, --drivein-temp-c, "
     "--drivein-time-s and --dose-cm2. The --budget-step TEMP_C:TIME_S flag repeats for the "
     "thermal budget. python -m fabsim --gui opens a Tkinter window with six input groups and "
-    "four outputs. The suite has 220 passing tests.",
+    "four outputs. The dopant panel shows a fixed C_s = 1.3e20 cm^-3 erfc predeposition "
+    "profile at the last leg temperature, not a two-step Gaussian drive-in. The suite has "
+    "220 passing tests.",
 )
 
 # 7. Oxidation results
@@ -629,7 +632,7 @@ add_bullets(
         f"Wet H2O grows faster: at 1000 °C on (100), {thickness(ox_wet_1000)} against {thickness(ox_dry_1000)} dry. At 1200 °C, {thickness(ox_wet_1200)} against {thickness(ox_dry_1200)} dry.",
         f"Orientation factor: (B/A)_111 = 1.68 (B/A)_100. At 1000 °C the (111) wafer gives {thickness(ox_dry_111_1000)} dry and {thickness(ox_wet_111_1000)} wet.",
         f"Hand check: 100 nm dry at 1000 °C on (100) takes {ox_dry_hand['Tool']} tool against {ox_dry_hand['Analytic']} analytic, offset {ox_dry_hand['Difference']} inside {ox_dry_hand['Tolerance']}.",
-        "Lines use the Arrhenius fit with τ = 0. Open markers are the D04 slide 13 table rows; the 5 to 15 % spread between the two sources stays recorded.",
+        "Lines use the Arrhenius fit with τ = 0. Open markers are the D04 slide 13 table rows; the inferred 5 to 15 % spread between the two sources stays recorded.",
     ],
     Inches(0.6),
     Inches(1.38),
@@ -650,7 +653,7 @@ add_notes(
     "54.4 nm dry and 450.5 nm wet. The hand check is 100 nm dry oxide at 1000 °C on (100): the "
     "tool returns 2.854 h against the analytic 2.85 h, a +0.0039 h offset inside ±0.005 h. The "
     "lines use the Arrhenius fit with τ = 0, and the open markers are the tabulated rows; the "
-    "5 to 15 % spread between them is recorded. "
+    "inferred 5 to 15 % spread between them is recorded. "
     + HANDOVER,
 )
 
@@ -901,7 +904,7 @@ add_bullets(
         "Diffusion sweep: boron drive-in depth falls from 1.44899 µm at 1e14 cm^-3 to 0.81721 µm at 1e17 cm^-3; arsenic falls from 2.06714 µm to 1.48720 µm.",
         "Six hand checks agree within tolerance and 13 cross-checks stay inside 1 % relative tolerance.",
         "Limits: one dimension, constant intrinsic diffusivity, no dopant loss or segregation at the oxide, semi-infinite wafer.",
-        "Recorded source differences: D04 slide 13 table against slide 16 fit by 5 to 15 %; Deck 05 C_s = 1.3e20 cm^-3 against Plummer Fig. 7.4 1.20e20 cm^-3; As validity ratio 0.130 against 0.03283 for B and 0.02884 for P.",
+        "Recorded source differences: D04 slide 13 table against slide 16 fit by an inferred 5 to 15 %; Deck 05 C_s = 1.3e20 cm^-3 against Plummer Fig. 7.4 1.20e20 cm^-3; As validity ratio 0.130 against 0.03283 for B and 0.02884 for P.",
     ],
     Inches(0.65),
     Inches(1.38),
@@ -921,7 +924,7 @@ add_notes(
     "1.44899 µm to 0.81721 µm and arsenic from 2.06714 µm to 1.48720 µm across C_B. All six "
     "hand checks stay inside tolerance and all 13 cross-checks stay within 1 %. Limits remain "
     "one dimension, constant intrinsic D, no dopant loss or segregation at the oxide, and a "
-    "semi-infinite wafer. Source differences stay recorded: the D04 table against fit spread, "
+    "semi-infinite wafer. Source differences stay recorded: the inferred D04 table against fit spread, "
     "the Deck 05 C_s against Fig. 7.4, and the As 0.130 validity ratio.",
 )
 
