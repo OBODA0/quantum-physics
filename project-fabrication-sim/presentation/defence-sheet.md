@@ -6,7 +6,7 @@ EE4005 Project II. Mohamed Oboda and Mert Solmaz.
 
 Three kernels evaluate closed forms.
 
-Oxidation: x₀²/B + x₀/(B/A) = t + τ, with τ = (xᵢ² + A xᵢ)/B. Orientation changes only B/A: (B/A)₁₁₁ = 1.68 (B/A)₁₀₀ and (B/A)₁₁₀ = 1.45 (B/A)₁₀₀. Multi-leg recipes chain each leg's thickness into the next.
+Oxidation: x₀²/B + x₀/(B/A) = t + τ, with τ = (xᵢ² + A xᵢ)/B. Orientation changes only B/A: (B/A)₁₁₁ = 1.68 (B/A)₁₀₀ and (B/A)₁₁₀ = 1.45 (B/A)₁₀₀. The tool implements (100) and (111) and rejects (110), so the 1.45 factor is tabulated background only. Multi-leg recipes chain each leg's thickness into the next.
 
 Predeposition: C(x,t) = C_s erfc[x/(2√(Dt))], Q = 2C_s√(Dt/π), C_B/C_s = erfc[x_j/(2√(Dt))]. Drive-in: C(x,t) = Q/√(πDt) exp[-(x/(2√(Dt)))²]. Junction depth is reported against C_B from 1e14 to 1e17 cm⁻³ for B, P and As.
 
@@ -33,7 +33,7 @@ Units: C₁ in μm²/h, C₂ in μm/h, E₁ and E₂ in eV; D₀ in cm²/s, E_A 
 | k = 8.62e-5 eV/K; T₀ = 273.15 K | [4], [5] | §1.1; D05 s20, ICW4 header |
 | Dry O₂: C₁/E₁ = 7.72e2/1.23; C₂/E₂ = 6.23e6/2.0 | [2], [3] | §1.2; Table 6.2 |
 | Wet H₂O: C₁/E₁ = 3.86e2/0.78; C₂/E₂ = 1.63e8/2.05 | [2], [3] | §1.2; Table 6.2 |
-| (B/A)₁₁₁ = 1.68 (B/A)₁₀₀; (B/A)₁₁₀ = 1.45 (B/A)₁₀₀ | [2], [3] | §1.2 and §2.1; D04 s16 to s17 |
+| (B/A)₁₁₁ = 1.68 (B/A)₁₀₀; (B/A)₁₁₀ = 1.45 (B/A)₁₀₀ | [2], [3] | §1.2 and §2.1; D04 s16 to s17. Implemented for (100) and (111); (110) is background only |
 | τ = 0.37 h dry at 1000 °C; τ = (xᵢ² + A xᵢ)/B; x₀²/B + x₀/(B/A) = t + τ | [1], [3] | §1.2 and §2.1; D04 s13; references.md DG65 |
 | D₀/E_A: B 1.0/3.5; P 4.70/3.68; As 9.17/3.99 | [2], [4], [6] | §1.3; Plummer Table 7.3, D05 s20; Fair provenance |
 | C_s: B 900 °C 1.3e20 deck, 1.20e20 Fig. 7.4; P 900 °C 7.00e20; As 1100 °C 2.00e21 | [2], [4] | §1.3 and §5 item 2; Fig. 7.4, D05 s6 |
@@ -60,7 +60,7 @@ Budget: (Dt)_eff = 9.3e-16 × 600 + 1.43e-13 × 3600 = 5.154e-10 cm². √((Dt)_
 
 Every number inherits these limits. No measured wafers calibrate the model.
 
-- D04 s13 table vs s16 Arrhenius fits: inferred 5 to 15 % spread. At 1000 °C dry: 2.8539 h table, 2.80 h fit. The report's 1.7 % is a rounding error; 1.75 % rounds to 1.8 % (F1).
+- D04 s13 table vs s16 Arrhenius fits: inferred 5 to 15 % spread. At 1000 °C dry: 2.8539 h table, 2.80 h fit. The report states 1.8 % below the 2.85 h hand value; (2.85 - 2.80)/2.85 = 1.754 % (F1).
 - C_s(B, 900 °C): 1.3e20 cm⁻³ Deck 05, 1.20e20 cm⁻³ Fig. 7.4. Hand check: deck value. Sweep: Fig. 7.4. With 1.20e20, x_j = 41.6 nm and Q = 1.01e14 cm⁻².
 - ICW #4 design is one admissible solution, not a key; no script produces its values (F7).
 - As predeposition runs at 1100 °C because Fig. 7.4 has no lower As C_s. Its delta-source ratio is 0.130 against 0.03283 B and 0.02884 P, so its drive-in tests the assumption hardest.

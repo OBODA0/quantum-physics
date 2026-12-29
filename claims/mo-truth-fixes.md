@@ -1,4 +1,0 @@
-- task:   Fix the four truth slips in the fabsim report, defence sheet and deck (#245)
-- owner:  Oboda (started 2026-12-29 17:30)
-- files:  project-fabrication-sim/report/manuscript.md, project-fabrication-sim/presentation/defence-sheet.md, project-fabrication-sim/presentation/build_deck.py, project-fabrication-sim/presentation/deck.pptx, project-fabrication-sim/verification/p2-deck.md, project-fabrication-sim/verification/p2-defence-sheet.md, project-fabrication-sim/verification/p2-truth-fixes.md
-- release: deleted by the commit that finishes it
