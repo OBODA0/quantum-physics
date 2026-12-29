@@ -4,7 +4,8 @@ A study bundle is a ZIP archive with deterministic member metadata.  It holds:
 
 - `recipe.json`: the schema version 1 recipe;
 - `sweep.csv`: one row per swept value;
-- `report.txt`: the plain-text report block for the recipe run;
+- `report.txt`: the plain-text report block for the recipe run, with the
+  timestamp line pointing to `manifest.json`;
 - `figures/*.png` and `figures/*.pdf`: oxidation, profile and sweep plots
   when Matplotlib is available (a `.txt` table fallback otherwise);
 - `manifest.json`: version, UTC timestamp, inputs, model and source strings,
@@ -14,8 +15,9 @@ A study bundle is a ZIP archive with deterministic member metadata.  It holds:
 every member hash against the manifest before returning any content, so a
 truncated or edited member fails loudly instead of being read as valid data.
 
-Apart from the timestamp in `manifest.json` and `report.txt`, the contents are
-deterministic for the same recipe, sweep specification and library versions.
+The UTC timestamp lives only in `manifest.json`; `report.txt` points to it.
+Apart from that timestamp, the contents are deterministic for the same recipe,
+sweep specification and library versions.
 """
 
 from __future__ import annotations
@@ -286,6 +288,18 @@ def verify_bundle(path: str | Path) -> dict[str, Any]:
                 raise ValueError(
                     f"hash mismatch for {rel}: manifest {expected}, actual {actual}"
                 )
+        extra = sorted(
+            name
+            for name in names
+            if name != "manifest.json"
+            and not name.endswith("/")
+            and name not in seen
+        )
+        if extra:
+            raise ValueError(
+                f"bundle {source} has members absent from manifest.json: "
+                + ", ".join(extra)
+            )
         return manifest
 
 

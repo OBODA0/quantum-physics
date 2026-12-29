@@ -1347,7 +1347,7 @@ class FabricationGUI:
         self.notebook = ttk.Notebook(self.root)
         self.notebook.configure(takefocus=0)
         self.notebook.pack(
-            side=tk.TOP, fill=tk.BOTH, expand=True, padx=4, pady=(0, 4)
+            side=tk.TOP, fill=tk.BOTH, expand=True, padx=0, pady=(0, 4)
         )
         recipe_tab = ttk.Frame(self.notebook)
         self.recipe_tab = recipe_tab
@@ -1356,7 +1356,7 @@ class FabricationGUI:
         inputs_outer = ttk.LabelFrame(
             recipe_tab, text="Inputs", padding=(4, 4)
         )
-        inputs_outer.pack(side=tk.LEFT, fill=tk.Y, padx=8, pady=8)
+        inputs_outer.pack(side=tk.LEFT, fill=tk.Y, padx=6, pady=8)
         self.inputs_canvas = tk.Canvas(
             inputs_outer,
             width=300,
@@ -1689,7 +1689,7 @@ class FabricationGUI:
 
         right = ttk.Frame(recipe_tab)
         self.right_frame = right
-        right.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True, padx=8, pady=8)
+        right.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True, padx=6, pady=8)
         right.bind("<Configure>", self._on_right_configure)
 
         card = ttk.LabelFrame(right, text="Result", padding=(12, 8))
@@ -1704,7 +1704,7 @@ class FabricationGUI:
         self.sentence_label = ttk.Label(
             card,
             textvariable=self.sentence_var,
-            wraplength=850,
+            wraplength=700,
             justify="left",
             takefocus=0,
         )
@@ -1715,7 +1715,7 @@ class FabricationGUI:
         self.details_label = ttk.Label(
             details,
             textvariable=self.details_var,
-            wraplength=850,
+            wraplength=700,
             justify="left",
             takefocus=0,
         )
@@ -2517,7 +2517,7 @@ class FabricationGUI:
             self.status_label.configure(wraplength=wrap)
 
     def _on_right_configure(self, event: "tk.Event") -> None:
-        wrap = max(240, event.width - 48)
+        wrap = min(700, max(240, event.width - 48))
         if hasattr(self, "sentence_label"):
             self.sentence_label.configure(wraplength=wrap)
             self.details_label.configure(wraplength=wrap)

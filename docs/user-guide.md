@@ -134,7 +134,7 @@ The right panel keeps the result card, details row and four output panels: oxide
 
 ### Sweep tab
 
-The Sweep tab has target, start, stop and steps controls, Run sweep, a progress bar, a status line and a results table. The sweep runs in a background thread and shows every row in the table. Export CSV... writes `sweep.csv` and `manifest.json`. Export PNG... and Export PDF... write the sweep curve for the chosen output column. Export study bundle... writes the current recipe and sweep as a bundle. The File > Sweep... dialog and Ctrl+Shift+R shortcut remain available.
+The Sweep tab has target, start, stop and steps controls, Run sweep, a progress bar, a status line and a results table. The sweep runs in a background thread and shows every row in the table. Export CSV... writes `sweep.csv` and `manifest.json`. Export PNG... and Export PDF... write the sweep curve, choosing the plotted series automatically from the sweep outputs. Export study bundle... writes the current recipe and sweep as a bundle. The File > Sweep... dialog and Ctrl+Shift+R shortcut remain available.
 
 ### Compare tab
 
@@ -229,7 +229,7 @@ bundle = create_bundle(
 opened = open_bundle(bundle)
 ```
 
-`run_recipe` returns a dictionary with `version`, `timestamp_utc`, `rate_model`, `inputs` and `outputs`. The outputs sections are `oxidation`, `predeposition`, `drivein` and `thermal_budget`, with `None` where the recipe has no such step. `fabsim.study` and `fabsim.plotting` do not import Tkinter; `fabsim.plotting` imports Matplotlib only when an export runs. `open_bundle` verifies every member hash before returning the read-only contents and raises `ValueError` on a missing member or hash mismatch.
+`run_recipe` returns a dictionary with `version`, `timestamp_utc`, `rate_model`, `inputs` and `outputs`. The outputs sections are `oxidation`, `predeposition`, `drivein` and `thermal_budget`, with `None` where the recipe has no such step. `fabsim.study` and `fabsim.plotting` do not import Tkinter; `fabsim.plotting` imports Matplotlib only when an export runs. `open_bundle` verifies every member hash before returning the read-only contents and raises `ValueError` on a missing or unexpected member or a hash mismatch.
 
 ## Troubleshooting
 

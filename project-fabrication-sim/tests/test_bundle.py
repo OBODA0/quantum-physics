@@ -271,6 +271,32 @@ def test_bundle_manifest_hash_failure_is_rejected(tmp_path: Path) -> None:
         open_bundle(missing)
 
 
+def test_bundle_rejects_member_absent_from_manifest(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    recipe = presets()["dry_100nm_1000c"]
+    bundle = create_bundle(
+        recipe,
+        tmp_path / "bundle.zip",
+        sweep="oxidation_time_h:1:3:3",
+    )
+    extra = tmp_path / "extra_member.zip"
+    with zipfile.ZipFile(bundle) as reader:
+        members = {name: reader.read(name) for name in reader.namelist()}
+    members["evil.txt"] = b"not in the manifest\n"
+    with zipfile.ZipFile(extra, "w", compression=zipfile.ZIP_DEFLATED) as writer:
+        for name in sorted(members):
+            writer.writestr(name, members[name])
+    with pytest.raises(ValueError, match="absent from manifest.json: evil.txt"):
+        verify_bundle(extra)
+    with pytest.raises(ValueError, match="absent from manifest.json: evil.txt"):
+        open_bundle(extra)
+    status = cli.main(["open-bundle", str(extra)])
+    assert status == 2
+    captured = capsys.readouterr()
+    assert "absent from manifest.json: evil.txt" in captured.err
+
+
 def test_cli_open_bundle_rejects_tampered_member(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

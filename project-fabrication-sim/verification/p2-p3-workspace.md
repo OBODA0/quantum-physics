@@ -33,12 +33,12 @@ No report, presentation, packaging, constants or reference file changed.
 - `project-fabrication-sim/fabsim/cli.py`: `fabsim bundle RECIPE.json --sweep
   TARGET:START:STOP:STEPS --out BUNDLE.zip [--json]` and `fabsim open-bundle
   BUNDLE.zip [--json]`.
-- `project-fabrication-sim/tests/test_bundle.py` (new, 9 headless tests):
+- `project-fabrication-sim/tests/test_bundle.py` (new, 10 headless tests):
   saved-run save/list/load/compare, plain result and recipe loading, XDG path
   and fallback, CLI bundle round trip with manifest hash verification, byte
   determinism for a fixed timestamp, manifest-only difference across
   timestamps, tampered-member rejection through the API and CLI, missing-member
-  rejection, read-only open and sweep plot export.
+  rejection, extra-member rejection, read-only open and sweep plot export.
 - `project-fabrication-sim/tests/test_workspace_gui.py` (new, 4 Xvfb tests):
   tab switching with preserved Recipe workflow and quick wins, sweep in the
   Sweep tab with CSV/PNG/PDF export, saved-run save/list/load/compare in the
@@ -58,7 +58,7 @@ uv run pytest -q
 Exact output:
 
 ```text
-355 passed, 39 skipped in 39.85s
+356 passed, 39 skipped in 42.28s
 ```
 
 The 39 skipped tests are Tk display tests on the headless run.
@@ -72,7 +72,7 @@ xvfb-run -a uv run pytest -q
 Exact output:
 
 ```text
-394 passed in 73.99s (0:01:13)
+395 passed in 84.06s (0:01:24)
 ```
 
 New tests only, headless:
@@ -82,7 +82,7 @@ uv run pytest -q tests/test_bundle.py
 ```
 
 ```text
-9 passed in 28.20s
+10 passed in 22.51s
 ```
 
 New tests only, Xvfb:
@@ -92,7 +92,7 @@ xvfb-run -a uv run pytest -q tests/test_bundle.py tests/test_workspace_gui.py
 ```
 
 ```text
-13 passed in 40.85s
+14 passed in 35.46s
 ```
 
 ## Bundle round-trip hash check
@@ -132,6 +132,38 @@ The `test_bundle_deterministic_apart_from_timestamp` test builds two bundles
 with the same fixed timestamp and asserts byte-identical ZIP files. A third
 bundle with a different timestamp has byte-identical recipe, sweep, report and
 figure members, and its manifest differs only in `timestamp_utc`.
+
+## Notebook geometry probe
+
+The notebook packs with `padx=0`, the Recipe panels use `padx=6`, and the
+result and details wraplength is capped at 700 px so the requested width stays
+independent of the allocated width. Probe under `xvfb-run -a`:
+
+```text
+1280x800 scale=100 notebook_alloc=1280x763 notebook_req=1065x415 margin=215
+  Recipe: alloc=1276x732 req=1061x384
+1280x800 scale=125 notebook_alloc=1280x763 notebook_req=1065x415 margin=215
+1280x800 scale=150 notebook_alloc=1280x763 notebook_req=1065x415 margin=215
+1920x1080 scale=100 notebook_alloc=1920x1043 notebook_req=1065x415 margin=855
+1920x1080 scale=125 notebook_alloc=1920x1043 notebook_req=1065x415 margin=855
+1920x1080 scale=150 notebook_alloc=1920x1043 notebook_req=1065x415 margin=855
+```
+
+The existing `tests/test_accessibility.py::test_font_scale_no_clipping_at_two_resolutions`
+passes at all six geometry and scale combinations.
+
+## Extra-member rejection probe
+
+Adding `evil.txt` to a valid bundle and running `fabsim open-bundle`:
+
+```text
+exit=2
+error: bundle .../extra_member.zip has members absent from manifest.json: evil.txt
+```
+
+`verify_bundle` and `open_bundle` raise `ValueError` for the same archive, and
+`tests/test_bundle.py::test_bundle_rejects_member_absent_from_manifest` covers
+both the API and the CLI.
 
 ## Not run or not verified
 
