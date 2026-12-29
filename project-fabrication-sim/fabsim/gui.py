@@ -26,15 +26,20 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
-import re
 import sys
 
 from .diffusion import diffusivity, predeposition
 from .drivein import thermal_budget
+from .format import (
+    _typography_segments,
+    format_report,
+    format_sections,
+    format_sections_raw,
+    typeset_text,
+)
 from .oxidation import (
     NM_PER_UM,
     OxidationStep,
-    lookup_constants,
     oxidize_step,
     run_oxidation_sequence,
 )
@@ -54,88 +59,6 @@ except ImportError:  # pragma: no cover - exercised by the blocked-import test
 PREDEPOSITION_SURFACE_CONCENTRATION_CM3 = 1.3e20
 
 PROFILE_SAMPLE_COUNT = 9
-
-# Plain-text Unicode glyphs for subscripts and superscripts. Capital letters
-# have no Unicode subscript form, so plain text falls back to a small capital
-# (B -> U+0299, A -> U+1D00) while the Tkinter Text widget uses a smaller font
-# plus a baseline offset for a true subscript.
-_SUBSCRIPT_GLYPHS = {
-    **dict(zip("0123456789", "₀₁₂₃₄₅₆₇₈₉")),
-    "a": "ₐ",
-    "e": "ₑ",
-    "h": "ₕ",
-    "i": "ᵢ",
-    "j": "ⱼ",
-    "k": "ₖ",
-    "l": "ₗ",
-    "m": "ₘ",
-    "n": "ₙ",
-    "o": "ₒ",
-    "p": "ₚ",
-    "r": "ᵣ",
-    "s": "ₛ",
-    "t": "ₜ",
-    "u": "ᵤ",
-    "v": "ᵥ",
-    "x": "ₓ",
-    "A": "ᴀ",
-    "B": "ʙ",
-}
-_SUPERSCRIPT_GLYPHS = {
-    **dict(zip("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")),
-    "+": "⁺",
-    "-": "⁻",
-    "i": "ⁱ",
-    "n": "ⁿ",
-}
-_MARK_RE = re.compile(r"(?P<mark>[_^])(?P<body>[A-Za-z0-9+-]+)")
-
-
-def _typeset_base_text(text: str) -> str:
-    """Replace ASCII unit and symbol spellings with their Unicode forms."""
-    text = re.sub(r"\bH2O\b", "H₂O", text)
-    text = re.sub(r"\bO2\b", "O₂", text)
-    text = re.sub(r"(?<![A-Za-z])um(?![A-Za-z])", "µm", text)
-    text = re.sub(r"(?<=\d) C\b", " °C", text)
-    text = re.sub(r"(?<![A-Za-z])tau(?![A-Za-z])", "τ", text)
-    return text
-
-
-def _typography_segments(text: str) -> list[tuple[str, str | None]]:
-    """Split raw notation into base, subscript and superscript runs.
-
-    `_body` and `^body` mark subscripts and superscripts; the body runs until
-    the next character outside letters, digits, plus or minus. The returned
-    runs never include the marker characters themselves.
-    """
-    runs: list[tuple[str, str | None]] = []
-    cursor = 0
-    for match in _MARK_RE.finditer(text):
-        base = text[cursor : match.start()]
-        if base:
-            runs.append((_typeset_base_text(base), None))
-        body = match.group("body")
-        kind = "sub" if match.group("mark") == "_" else "sup"
-        runs.append((body, kind))
-        cursor = match.end()
-    tail = text[cursor:]
-    if tail:
-        runs.append((_typeset_base_text(tail), None))
-    return runs
-
-
-def typeset_text(text: str) -> str:
-    """Return `text` with Unicode subscripts and superscripts for plain output."""
-    pieces: list[str] = []
-    for chunk, kind in _typography_segments(text):
-        if kind is None:
-            pieces.append(chunk)
-        elif kind == "sub":
-            pieces.append("".join(_SUBSCRIPT_GLYPHS.get(char, char) for char in chunk))
-        else:
-            pieces.append("".join(_SUPERSCRIPT_GLYPHS.get(char, char) for char in chunk))
-    return "".join(pieces)
-
 
 def _insert_typeset(widget: "tk.Text", text: str, *, greek: bool = True) -> None:
     """Insert `text` into a Tk Text widget using `sub` and `sup` tags."""
@@ -202,6 +125,7 @@ class GuiInputs:
     duration_h: float = 1.0
     ambient: str = "dry"
     orientation: str = "100"
+    rate_model: str = "table"
     species: str = "B"
     background_cm3: float = 1.0e16
     initial_oxide_nm: float | None = None
@@ -294,20 +218,6 @@ def _parse_sequence(text: str) -> tuple[_ThermalLeg, ...]:
     return tuple(legs)
 
 
-def _rate_model_for(
-    ambient: str,
-    temperature_c: float,
-    orientation: str,
-) -> str:
-    """Use the D04 s13 table row when present, else the Arrhenius fit."""
-    try:
-        lookup_constants(ambient, temperature_c, orientation, rate_model="table")
-    except ValueError:
-        lookup_constants(ambient, temperature_c, orientation, rate_model="arrhenius")
-        return "arrhenius"
-    return "table"
-
-
 def _thermal_legs(inputs: GuiInputs) -> tuple[_ThermalLeg, ...]:
     """Return the single-step leg or the parsed multi-step sequence."""
     if inputs.sequence.strip():
@@ -343,7 +253,7 @@ def compute(inputs: GuiInputs | None = None) -> GuiResult:
             temperature_c=leg.temperature_c,
             duration_h=leg.duration_h,
             orientation=inputs.orientation,
-            rate_model=_rate_model_for(leg.ambient, leg.temperature_c, inputs.orientation),
+            rate_model=inputs.rate_model,
         )
         for leg in legs
     )
@@ -352,11 +262,18 @@ def compute(inputs: GuiInputs | None = None) -> GuiResult:
         if inputs.initial_oxide_nm is not None
         else None
     )
-    ox_result = run_oxidation_sequence(
-        oxidation_steps,
-        initial_thickness_um=initial_thickness_um,
-        initial_tau_h=inputs.tau_h,
-    )
+    try:
+        ox_result = run_oxidation_sequence(
+            oxidation_steps,
+            initial_thickness_um=initial_thickness_um,
+            initial_tau_h=inputs.tau_h,
+        )
+    except ValueError as exc:
+        if "not tabulated" in str(exc):
+            raise ValueError(
+                f"{exc}; choose rate model 'arrhenius' or a tabulated temperature"
+            ) from exc
+        raise
 
     # Thermal budget sums D(T) * t over every leg.
     budget_steps = [
@@ -418,70 +335,6 @@ def compute(inputs: GuiInputs | None = None) -> GuiResult:
         thermal_diffusion_length_nm=budget.diffusion_length_cm * 1.0e7,
         thermal_steps=thermal_text,
     )
-
-
-def _format_sections_raw(result: GuiResult) -> dict[str, str]:
-    """Return the four output panels as raw ASCII heading-to-text pairs."""
-    oxide_lines = [
-        f"{result.thickness_nm:.1f} nm after {result.total_time_h:g} h",
-        f"Regime: {result.oxidation_regime}",
-        f"Constants: {result.oxidation_source}",
-    ]
-    oxide_lines.extend(f"Step: {line}" for line in result.oxidation_steps)
-
-    profile_width = max(
-        12,
-        max(len(f"{sample.concentration_cm3:.4e}") for sample in result.profile),
-    )
-    profile_lines = [
-        f"Species: {result.species}",
-        "Constant-source erfc predeposition at "
-        f"C_s = {result.surface_concentration_cm3:.3e} cm^-3",
-        f"D = {result.diffusivity_cm2_per_s:.3e} cm^2/s, "
-        f"Q = {result.dose_cm2:.3e} cm^-2",
-        "",
-        f"{'x (nm)':>10}  {'C (cm^-3)':<{profile_width}}  profile",
-    ]
-    denominator = result.surface_concentration_cm3
-    for sample in result.profile:
-        ratio = sample.concentration_cm3 / denominator if denominator > 0 else 0.0
-        bar = "#" * max(0, min(20, int(round(ratio * 20))))
-        profile_lines.append(
-            f"{sample.x_nm:10.2f}  "
-            f"{sample.concentration_cm3:>{profile_width}.4e}  {bar}"
-        )
-
-    junction_lines = [
-        f"{result.junction_depth_nm:.2f} nm",
-        f"where C(x) = C_B = {result.background_cm3:.3e} cm^-3",
-    ]
-
-    budget_lines = [
-        f"(Dt)_eff = {result.thermal_dt_cm2:.4e} cm^2",
-        f"sqrt((Dt)_eff) = {result.thermal_diffusion_length_nm:.2f} nm",
-    ]
-    budget_lines.extend(f"Step: {line}" for line in result.thermal_steps)
-
-    return {
-        "Oxide thickness": "\n".join(oxide_lines),
-        "Dopant profile": "\n".join(profile_lines),
-        "Junction depth": "\n".join(junction_lines),
-        "Thermal budget": "\n".join(budget_lines),
-    }
-
-
-def format_sections(result: GuiResult) -> dict[str, str]:
-    """Return the four output panels as heading-to-typographic-text pairs."""
-    return {
-        heading: typeset_text(text)
-        for heading, text in _format_sections_raw(result).items()
-    }
-
-
-def format_report(result: GuiResult) -> str:
-    """Return the four outputs as one plain-text report."""
-    sections = format_sections(result)
-    return "\n\n".join(f"{heading}\n{text}" for heading, text in sections.items())
 
 
 class FabricationGUI:
@@ -702,7 +555,7 @@ class FabricationGUI:
             self.error_var.set(f"error: {typeset_text(str(exc))}")
             return
         self.error_var.set("")
-        sections = _format_sections_raw(result)
+        sections = format_sections_raw(result)
         for heading, text_widget in self.section_texts.items():
             text_widget.configure(state="normal")
             text_widget.delete("1.0", tk.END)
@@ -723,3 +576,8 @@ def launch_gui() -> int:
     FabricationGUI(root)
     root.mainloop()
     return 0
+
+
+def main() -> int:
+    """Entry point for the `fabsim-gui` script."""
+    return launch_gui()

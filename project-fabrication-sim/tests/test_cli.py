@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -402,3 +404,165 @@ def test_cli_drivein_requires_dose_or_predep(
     captured = capsys.readouterr()
     assert rc == 2
     assert "standalone drive-in needs --dose-cm2" in captured.err
+
+
+def test_cli_version_subprocess() -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "fabsim", "--version"],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0
+    assert result.stdout.strip() == "fabsim 0.2.0"
+
+
+def test_cli_json_single_oxidation_has_required_keys(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--ambient",
+            "dry",
+            "--temperature-c",
+            "1000",
+            "--orientation",
+            "100",
+            "--time-h",
+            "1",
+            "--json",
+        ]
+    )
+    captured = capsys.readouterr()
+    assert rc == 0
+    payload = json.loads(captured.out)
+    for key in (
+        "version",
+        "timestamp_utc",
+        "mode",
+        "model",
+        "rate_model",
+        "inputs",
+        "outputs",
+    ):
+        assert key in payload
+    assert payload["version"] == "0.2.0"
+    assert payload["mode"] == "single_oxidation"
+    assert payload["rate_model"] == "table"
+    assert payload["inputs"]["ambient"] == "dry"
+    assert payload["inputs"]["temperature_c"] == 1000.0
+    assert payload["outputs"]["thickness_nm"] == pytest.approx(49.1, abs=0.1)
+    assert payload["outputs"]["source"].startswith("D04 s13 Table 2")
+    assert re.fullmatch(
+        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", payload["timestamp_utc"]
+    )
+
+
+def test_cli_json_sequence_and_dopant_payloads(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    rc = main(
+        [
+            "--step",
+            "wet:920:1",
+            "--step",
+            "dry:1000:1",
+            "--orientation",
+            "100",
+            "--json",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    payload = json.loads(out)
+    assert payload["mode"] == "sequence"
+    assert payload["outputs"]["final_thickness_nm"] == pytest.approx(213.0, abs=0.1)
+    assert len(payload["outputs"]["steps"]) == 2
+
+    rc = main(
+        [
+            "--species",
+            "B",
+            "--background-cm3",
+            "1e16",
+            "--surface-cm3",
+            "1.3e20",
+            "--predep-temp-c",
+            "900",
+            "--predep-time-s",
+            "600",
+            "--drivein-temp-c",
+            "1100",
+            "--drivein-time-s",
+            "3600",
+            "--json",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert rc == 0
+    payload = json.loads(out)
+    assert payload["mode"] == "dopant"
+    assert payload["outputs"]["predeposition"]["Q_cm2"] == pytest.approx(
+        1.096e14, rel=1e-2
+    )
+    assert "drivein" in payload["outputs"]
+    assert payload["outputs"]["drivein"]["junction_depth_nm"] == pytest.approx(
+        1078.0, abs=5.0
+    )
+
+
+def test_cli_out_writes_json_and_keeps_text_output(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    out_path = tmp_path / "nested" / "dir" / "result.json"
+    rc = main(
+        [
+            "--ambient",
+            "dry",
+            "--temperature-c",
+            "1000",
+            "--orientation",
+            "100",
+            "--thickness-nm",
+            "100",
+            "--out",
+            str(out_path),
+        ]
+    )
+    captured = capsys.readouterr()
+    assert rc == 0
+    assert "Time: 2.85 h" in captured.out
+    assert out_path.exists()
+    payload = json.loads(out_path.read_text())
+    assert payload["version"] == "0.2.0"
+    assert payload["outputs"]["time_h"] == pytest.approx(2.8539, abs=0.01)
+
+
+def test_cli_json_and_out_write_identical_content(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    out_path = tmp_path / "a" / "b" / "result.json"
+    rc = main(
+        [
+            "--ambient",
+            "dry",
+            "--temperature-c",
+            "1000",
+            "--orientation",
+            "100",
+            "--thickness-nm",
+            "100",
+            "--json",
+            "--out",
+            str(out_path),
+        ]
+    )
+    captured = capsys.readouterr()
+    assert rc == 0
+    assert captured.out == out_path.read_text()
+    assert json.loads(captured.out)["outputs"]["time_h"] == pytest.approx(
+        2.8539, abs=0.01
+    )

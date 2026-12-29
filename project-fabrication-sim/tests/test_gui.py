@@ -93,13 +93,30 @@ def test_compute_sequence_reproduces_d04_wet_dry_cycle() -> None:
     assert "213.0" in result.oxidation_steps[1]
 
 
-def test_compute_falls_back_to_arrhenius_at_untabulated_temperature() -> None:
+def test_compute_table_rejects_untabulated_temperature() -> None:
+    with pytest.raises(ValueError) as excinfo:
+        compute(
+            GuiInputs(
+                temperature_c=1050.0,
+                duration_h=1.0,
+                ambient="dry",
+                orientation="100",
+                initial_oxide_nm=0.0,
+            )
+        )
+    message = str(excinfo.value)
+    assert "1050" in message
+    assert "arrhenius" in message
+
+
+def test_compute_arrhenius_computes_at_untabulated_temperature() -> None:
     result = compute(
         GuiInputs(
             temperature_c=1050.0,
             duration_h=1.0,
             ambient="dry",
             orientation="100",
+            rate_model="arrhenius",
             initial_oxide_nm=0.0,
         )
     )
