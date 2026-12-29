@@ -1,4 +1,0 @@
-- task:   Phase 3 tabbed workspace, saved runs and study bundle (#262)
-- owner:  Hermes agent for Oboda (started 2026-12-29 22:00)
-- files:  project-fabrication-sim/fabsim/gui.py, project-fabrication-sim/fabsim/study.py, project-fabrication-sim/fabsim/cli.py, project-fabrication-sim/fabsim/bundle.py (new), project-fabrication-sim/tests/test_workspace_gui.py (new), project-fabrication-sim/tests/test_bundle.py (new), docs/user-guide.md, project-fabrication-sim/verification/p2-p3-workspace.md (new)
-- release: deleted by the commit that finishes it

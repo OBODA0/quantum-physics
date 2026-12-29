@@ -108,8 +108,9 @@ def build_parser() -> argparse.ArgumentParser:
             "Recipe commands: fabsim run RECIPE.json, fabsim sweep RECIPE.json "
             "--sweep TARGET:START:STOP:STEPS --out DIR, fabsim compare A.json "
             "B.json, fabsim presets [NAME], fabsim plot RECIPE.json --kind "
-            "oxidation|profile --out PATH, fabsim models, fabsim constants "
-            "[--json]."
+            "oxidation|profile --out PATH, fabsim bundle RECIPE.json --sweep "
+            "TARGET:START:STOP:STEPS --out BUNDLE.zip, fabsim open-bundle "
+            "BUNDLE.zip, fabsim models, fabsim constants [--json]."
         ),
     )
     parser.add_argument(
@@ -741,6 +742,39 @@ def _build_workflow_parser() -> argparse.ArgumentParser:
         help="Optional sample count override.",
     )
 
+    bundle_parser = subparsers.add_parser(
+        "bundle", help="Export a reproducible study bundle ZIP."
+    )
+    bundle_parser.add_argument("recipe", metavar="RECIPE.json")
+    bundle_parser.add_argument(
+        "--sweep",
+        required=True,
+        metavar="TARGET:START:STOP:STEPS",
+        help="Sweep specification stored in the bundle.",
+    )
+    bundle_parser.add_argument(
+        "--out",
+        required=True,
+        metavar="BUNDLE.zip",
+        help="Output study bundle ZIP path.",
+    )
+    bundle_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the bundle manifest as JSON.",
+    )
+
+    open_bundle_parser = subparsers.add_parser(
+        "open-bundle",
+        help="Verify a study bundle and inspect its read-only contents.",
+    )
+    open_bundle_parser.add_argument("bundle", metavar="BUNDLE.zip")
+    open_bundle_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the verified manifest as JSON.",
+    )
+
     models_parser = subparsers.add_parser(
         "models", help="List registered models and their metadata."
     )
@@ -885,6 +919,26 @@ def _run_workflow_command(argv: Sequence[str]) -> int:
             else:
                 print(f"Wrote {args.kind} plot: {written}")
             return 0
+        if args.command == "bundle":
+            from .bundle import bundle_summary_text, create_bundle, open_bundle
+
+            recipe = Recipe.load(args.recipe)
+            written = create_bundle(recipe, args.out, sweep=args.sweep)
+            if args.json:
+                opened = open_bundle(written)
+                print(json.dumps(opened["manifest"], indent=2, sort_keys=True))
+            else:
+                print(bundle_summary_text(open_bundle(written)))
+            return 0
+        if args.command == "open-bundle":
+            from .bundle import bundle_summary_text, open_bundle
+
+            opened = open_bundle(args.bundle)
+            if args.json:
+                print(json.dumps(opened["manifest"], indent=2, sort_keys=True))
+            else:
+                print(bundle_summary_text(opened))
+            return 0
         if args.command == "models":
             data = registry_to_dict()
             payload = {
@@ -981,6 +1035,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "compare",
         "presets",
         "plot",
+        "bundle",
+        "open-bundle",
         "models",
         "constants",
     }:

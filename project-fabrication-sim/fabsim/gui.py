@@ -33,6 +33,8 @@ import sys
 import threading
 from typing import Any
 
+from collections.abc import Mapping, Sequence
+
 from . import __version__
 from .diffusion import (
     ARRHENIUS_SOURCE,
@@ -77,8 +79,12 @@ from .study import (
     compare,
     format_compare_text,
     format_result_text,
+    list_runs,
+    load_run,
+    parse_sweep_spec,
     provenance_text,
     run_recipe,
+    save_run,
     sweep as study_sweep,
     write_csv,
     write_json,
@@ -373,9 +379,56 @@ def _load_run_or_recipe_file(path: str | Path) -> dict[str, Any]:
         data = json.loads(source.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise ValueError(f"invalid JSON in {source}: {exc}") from exc
+    if isinstance(data, dict) and data.get("kind") == "fabsim.saved_run":
+        return load_run(source)["result"]
     if isinstance(data, dict) and "outputs" in data and "inputs" in data:
         return data
     return run_recipe(Recipe.from_dict(data))
+
+
+def format_sweep_table(rows: Sequence[dict[str, Any]]) -> str:
+    """Return a plain-text table for sweep rows, one row per line."""
+    if not rows:
+        return ""
+    keys = sorted({str(key) for row in rows for key in row})
+    if "target" in keys:
+        keys.remove("target")
+        keys.insert(0, "target")
+    if "value" in keys:
+        keys.remove("value")
+        keys.insert(1 if "target" in keys else 0, "value")
+    lines = [" | ".join(keys)]
+    for row in rows:
+        lines.append(" | ".join(str(row.get(key, "")) for key in keys))
+    return "\n".join(lines)
+
+
+def format_compare_table(diff: Mapping[str, Any]) -> str:
+    """Return a side-by-side numeric table with relative differences."""
+    meta_a = diff.get("a", {})
+    meta_b = diff.get("b", {})
+    lines = [
+        "Compare A vs B",
+        f"A: version={meta_a.get('version')} timestamp={meta_a.get('timestamp_utc')} "
+        f"rate_model={meta_a.get('rate_model')}",
+        f"B: version={meta_b.get('version')} timestamp={meta_b.get('timestamp_utc')} "
+        f"rate_model={meta_b.get('rate_model')}",
+        f"Identical: {diff.get('identical')}",
+        f"Max abs diff: {diff.get('max_abs_diff'):.6g}",
+        f"Changed outputs: {len(diff.get('changed', []))}",
+        "",
+        "path | a | b | diff | relative_diff",
+    ]
+    differences = diff.get("differences", {})
+    for path in sorted(differences):
+        entry = differences[path]
+        lines.append(
+            f"{path} | {entry.get('a')} | {entry.get('b')} | "
+            f"{entry.get('diff')} | {entry.get('relative_diff')}"
+        )
+    if not differences:
+        lines.append("No numeric outputs to compare.")
+    return "\n".join(lines)
 
 
 @dataclass(frozen=True)
@@ -844,6 +897,33 @@ class FabricationGUI:
         self._syncing = False
         self._sequence_error: str | None = None
         self.sweep_dialog: "SweepDialog | None" = None
+        self.extra_texts: list["tk.Text"] = []
+        self.last_bundle: dict[str, Any] | None = None
+        self.report_override: str | None = None
+        self.saved_runs: list[dict[str, Any]] = []
+        self.runs_store_dir: Path | None = None
+        self._run_choice_map: dict[str, str] = {}
+        self.sweep_rows: list[dict[str, Any]] | None = None
+        self.sweep_spec: dict[str, Any] | None = None
+        self.sweep_manifest: dict[str, Any] | None = None
+        self.sweep_tab_done = True
+        self.sweep_tab_error: str | None = None
+        self._sweep_recipe: Recipe | None = None
+        self._sweep_thread: threading.Thread | None = None
+        self._sweep_queue: "queue.Queue[tuple[str, Any, Any]]" = queue.Queue()
+        self.sweep_target_var = tk.StringVar(value="oxidation_temperature_c")
+        self.sweep_start_var = tk.StringVar(value="900")
+        self.sweep_stop_var = tk.StringVar(value="1100")
+        self.sweep_steps_var = tk.StringVar(value="10")
+        self.sweep_progress_var = tk.DoubleVar(value=0.0)
+        self.sweep_status_var = tk.StringVar(value="Ready.")
+        self.compare_a_var = tk.StringVar(value="")
+        self.compare_b_var = tk.StringVar(value="")
+        self.compare_summary_var = tk.StringVar(
+            value="Choose two saved runs or the current recipe."
+        )
+        self.recent_runs_var = tk.StringVar(value="")
+        self.runs_path_var = tk.StringVar(value="")
         self._build_layout()
         self._build_menubar()
         self._bind_shortcuts()
@@ -1018,6 +1098,30 @@ class FabricationGUI:
             darkcolor=palette.border,
         )
         self.style.configure("TSeparator", background=palette.border)
+        self.style.configure(
+            "TNotebook",
+            background=palette.window_bg,
+            bordercolor=palette.border,
+            tabmargins=(2, 2, 2, 0),
+        )
+        self.style.configure(
+            "TNotebook.Tab",
+            background=palette.button_bg,
+            foreground=palette.button_fg,
+            padding=(10, 4),
+            font=self.ui_font,
+        )
+        self.style.map(
+            "TNotebook.Tab",
+            background=[
+                ("selected", palette.panel_bg),
+                ("active", palette.active_bg),
+            ],
+            foreground=[
+                ("selected", palette.text_fg),
+                ("active", palette.active_fg),
+            ],
+        )
         self.root.option_add("*Menu.background", palette.menu_bg)
         self.root.option_add("*Menu.foreground", palette.menu_fg)
         self.root.option_add("*Menu.activeBackground", palette.menu_active_bg)
@@ -1107,6 +1211,11 @@ class FabricationGUI:
             except tk.TclError:  # pragma: no cover - destroyed widget
                 pass
         for widget in getattr(self, "section_texts", {}).values():
+            try:
+                self._style_text_widget(widget)
+            except tk.TclError:  # pragma: no cover - destroyed widget
+                pass
+        for widget in getattr(self, "extra_texts", []):
             try:
                 self._style_text_widget(widget)
             except tk.TclError:  # pragma: no cover - destroyed widget
@@ -1235,7 +1344,18 @@ class FabricationGUI:
         )
         self.font_scale_label.pack(side=tk.LEFT, padx=(12, 0))
 
-        inputs_outer = ttk.LabelFrame(self.root, text="Inputs", padding=(4, 4))
+        self.notebook = ttk.Notebook(self.root)
+        self.notebook.configure(takefocus=0)
+        self.notebook.pack(
+            side=tk.TOP, fill=tk.BOTH, expand=True, padx=4, pady=(0, 4)
+        )
+        recipe_tab = ttk.Frame(self.notebook)
+        self.recipe_tab = recipe_tab
+        self.notebook.add(recipe_tab, text="Recipe")
+
+        inputs_outer = ttk.LabelFrame(
+            recipe_tab, text="Inputs", padding=(4, 4)
+        )
         inputs_outer.pack(side=tk.LEFT, fill=tk.Y, padx=8, pady=8)
         self.inputs_canvas = tk.Canvas(
             inputs_outer,
@@ -1567,7 +1687,7 @@ class FabricationGUI:
         )
         self.status_label.pack(anchor="w")
 
-        right = ttk.Frame(self.root)
+        right = ttk.Frame(recipe_tab)
         self.right_frame = right
         right.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True, padx=8, pady=8)
         right.bind("<Configure>", self._on_right_configure)
@@ -1644,7 +1764,735 @@ class FabricationGUI:
             text.configure(state="disabled")
             text.accessible_name = f"{heading} output"  # type: ignore[attr-defined]
             self.section_texts[heading] = text
+        self._build_sweep_tab()
+        self._build_compare_tab()
+        self._build_report_tab()
+        self.notebook.bind("<<NotebookTabChanged>>", self._on_tab_changed)
         self._bind_focus_scroll(self.inputs_inner)
+
+    # ------------------------------------------------------------------
+    # Workspace tabs: Sweep, Compare and Report
+    # ------------------------------------------------------------------
+
+    def _make_scrolled_text(
+        self,
+        parent: "tk.Widget",
+        *,
+        height: int,
+        wrap: str = "word",
+    ) -> "tk.Text":
+        frame = ttk.Frame(parent)
+        frame.pack(fill=tk.BOTH, expand=True)
+        text = tk.Text(
+            frame,
+            height=height,
+            width=1,
+            wrap=wrap,
+            font=self.mono_font,
+            takefocus=0,
+        )
+        scrollbar = ttk.Scrollbar(
+            frame, orient="vertical", command=text.yview, takefocus=0
+        )
+        text.configure(yscrollcommand=scrollbar.set)
+        scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+        text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        text.configure(state="disabled")
+        self.extra_texts.append(text)
+        return text
+
+    def _set_text(self, widget: "tk.Text", text: str) -> None:
+        widget.configure(state="normal")
+        widget.delete("1.0", tk.END)
+        widget.insert("1.0", text)
+        widget.configure(state="disabled")
+
+    def _build_sweep_tab(self) -> None:
+        tab = ttk.Frame(self.notebook, padding=10)
+        self.sweep_tab = tab
+        self.notebook.add(tab, text="Sweep")
+        controls = ttk.LabelFrame(
+            tab, text="Sweep one recipe parameter", padding=(8, 4)
+        )
+        controls.pack(fill=tk.X)
+        row = ttk.Frame(controls)
+        row.pack(fill=tk.X)
+        ttk.Label(row, text="Target", takefocus=0).pack(side=tk.LEFT)
+        self.sweep_target_combo = ttk.Combobox(
+            row,
+            textvariable=self.sweep_target_var,
+            values=list(SWEEP_TARGETS),
+            state="readonly",
+            width=24,
+        )
+        self.sweep_target_combo.pack(side=tk.LEFT, padx=(4, 8))
+        ttk.Label(row, text="Start", takefocus=0).pack(side=tk.LEFT)
+        self.sweep_start_entry = ttk.Entry(
+            row, textvariable=self.sweep_start_var, width=10
+        )
+        self.sweep_start_entry.pack(side=tk.LEFT, padx=(4, 8))
+        ttk.Label(row, text="Stop", takefocus=0).pack(side=tk.LEFT)
+        self.sweep_stop_entry = ttk.Entry(
+            row, textvariable=self.sweep_stop_var, width=10
+        )
+        self.sweep_stop_entry.pack(side=tk.LEFT, padx=(4, 8))
+        ttk.Label(row, text="Steps", takefocus=0).pack(side=tk.LEFT)
+        self.sweep_steps_entry = ttk.Entry(
+            row, textvariable=self.sweep_steps_var, width=6
+        )
+        self.sweep_steps_entry.pack(side=tk.LEFT, padx=(4, 8))
+
+        buttons = ttk.Frame(tab)
+        buttons.pack(fill=tk.X, pady=(6, 4))
+        self.sweep_run_button = ttk.Button(
+            buttons, text="Run sweep", command=self.run_sweep_tab
+        )
+        self.sweep_run_button.pack(side=tk.LEFT)
+        self.sweep_export_csv_button = ttk.Button(
+            buttons,
+            text="Export CSV...",
+            command=lambda: self.export_sweep_csv(),
+            state="disabled",
+        )
+        self.sweep_export_csv_button.pack(side=tk.LEFT, padx=(6, 0))
+        self.sweep_export_png_button = ttk.Button(
+            buttons,
+            text="Export PNG...",
+            command=lambda: self.export_sweep_plot("png"),
+            state="disabled",
+        )
+        self.sweep_export_png_button.pack(side=tk.LEFT, padx=(6, 0))
+        self.sweep_export_pdf_button = ttk.Button(
+            buttons,
+            text="Export PDF...",
+            command=lambda: self.export_sweep_plot("pdf"),
+            state="disabled",
+        )
+        self.sweep_export_pdf_button.pack(side=tk.LEFT, padx=(6, 0))
+        self.sweep_export_bundle_button = ttk.Button(
+            buttons,
+            text="Export study bundle...",
+            command=lambda: self.export_study_bundle(),
+        )
+        self.sweep_export_bundle_button.pack(side=tk.LEFT, padx=(6, 0))
+
+        self.sweep_progress = ttk.Progressbar(
+            tab, variable=self.sweep_progress_var, maximum=100.0
+        )
+        self.sweep_progress.pack(fill=tk.X, pady=(2, 2))
+        self.sweep_status_label = ttk.Label(
+            tab, textvariable=self.sweep_status_var, takefocus=0
+        )
+        self.sweep_status_label.pack(anchor="w")
+        self.sweep_table_text = self._make_scrolled_text(
+            tab, height=16, wrap="none"
+        )
+
+    def _build_compare_tab(self) -> None:
+        tab = ttk.Frame(self.notebook, padding=10)
+        self.compare_tab = tab
+        self.notebook.add(tab, text="Compare")
+        controls = ttk.LabelFrame(
+            tab, text="Compare two runs or recipes", padding=(8, 4)
+        )
+        controls.pack(fill=tk.X)
+        row_a = ttk.Frame(controls)
+        row_a.pack(fill=tk.X, pady=(0, 3))
+        ttk.Label(row_a, text="Run A", takefocus=0).pack(side=tk.LEFT)
+        self.compare_a_combo = ttk.Combobox(
+            row_a,
+            textvariable=self.compare_a_var,
+            values=["Current Recipe tab"],
+            state="readonly",
+            width=64,
+        )
+        self.compare_a_combo.pack(side=tk.LEFT, padx=(4, 6))
+        self.compare_a_button = ttk.Button(
+            row_a,
+            text="Load A file...",
+            command=lambda: self.load_compare_file("a"),
+        )
+        self.compare_a_button.pack(side=tk.LEFT)
+        row_b = ttk.Frame(controls)
+        row_b.pack(fill=tk.X, pady=(0, 3))
+        ttk.Label(row_b, text="Run B", takefocus=0).pack(side=tk.LEFT)
+        self.compare_b_combo = ttk.Combobox(
+            row_b,
+            textvariable=self.compare_b_var,
+            values=["Current Recipe tab"],
+            state="readonly",
+            width=64,
+        )
+        self.compare_b_combo.pack(side=tk.LEFT, padx=(4, 6))
+        self.compare_b_button = ttk.Button(
+            row_b,
+            text="Load B file...",
+            command=lambda: self.load_compare_file("b"),
+        )
+        self.compare_b_button.pack(side=tk.LEFT)
+        buttons = ttk.Frame(tab)
+        buttons.pack(fill=tk.X, pady=(6, 4))
+        self.compare_refresh_button = ttk.Button(
+            buttons, text="Refresh saved runs", command=self.refresh_saved_runs
+        )
+        self.compare_refresh_button.pack(side=tk.LEFT)
+        self.compare_run_button = ttk.Button(
+            buttons, text="Compare selected", command=self.compare_selected
+        )
+        self.compare_run_button.pack(side=tk.LEFT, padx=(6, 0))
+        self.compare_summary_label = ttk.Label(
+            tab, textvariable=self.compare_summary_var, takefocus=0
+        )
+        self.compare_summary_label.pack(anchor="w", pady=(2, 2))
+        self.compare_text = self._make_scrolled_text(tab, height=16)
+
+    def _build_report_tab(self) -> None:
+        tab = ttk.Frame(self.notebook, padding=10)
+        self.report_tab = tab
+        self.notebook.add(tab, text="Report")
+        buttons = ttk.Frame(tab)
+        buttons.pack(fill=tk.X, pady=(0, 6))
+        self.report_copy_button = ttk.Button(
+            buttons, text="Copy report", command=self.copy_report
+        )
+        self.report_copy_button.pack(side=tk.LEFT)
+        self.report_export_json_button = ttk.Button(
+            buttons,
+            text="Export JSON...",
+            command=lambda: self.export_json(),
+        )
+        self.report_export_json_button.pack(side=tk.LEFT, padx=(6, 0))
+        self.report_export_bundle_button = ttk.Button(
+            buttons,
+            text="Export study bundle...",
+            command=lambda: self.export_study_bundle(),
+        )
+        self.report_export_bundle_button.pack(side=tk.LEFT, padx=(6, 0))
+        self.report_import_bundle_button = ttk.Button(
+            buttons,
+            text="Import study bundle...",
+            command=lambda: self.import_bundle(),
+        )
+        self.report_import_bundle_button.pack(side=tk.LEFT, padx=(6, 0))
+
+        saved = ttk.LabelFrame(
+            tab, text="Saved runs (local store)", padding=(8, 4)
+        )
+        saved.pack(fill=tk.X, pady=(0, 6))
+        saved_row = ttk.Frame(saved)
+        saved_row.pack(fill=tk.X)
+        ttk.Label(saved_row, text="Recent runs", takefocus=0).pack(side=tk.LEFT)
+        self.recent_runs_combo = ttk.Combobox(
+            saved_row,
+            textvariable=self.recent_runs_var,
+            values=[],
+            state="readonly",
+            width=64,
+        )
+        self.recent_runs_combo.pack(side=tk.LEFT, padx=(4, 6))
+        self.recent_refresh_button = ttk.Button(
+            saved_row, text="Refresh", command=self.refresh_saved_runs
+        )
+        self.recent_refresh_button.pack(side=tk.LEFT)
+        self.save_run_button = ttk.Button(
+            saved_row, text="Save current run", command=self.save_current_run
+        )
+        self.save_run_button.pack(side=tk.LEFT, padx=(6, 0))
+        self.load_run_button = ttk.Button(
+            saved_row, text="Load selected", command=self.load_selected_run
+        )
+        self.load_run_button.pack(side=tk.LEFT, padx=(6, 0))
+        self.runs_path_label = ttk.Label(
+            saved, textvariable=self.runs_path_var, takefocus=0
+        )
+        self.runs_path_label.pack(anchor="w", pady=(2, 0))
+
+        report_frame = ttk.LabelFrame(tab, text="Report block", padding=6)
+        report_frame.pack(fill=tk.BOTH, expand=True)
+        self.report_text = self._make_scrolled_text(report_frame, height=16)
+
+    def _tab_id_for(self, name: str) -> str:
+        for tab_id in self.notebook.tabs():
+            if self.notebook.tab(tab_id, "text") == name:
+                return tab_id
+        raise ValueError(f"unknown tab {name!r}")
+
+    def select_tab(self, name: str) -> None:
+        """Select the named workspace tab and refresh its content."""
+        self.notebook.select(self._tab_id_for(name))
+        self._on_tab_changed()
+
+    def current_tab_name(self) -> str:
+        selected = self.notebook.select()
+        if not selected:
+            return ""
+        return str(self.notebook.tab(selected, "text"))
+
+    def _on_tab_changed(self, _event: "tk.Event | None" = None) -> None:
+        if tk is None or not hasattr(self, "notebook"):
+            return
+        try:
+            name = self.current_tab_name()
+        except tk.TclError:  # pragma: no cover - closing window
+            return
+        if name == "Report":
+            self.refresh_report_text()
+        elif name == "Compare":
+            self.refresh_saved_runs()
+        elif name == "Sweep" and self.sweep_rows is None and self.sweep_tab_done:
+            self._sync_sweep_defaults()
+
+    def _sync_sweep_defaults(self) -> None:
+        try:
+            recipe = self.current_recipe(self.recipe_name)
+        except ValueError:
+            return
+        target, start, stop = SweepDialog._defaults(recipe)
+        self.sweep_target_var.set(target)
+        self.sweep_start_var.set(f"{start:g}")
+        self.sweep_stop_var.set(f"{stop:g}")
+        if not self.sweep_steps_var.get().strip():
+            self.sweep_steps_var.set("10")
+
+    # ------------------------------------------------------------------
+    # Sweep tab actions
+    # ------------------------------------------------------------------
+
+    def run_sweep_tab(self) -> None:
+        """Start the current recipe sweep in the Sweep tab."""
+        if self._sweep_thread is not None and self._sweep_thread.is_alive():
+            return
+        try:
+            recipe = self.current_recipe(self.recipe_name)
+            target = self.sweep_target_var.get().strip()
+            start = float(self.sweep_start_var.get())
+            stop = float(self.sweep_stop_var.get())
+            steps = int(self.sweep_steps_var.get())
+            spec = parse_sweep_spec(f"{target}:{start:g}:{stop:g}:{steps}")
+        except (ValueError, TypeError) as exc:
+            self.sweep_tab_error = str(exc)
+            self.sweep_tab_done = True
+            self.sweep_status_var.set(f"error: {exc}")
+            self._set_text(self.sweep_table_text, f"error: {exc}")
+            return
+        self._sweep_recipe = recipe
+        self.sweep_spec = spec
+        self.sweep_rows = None
+        self.sweep_manifest = None
+        self.sweep_tab_done = False
+        self.sweep_tab_error = None
+        self.sweep_progress_var.set(0.0)
+        self.sweep_status_var.set("Running sweep...")
+        self.sweep_run_button.configure(state="disabled")
+        for button in (
+            self.sweep_export_csv_button,
+            self.sweep_export_png_button,
+            self.sweep_export_pdf_button,
+        ):
+            button.configure(state="disabled")
+        self._set_text(self.sweep_table_text, "")
+        self._sweep_queue = queue.Queue()
+        self._sweep_thread = threading.Thread(
+            target=self._sweep_worker,
+            args=(recipe, spec["target"], spec["values"]),
+            daemon=True,
+        )
+        self._sweep_thread.start()
+        self.root.after(20, self._poll_sweep_tab)
+
+    def _sweep_worker(
+        self,
+        recipe: Recipe,
+        target: str,
+        values: list[float],
+    ) -> None:
+        try:
+            rows: list[dict[str, Any]] = []
+            for index, value in enumerate(values):
+                row = study_sweep(recipe, target, [value])[0]
+                rows.append(row)
+                self._sweep_queue.put(("progress", index + 1, len(values)))
+            self._sweep_queue.put(("done", rows, None))
+        except Exception as exc:  # pragma: no cover - surfaced in the tab
+            self._sweep_queue.put(("error", str(exc), None))
+
+    def _poll_sweep_tab(self) -> None:
+        finished = False
+        try:
+            while True:
+                kind, first, second = self._sweep_queue.get_nowait()
+                if kind == "progress":
+                    total = second or 1
+                    self.sweep_progress_var.set(100.0 * first / total)
+                    self.sweep_status_var.set(f"Running sweep: {first}/{total}")
+                elif kind == "done":
+                    rows = first
+                    assert self.sweep_spec is not None
+                    self.sweep_rows = rows
+                    recipe = self._sweep_recipe or self.current_recipe(
+                        self.recipe_name
+                    )
+                    self.sweep_manifest = build_sweep_manifest(
+                        recipe,
+                        self.sweep_spec["target"],
+                        self.sweep_spec["values"],
+                        rows,
+                        sweep_spec=self.sweep_spec,
+                        files=["sweep.csv", "manifest.json"],
+                    )
+                    self.sweep_progress_var.set(100.0)
+                    self.sweep_status_var.set(f"Done: {len(rows)} rows.")
+                    self._set_text(
+                        self.sweep_table_text, format_sweep_table(rows)
+                    )
+                    self.sweep_run_button.configure(state="normal")
+                    for button in (
+                        self.sweep_export_csv_button,
+                        self.sweep_export_png_button,
+                        self.sweep_export_pdf_button,
+                    ):
+                        button.configure(state="normal")
+                    self.sweep_tab_done = True
+                    self.status_var.set(f"Sweep finished: {len(rows)} rows.")
+                    finished = True
+                elif kind == "error":
+                    self.sweep_tab_error = first
+                    self.sweep_status_var.set(f"error: {first}")
+                    self._set_text(self.sweep_table_text, f"error: {first}")
+                    self.sweep_run_button.configure(state="normal")
+                    self.sweep_tab_done = True
+                    finished = True
+        except queue.Empty:
+            pass
+        if not finished and not self.sweep_tab_done:
+            self.root.after(20, self._poll_sweep_tab)
+
+    def wait_for_sweep(self, timeout: float = 5.0) -> None:
+        """Process Tk events until the Sweep tab worker finishes."""
+        import time
+
+        deadline = time.monotonic() + timeout
+        while not self.sweep_tab_done and time.monotonic() < deadline:
+            try:
+                self.root.update()
+            except tk.TclError:  # pragma: no cover - window closed
+                break
+            time.sleep(0.005)
+        if not self.sweep_tab_done:
+            raise TimeoutError("sweep tab did not finish in time")
+
+    def export_sweep_csv(self, out_dir: str | Path | None = None) -> Path | None:
+        """Write sweep.csv and manifest.json for the Sweep tab result."""
+        if self.sweep_rows is None or self.sweep_spec is None:
+            raise ValueError("run the sweep before exporting CSV")
+        if out_dir is None:
+            if filedialog is None:  # pragma: no cover - GUI only
+                raise RuntimeError("Tkinter is not available")
+            selected = filedialog.askdirectory(title="Export sweep CSV")
+            if not selected:
+                return None
+            out_dir = selected
+        target_dir = Path(out_dir)
+        target_dir.mkdir(parents=True, exist_ok=True)
+        write_csv(self.sweep_rows, target_dir / "sweep.csv")
+        recipe = self._sweep_recipe or self.current_recipe(self.recipe_name)
+        self.sweep_manifest = build_sweep_manifest(
+            recipe,
+            self.sweep_spec["target"],
+            self.sweep_spec["values"],
+            self.sweep_rows,
+            sweep_spec=self.sweep_spec,
+            files=["sweep.csv", "manifest.json"],
+        )
+        write_json(self.sweep_manifest, target_dir / "manifest.json")
+        self.sweep_status_var.set(f"Exported sweep to {target_dir}.")
+        self.status_var.set(f"Exported sweep to {target_dir}.")
+        return target_dir
+
+    def export_sweep_plot(
+        self,
+        kind: str,
+        path: str | Path | None = None,
+    ) -> Path | None:
+        """Export the Sweep tab curve as PNG or PDF."""
+        if self.sweep_rows is None or self.sweep_spec is None:
+            raise ValueError("run the sweep before exporting a plot")
+        suffix = kind.lower().lstrip(".")
+        if suffix not in {"png", "pdf"}:
+            raise ValueError(f"plot kind must be png or pdf; got {kind!r}")
+        if path is None:
+            if filedialog is None:  # pragma: no cover - GUI only
+                raise RuntimeError("Tkinter is not available")
+            selected = filedialog.asksaveasfilename(
+                title=f"Export sweep {suffix.upper()}",
+                defaultextension=f".{suffix}",
+                filetypes=[
+                    (f"{suffix.upper()} file", f"*.{suffix}"),
+                    ("All files", "*"),
+                ],
+            )
+            if not selected:
+                return None
+            path = selected
+        from .bundle import export_sweep_plot as _export_sweep_plot
+
+        written = _export_sweep_plot(
+            self.sweep_rows, self.sweep_spec["target"], path
+        )
+        if written.suffix.lower() == ".txt":
+            self.sweep_status_var.set(
+                f"Matplotlib unavailable; wrote text fallback {written}."
+            )
+        else:
+            self.sweep_status_var.set(f"Exported sweep plot to {written}.")
+        self.status_var.set(self.sweep_status_var.get())
+        return written
+
+    # ------------------------------------------------------------------
+    # Saved runs, Compare tab and Report tab
+    # ------------------------------------------------------------------
+
+    def _run_label(self, entry: Mapping[str, Any]) -> str:
+        summary = entry.get("summary") or ""
+        label = (
+            f"{entry.get('saved_utc')} | {entry.get('name')}"
+            f" | {summary}"
+        )
+        return label
+
+    def refresh_saved_runs(self) -> list[dict[str, Any]]:
+        """Reload the recent-runs list and update Compare and Report controls."""
+        self.saved_runs = list_runs(self.runs_store_dir)
+        labels = [self._run_label(entry) for entry in self.saved_runs]
+        self._run_choice_map = {
+            label: str(entry["path"])
+            for label, entry in zip(labels, self.saved_runs)
+        }
+        if hasattr(self, "recent_runs_combo"):
+            self.recent_runs_combo.configure(values=labels)
+            if self.recent_runs_var.get() not in labels:
+                self.recent_runs_var.set(labels[0] if labels else "")
+        compare_values = ["Current Recipe tab", *labels]
+        for combo, var in (
+            (getattr(self, "compare_a_combo", None), self.compare_a_var),
+            (getattr(self, "compare_b_combo", None), self.compare_b_var),
+        ):
+            if combo is not None:
+                combo.configure(values=compare_values)
+            if var.get() not in compare_values:
+                if len(compare_values) >= 3:
+                    var.set(
+                        compare_values[1]
+                        if var is self.compare_a_var
+                        else compare_values[2]
+                    )
+                elif len(compare_values) == 2 and var is self.compare_b_var:
+                    var.set(compare_values[1])
+                else:
+                    var.set(compare_values[0])
+        if hasattr(self, "runs_path_var"):
+            if self.runs_store_dir is not None:
+                location = str(self.runs_store_dir)
+            else:
+                from .study import default_runs_dir
+
+                location = str(default_runs_dir())
+            self.runs_path_var.set(f"Store: {location} ({len(labels)} recent)")
+        return self.saved_runs
+
+    def save_current_run(
+        self,
+        store_dir: str | Path | None = None,
+    ) -> Path | None:
+        """Save the current recipe run to the local run store."""
+        try:
+            recipe = self.current_recipe(self.recipe_name)
+            result = run_gui_recipe(recipe)
+            path = save_run(
+                recipe,
+                result,
+                store_dir=store_dir if store_dir is not None else self.runs_store_dir,
+            )
+        except (ValueError, OSError) as exc:
+            self.error_var.set(f"error: {typeset_text(str(exc))}")
+            return None
+        self.last_recipe = recipe
+        self.last_run_result = result
+        self.refresh_saved_runs()
+        self.status_var.set(f"Saved run to {path}.")
+        return path
+
+    def load_selected_run(
+        self,
+        path: str | Path | None = None,
+    ) -> Recipe | None:
+        """Load a saved run's recipe into the form and recompute."""
+        if path is None:
+            selected = self.recent_runs_var.get()
+            path = self._run_choice_map.get(selected, selected)
+        if not path:
+            self.error_var.set("error: choose a saved run first")
+            return None
+        try:
+            document = load_run(path)
+            recipe = Recipe.from_dict(document["recipe"])
+        except (ValueError, OSError) as exc:
+            self.error_var.set(f"error: {typeset_text(str(exc))}")
+            return None
+        self.apply_recipe(recipe)
+        self.update_outputs()
+        self.status_var.set(f"Loaded saved run from {path}.")
+        return recipe
+
+    def _resolve_compare_source(self, source: Any) -> dict[str, Any]:
+        if isinstance(source, Mapping):
+            return dict(source)
+        text = str(source).strip()
+        if not text:
+            raise ValueError("choose a run or recipe to compare")
+        if text == "Current Recipe tab":
+            return run_gui_recipe(self.current_recipe(self.recipe_name))
+        mapped = self._run_choice_map.get(text)
+        if mapped is not None:
+            text = mapped
+        return _load_run_or_recipe_file(text)
+
+    def compare_runs(
+        self,
+        source_a: Any,
+        source_b: Any,
+    ) -> dict[str, Any]:
+        """Compare two runs or recipes and show numeric/relative differences."""
+        result_a = self._resolve_compare_source(source_a)
+        result_b = self._resolve_compare_source(source_b)
+        diff = compare(result_a, result_b)
+        self._set_text(self.compare_text, format_compare_table(diff))
+        summary = (
+            "Identical outputs."
+            if diff["identical"]
+            else f"{len(diff['changed'])} changed outputs; "
+            f"max abs diff {diff['max_abs_diff']:.6g}."
+        )
+        self.compare_summary_var.set(summary)
+        self.status_var.set("Compared two runs: " + summary)
+        return diff
+
+    def compare_saved_runs(
+        self,
+        a_path: str | Path,
+        b_path: str | Path,
+    ) -> dict[str, Any]:
+        """Compare two saved run paths and display the diff in the Compare tab."""
+        return self.compare_runs(a_path, b_path)
+
+    def compare_selected(self) -> dict[str, Any] | None:
+        try:
+            return self.compare_runs(
+                self.compare_a_var.get(), self.compare_b_var.get()
+            )
+        except (ValueError, OSError) as exc:
+            self.error_var.set(f"error: {typeset_text(str(exc))}")
+            self.compare_summary_var.set(f"error: {exc}")
+            return None
+
+    def load_compare_file(self, which: str) -> None:
+        if filedialog is None:  # pragma: no cover - GUI only
+            raise RuntimeError("Tkinter is not available")
+        selected = filedialog.askopenfilename(
+            title=f"Compare: choose {which.upper()}",
+            filetypes=[("Recipe or run JSON", "*.json"), ("All files", "*")],
+        )
+        if not selected:
+            return
+        if which == "a":
+            self.compare_a_var.set(selected)
+        else:
+            self.compare_b_var.set(selected)
+        self.compare_selected()
+
+    def current_report_text(self) -> str:
+        if self.last_run_result is not None:
+            return format_result_text(self.last_run_result)
+        if self.last_result is not None:
+            return format_report(self.last_result)
+        return "No current result. Press Compute."
+
+    def refresh_report_text(self) -> None:
+        if not hasattr(self, "report_text"):
+            return
+        text = (
+            self.report_override
+            if self.report_override is not None
+            else self.current_report_text()
+        )
+        self._set_text(self.report_text, text)
+
+    def export_study_bundle(
+        self,
+        path: str | Path | None = None,
+        sweep_spec: str | Mapping[str, Any] | None = None,
+    ) -> Path | None:
+        """Export the current recipe and sweep as a study bundle ZIP."""
+        if path is None:
+            if filedialog is None:  # pragma: no cover - GUI only
+                raise RuntimeError("Tkinter is not available")
+            selected = filedialog.asksaveasfilename(
+                title="Export study bundle",
+                defaultextension=".zip",
+                filetypes=[("Study bundle", "*.zip"), ("All files", "*")],
+            )
+            if not selected:
+                return None
+            path = selected
+        try:
+            recipe = self.current_recipe(self.recipe_name)
+            if sweep_spec is None:
+                if (
+                    self.sweep_spec is not None
+                    and self._sweep_recipe is not None
+                    and self._sweep_recipe.to_dict() == recipe.to_dict()
+                ):
+                    sweep_spec = self.sweep_spec
+                else:
+                    target, start, stop = SweepDialog._defaults(recipe)
+                    sweep_spec = f"{target}:{start:g}:{stop:g}:5"
+            from .bundle import create_bundle
+
+            written = create_bundle(recipe, path, sweep=sweep_spec)
+        except (ValueError, OSError) as exc:
+            self.error_var.set(f"error: {typeset_text(str(exc))}")
+            return None
+        self.status_var.set(f"Exported study bundle to {written}.")
+        return written
+
+    def import_bundle(self, path: str | Path | None = None) -> dict[str, Any] | None:
+        """Open a study bundle read-only after verifying its hashes."""
+        if path is None:
+            if filedialog is None:  # pragma: no cover - GUI only
+                raise RuntimeError("Tkinter is not available")
+            selected = filedialog.askopenfilename(
+                title="Import study bundle",
+                filetypes=[("Study bundle", "*.zip"), ("All files", "*")],
+            )
+            if not selected:
+                return None
+            path = selected
+        try:
+            from .bundle import bundle_summary_text, open_bundle
+
+            bundle = open_bundle(path)
+        except (ValueError, OSError) as exc:
+            self.error_var.set(f"error: {typeset_text(str(exc))}")
+            self.status_var.set("Study bundle import failed.")
+            return None
+        self.last_bundle = bundle
+        self.report_override = bundle_summary_text(bundle)
+        self.select_tab("Report")
+        self.refresh_report_text()
+        self.status_var.set(
+            f"Opened study bundle {path} read-only; hashes verified."
+        )
+        return bundle
 
     def _on_inputs_configure(self, _event: "tk.Event | None" = None) -> None:
         if tk is None or not hasattr(self, "inputs_canvas"):
@@ -1756,6 +2604,29 @@ class FabricationGUI:
             "compute_button": "Compute",
             "reset_button": "Reset inputs",
             "copy_button": "Copy report",
+            "sweep_target_combo": "Sweep target",
+            "sweep_start_entry": "Sweep start",
+            "sweep_stop_entry": "Sweep stop",
+            "sweep_steps_entry": "Sweep steps",
+            "sweep_run_button": "Run sweep in Sweep tab",
+            "sweep_export_csv_button": "Export sweep CSV",
+            "sweep_export_png_button": "Export sweep PNG plot",
+            "sweep_export_pdf_button": "Export sweep PDF plot",
+            "sweep_export_bundle_button": "Export study bundle from Sweep tab",
+            "compare_a_combo": "Compare run A",
+            "compare_b_combo": "Compare run B",
+            "compare_a_button": "Load compare A file",
+            "compare_b_button": "Load compare B file",
+            "compare_refresh_button": "Refresh saved runs for compare",
+            "compare_run_button": "Compare selected runs",
+            "report_copy_button": "Copy report from Report tab",
+            "report_export_json_button": "Export JSON from Report tab",
+            "report_export_bundle_button": "Export study bundle from Report tab",
+            "report_import_bundle_button": "Import study bundle",
+            "recent_runs_combo": "Recent saved runs",
+            "recent_refresh_button": "Refresh recent runs",
+            "save_run_button": "Save current run",
+            "load_run_button": "Load selected saved run",
         }
         for attr, name in names.items():
             widget = getattr(self, attr, None)
@@ -1821,6 +2692,18 @@ class FabricationGUI:
         )
         file_menu.add_command(
             label="Compare recipes...", command=self.compare_dialog
+        )
+        file_menu.add_separator()
+        file_menu.add_command(
+            label="Save run", command=self.save_current_run
+        )
+        file_menu.add_command(
+            label="Export study bundle...",
+            command=lambda: self.export_study_bundle(),
+        )
+        file_menu.add_command(
+            label="Import study bundle...",
+            command=lambda: self.import_bundle(),
         )
         file_menu.add_separator()
         file_menu.add_command(
@@ -2617,6 +3500,7 @@ class FabricationGUI:
                 self.last_recipe = recipe
                 self.last_run_result = result
                 self.last_result = None
+                self.report_override = None
                 self.error_var.set("")
                 self.status_var.set("Recipe run.")
                 headline, sentence = format_recipe_card(result)
@@ -2636,6 +3520,7 @@ class FabricationGUI:
                         text_widget, sections[heading], greek=self.greek
                     )
                     text_widget.configure(state="disabled")
+                self.refresh_report_text()
                 return
             inputs = self.current_inputs()
             result = compute(inputs)
@@ -2643,15 +3528,18 @@ class FabricationGUI:
             self.last_result = None
             self.last_recipe = None
             self.last_run_result = None
+            self.report_override = None
             self._clear_outputs()
             self.error_var.set(f"error: {typeset_text(str(exc))}")
             self.status_var.set("Old outputs cleared after failed compute.")
+            self.refresh_report_text()
             return
         self.error_var.set("")
         self.status_var.set("")
         self.last_result = result
         self.last_recipe = None
         self.last_run_result = None
+        self.report_override = None
         headline, sentence = format_result_card(result, inputs)
         self.headline_var.set(headline)
         self.sentence_var.set(sentence)
@@ -2662,6 +3550,7 @@ class FabricationGUI:
             text_widget.delete("1.0", tk.END)
             _insert_typeset(text_widget, sections[heading], greek=self.greek)
             text_widget.configure(state="disabled")
+        self.refresh_report_text()
 
     def _set_input_values(self, values: dict[str, Any]) -> None:
         self._syncing = True
@@ -2744,7 +3633,9 @@ class FabricationGUI:
 
     def copy_report(self) -> None:
         """Copy the current result's format_report text to the clipboard."""
-        if self.last_result is not None:
+        if self.report_override is not None:
+            text = self.report_override
+        elif self.last_result is not None:
             text = format_report(self.last_result)
         elif self.last_run_result is not None:
             text = format_result_text(self.last_run_result)

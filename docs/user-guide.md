@@ -94,6 +94,8 @@ fabsim sweep RECIPE.json --sweep TARGET:START:STOP:STEPS --out DIR [--json]
 fabsim compare A.json B.json [--json] [--out PATH]
 fabsim presets [NAME] [--json] [--out PATH]
 fabsim plot RECIPE.json --kind oxidation|profile --out PATH [--samples N]
+fabsim bundle RECIPE.json --sweep TARGET:START:STOP:STEPS --out BUNDLE.zip [--json]
+fabsim open-bundle BUNDLE.zip [--json]
 ```
 
 `run` prints a text summary with inputs, outputs, rate model, version, UTC timestamp and sources. With `--json` it prints the full result object. `--out` writes the same JSON to a file and creates parent directories.
@@ -113,16 +115,51 @@ Aliases such as `surface` are accepted and stored under the canonical target nam
 
 `plot` exports a PNG or PDF curve. `oxidation` sweeps the first leg's time; `profile` plots the final erfc predeposition or Gaussian drive-in profile.
 
+`bundle` writes a reproducible study bundle ZIP with the recipe, sweep CSV, report block, figures and a manifest with SHA-256 hashes. `open-bundle` verifies every member hash against the manifest and prints the read-only bundle summary. A missing or modified member raises an error and exits with status 2.
+
 ## Graphical interface
 
 Start the window with `uv run fabsim-gui` or `uv run python -m fabsim --gui`.
 
-The left panel keeps the original six input groups and adds two workflow groups:
+The workspace has four tabs: Recipe, Sweep, Compare and Report. The toolbar and menus stay above the tabs. Switching tabs keeps the current recipe and result.
+
+### Recipe tab
+
+The Recipe tab keeps the original single-window workflow. The left panel keeps the original six input groups and adds two workflow groups:
 
 - `2b. Oxidation step table` has one editable row per oxidation leg with ambient, temperature and time, plus Add and remove controls. Editing a row switches Compute to the recipe path. The sequence box and the step table edit the same leg list: a valid sequence edit replaces the table rows and a row edit rewrites the sequence text. Clearing the sequence box returns the table to the single-step temperature, duration and ambient fields. An invalid sequence text reports a parse error instead of running the stale rows.
 - `2c. Predeposition and drive-in` has explicit include checkboxes and rows for species, temperature, time and surface concentration, and for drive-in temperature and time.
 
 The right panel keeps the result card, details row and four output panels: oxide thickness, dopant profile, junction depth and thermal budget. The existing Presets, Load example, View font controls, Copy report and Help dialogs still work.
+
+### Sweep tab
+
+The Sweep tab has target, start, stop and steps controls, Run sweep, a progress bar, a status line and a results table. The sweep runs in a background thread and shows every row in the table. Export CSV... writes `sweep.csv` and `manifest.json`. Export PNG... and Export PDF... write the sweep curve for the chosen output column. Export study bundle... writes the current recipe and sweep as a bundle. The File > Sweep... dialog and Ctrl+Shift+R shortcut remain available.
+
+### Compare tab
+
+The Compare tab compares two saved runs, two recipe or run JSON files, or the current recipe. The Run A and Run B lists show saved runs from the local store. Load A file... and Load B file... accept recipe or run JSON files. Compare selected shows every numeric output side by side with `a`, `b`, `diff` (`b - a`) and `relative_diff` (`diff / abs(a)`), plus the changed output count and maximum absolute difference.
+
+### Report tab
+
+The Report tab shows the formatted report block for the current result. Copy report copies it to the clipboard and Export JSON... writes the run JSON. The Saved runs section has Save current run, a Recent runs list, Load selected and Refresh. Export study bundle... writes a bundle for the current recipe and sweep. Import study bundle... verifies the manifest hashes and shows the bundle read-only in the Report tab.
+
+### Saved runs
+
+Saved runs live in the user config directory under `fabsim/runs`: `~/.config/fabsim/runs` on Linux (or `$XDG_CONFIG_HOME/fabsim/runs`), `%APPDATA%\fabsim\runs` on Windows and `~/Library/Application Support/fabsim/runs` on macOS. If that directory cannot be created or written, `fabsim` falls back to `~/.fabsim/runs` and then `./.fabsim-runs`.
+
+Each saved run is JSON with `kind: "fabsim.saved_run"`, the `recipe`, the `result` and a `provenance` block with version, timestamp, rate model, model description, units and sources. File > Save run stores the current run. `fabsim.study` exposes `save_run`, `load_run`, `list_runs` and `compare_saved_runs` for headless use.
+
+### Study bundle
+
+`fabsim bundle RECIPE.json --sweep TARGET:START:STOP:STEPS --out BUNDLE.zip` writes a ZIP with:
+
+- `recipe.json` and `sweep.csv`;
+- `report.txt`, the plain-text report block;
+- `figures/oxidation.png` and `.pdf`, `figures/profile.png` and `.pdf` when the recipe has those steps, and `figures/sweep.png` and `.pdf`;
+- `manifest.json` with schema and bundle version, tool version, UTC timestamp, inputs (recipe and sweep), model description and units, source strings, row count, columns, and each member's path, byte size and SHA-256 hash.
+
+Zip member dates, permissions and compression are fixed, plot metadata has no timestamp, and `report.txt` points at `manifest.json` for the timestamp, so the archive contents are deterministic apart from `manifest.json`'s `timestamp_utc` field. `fabsim open-bundle BUNDLE.zip` and GUI Import study bundle... verify every member hash before showing the recipe, sweep rows and report block read-only. A missing or changed member fails with a hash mismatch error.
 
 ### Themes, font scale and keyboard use
 
@@ -133,6 +170,8 @@ The right panel keeps the result card, details row and four output panels: oxide
 Tab order starts at the toolbar Theme toggle, then Temperature, Rate model, Duration, Sequence, the step table row controls (ambient, temperature, time, remove), Add oxidation step, Include predeposition, predeposition species, temperature, time and surface concentration, Include drive-in, drive-in temperature and time, Ambient, Crystal orientation, Dopant species, Background C_B, Initial oxide x_i, Time shift tau, Compute, Reset and Copy report. Frames, labels and read-only output text are not tab stops.
 
 Keyboard shortcuts: Return computes; Ctrl+A selects all text in a field; Ctrl+O loads a recipe; Ctrl+S saves a recipe; Ctrl+E exports JSON; Ctrl+Shift+R opens Sweep; Ctrl+Shift+E exports sweep CSV from the sweep dialog; Ctrl+R resets; Ctrl++ and Ctrl+- change font size; Ctrl+Shift+T cycles the theme; F1 opens Quick start; F2 opens About; Escape closes a dialog.
+
+The workspace tabs keep the theme, font scale, validity lines, result card and dialog shortcuts.
 
 Both palettes meet WCAG 2.1 AA contrast (4.5:1 normal text, 3:1 large text and focus indicators). Measured ratios and the human assistive-technology audit note are in `project-fabrication-sim/verification/p2-p2-accessibility.md`.
 
@@ -153,6 +192,7 @@ Help menu `About` and `Provenance` show version, UTC timestamp, inputs, model de
 - Run JSON contains `version`, `timestamp_utc`, `rate_model`, `inputs` and `outputs`.
 - Recipe JSON uses sorted keys and two-space indentation and is byte-identical across saves.
 - PNG and PDF plots use a fixed figure size and DPI and fixed metadata, so repeated exports are byte-identical. No timestamp is written into the plot file.
+- Study bundle ZIP members are sorted, use a fixed 1980-01-01 00:00:00 date, mode 0644 and deflate compression. Only `manifest.json` carries the UTC timestamp. Each manifest file entry has `path`, `sha256` and `bytes`.
 - The text fallback uses `.txt` with a header and comma-separated columns.
 
 ## Python API
@@ -160,7 +200,9 @@ Help menu `About` and `Provenance` show version, UTC timestamp, inputs, model de
 ```python
 from fabsim.recipe import Recipe, presets
 from fabsim.study import run_recipe, sweep, compare, write_csv
+from fabsim.study import save_run, list_runs, load_run, compare_saved_runs
 from fabsim.plotting import export_plot
+from fabsim.bundle import create_bundle, open_bundle
 
 recipe = presets()["wet_500nm_1100c"]
 recipe.save("/tmp/wet.json")
@@ -173,9 +215,21 @@ write_csv(rows, "/tmp/wet-sweep.csv")
 other = run_recipe(presets()["dry_100nm_1000c"])
 diff = compare(result, other)
 export_plot(loaded, "oxidation", "/tmp/wet.png")
+
+saved = save_run(loaded, result, store_dir="/tmp/fabsim-runs")
+recent = list_runs("/tmp/fabsim-runs")
+document = load_run(saved)
+diff_saved = compare_saved_runs(saved, saved)
+
+bundle = create_bundle(
+    loaded,
+    "/tmp/wet-study.zip",
+    sweep="oxidation_time_h:0.2:0.8:3",
+)
+opened = open_bundle(bundle)
 ```
 
-`run_recipe` returns a dictionary with `version`, `timestamp_utc`, `rate_model`, `inputs` and `outputs`. The outputs sections are `oxidation`, `predeposition`, `drivein` and `thermal_budget`, with `None` where the recipe has no such step. `fabsim.study` and `fabsim.plotting` do not import Tkinter; `fabsim.plotting` imports Matplotlib only when an export runs.
+`run_recipe` returns a dictionary with `version`, `timestamp_utc`, `rate_model`, `inputs` and `outputs`. The outputs sections are `oxidation`, `predeposition`, `drivein` and `thermal_budget`, with `None` where the recipe has no such step. `fabsim.study` and `fabsim.plotting` do not import Tkinter; `fabsim.plotting` imports Matplotlib only when an export runs. `open_bundle` verifies every member hash before returning the read-only contents and raises `ValueError` on a missing member or hash mismatch.
 
 ## Troubleshooting
 
@@ -189,4 +243,6 @@ export_plot(loaded, "oxidation", "/tmp/wet.png")
 - A sweep target fails with `requires recipe.oxidation_steps` or `requires recipe.predeposition`: choose a target present in that recipe.
 - Edited the GUI step table or sequence and the headline did not change: press Compute or Return. Row and sequence edits mark the table dirty and the next Compute runs the recipe path.
 - Old JSON recipe fails with `unsupported schema_version`: this build reads schema version 1 only.
+- `hash mismatch for ...` or `bundle missing member ...`: a bundle member changed or is missing; re-export the bundle. `open-bundle` and GUI import refuse to show unverified content.
+- Saved run store is not writable: `fabsim` falls back to `~/.fabsim/runs` and then `./.fabsim-runs`.
 - Full test run: `uv run pytest -q` on a headless machine skips the Tk tests. `xvfb-run -a uv run pytest -q` runs them.

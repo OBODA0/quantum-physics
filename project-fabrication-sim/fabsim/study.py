@@ -22,6 +22,8 @@ import csv
 import json
 import math
 import numbers
+import os
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -793,20 +795,245 @@ def provenance_text(result: Mapping[str, Any]) -> str:
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------------------
+# Saved runs: local run store (recipe + result + provenance)
+# ---------------------------------------------------------------------------
+
+SAVED_RUN_KIND = "fabsim.saved_run"
+
+
+def default_runs_dir() -> Path:
+    """Return a writable per-user run store, falling back if config is unusable.
+
+    The primary location is `fabsim/runs` beside the palette config file
+    (XDG config on Linux, APPDATA on Windows, Application Support on macOS).
+    If that directory cannot be created or written, the store falls back to
+    `~/.fabsim/runs` and then `./.fabsim-runs`.
+    """
+    try:
+        from .palette import config_path
+
+        primary = config_path().parent / "runs"
+    except Exception:  # pragma: no cover - defensive fallback
+        primary = Path.home() / ".config" / "fabsim" / "runs"
+    candidates = (
+        primary,
+        Path.home() / ".fabsim" / "runs",
+        Path.cwd() / ".fabsim-runs",
+    )
+    for candidate in candidates:
+        try:
+            candidate.mkdir(parents=True, exist_ok=True)
+            if os.access(candidate, os.W_OK):
+                return candidate
+        except OSError:
+            continue
+    return primary
+
+
+def runs_dir(store_dir: str | Path | None = None) -> Path:
+    """Return the run store directory, creating it when possible."""
+    if store_dir is not None:
+        directory = Path(store_dir)
+        directory.mkdir(parents=True, exist_ok=True)
+        return directory
+    return default_runs_dir()
+
+
+def _slug(text: str) -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "-", str(text)).strip("-")
+    return (cleaned or "run")[:60]
+
+
+def _saved_run_document(
+    recipe: Recipe,
+    result: Mapping[str, Any],
+    *,
+    name: str | None = None,
+    saved_utc: str | None = None,
+) -> dict[str, Any]:
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "kind": SAVED_RUN_KIND,
+        "name": name or recipe.name,
+        "saved_utc": saved_utc or _utc_timestamp(),
+        "recipe": recipe.to_dict(),
+        "result": dict(result),
+        "provenance": {
+            "version": result.get("version", VERSION),
+            "timestamp_utc": result.get("timestamp_utc"),
+            "rate_model": result.get("rate_model", recipe.rate_model),
+            "model": MODEL_DESCRIPTION,
+            "units": MODEL_UNITS,
+            "sources": collect_sources(result.get("outputs", {})),
+        },
+    }
+
+
+def save_run(
+    recipe: Recipe,
+    result: Mapping[str, Any] | None = None,
+    *,
+    name: str | None = None,
+    store_dir: str | Path | None = None,
+) -> Path:
+    """Save a recipe run (recipe, result and provenance) to the run store.
+
+    Returns the written JSON path. The filename is `<slug>-<timestamp>.json`
+    and a numeric suffix is added if a file with the same stamp exists.
+    """
+    if not isinstance(recipe, Recipe):
+        raise ValueError(
+            f"recipe must be a fabsim.recipe.Recipe; got {type(recipe).__name__}"
+        )
+    recipe.validate()
+    if result is None:
+        result = run_recipe(recipe)
+    if not isinstance(result, Mapping) or "outputs" not in result:
+        raise ValueError("result must be a run_recipe result dictionary")
+    directory = runs_dir(store_dir)
+    saved_utc = _utc_timestamp()
+    document = _saved_run_document(
+        recipe, result, name=name, saved_utc=saved_utc
+    )
+    stem = _slug(name or recipe.name)
+    stamp = saved_utc.replace("-", "").replace(":", "").replace(".", "")
+    path = directory / f"{stem}-{stamp}.json"
+    counter = 1
+    while path.exists():
+        path = directory / f"{stem}-{stamp}-{counter}.json"
+        counter += 1
+    return write_json(document, path)
+
+
+def _normalise_run_document(data: Any, *, source: Path | None = None) -> dict[str, Any]:
+    if not isinstance(data, Mapping):
+        raise ValueError("saved run must be a JSON object")
+    if data.get("kind") == SAVED_RUN_KIND:
+        if "recipe" not in data or "result" not in data:
+            raise ValueError("saved run needs recipe and result sections")
+        recipe = Recipe.from_dict(data["recipe"])
+        result = data["result"]
+        if not isinstance(result, Mapping) or "outputs" not in result:
+            raise ValueError("saved run result needs an outputs mapping")
+        document = dict(data)
+        document["recipe"] = recipe.to_dict()
+        document["result"] = dict(result)
+        if "provenance" not in document:
+            document["provenance"] = _saved_run_document(recipe, result)["provenance"]
+        document.setdefault("name", recipe.name)
+        document.setdefault("saved_utc", result.get("timestamp_utc"))
+        return document
+    if "outputs" in data and "inputs" in data:
+        recipe = Recipe.from_dict(data["inputs"])
+        document = _saved_run_document(
+            recipe,
+            data,
+            saved_utc=data.get("timestamp_utc"),
+        )
+        return document
+    recipe = Recipe.from_dict(data)
+    result = run_recipe(recipe)
+    return _saved_run_document(recipe, result, saved_utc=result["timestamp_utc"])
+
+
+def load_run(path: str | Path) -> dict[str, Any]:
+    """Load a saved run, plain run result, or recipe file as a run document."""
+    source = Path(path)
+    try:
+        data = json.loads(source.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"invalid JSON in {source}: {exc}") from exc
+    return _normalise_run_document(data, source=source)
+
+
+def _run_headline(result: Mapping[str, Any]) -> str:
+    outputs = result.get("outputs", {})
+    if not isinstance(outputs, Mapping):
+        return ""
+    oxidation = outputs.get("oxidation")
+    if isinstance(oxidation, Mapping) and "final_thickness_nm" in oxidation:
+        return f"{oxidation['final_thickness_nm']:.1f} nm oxide"
+    drive = outputs.get("drivein")
+    if isinstance(drive, Mapping) and "junction_depth_nm" in drive:
+        return f"{drive['junction_depth_nm']:.1f} nm junction"
+    predep = outputs.get("predeposition")
+    if isinstance(predep, Mapping) and "diffusivity_cm2_per_s" in predep:
+        return f"{predep['diffusivity_cm2_per_s']:.3e} cm^2/s"
+    return ""
+
+
+def list_runs(
+    store_dir: str | Path | None = None,
+    *,
+    limit: int = 20,
+) -> list[dict[str, Any]]:
+    """List recent saved runs, newest first, skipping unreadable files."""
+    if store_dir is not None:
+        directory = Path(store_dir)
+    else:
+        directory = default_runs_dir()
+    if not directory.exists():
+        return []
+    entries: list[dict[str, Any]] = []
+    for path in sorted(directory.glob("*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            document = _normalise_run_document(data, source=path)
+            stat = path.stat()
+        except (OSError, ValueError, json.JSONDecodeError):
+            continue
+        result = document["result"]
+        entries.append(
+            {
+                "path": str(path),
+                "name": document.get("name") or document["recipe"].get("name"),
+                "recipe_name": document["recipe"].get("name"),
+                "saved_utc": document.get("saved_utc")
+                or result.get("timestamp_utc"),
+                "version": result.get("version"),
+                "summary": _run_headline(result),
+                "mtime": stat.st_mtime,
+            }
+        )
+    entries.sort(
+        key=lambda entry: (entry.get("saved_utc") or "", entry.get("mtime", 0.0)),
+        reverse=True,
+    )
+    if limit is not None:
+        return entries[:limit]
+    return entries
+
+
+def compare_saved_runs(
+    a_path: str | Path,
+    b_path: str | Path,
+) -> dict[str, Any]:
+    """Compare two saved runs (or recipe/result JSON files)."""
+    return compare(load_run(a_path)["result"], load_run(b_path)["result"])
+
+
 __all__ = [
     "MODEL_DESCRIPTION",
     "MODEL_UNITS",
+    "SAVED_RUN_KIND",
     "SWEEP_TARGETS",
     "VERSION",
     "build_sweep_manifest",
     "collect_sources",
     "compare",
+    "compare_saved_runs",
+    "default_runs_dir",
     "flatten_outputs",
     "format_compare_text",
     "format_result_text",
+    "list_runs",
+    "load_run",
     "parse_sweep_spec",
     "provenance_text",
     "run_recipe",
+    "runs_dir",
+    "save_run",
     "sweep",
     "sweep_values",
     "write_csv",
