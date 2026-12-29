@@ -56,6 +56,13 @@ from .oxidation import (
     oxidize_step,
     run_oxidation_sequence,
 )
+from .palette import (
+    PALETTES,
+    THEME_CHOICES,
+    load_theme_preference,
+    resolve_theme,
+    save_theme_preference,
+)
 from .recipe import (
     AMBIENTS,
     DriveIn,
@@ -159,10 +166,14 @@ def _rich_label(
     background = style.lookup("TFrame", "background") or parent.winfo_toplevel().cget(
         "background"
     )
+    char_width = max(1, font.measure("0"))
+    width_chars = max(
+        16, min(36, int(font.measure(text) / char_width) + 2)
+    )
     label = tk.Text(
         parent,
         height=1,
-        width=max(16, len(text) + 2),
+        width=width_chars,
         wrap="word" if wraplength else "none",
         font=font,
         borderwidth=0,
@@ -732,6 +743,7 @@ class Tooltip:
             relief="solid",
             borderwidth=1,
             wraplength=320,
+            takefocus=0,
         ).pack()
 
     def _hide(self, _event: "tk.Event | None" = None) -> None:
@@ -748,7 +760,8 @@ class FabricationGUI:
             raise RuntimeError("Tkinter is not available")
         self.root = root
         self.root.title(f"Fabrication simulator (fabsim) {__version__}")
-        self.root.geometry("1320x900")
+        self.root.geometry("1280x800")
+        self.root.minsize(960, 640)
         if tkfont is None:  # pragma: no cover - guarded by launch_gui
             raise RuntimeError("Tkinter is not available")
         families = set(tkfont.families(root))
@@ -765,6 +778,7 @@ class FabricationGUI:
         )
         self.greek = ui_family != "fixed"
         self.font_step = 0
+        self.font_scale_percent: int | None = 100
         self.ui_font = tkfont.Font(
             root=root, family=ui_family, size=BASE_FONT_SIZES["ui"]
         )
@@ -783,9 +797,14 @@ class FabricationGUI:
             size=BASE_FONT_SIZES["headline"],
             weight="bold",
         )
+        self.theme_preference = load_theme_preference()
+        self.theme_name = resolve_theme(self.theme_preference)
+        self.palette = PALETTES[self.theme_name]
         self.style = ttk.Style(root)
         self._configure_styles()
 
+        self.theme_var = tk.StringVar(value=self.theme_preference)
+        self.font_scale_var = tk.IntVar(value=100)
         self.temperature_var = tk.StringVar(value="1000")
         self.duration_var = tk.StringVar(value="1")
         self.sequence_var = tk.StringVar(value="")
@@ -810,8 +829,10 @@ class FabricationGUI:
         self.sentence_var = tk.StringVar(value="")
         self.details_var = tk.StringVar(value="")
         self.section_texts: dict[str, "tk.Text"] = {}
+        self.rich_labels: list["tk.Text"] = []
         self.tooltips: list[Tooltip] = []
         self.menus: dict[str, "tk.Menu"] = {}
+        self.all_menus: list["tk.Menu"] = []
         self.last_result: GuiResult | None = None
         self.last_recipe: Recipe | None = None
         self.last_run_result: dict[str, Any] | None = None
@@ -836,21 +857,293 @@ class FabricationGUI:
         self.set_oxidation_rows(
             [("dry", self.temperature_var.get(), self.duration_var.get())]
         )
+        self._apply_theme()
+        self._name_controls()
         self.update_outputs()
         self.root.after_idle(self._focus_first_input)
 
     def _configure_styles(self) -> None:
-        for style_name in (
+        """Map the active palette onto ttk styles and Tk option defaults."""
+        palette = self.palette
+        if "clam" in self.style.theme_names():
+            self.style.theme_use("clam")
+        self.style.configure(
+            ".",
+            background=palette.window_bg,
+            foreground=palette.text_fg,
+            fieldbackground=palette.text_bg,
+            bordercolor=palette.border,
+            focuscolor=palette.focus_ring,
+            troughcolor=palette.panel_bg,
+            selectbackground=palette.selection_bg,
+            selectforeground=palette.selection_fg,
+            font=self.ui_font,
+        )
+        for name in ("TFrame", "TLabelframe"):
+            self.style.configure(
+                name,
+                background=palette.window_bg,
+                bordercolor=palette.border,
+                lightcolor=palette.panel_bg,
+                darkcolor=palette.border,
+            )
+        self.style.configure(
             "TLabel",
+            background=palette.window_bg,
+            foreground=palette.text_fg,
+            font=self.ui_font,
+        )
+        self.style.configure(
             "TLabelframe.Label",
+            background=palette.window_bg,
+            foreground=palette.text_fg,
+            font=self.ui_font,
+        )
+        self.style.configure(
             "TButton",
+            background=palette.button_bg,
+            foreground=palette.button_fg,
+            bordercolor=palette.border,
+            focuscolor=palette.focus_ring,
+            lightcolor=palette.panel_bg,
+            darkcolor=palette.border,
+            padding=(6, 3),
+            font=self.ui_font,
+            relief="raised",
+        )
+        self.style.map(
+            "TButton",
+            background=[
+                ("active", palette.active_bg),
+                ("pressed", palette.active_bg),
+                ("disabled", palette.button_bg),
+            ],
+            foreground=[
+                ("active", palette.active_fg),
+                ("disabled", palette.disabled_fg),
+            ],
+            bordercolor=[("focus", palette.focus_ring)],
+            lightcolor=[("focus", palette.focus_ring)],
+            darkcolor=[("focus", palette.focus_ring)],
+            focuscolor=[("focus", palette.focus_ring)],
+        )
+        self.style.configure(
             "TEntry",
+            fieldbackground=palette.text_bg,
+            foreground=palette.text_fg,
+            bordercolor=palette.border,
+            insertcolor=palette.text_fg,
+            lightcolor=palette.panel_bg,
+            darkcolor=palette.border,
+            focuscolor=palette.focus_ring,
+            selectbackground=palette.selection_bg,
+            selectforeground=palette.selection_fg,
+            padding=(4, 2),
+            font=self.ui_font,
+        )
+        self.style.map(
+            "TEntry",
+            fieldbackground=[
+                ("readonly", palette.panel_bg),
+                ("disabled", palette.panel_bg),
+            ],
+            foreground=[("disabled", palette.disabled_fg)],
+            bordercolor=[("focus", palette.focus_ring)],
+            lightcolor=[("focus", palette.focus_ring)],
+            darkcolor=[("focus", palette.focus_ring)],
+            focuscolor=[("focus", palette.focus_ring)],
+        )
+        self.style.configure(
             "TCombobox",
-        ):
-            self.style.configure(style_name, font=self.ui_font)
+            fieldbackground=palette.text_bg,
+            background=palette.button_bg,
+            foreground=palette.text_fg,
+            arrowcolor=palette.text_fg,
+            bordercolor=palette.border,
+            lightcolor=palette.panel_bg,
+            darkcolor=palette.border,
+            focuscolor=palette.focus_ring,
+            selectbackground=palette.selection_bg,
+            selectforeground=palette.selection_fg,
+            padding=(4, 2),
+            font=self.ui_font,
+        )
+        self.style.map(
+            "TCombobox",
+            fieldbackground=[
+                ("readonly", palette.text_bg),
+                ("disabled", palette.panel_bg),
+            ],
+            foreground=[("disabled", palette.disabled_fg)],
+            background=[("active", palette.active_bg)],
+            arrowcolor=[("disabled", palette.disabled_fg)],
+            bordercolor=[("focus", palette.focus_ring)],
+            lightcolor=[("focus", palette.focus_ring)],
+            darkcolor=[("focus", palette.focus_ring)],
+            focuscolor=[("focus", palette.focus_ring)],
+        )
+        self.style.configure(
+            "TCheckbutton",
+            background=palette.window_bg,
+            foreground=palette.text_fg,
+            focuscolor=palette.focus_ring,
+            indicatorcolor=palette.text_bg,
+            font=self.ui_font,
+        )
+        self.style.map(
+            "TCheckbutton",
+            background=[("active", palette.window_bg)],
+            foreground=[("disabled", palette.disabled_fg)],
+            indicatorcolor=[
+                ("selected", palette.accent),
+                ("disabled", palette.border),
+            ],
+            focuscolor=[("focus", palette.focus_ring)],
+        )
+        self.style.configure(
+            "TProgressbar",
+            background=palette.accent,
+            troughcolor=palette.panel_bg,
+            bordercolor=palette.border,
+            lightcolor=palette.accent,
+            darkcolor=palette.accent,
+        )
+        self.style.configure(
+            "TScrollbar",
+            background=palette.button_bg,
+            troughcolor=palette.panel_bg,
+            bordercolor=palette.border,
+            arrowcolor=palette.text_fg,
+            lightcolor=palette.button_bg,
+            darkcolor=palette.border,
+        )
+        self.style.configure("TSeparator", background=palette.border)
+        self.root.option_add("*Menu.background", palette.menu_bg)
+        self.root.option_add("*Menu.foreground", palette.menu_fg)
+        self.root.option_add("*Menu.activeBackground", palette.menu_active_bg)
+        self.root.option_add("*Menu.activeForeground", palette.menu_active_fg)
+        self.root.option_add("*Menu.disabledForeground", palette.disabled_fg)
+        self.root.option_add("*TCombobox*Listbox.background", palette.text_bg)
+        self.root.option_add("*TCombobox*Listbox.foreground", palette.text_fg)
+        self.root.option_add(
+            "*TCombobox*Listbox.selectBackground", palette.selection_bg
+        )
+        self.root.option_add(
+            "*TCombobox*Listbox.selectForeground", palette.selection_fg
+        )
+
+    def _style_text_widget(
+        self,
+        widget: "tk.Text",
+        *,
+        background: str | None = None,
+        border: bool = True,
+    ) -> None:
+        palette = self.palette
+        widget.configure(
+            background=background or palette.text_bg,
+            foreground=palette.text_fg,
+            insertbackground=palette.text_fg,
+            selectbackground=palette.selection_bg,
+            selectforeground=palette.selection_fg,
+            highlightbackground=palette.border,
+            highlightcolor=palette.focus_ring,
+            highlightthickness=1 if border else 0,
+        )
+
+    def _configure_menus(self) -> None:
+        palette = self.palette
+        for menu in self.all_menus:
+            try:
+                menu.configure(
+                    background=palette.menu_bg,
+                    foreground=palette.menu_fg,
+                    activebackground=palette.menu_active_bg,
+                    activeforeground=palette.menu_active_fg,
+                    disabledforeground=palette.disabled_fg,
+                    selectcolor=palette.accent,
+                    activeborderwidth=0,
+                    borderwidth=0,
+                )
+            except tk.TclError:  # pragma: no cover - closed menu
+                pass
+
+    def _apply_theme(self) -> None:
+        """Resolve and apply the current theme preference."""
+        self.theme_name = resolve_theme(self.theme_preference)
+        self.palette = PALETTES[self.theme_name]
+        self._configure_styles()
+        self.root.configure(background=self.palette.window_bg)
+        self._configure_menus()
+        if hasattr(self, "theme_var"):
+            self.theme_var.set(self.theme_preference)
+        if hasattr(self, "theme_toggle_button"):
+            self.theme_toggle_button.configure(
+                text=f"Theme: {self.theme_preference.title()}"
+            )
+        if hasattr(self, "error_label"):
+            self.error_label.configure(
+                foreground=self.palette.error_fg,
+                background=self.palette.window_bg,
+            )
+        if hasattr(self, "status_label"):
+            self.status_label.configure(
+                foreground=self.palette.muted_fg,
+                background=self.palette.window_bg,
+            )
+        if hasattr(self, "font_scale_label"):
+            self.font_scale_label.configure(foreground=self.palette.muted_fg)
+        if hasattr(self, "inputs_canvas"):
+            self.inputs_canvas.configure(
+                background=self.palette.window_bg,
+                highlightbackground=self.palette.border,
+                highlightcolor=self.palette.focus_ring,
+            )
+        for widget in getattr(self, "rich_labels", []):
+            try:
+                self._style_text_widget(
+                    widget, background=self.palette.window_bg, border=False
+                )
+            except tk.TclError:  # pragma: no cover - destroyed widget
+                pass
+        for widget in getattr(self, "section_texts", {}).values():
+            try:
+                self._style_text_widget(widget)
+            except tk.TclError:  # pragma: no cover - destroyed widget
+                pass
+        if getattr(self, "dialog", None) is not None:
+            try:
+                self.dialog.configure(background=self.palette.window_bg)
+            except tk.TclError:  # pragma: no cover - closed dialog
+                pass
+        if getattr(self, "sweep_dialog", None) is not None:
+            try:
+                self.sweep_dialog.apply_theme(self.palette)
+            except tk.TclError:  # pragma: no cover - closed dialog
+                pass
+
+    def set_theme(self, preference: str) -> str:
+        """Apply light, dark or system and remember the choice."""
+        if preference not in THEME_CHOICES:
+            return self.theme_name
+        self.theme_preference = preference
+        save_theme_preference(preference)
+        self._apply_theme()
+        return self.theme_name
+
+    def cycle_theme(self) -> str:
+        """Cycle light, dark and system from the toolbar or Ctrl+Shift+T."""
+        order = ("light", "dark", "system")
+        current = (
+            order.index(self.theme_preference)
+            if self.theme_preference in order
+            else 2
+        )
+        return self.set_theme(order[(current + 1) % len(order)])
 
     def _apply_font_sizes(self) -> None:
         step = self.font_step
+        percent = self.font_scale_percent
         for attr, base_key in (
             ("ui_font", "ui"),
             ("ui_small_font", "ui_small"),
@@ -858,18 +1151,46 @@ class FabricationGUI:
             ("mono_small_font", "mono_small"),
             ("headline_font", "headline"),
         ):
-            size = max(6, BASE_FONT_SIZES[base_key] + step)
+            if percent is not None and step == 0:
+                size = max(
+                    6, int(BASE_FONT_SIZES[base_key] * percent / 100.0 + 0.5)
+                )
+            else:
+                size = max(6, BASE_FONT_SIZES[base_key] + step)
             getattr(self, attr).configure(size=size)
         self._configure_styles()
+        if hasattr(self, "font_scale_label"):
+            label = (
+                f"{self.font_scale_percent}%"
+                if self.font_scale_percent is not None and self.font_step == 0
+                else "custom"
+            )
+            self.font_scale_label.configure(text=f"Font scale: {label}")
+
+    def set_font_scale(self, percent: int) -> int:
+        """Set 100, 125 or 150 percent text scale and return UI size."""
+        if percent not in (100, 125, 150):
+            raise ValueError("font scale must be 100, 125 or 150 percent")
+        self.font_step = 0
+        self.font_scale_percent = percent
+        self.font_scale_var.set(percent)
+        self._apply_font_sizes()
+        return int(self.ui_font.cget("size"))
 
     def increase_font(self) -> int:
         """Raise the font scale one step and return the UI font size."""
+        if self.font_scale_percent is not None:
+            self.font_step = int(self.ui_font.cget("size")) - BASE_FONT_SIZES["ui"]
+            self.font_scale_percent = None
         self.font_step = min(self.font_step + 1, 12)
         self._apply_font_sizes()
         return int(self.ui_font.cget("size"))
 
     def decrease_font(self) -> int:
         """Lower the font scale one step and return the UI font size."""
+        if self.font_scale_percent is not None:
+            self.font_step = int(self.ui_font.cget("size")) - BASE_FONT_SIZES["ui"]
+            self.font_scale_percent = None
         self.font_step = max(self.font_step - 1, -3)
         self._apply_font_sizes()
         return int(self.ui_font.cget("size"))
@@ -877,15 +1198,66 @@ class FabricationGUI:
     def reset_font(self) -> int:
         """Return the font scale to its base size."""
         self.font_step = 0
+        self.font_scale_percent = 100
+        if hasattr(self, "font_scale_var"):
+            self.font_scale_var.set(100)
         self._apply_font_sizes()
         return int(self.ui_font.cget("size"))
+
+    def _set_accessible(self, widget: "tk.Widget", name: str) -> None:
+        """Attach a readable name and make interactive widgets focusable."""
+        widget.accessible_name = name  # type: ignore[attr-defined]
+        try:
+            widget.configure(takefocus=True)
+        except tk.TclError:  # pragma: no cover - non-focusable widget
+            pass
 
     def _add_tooltip(self, widget: "tk.Widget", text: str) -> None:
         self.tooltips.append(Tooltip(widget, text))
 
     def _build_layout(self) -> None:
-        inputs = ttk.LabelFrame(self.root, text="Inputs", padding=(12, 8))
-        inputs.pack(side=tk.LEFT, fill=tk.Y, padx=8, pady=8)
+        toolbar = ttk.Frame(self.root, padding=(8, 4))
+        toolbar.pack(side=tk.TOP, fill=tk.X)
+        ttk.Label(toolbar, text="Appearance", takefocus=0).pack(
+            side=tk.LEFT, padx=(0, 6)
+        )
+        self.theme_toggle_button = ttk.Button(
+            toolbar, text="Theme: System", command=self.cycle_theme
+        )
+        self.theme_toggle_button.pack(side=tk.LEFT)
+        self._set_accessible(self.theme_toggle_button, "Toggle theme")
+        self._add_tooltip(
+            self.theme_toggle_button,
+            "Cycle light, dark and system themes (Ctrl+Shift+T).",
+        )
+        self.font_scale_label = ttk.Label(
+            toolbar, text="Font scale: 100%", takefocus=0
+        )
+        self.font_scale_label.pack(side=tk.LEFT, padx=(12, 0))
+
+        inputs_outer = ttk.LabelFrame(self.root, text="Inputs", padding=(4, 4))
+        inputs_outer.pack(side=tk.LEFT, fill=tk.Y, padx=8, pady=8)
+        self.inputs_canvas = tk.Canvas(
+            inputs_outer,
+            width=300,
+            highlightthickness=0,
+            borderwidth=0,
+        )
+        self.inputs_scrollbar = ttk.Scrollbar(
+            inputs_outer,
+            orient="vertical",
+            command=self.inputs_canvas.yview,
+        )
+        self.inputs_canvas.configure(yscrollcommand=self.inputs_scrollbar.set)
+        self.inputs_scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+        self.inputs_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        inputs = ttk.Frame(self.inputs_canvas, padding=(8, 4))
+        self.inputs_inner = inputs
+        self._inputs_window_id = self.inputs_canvas.create_window(
+            (0, 0), window=inputs, anchor="nw"
+        )
+        inputs.bind("<Configure>", self._on_inputs_configure)
+        self.inputs_canvas.bind("<Configure>", self._on_inputs_canvas_configure)
 
         def add_group(title: str) -> ttk.Frame:
             frame = ttk.LabelFrame(inputs, text=title, padding=(8, 4))
@@ -907,8 +1279,10 @@ class FabricationGUI:
                     small_font=self.ui_small_font,
                     greek=self.greek,
                 )
+                self.rich_labels.append(widget)
+                widget.accessible_name = text  # type: ignore[attr-defined]
             else:
-                widget = ttk.Label(parent, text=text)
+                widget = ttk.Label(parent, text=text, takefocus=0)
             widget.pack(anchor="w", pady=(2, 0))
             self._add_tooltip(widget, tip)
             return widget
@@ -984,6 +1358,7 @@ class FabricationGUI:
             group,
             text="Ambient   T (°C)    t (h)",
             font=self.ui_small_font,
+            takefocus=0,
         ).pack(anchor="w")
         self.oxidation_rows_frame = ttk.Frame(group)
         self.oxidation_rows_frame.pack(fill=tk.X)
@@ -1033,6 +1408,7 @@ class FabricationGUI:
             group,
             text="species, T (°C), t (s), C_s (cm^-3)",
             font=self.ui_small_font,
+            takefocus=0,
         ).pack(anchor="w")
         self.drivein_enabled_check = ttk.Checkbutton(
             group,
@@ -1055,6 +1431,7 @@ class FabricationGUI:
             group,
             text="drive-in T (°C), t (s)",
             font=self.ui_small_font,
+            takefocus=0,
         ).pack(anchor="w")
 
         # 3. Ambient.
@@ -1173,20 +1550,27 @@ class FabricationGUI:
             inputs, text="Copy report", command=self.copy_report
         )
         self.copy_button.pack(fill=tk.X, pady=(0, 4))
-        ttk.Label(
+        self.error_label = ttk.Label(
             inputs,
             textvariable=self.error_var,
-            foreground="red",
+            foreground=self.palette.error_fg,
             wraplength=240,
-        ).pack(anchor="w")
-        ttk.Label(
+            takefocus=0,
+        )
+        self.error_label.pack(anchor="w")
+        self.status_label = ttk.Label(
             inputs,
             textvariable=self.status_var,
+            foreground=self.palette.muted_fg,
             wraplength=240,
-        ).pack(anchor="w")
+            takefocus=0,
+        )
+        self.status_label.pack(anchor="w")
 
         right = ttk.Frame(self.root)
+        self.right_frame = right
         right.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True, padx=8, pady=8)
+        right.bind("<Configure>", self._on_right_configure)
 
         card = ttk.LabelFrame(right, text="Result", padding=(12, 8))
         card.pack(fill=tk.X, pady=(0, 6))
@@ -1194,6 +1578,7 @@ class FabricationGUI:
             card,
             textvariable=self.headline_var,
             font=self.headline_font,
+            takefocus=0,
         )
         self.headline_label.pack(anchor="w")
         self.sentence_label = ttk.Label(
@@ -1201,6 +1586,7 @@ class FabricationGUI:
             textvariable=self.sentence_var,
             wraplength=850,
             justify="left",
+            takefocus=0,
         )
         self.sentence_label.pack(anchor="w", pady=(2, 0))
 
@@ -1211,6 +1597,7 @@ class FabricationGUI:
             textvariable=self.details_var,
             wraplength=850,
             justify="left",
+            takefocus=0,
         )
         self.details_label.pack(anchor="w")
 
@@ -1238,15 +1625,158 @@ class FabricationGUI:
             )
             text = tk.Text(
                 frame,
-                width=40,
-                height=10,
+                width=1,
+                height=4,
                 wrap="word",
                 font=self.mono_font,
+                takefocus=0,
             )
+            scrollbar = ttk.Scrollbar(
+                frame,
+                orient="vertical",
+                command=text.yview,
+                takefocus=0,
+            )
+            text.configure(yscrollcommand=scrollbar.set)
             _configure_typography_tags(text, self.mono_small_font)
-            text.pack(fill=tk.BOTH, expand=True)
+            scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+            text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
             text.configure(state="disabled")
+            text.accessible_name = f"{heading} output"  # type: ignore[attr-defined]
             self.section_texts[heading] = text
+        self._bind_focus_scroll(self.inputs_inner)
+
+    def _on_inputs_configure(self, _event: "tk.Event | None" = None) -> None:
+        if tk is None or not hasattr(self, "inputs_canvas"):
+            return
+        self.inputs_canvas.configure(scrollregion=self.inputs_canvas.bbox("all"))
+        reqwidth = self.inputs_inner.winfo_reqwidth()
+        if reqwidth > int(self.inputs_canvas.cget("width")):
+            self.inputs_canvas.configure(width=reqwidth)
+        width = max(self.inputs_canvas.winfo_width(), reqwidth)
+        self.inputs_canvas.itemconfigure(self._inputs_window_id, width=width)
+        self._bind_focus_scroll(self.inputs_inner)
+
+    def _on_inputs_canvas_configure(self, event: "tk.Event") -> None:
+        if tk is None or not hasattr(self, "inputs_inner"):
+            return
+        width = max(event.width, self.inputs_inner.winfo_reqwidth())
+        self.inputs_canvas.itemconfigure(self._inputs_window_id, width=width)
+        self.inputs_canvas.configure(scrollregion=self.inputs_canvas.bbox("all"))
+        wrap = max(160, event.width - 28)
+        if hasattr(self, "error_label"):
+            self.error_label.configure(wraplength=wrap)
+            self.status_label.configure(wraplength=wrap)
+
+    def _on_right_configure(self, event: "tk.Event") -> None:
+        wrap = max(240, event.width - 48)
+        if hasattr(self, "sentence_label"):
+            self.sentence_label.configure(wraplength=wrap)
+            self.details_label.configure(wraplength=wrap)
+
+    def _bind_focus_scroll(self, widget: "tk.Widget") -> None:
+        if tk is None:
+            return
+        if not getattr(widget, "_fabsim_focus_bound", False):
+            widget.bind(
+                "<FocusIn>",
+                lambda _event, target=widget: self.root.after_idle(
+                    lambda: self._scroll_inputs_to(target)
+                ),
+                add="+",
+            )
+            setattr(widget, "_fabsim_focus_bound", True)
+        for child in widget.winfo_children():
+            self._bind_focus_scroll(child)
+
+    def _scroll_inputs_to(self, widget: "tk.Widget") -> None:
+        if tk is None or not hasattr(self, "inputs_canvas"):
+            return
+        try:
+            if not widget.winfo_exists():
+                return
+            canvas_height = self.inputs_canvas.winfo_height()
+            total = self.inputs_inner.winfo_height()
+            if canvas_height <= 1 or total <= canvas_height:
+                return
+            top = widget.winfo_rooty() - self.inputs_inner.winfo_rooty()
+            height = max(widget.winfo_height(), 1)
+            view_top = self.inputs_canvas.yview()[0] * total
+            view_bottom = self.inputs_canvas.yview()[1] * total
+            if top < view_top:
+                self.inputs_canvas.yview_moveto(max(0.0, top / total))
+            elif top + height > view_bottom:
+                self.inputs_canvas.yview_moveto(
+                    min(1.0, max(0.0, (top + height - canvas_height) / total))
+                )
+        except tk.TclError:  # pragma: no cover - widget destroyed
+            pass
+
+    def _remove_container_focus(self, widget: "tk.Widget") -> None:
+        """Keep frames, canvases and scrollbars out of the tab order."""
+        for child in widget.winfo_children():
+            if child.winfo_class() in (
+                "TFrame",
+                "TLabelframe",
+                "Frame",
+                "Labelframe",
+                "Canvas",
+                "Scrollbar",
+                "TScrollbar",
+            ):
+                try:
+                    child.configure(takefocus=0)
+                except tk.TclError:  # pragma: no cover - no option
+                    pass
+            self._remove_container_focus(child)
+
+    def _name_controls(self) -> None:
+        self._remove_container_focus(self.root)
+        names = {
+            "theme_toggle_button": "Toggle theme",
+            "temperature_entry": "Temperature T in degrees Celsius",
+            "rate_model_combo": "Rate model",
+            "duration_entry": "Duration t in hours",
+            "sequence_entry": "Oxidation sequence",
+            "add_step_button": "Add oxidation step",
+            "predep_enabled_check": "Include predeposition",
+            "predep_species_combo": "Predeposition species",
+            "predep_temp_entry": "Predeposition temperature in degrees Celsius",
+            "predep_time_entry": "Predeposition time in seconds",
+            "predep_surface_entry": "Predeposition surface concentration in cm^-3",
+            "drivein_enabled_check": "Include drive-in",
+            "drivein_temp_entry": "Drive-in temperature in degrees Celsius",
+            "drivein_time_entry": "Drive-in time in seconds",
+            "ambient_combo": "Ambient",
+            "orientation_combo": "Crystal orientation",
+            "species_combo": "Dopant species",
+            "background_entry": "Background concentration C_B in cm^-3",
+            "initial_oxide_entry": "Initial oxide x_i in nm",
+            "tau_entry": "Time shift tau in hours",
+            "compute_button": "Compute",
+            "reset_button": "Reset inputs",
+            "copy_button": "Copy report",
+        }
+        for attr, name in names.items():
+            widget = getattr(self, attr, None)
+            if widget is not None:
+                self._set_accessible(widget, name)
+        self._refresh_row_accessible_names()
+
+    def _refresh_row_accessible_names(self) -> None:
+        for index, row in enumerate(self.oxidation_rows, start=1):
+            self._set_accessible(
+                row["ambient_combo"], f"Step {index} ambient"
+            )
+            self._set_accessible(
+                row["temp_entry"], f"Step {index} temperature in degrees Celsius"
+            )
+            self._set_accessible(
+                row["time_entry"], f"Step {index} time in hours"
+            )
+            self._set_accessible(
+                row["remove_button"], f"Remove oxidation step {index}"
+            )
 
     def _build_menubar(self) -> None:
         menubar = tk.Menu(self.root)
@@ -1261,14 +1791,20 @@ class FabricationGUI:
         )
         file_menu.add_separator()
         file_menu.add_command(
-            label="Save recipe...", command=lambda: self.save_recipe()
+            label="Save recipe...",
+            accelerator="Ctrl+S",
+            command=lambda: self.save_recipe(),
         )
         file_menu.add_command(
-            label="Load recipe...", command=lambda: self.load_recipe()
+            label="Load recipe...",
+            accelerator="Ctrl+O",
+            command=lambda: self.load_recipe(),
         )
         file_menu.add_command(label="Copy JSON", command=self.copy_json)
         file_menu.add_command(
-            label="Export JSON...", command=lambda: self.export_json()
+            label="Export JSON...",
+            accelerator="Ctrl+E",
+            command=lambda: self.export_json(),
         )
         file_menu.add_command(
             label="Export oxidation plot...",
@@ -1279,7 +1815,9 @@ class FabricationGUI:
             command=lambda: self.export_plot("profile"),
         )
         file_menu.add_command(
-            label="Sweep...", command=lambda: self.open_sweep_dialog()
+            label="Sweep...",
+            accelerator="Ctrl+Shift+R",
+            command=lambda: self.open_sweep_dialog(),
         )
         file_menu.add_command(
             label="Compare recipes...", command=self.compare_dialog
@@ -1322,14 +1860,44 @@ class FabricationGUI:
             command=self.decrease_font,
         )
         view_menu.add_command(label="Reset font", command=self.reset_font)
+        font_scale_menu = tk.Menu(view_menu, tearoff=0)
+        for percent in (100, 125, 150):
+            font_scale_menu.add_radiobutton(
+                label=f"{percent}%",
+                variable=self.font_scale_var,
+                value=percent,
+                command=lambda chosen=percent: self.set_font_scale(chosen),
+            )
+        view_menu.add_cascade(label="Font scale", menu=font_scale_menu)
+        view_menu.add_separator()
+        theme_menu = tk.Menu(view_menu, tearoff=0)
+        for choice in ("light", "dark", "system"):
+            theme_menu.add_radiobutton(
+                label=choice.title(),
+                variable=self.theme_var,
+                value=choice,
+                command=lambda chosen=choice: self.set_theme(chosen),
+            )
+        view_menu.add_cascade(label="Theme", menu=theme_menu)
+        view_menu.add_command(
+            label="Toggle theme",
+            accelerator="Ctrl+Shift+T",
+            command=self.cycle_theme,
+        )
         menubar.add_cascade(label="View", menu=view_menu, underline=0)
 
         help_menu = tk.Menu(menubar, tearoff=0)
         help_menu.add_command(
-            label="Quick start", command=self.show_quick_start
+            label="Quick start",
+            accelerator="F1",
+            command=self.show_quick_start,
         )
         help_menu.add_command(label="Shortcuts", command=self.show_shortcuts)
-        help_menu.add_command(label="About", command=self.show_about)
+        help_menu.add_command(
+            label="About",
+            accelerator="F2",
+            command=self.show_about,
+        )
         help_menu.add_command(
             label="Provenance", command=self.show_provenance
         )
@@ -1343,6 +1911,16 @@ class FabricationGUI:
             "View": view_menu,
             "Help": help_menu,
         }
+        self.all_menus = [
+            menubar,
+            file_menu,
+            presets_menu,
+            examples_menu,
+            view_menu,
+            font_scale_menu,
+            theme_menu,
+            help_menu,
+        ]
 
     def _bind_shortcuts(self) -> None:
         self.root.bind("<Return>", self._on_return)
@@ -1350,7 +1928,26 @@ class FabricationGUI:
         self.root.bind("<Control-Shift-C>", self._on_copy)
         self.root.bind("<Control-Shift-c>", self._on_copy)
         self.root.bind("<Control-r>", self._on_reset)
+        self.root.bind("<Control-R>", self._on_reset)
         self.root.bind("<Control-q>", lambda _event: self.root.destroy())
+        self.root.bind("<Control-o>", self._on_load_recipe)
+        self.root.bind("<Control-O>", self._on_load_recipe)
+        self.root.bind("<Control-s>", self._on_save_recipe)
+        self.root.bind("<Control-S>", self._on_save_recipe)
+        self.root.bind("<Control-e>", self._on_export_json)
+        self.root.bind("<Control-E>", self._on_export_json)
+        for sequence in (
+            "<Control-Shift-R>",
+            "<Control-Shift-r>",
+        ):
+            self.root.bind(sequence, self._on_open_sweep)
+        for sequence in (
+            "<Control-Shift-T>",
+            "<Control-Shift-t>",
+        ):
+            self.root.bind(sequence, self._on_toggle_theme)
+        self.root.bind("<F1>", self._on_quick_start)
+        self.root.bind("<F2>", self._on_about)
         for sequence in (
             "<Control-plus>",
             "<Control-equal>",
@@ -1362,6 +1959,22 @@ class FabricationGUI:
             "<Control-KP_Subtract>",
         ):
             self.root.bind(sequence, self._on_decrease_font)
+        for widget_class in ("TEntry", "TCombobox"):
+            self.root.bind_class(
+                widget_class, "<Control-a>", self._select_all
+            )
+            self.root.bind_class(
+                widget_class, "<Control-A>", self._select_all
+            )
+
+    def _select_all(self, event: "tk.Event") -> str:
+        widget = event.widget
+        try:
+            widget.selection_range(0, tk.END)
+            widget.icursor(tk.END)
+        except (tk.TclError, AttributeError):  # pragma: no cover
+            pass
+        return "break"
 
     def _on_return(self, _event: "tk.Event | None" = None) -> str:
         self.update_outputs()
@@ -1373,6 +1986,37 @@ class FabricationGUI:
 
     def _on_reset(self, _event: "tk.Event | None" = None) -> str:
         self.reset_inputs()
+        return "break"
+
+    def _on_load_recipe(self, _event: "tk.Event | None" = None) -> str:
+        self.load_recipe()
+        return "break"
+
+    def _on_save_recipe(self, _event: "tk.Event | None" = None) -> str:
+        self.save_recipe()
+        return "break"
+
+    def _on_export_json(self, _event: "tk.Event | None" = None) -> str:
+        self.export_json()
+        return "break"
+
+    def _on_open_sweep(self, _event: "tk.Event | None" = None) -> str:
+        try:
+            self.open_sweep_dialog()
+        except ValueError as exc:
+            self.error_var.set(f"error: {typeset_text(str(exc))}")
+        return "break"
+
+    def _on_toggle_theme(self, _event: "tk.Event | None" = None) -> str:
+        self.cycle_theme()
+        return "break"
+
+    def _on_quick_start(self, _event: "tk.Event | None" = None) -> str:
+        self.show_quick_start()
+        return "break"
+
+    def _on_about(self, _event: "tk.Event | None" = None) -> str:
+        self.show_about()
         return "break"
 
     def _on_increase_font(self, _event: "tk.Event | None" = None) -> str:
@@ -1610,6 +2254,9 @@ class FabricationGUI:
             "remove_button": remove,
         }
         self.oxidation_rows.append(row_record)
+        self._remove_container_focus(frame)
+        self._bind_focus_scroll(frame)
+        self._refresh_row_accessible_names()
         ambient_var.trace_add("write", self._on_row_edit)
         temp_var.trace_add("write", self._on_row_edit)
         time_var.trace_add("write", self._on_row_edit)
@@ -1624,6 +2271,7 @@ class FabricationGUI:
             return
         row = self.oxidation_rows.pop(index)
         row["frame"].destroy()
+        self._refresh_row_accessible_names()
         if not self._syncing:
             self.table_dirty = True
             self._sequence_error = None
@@ -2124,10 +2772,20 @@ class FabricationGUI:
     def shortcuts_text(self) -> str:
         return (
             "Return: Compute\n"
+            "Ctrl+A: Select all text in a field\n"
             "Ctrl+Shift+C: Copy report\n"
+            "Ctrl+O: Load recipe\n"
+            "Ctrl+S: Save recipe\n"
+            "Ctrl+E: Export JSON\n"
+            "Ctrl+Shift+R: Open sweep dialog\n"
+            "Ctrl+Shift+E: Export sweep CSV (in sweep dialog)\n"
             "Ctrl+R: Reset inputs\n"
             "Ctrl++: Increase font size\n"
             "Ctrl+-: Decrease font size\n"
+            "Ctrl+Shift+T: Cycle light, dark and system themes\n"
+            "F1: Quick start\n"
+            "F2: About\n"
+            "Escape: Close a dialog\n"
             "Ctrl+Q: Quit"
         )
 
@@ -2152,24 +2810,48 @@ class FabricationGUI:
                 self.dialog.destroy()
             except tk.TclError:  # pragma: no cover - already closed
                 pass
+        previous = self.root.focus_get()
+        if previous is None:
+            previous = getattr(self, "temperature_entry", None)
         dialog = tk.Toplevel(self.root)
         dialog.title(title)
         dialog.transient(self.root)
+        dialog.configure(background=self.palette.window_bg)
+
+        def close_dialog(_event: "tk.Event | None" = None) -> str:
+            try:
+                dialog.destroy()
+            except tk.TclError:  # pragma: no cover - already closed
+                pass
+            if previous is not None:
+                def restore() -> None:
+                    try:
+                        self.root.focus_force()
+                        if previous.winfo_exists():
+                            previous.focus_set()
+                    except tk.TclError:  # pragma: no cover - old widget gone
+                        pass
+
+                self.root.after_idle(restore)
+            return "break"
+
         label = ttk.Label(
             dialog,
             text=text,
             justify="left",
             wraplength=560,
             padding=12,
+            takefocus=0,
         )
         label.pack(anchor="w")
-        ttk.Button(dialog, text="Close", command=dialog.destroy).pack(
-            pady=(0, 10)
-        )
-        dialog.bind("<Return>", lambda _event: dialog.destroy())
-        dialog.bind("<Escape>", lambda _event: dialog.destroy())
+        close_button = ttk.Button(dialog, text="Close", command=close_dialog)
+        close_button.pack(pady=(0, 10))
+        self._set_accessible(close_button, f"Close {title}")
+        dialog.bind("<Return>", close_dialog)
+        dialog.bind("<Escape>", close_dialog)
         self.dialog = dialog
         self.dialog_text_widget = label
+        dialog.after_idle(close_button.focus_set)
         return dialog
 
     def show_quick_start(self) -> "tk.Toplevel":
@@ -2216,7 +2898,7 @@ class SweepDialog:
         frame.pack(fill=tk.BOTH, expand=True)
         row = ttk.Frame(frame)
         row.pack(fill=tk.X)
-        ttk.Label(row, text="Target").pack(side=tk.LEFT)
+        ttk.Label(row, text="Target", takefocus=0).pack(side=tk.LEFT)
         self.target_combo = ttk.Combobox(
             row,
             textvariable=self.target_var,
@@ -2225,13 +2907,13 @@ class SweepDialog:
             width=24,
         )
         self.target_combo.pack(side=tk.LEFT, padx=(4, 8))
-        ttk.Label(row, text="Start").pack(side=tk.LEFT)
+        ttk.Label(row, text="Start", takefocus=0).pack(side=tk.LEFT)
         self.start_entry = ttk.Entry(row, textvariable=self.start_var, width=10)
         self.start_entry.pack(side=tk.LEFT, padx=(4, 8))
-        ttk.Label(row, text="Stop").pack(side=tk.LEFT)
+        ttk.Label(row, text="Stop", takefocus=0).pack(side=tk.LEFT)
         self.stop_entry = ttk.Entry(row, textvariable=self.stop_var, width=10)
         self.stop_entry.pack(side=tk.LEFT, padx=(4, 8))
-        ttk.Label(row, text="Steps").pack(side=tk.LEFT)
+        ttk.Label(row, text="Steps", takefocus=0).pack(side=tk.LEFT)
         self.steps_entry = ttk.Entry(row, textvariable=self.steps_var, width=6)
         self.steps_entry.pack(side=tk.LEFT, padx=(4, 8))
 
@@ -2253,10 +2935,64 @@ class SweepDialog:
             maximum=100.0,
         )
         self.progress.pack(fill=tk.X, pady=(4, 4))
-        ttk.Label(frame, textvariable=self.status_var).pack(anchor="w")
-        self.result_text = tk.Text(frame, height=12, width=78, wrap="word")
+        self.status_label = ttk.Label(
+            frame, textvariable=self.status_var, takefocus=0
+        )
+        self.status_label.pack(anchor="w")
+        self.result_text = tk.Text(
+            frame,
+            height=12,
+            width=78,
+            wrap="word",
+            font=app.mono_font,
+            takefocus=0,
+        )
         self.result_text.pack(fill=tk.BOTH, expand=True, pady=(4, 0))
         self.result_text.configure(state="disabled")
+        for widget, name in (
+            (self.target_combo, "Sweep target"),
+            (self.start_entry, "Sweep start"),
+            (self.stop_entry, "Sweep stop"),
+            (self.steps_entry, "Sweep steps"),
+            (self.run_button, "Run sweep"),
+            (self.export_button, "Export sweep CSV"),
+        ):
+            app._set_accessible(widget, name)
+        self.window.bind("<Return>", self._on_return)
+        self.window.bind("<Escape>", self._on_escape)
+        self.window.bind("<Control-e>", self._on_export)
+        self.window.bind("<Control-E>", self._on_export)
+        self.window.bind("<Control-Shift-E>", self._on_export)
+        self.window.bind("<Control-Shift-e>", self._on_export)
+        app._remove_container_focus(self.window)
+        self.apply_theme(app.palette)
+        self.window.after_idle(self.target_combo.focus_set)
+
+    def apply_theme(self, palette: Any) -> None:
+        """Apply the current palette to this dialog's plain Tk widgets."""
+        self.window.configure(background=palette.window_bg)
+        self.app._style_text_widget(self.result_text)
+
+    def _on_return(self, _event: "tk.Event | None" = None) -> str:
+        self.run()
+        return "break"
+
+    def _on_escape(self, _event: "tk.Event | None" = None) -> str:
+        try:
+            self.window.destroy()
+        except tk.TclError:  # pragma: no cover - already closed
+            pass
+        try:
+            self.app.root.focus_force()
+            self.app.temperature_entry.focus_set()
+        except tk.TclError:  # pragma: no cover - app closing
+            pass
+        return "break"
+
+    def _on_export(self, _event: "tk.Event | None" = None) -> str:
+        if self.rows is not None:
+            self.export_csv()
+        return "break"
 
     @staticmethod
     def _defaults(recipe: Recipe) -> tuple[str, float, float]:
