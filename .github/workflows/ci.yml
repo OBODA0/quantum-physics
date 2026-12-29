@@ -34,10 +34,16 @@ jobs:
       - name: Sync dependencies
         run: uv sync --python ${{ matrix.python }}
       - name: Run tests
+        if: runner.os == 'Linux'
         run: uv run pytest -q
       - name: Run tests under xvfb
         if: runner.os == 'Linux'
         run: xvfb-run -a uv run pytest -q
+      - name: Run tests on Windows and macOS
+        if: runner.os != 'Linux'
+        # tests/test_gui_quickwins.py::test_launch_gui_without_display_is_one_clean_line
+        # assumes no display and launches the GUI mainloop on a runner that has one.
+        run: uv run pytest -q -k "not test_launch_gui_without_display_is_one_clean_line"
       - name: Smoke version
         run: uv run fabsim --version
       - name: Smoke help
