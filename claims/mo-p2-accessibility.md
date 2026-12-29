@@ -1,0 +1,4 @@
+- task:   Phase 2C accessibility and theming (#260)
+- owner:  Oboda (started 2026-12-29 20:50)
+- files:  claims/mo-p2-accessibility.md, project-fabrication-sim/fabsim/palette.py, project-fabrication-sim/fabsim/gui.py, project-fabrication-sim/tests/test_accessibility.py, project-fabrication-sim/verification/p2-p2-accessibility.md, project-fabrication-sim/verification/p2-p2-accessibility-100.png, project-fabrication-sim/verification/p2-p2-accessibility-125.png, project-fabrication-sim/verification/p2-p2-accessibility-150.png, docs/user-guide.md
+- release: deleted by the commit that finishes it
