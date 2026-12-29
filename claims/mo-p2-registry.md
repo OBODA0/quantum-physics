@@ -1,0 +1,4 @@
+- task:   Phase 2B model/constants registry, plugin seam, tested API docs (#258)
+- owner:  Oboda (started 2026-12-29 20:40)
+- files:  project-fabrication-sim/fabsim/registry.py (new), project-fabrication-sim/fabsim/__init__.py (public exports), project-fabrication-sim/fabsim/cli.py (models and constants commands), docs/api.md (new), project-fabrication-sim/tests/test_registry.py (new), project-fabrication-sim/tests/test_api_docs.py (new), project-fabrication-sim/verification/p2-p2-registry.md (new)
+- release: deleted by the commit that finishes it
