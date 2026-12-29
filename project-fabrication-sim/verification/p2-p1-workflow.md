@@ -14,7 +14,7 @@ $ xvfb-run -a uv run pytest -q
 345 passed in 15.75s
 ```
 
-The 26 skipped tests are the Tk GUI tests, which skip cleanly without a display. The Xvfb run executes all 345 tests. The 305 tests on `origin/main` at `3c404ad` still pass; the branch adds 40 tests.
+The 26 skipped tests are the Tk GUI tests, which skip cleanly without a display. The Xvfb run executes all 345 tests. The 305 tests on `origin/main` at `94b9592a689203603393e59c78fca0489fb9fedb` still pass; the branch adds 40 tests.
 
 New test files:
 
