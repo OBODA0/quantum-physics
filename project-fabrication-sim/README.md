@@ -105,3 +105,9 @@ the last leg's temperature.
 
 `assignments/` is finished, separately graded work. Nothing here is copied into it, and nothing in it
 is extended for this project.
+
+## Launchers
+
+Double-click `fabsim.bat` on Windows; it runs `uv run python -m fabsim --gui` and falls back to
+`python` when `uv` is not on PATH. On Linux, copy `fabsim.desktop` to `~/.local/share/applications/`
+and edit the `Exec` path if the repo is elsewhere; the entry then appears in the applications menu.
