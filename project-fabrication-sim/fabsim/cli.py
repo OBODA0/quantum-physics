@@ -23,6 +23,18 @@ from .oxidation import (
     thickness_after_time_h,
     time_to_thickness_h,
 )
+from .recipe import PRESET_KEYS, Recipe, presets
+from .study import (
+    build_sweep_manifest,
+    compare,
+    format_compare_text,
+    format_result_text,
+    parse_sweep_spec,
+    run_recipe,
+    sweep,
+    write_csv,
+    write_json,
+)
 
 # D04 s16 Table 6.2 ambient names: dry O2 and wet H2O.
 AMBIENT_LABELS = {"dry": "dry O₂", "wet": "wet H₂O"}
@@ -90,6 +102,12 @@ def build_parser() -> argparse.ArgumentParser:
         description=(
             "Silicon thermal-budget simulator (Project II). "
             "Deal-Grove oxidation and two-step dopant diffusion."
+        ),
+        epilog=(
+            "Recipe commands: fabsim run RECIPE.json, fabsim sweep RECIPE.json "
+            "--sweep TARGET:START:STOP:STEPS --out DIR, fabsim compare A.json "
+            "B.json, fabsim presets [NAME], fabsim plot RECIPE.json --kind "
+            "oxidation|profile --out PATH."
         ),
     )
     parser.add_argument(
@@ -609,8 +627,238 @@ def _utc_timestamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _build_workflow_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="fabsim",
+        description=(
+            "Recipe workflow commands: run, sweep, compare, presets and plot."
+        ),
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    run_parser = subparsers.add_parser(
+        "run", help="Run one recipe JSON and print or write the result."
+    )
+    run_parser.add_argument("recipe", metavar="RECIPE.json")
+    run_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the run result as JSON instead of plain text.",
+    )
+    run_parser.add_argument(
+        "--out",
+        metavar="PATH",
+        default=None,
+        help="Write the JSON run result to PATH.",
+    )
+
+    sweep_parser = subparsers.add_parser(
+        "sweep", help="Sweep one recipe parameter over a range."
+    )
+    sweep_parser.add_argument("recipe", metavar="RECIPE.json")
+    sweep_parser.add_argument(
+        "--sweep",
+        required=True,
+        metavar="TARGET:START:STOP:STEPS",
+        help=(
+            "Sweep target and inclusive range, for example "
+            "oxidation_temperature_c:900:1200:10."
+        ),
+    )
+    sweep_parser.add_argument(
+        "--out",
+        required=True,
+        metavar="DIR",
+        help="Output directory for sweep.csv and manifest.json.",
+    )
+    sweep_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the manifest as JSON.",
+    )
+
+    compare_parser = subparsers.add_parser(
+        "compare", help="Compare two recipe or run-result JSON files."
+    )
+    compare_parser.add_argument("a", metavar="A.json")
+    compare_parser.add_argument("b", metavar="B.json")
+    compare_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print the comparison as JSON instead of plain text.",
+    )
+    compare_parser.add_argument(
+        "--out",
+        metavar="PATH",
+        default=None,
+        help="Write the JSON comparison to PATH.",
+    )
+
+    presets_parser = subparsers.add_parser(
+        "presets", help="List or export the three worked recipes."
+    )
+    presets_parser.add_argument(
+        "name",
+        nargs="?",
+        default=None,
+        help=f"Preset name: one of {', '.join(PRESET_KEYS)}.",
+    )
+    presets_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print preset recipe JSON instead of a short text list.",
+    )
+    presets_parser.add_argument(
+        "--out",
+        metavar="PATH",
+        default=None,
+        help="Write the preset JSON (one recipe, or all presets) to PATH.",
+    )
+
+    plot_parser = subparsers.add_parser(
+        "plot", help="Export an oxidation or profile plot as PNG/PDF."
+    )
+    plot_parser.add_argument("recipe", metavar="RECIPE.json")
+    plot_parser.add_argument(
+        "--kind",
+        choices=["oxidation", "profile"],
+        required=True,
+        help="Curve to plot.",
+    )
+    plot_parser.add_argument(
+        "--out",
+        required=True,
+        metavar="PATH",
+        help="Output path ending in .png or .pdf; falls back to .txt without Matplotlib.",
+    )
+    plot_parser.add_argument(
+        "--samples",
+        type=int,
+        default=None,
+        help="Optional sample count override.",
+    )
+    return parser
+
+
+def _load_run_file(path_text: str) -> dict:
+    """Load either a recipe JSON or a saved run result JSON as a run result."""
+    path = Path(path_text)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"invalid JSON in {path}: {exc}") from exc
+    if isinstance(data, dict) and "outputs" in data and "inputs" in data:
+        return data
+    return run_recipe(Recipe.from_dict(data))
+
+
+def _run_workflow_command(argv: Sequence[str]) -> int:
+    parser = _build_workflow_parser()
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "run":
+            recipe = Recipe.load(args.recipe)
+            result = run_recipe(recipe)
+            if args.out is not None:
+                write_json(result, args.out)
+            if args.json:
+                print(json.dumps(result, indent=2))
+            else:
+                print(format_result_text(result))
+            return 0
+        if args.command == "sweep":
+            recipe = Recipe.load(args.recipe)
+            spec = parse_sweep_spec(args.sweep)
+            rows = sweep(recipe, spec["target"], spec["values"])
+            out_dir = Path(args.out)
+            out_dir.mkdir(parents=True, exist_ok=True)
+            csv_path = write_csv(rows, out_dir / "sweep.csv")
+            manifest = build_sweep_manifest(
+                recipe,
+                spec["target"],
+                spec["values"],
+                rows,
+                sweep_spec=spec,
+                files=["sweep.csv", "manifest.json"],
+            )
+            manifest_path = write_json(manifest, out_dir / "manifest.json")
+            if args.json:
+                print(json.dumps(manifest, indent=2))
+            else:
+                print(
+                    f"Sweep: {spec['target']} from {spec['start']:g} to "
+                    f"{spec['stop']:g} in {spec['steps']} steps"
+                )
+                print(f"Rows: {len(rows)}")
+                print(f"CSV: {csv_path}")
+                print(f"Manifest: {manifest_path}")
+            return 0
+        if args.command == "compare":
+            result_a = _load_run_file(args.a)
+            result_b = _load_run_file(args.b)
+            diff = compare(result_a, result_b)
+            if args.out is not None:
+                write_json(diff, args.out)
+            if args.json:
+                print(json.dumps(diff, indent=2))
+            else:
+                print(format_compare_text(diff))
+            return 0
+        if args.command == "presets":
+            table = presets()
+            if args.name is not None:
+                if args.name not in table:
+                    raise ValueError(
+                        f"unknown preset {args.name!r}; choose one of "
+                        f"{', '.join(table)}"
+                    )
+                payload = table[args.name].to_dict()
+                if args.out is not None:
+                    write_json(payload, args.out)
+                if args.json or args.out is None:
+                    print(json.dumps(payload, indent=2, sort_keys=True))
+                else:
+                    print(f"Wrote preset {args.name} to {args.out}")
+                return 0
+            payload = {name: recipe.to_dict() for name, recipe in table.items()}
+            if args.out is not None:
+                write_json(payload, args.out)
+            if args.json:
+                print(json.dumps(payload, indent=2, sort_keys=True))
+            elif args.out is not None:
+                print(f"Wrote {len(table)} presets to {args.out}")
+            else:
+                for name, recipe in table.items():
+                    print(f"{name}: {recipe.name}")
+                print("Use 'fabsim presets NAME --out PATH' to export one recipe.")
+            return 0
+        if args.command == "plot":
+            from .plotting import export_plot
+
+            recipe = Recipe.load(args.recipe)
+            written = export_plot(
+                recipe, args.kind, args.out, samples=args.samples
+            )
+            if written.suffix.lower() == ".txt":
+                print(
+                    f"Matplotlib unavailable; wrote text fallback: {written}"
+                )
+            else:
+                print(f"Wrote {args.kind} plot: {written}")
+            return 0
+    except (ValueError, OSError) as exc:
+        print(f"error: {typeset_text(str(exc))}", file=sys.stderr)
+        return 2
+    raise AssertionError(f"unhandled command {args.command!r}")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI and return a process exit status."""
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if raw_argv and raw_argv[0] in {"run", "sweep", "compare", "presets", "plot"}:
+        return _run_workflow_command(raw_argv)
+
     parser = build_parser()
     args = parser.parse_args(argv)
 

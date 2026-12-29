@@ -1,0 +1,180 @@
+# fabsim user guide
+
+`fabsim` is the Project II silicon thermal-budget simulator. It runs Deal-Grove thermal oxidation and two-step dopant diffusion from a versioned recipe, sweeps one parameter, compares two recipes or runs, and exports CSV, JSON, PNG, PDF or text results.
+
+Run the commands below from `project-fabrication-sim/` unless stated otherwise.
+
+## Install
+
+```bash
+uv sync
+uv run fabsim --version
+uv run fabsim --help
+uv run fabsim-gui
+```
+
+`uv sync` installs the `fabsim` and `fabsim-gui` entry points. The simulator needs Python 3.11 or later, NumPy and Matplotlib. The Tkinter GUI needs Python built with Tk support. The report extra adds `python-docx`, `pypdf` and `python-pptx` for report builds:
+
+```bash
+uv sync --extra report
+```
+
+`python -m fabsim` and `python -m fabsim --gui` work as alternatives to the scripts.
+
+## Quick start
+
+Export the three worked recipes, run one, and sweep one parameter:
+
+```bash
+uv run fabsim presets
+uv run fabsim presets dry_100nm_1000c --out /tmp/dry.json
+uv run fabsim run /tmp/dry.json
+uv run fabsim run /tmp/dry.json --json --out /tmp/dry-result.json
+uv run fabsim sweep /tmp/dry.json --sweep oxidation_time_h:0.5:1.5:5 --out /tmp/dry-sweep
+uv run fabsim compare /tmp/dry.json /tmp/dry-result.json
+```
+
+The three presets are `dry_100nm_1000c`, `wet_500nm_1100c` and `deck05_boron`. Their inputs and sources are recorded in `fabsim/recipe.py` and `constants.md`.
+
+## Recipes
+
+A recipe is a JSON object with `schema_version: 1`. The dataclasses in `fabsim/recipe.py` are frozen, so a loaded recipe cannot change by accident. Units are fixed:
+
+| Field | Unit |
+|---|---|
+| oxidation temperature | degrees Celsius |
+| oxidation time | hours |
+| predeposition and drive-in temperature | degrees Celsius |
+| predeposition and drive-in time | seconds |
+| background and surface concentration | cm^-3 |
+| initial oxide thickness | nanometres |
+| optional tau override | hours |
+
+Example recipe:
+
+```json
+{
+  "schema_version": 1,
+  "name": "wet_dry_cycle",
+  "oxidation_steps": [
+    {"ambient": "wet", "temperature_c": 920.0, "time_h": 1.0},
+    {"ambient": "dry", "temperature_c": 1000.0, "time_h": 1.0}
+  ],
+  "predeposition": null,
+  "drivein": null,
+  "background_cm3": 1e16,
+  "orientation": "100",
+  "rate_model": "table",
+  "initial_oxide_nm": 0.0,
+  "tau_override_h": null
+}
+```
+
+Required keys are `schema_version`, `name` and `background_cm3`. `orientation` defaults to `"100"`, `rate_model` to `"table"`, `initial_oxide_nm` to `0.0`, and `tau_override_h` to `null`. A recipe needs at least one oxidation leg, a predeposition or a drive-in.
+
+Validation rules:
+
+- `ambient` is `"dry"` or `"wet"`.
+- `orientation` is `"100"` or `"111"`.
+- `rate_model` is `"table"` or `"arrhenius"`.
+- `species` is `"B"`, `"P"` or `"As"`.
+- temperatures and times are finite and positive.
+- `initial_oxide_nm` and `tau_override_h` cannot both be set.
+- a drive-in needs a predeposition with `surface_cm3` because the inherited dose comes from it.
+- `background_cm3` must be below `predeposition.surface_cm3` so a junction exists.
+- unknown keys and unsupported schema versions raise `ValueError`.
+
+## Command line
+
+All earlier oxidation, sequence, dopant, thermal-budget, `--json`, `--out`, `--version` and `--gui` flags keep working. The recipe workflow adds these commands:
+
+```bash
+fabsim run RECIPE.json [--json] [--out PATH]
+fabsim sweep RECIPE.json --sweep TARGET:START:STOP:STEPS --out DIR [--json]
+fabsim compare A.json B.json [--json] [--out PATH]
+fabsim presets [NAME] [--json] [--out PATH]
+fabsim plot RECIPE.json --kind oxidation|profile --out PATH [--samples N]
+```
+
+`run` prints a text summary with inputs, outputs, rate model, version, UTC timestamp and sources. With `--json` it prints the full result object. `--out` writes the same JSON to a file and creates parent directories.
+
+`sweep` evaluates `STEPS` evenly spaced values from `START` to `STOP`, inclusive. It writes two files in `DIR`: `sweep.csv` and `manifest.json`. Documented sweep targets are:
+
+- `oxidation_temperature_c` and `oxidation_time_h`
+- `predep_temperature_c`, `predep_time_s` and `surface_cm3`
+- `drivein_temperature_c` and `drivein_time_s`
+- `background_cm3`
+
+Aliases such as `surface` are accepted and stored under the canonical target name. A target that needs a section the recipe does not contain raises an error.
+
+`compare` accepts either recipe JSON or a saved run result JSON for each argument. It reports per-output `a`, `b`, `diff` as `b - a`, and `relative_diff` as `diff / abs(a)`, plus `changed`, `identical` and `max_abs_diff`. Metadata and timestamps are excluded from the numeric comparison.
+
+`presets` lists the three worked recipes. With a name it prints that recipe JSON. With `--out` it writes one recipe or all presets to a file.
+
+`plot` exports a PNG or PDF curve. `oxidation` sweeps the first leg's time; `profile` plots the final erfc predeposition or Gaussian drive-in profile.
+
+## Graphical interface
+
+Start the window with `uv run fabsim-gui` or `uv run python -m fabsim --gui`.
+
+The left panel keeps the original six input groups and adds two workflow groups:
+
+- `2b. Oxidation step table` has one editable row per oxidation leg with ambient, temperature and time, plus Add and remove controls. Editing a row switches Compute to the recipe path.
+- `2c. Predeposition and drive-in` has explicit include checkboxes and rows for species, temperature, time and surface concentration, and for drive-in temperature and time.
+
+The right panel keeps the result card, details row and four output panels: oxide thickness, dopant profile, junction depth and thermal budget. The existing Presets, Load example, View font controls, Copy report and Help dialogs still work.
+
+File menu workflow actions:
+
+- `Save recipe...` and `Load recipe...` write and read schema version 1 recipe JSON.
+- `Copy JSON` and `Export JSON...` produce the same result object as `fabsim run --json`.
+- `Export oxidation plot...` and `Export profile plot...` save PNG or PDF, or a `.txt` table when Matplotlib is unavailable.
+- `Sweep...` opens a dialog with target, start, stop, steps, a progress bar and `Export CSV...`. The sweep runs in a background thread, so the window keeps responding. Export writes `sweep.csv` and `manifest.json`.
+- `Compare recipes...` asks for two recipe or run JSON files and shows the same text diff as the CLI.
+
+Help menu `About` and `Provenance` show version, UTC timestamp, inputs, model description and source strings for the current recipe.
+
+## Export formats
+
+- `sweep.csv` uses the Python `csv` module, LF line endings and sorted column names. Rows are one per swept value. Numbers are written with Python `str`.
+- `manifest.json` uses sorted keys and two-space indentation. It contains `schema_version`, `version`, `timestamp_utc`, `inputs` with the recipe and sweep block, `model` with description, rate model and units, `sources`, `row_count`, `columns` and `files`.
+- Run JSON contains `version`, `timestamp_utc`, `rate_model`, `inputs` and `outputs`.
+- Recipe JSON uses sorted keys and two-space indentation and is byte-identical across saves.
+- PNG and PDF plots use a fixed figure size and DPI and fixed metadata, so repeated exports are byte-identical. No timestamp is written into the plot file.
+- The text fallback uses `.txt` with a header and comma-separated columns.
+
+## Python API
+
+```python
+from fabsim.recipe import Recipe, presets
+from fabsim.study import run_recipe, sweep, compare, write_csv
+from fabsim.plotting import export_plot
+
+recipe = presets()["wet_500nm_1100c"]
+recipe.save("/tmp/wet.json")
+loaded = Recipe.load("/tmp/wet.json")
+
+result = run_recipe(loaded)
+rows = sweep(loaded, "oxidation_time_h", [0.2, 0.5, 0.8])
+write_csv(rows, "/tmp/wet-sweep.csv")
+
+other = run_recipe(presets()["dry_100nm_1000c"])
+diff = compare(result, other)
+export_plot(loaded, "oxidation", "/tmp/wet.png")
+```
+
+`run_recipe` returns a dictionary with `version`, `timestamp_utc`, `rate_model`, `inputs` and `outputs`. The outputs sections are `oxidation`, `predeposition`, `drivein` and `thermal_budget`, with `None` where the recipe has no such step. `fabsim.study` and `fabsim.plotting` do not import Tkinter; `fabsim.plotting` imports Matplotlib only when an export runs.
+
+## Troubleshooting
+
+- `not tabulated` error: the `table` rate model only accepts tabulated temperatures. Use `"rate_model": "arrhenius"` for untabulated temperatures in the 700 to 1200 C range.
+- `drivein requires predeposition.surface_cm3`: give the predeposition a surface concentration or remove the drive-in.
+- `background_cm3 must be below predeposition.surface_cm3`: lower `background_cm3` so a junction exists.
+- `no junction`: the background concentration is at or above the surface concentration.
+- `cannot open GUI display`: run `fabsim-gui` on a machine with a display, or use `xvfb-run` for tests.
+- `tkinter is not available`: install a Python build with Tk support.
+- Matplotlib is missing: `export_plot` writes a `.txt` table next to the requested path and prints that path. The CLI and GUI report the fallback.
+- A sweep target fails with `requires recipe.oxidation_steps` or `requires recipe.predeposition`: choose a target present in that recipe.
+- Edited the GUI step table and the headline did not change: press Compute or Return. Row edits mark the table dirty and the next Compute runs the recipe path.
+- Old JSON recipe fails with `unsupported schema_version`: this build reads schema version 1 only.
+- Full test run: `uv run pytest -q` on a headless machine skips the Tk tests. `xvfb-run -a uv run pytest -q` runs them.

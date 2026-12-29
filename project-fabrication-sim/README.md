@@ -75,6 +75,16 @@ build scripts; the simulator and its tests do not need them. `uv run fabsim --js
 readable result with inputs, outputs, the rate model, the tool version and a UTC timestamp;
 `--out PATH` writes the same JSON to a file and creates parent directories.
 
+Recipe workflow, sweep, compare, GUI step table, exports and the Python API are documented in
+[`docs/user-guide.md`](../docs/user-guide.md). Quick start:
+
+```bash
+uv run fabsim presets
+uv run fabsim presets dry_100nm_1000c --out /tmp/dry.json
+uv run fabsim run /tmp/dry.json --json
+uv run fabsim sweep /tmp/dry.json --sweep oxidation_time_h:0.5:1.5:5 --out /tmp/dry-sweep
+```
+
 ## Package quick start
 
 Run from `project-fabrication-sim/`:
