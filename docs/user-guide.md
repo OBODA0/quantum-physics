@@ -124,6 +124,18 @@ The left panel keeps the original six input groups and adds two workflow groups:
 
 The right panel keeps the result card, details row and four output panels: oxide thickness, dopant profile, junction depth and thermal budget. The existing Presets, Load example, View font controls, Copy report and Help dialogs still work.
 
+### Themes, font scale and keyboard use
+
+`View > Theme` offers Light, Dark and System. The Theme button in the toolbar and Ctrl+Shift+T cycle the three choices. The selection is stored in `~/.config/fabsim/config.json` (`%APPDATA%\fabsim\config.json` on Windows, `~/Library/Application Support/fabsim/config.json` on macOS). A missing, malformed or unwritable config file falls back to System without blocking the window.
+
+`View > Font scale` sets 100%, 125% or 150%. Ctrl++ and Ctrl+- step one point at a time. The input panel scrolls vertically when the window is short or the scale is large, and each output panel has a scrollbar.
+
+Tab order starts at the toolbar Theme toggle, then Temperature, Rate model, Duration, Sequence, the step table row controls (ambient, temperature, time, remove), Add oxidation step, Include predeposition, predeposition species, temperature, time and surface concentration, Include drive-in, drive-in temperature and time, Ambient, Crystal orientation, Dopant species, Background C_B, Initial oxide x_i, Time shift tau, Compute, Reset and Copy report. Frames, labels and read-only output text are not tab stops.
+
+Keyboard shortcuts: Return computes; Ctrl+A selects all text in a field; Ctrl+O loads a recipe; Ctrl+S saves a recipe; Ctrl+E exports JSON; Ctrl+Shift+R opens Sweep; Ctrl+Shift+E exports sweep CSV from the sweep dialog; Ctrl+R resets; Ctrl++ and Ctrl+- change font size; Ctrl+Shift+T cycles the theme; F1 opens Quick start; F2 opens About; Escape closes a dialog.
+
+Both palettes meet WCAG 2.1 AA contrast (4.5:1 normal text, 3:1 large text and focus indicators). Measured ratios and the human assistive-technology audit note are in `project-fabrication-sim/verification/p2-p2-accessibility.md`.
+
 File menu workflow actions:
 
 - `Save recipe...` and `Load recipe...` write and read schema version 1 recipe JSON.
