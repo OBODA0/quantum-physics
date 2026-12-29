@@ -7,11 +7,14 @@ small launcher that imports `fabsim.cli.main` absolutely, then builds a
 console onedir bundle from it.
 """
 
+import atexit
 import tempfile
 from pathlib import Path
 
 PROJECT_ROOT = Path(SPECPATH).resolve().parent
-LAUNCHER_DIR = Path(tempfile.mkdtemp(prefix="fabsim-launcher-"))
+_LAUNCHER_TMP = tempfile.TemporaryDirectory(prefix="fabsim-launcher-")
+atexit.register(_LAUNCHER_TMP.cleanup)
+LAUNCHER_DIR = Path(_LAUNCHER_TMP.name)
 LAUNCHER = LAUNCHER_DIR / "fabsim_entry.py"
 LAUNCHER.write_text(
     "import sys\n\n"

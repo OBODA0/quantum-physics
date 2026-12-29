@@ -134,8 +134,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=PROJECT_ROOT / "dist",
-        help="directory for the bundle and SHA256SUMS (default: project-fabrication-sim/dist)",
+        default=Path(tempfile.gettempdir()) / "fabsim-bundles",
+        help="directory for the bundle and SHA256SUMS (default: <tempdir>/fabsim-bundles)",
     )
     parser.add_argument(
         "--work-dir",

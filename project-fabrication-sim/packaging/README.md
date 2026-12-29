@@ -13,7 +13,8 @@ and reports the normal CLI error when it does not. The spec excludes `numpy`, `m
 and `PIL`.
 
 The spec writes the launcher to a temporary directory at build time because `fabsim/__main__.py`
-uses a relative import and PyInstaller runs an entry script without package context.
+uses a relative import and PyInstaller runs an entry script without package context. The spec
+removes that directory when the build process exits.
 
 ## Prerequisites
 
@@ -39,12 +40,12 @@ uv run --with pyinstaller python scripts\build_bundles.py --out-dir $env:TEMP\fa
 
 Options:
 
-- `--out-dir PATH` sets the output directory. The default is `dist/` under `project-fabrication-sim/`.
+- `--out-dir PATH` sets the output directory. The default is `<tempdir>/fabsim-bundles`, outside the repository.
 - `--work-dir PATH` sets the PyInstaller work directory.
 - `--keep-work` keeps the temporary work directory when `--work-dir` is not given.
 
-Do not commit `dist/`, the work directory or any bundle file. The verification run builds outside
-the repository.
+Do not commit the output directory, the work directory or any bundle file. The default output
+directory is outside the repository.
 
 ## Output and artifact naming
 
